@@ -1,0 +1,451 @@
+{
+  "Q01": [
+    {
+      "release_year": 2001,
+      "movie_count": 1,
+      "product_count": 2,
+      "review_count": 4
+    },
+    {
+      "release_year": 2002,
+      "movie_count": 1,
+      "product_count": 4,
+      "review_count": 1408
+    },
+    {
+      "release_year": 2004,
+      "movie_count": 1,
+      "product_count": 1,
+      "review_count": 10
+    },
+    {
+      "release_year": 2005,
+      "movie_count": 1,
+      "product_count": 5,
+      "review_count": 2785
+    },
+    {
+      "release_year": 2007,
+      "movie_count": 1,
+      "product_count": 2,
+      "review_count": 1648
+    },
+    {
+      "release_year": 2009,
+      "movie_count": 1,
+      "product_count": 1,
+      "review_count": 740
+    },
+    {
+      "release_year": 2010,
+      "movie_count": 1,
+      "product_count": 2,
+      "review_count": 1660
+    },
+    {
+      "release_year": 2011,
+      "movie_count": 1,
+      "product_count": 3,
+      "review_count": 30
+    }
+  ],
+  "Q02": [
+    {
+      "period_no": 1,
+      "review_count": 214,
+      "avg_score": 4.075
+    },
+    {
+      "period_no": 2,
+      "review_count": 150,
+      "avg_score": 4.34
+    },
+    {
+      "period_no": 3,
+      "review_count": 29,
+      "avg_score": 4.034
+    },
+    {
+      "period_no": 4,
+      "review_count": 20,
+      "avg_score": 4.3
+    },
+    {
+      "period_no": 5,
+      "review_count": 13,
+      "avg_score": 3.538
+    },
+    {
+      "period_no": 6,
+      "review_count": 12,
+      "avg_score": 4.333
+    },
+    {
+      "period_no": 7,
+      "review_count": 28,
+      "avg_score": 3.036
+    },
+    {
+      "period_no": 8,
+      "review_count": 21,
+      "avg_score": 4.762
+    },
+    {
+      "period_no": 9,
+      "review_count": 56,
+      "avg_score": 3.482
+    },
+    {
+      "period_no": 10,
+      "review_count": 102,
+      "avg_score": 1.912
+    },
+    {
+      "period_no": 11,
+      "review_count": 156,
+      "avg_score": 3.75
+    },
+    {
+      "period_no": 12,
+      "review_count": 86,
+      "avg_score": 3.907
+    }
+  ],
+  "Q03": [
+    {
+      "title": "Harry Potter and the Sorcerer's Stone",
+      "release_year": 2001,
+      "version_count": 2,
+      "review_count": 4,
+      "work_id": "imdb:tt0241527"
+    },
+    {
+      "title": "Harry Potter and the Chamber of Secrets",
+      "release_year": 2002,
+      "version_count": 4,
+      "review_count": 1408,
+      "work_id": "imdb:tt0295297"
+    },
+    {
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "release_year": 2004,
+      "version_count": 1,
+      "review_count": 10,
+      "work_id": "imdb:tt0304141"
+    },
+    {
+      "title": "Harry Potter and the Goblet of Fire",
+      "release_year": 2005,
+      "version_count": 5,
+      "review_count": 2785,
+      "work_id": "imdb:tt0330373"
+    },
+    {
+      "title": "Harry Potter and the Order of the Phoenix",
+      "release_year": 2007,
+      "version_count": 2,
+      "review_count": 1648,
+      "work_id": "imdb:tt0373889"
+    },
+    {
+      "title": "Harry Potter and the Half-Blood Prince",
+      "release_year": 2009,
+      "version_count": 1,
+      "review_count": 740,
+      "work_id": "imdb:tt0417741"
+    },
+    {
+      "title": "Harry Potter and the Deathly Hallows: Part 1",
+      "release_year": 2010,
+      "version_count": 2,
+      "review_count": 1660,
+      "work_id": "imdb:tt0926084"
+    },
+    {
+      "title": "Harry Potter and the Deathly Hallows: Part 2",
+      "release_year": 2011,
+      "version_count": 3,
+      "review_count": 30,
+      "work_id": "imdb:tt1201607"
+    }
+  ],
+  "Q04": [],
+  "Q05": [],
+  "Q06": [
+    {
+      "genre": "Adventure",
+      "movie_count": 8,
+      "review_count": 8285
+    },
+    {
+      "genre": "Family",
+      "movie_count": 8,
+      "review_count": 8285
+    },
+    {
+      "genre": "Fantasy",
+      "movie_count": 8,
+      "review_count": 8285
+    },
+    {
+      "genre": "Drama",
+      "movie_count": 2,
+      "review_count": 1690
+    },
+    {
+      "genre": "Action",
+      "movie_count": 1,
+      "review_count": 30
+    },
+    {
+      "genre": "Romance",
+      "movie_count": 1,
+      "review_count": 740
+    }
+  ],
+  "Q07": [
+    {
+      "score": 1.0,
+      "review_count": 255
+    },
+    {
+      "score": 2.0,
+      "review_count": 155
+    },
+    {
+      "score": 3.0,
+      "review_count": 198
+    },
+    {
+      "score": 4.0,
+      "review_count": 356
+    },
+    {
+      "score": 5.0,
+      "review_count": 975
+    }
+  ],
+  "Q08": [
+    {
+      "title": "Harry Potter and the Chamber of Secrets",
+      "release_year": 2002,
+      "avg_score": 4.434659,
+      "review_count": 1408,
+      "work_id": "imdb:tt0295297"
+    }
+  ],
+  "Q09": [
+    {
+      "actor_a": "Rupert Grint",
+      "actor_b": "Daniel Radcliffe",
+      "movie_count": 4,
+      "id_a": "p_7f2d82fb78a6f59651df0bdf",
+      "id_b": "p_f7ada7c3bb08bc63aa3cba11"
+    },
+    {
+      "actor_a": "Daniel Radcliffe",
+      "actor_b": "Rupert Grint",
+      "movie_count": 2,
+      "id_a": "p_4879edae53af76bcd2d5ba2e",
+      "id_b": "p_4bce5b41027f8851bbc595e4"
+    }
+  ],
+  "Q10": [
+    {
+      "title": "Harry Potter and the Deathly Hallows: Part 1",
+      "release_year": 2010,
+      "avg_score": 3.883133,
+      "review_count": 1660,
+      "work_id": "imdb:tt0926084"
+    },
+    {
+      "title": "Harry Potter and the Deathly Hallows: Part 2",
+      "release_year": 2011,
+      "avg_score": 2.3,
+      "review_count": 30,
+      "work_id": "imdb:tt1201607"
+    }
+  ],
+  "Q11": [
+    {
+      "category": "待确认",
+      "product_count": 79,
+      "raw_reviews": 23507,
+      "valid_reviews": 23449,
+      "dedup_reviews": 23426,
+      "quarantine_reviews": 58
+    },
+    {
+      "category": "电影",
+      "product_count": 20,
+      "raw_reviews": 8312,
+      "valid_reviews": 8293,
+      "dedup_reviews": 8285,
+      "quarantine_reviews": 19
+    },
+    {
+      "category": "合集",
+      "product_count": 5,
+      "raw_reviews": 1783,
+      "valid_reviews": 1775,
+      "dedup_reviews": 1774,
+      "quarantine_reviews": 8
+    },
+    {
+      "category": "明确非电影",
+      "product_count": 1,
+      "raw_reviews": 30,
+      "valid_reviews": 30,
+      "dedup_reviews": 30,
+      "quarantine_reviews": 0
+    },
+    {
+      "category": "其他",
+      "product_count": 1,
+      "raw_reviews": 355,
+      "valid_reviews": 354,
+      "dedup_reviews": 352,
+      "quarantine_reviews": 1
+    },
+    {
+      "category": "电视作品",
+      "product_count": 0,
+      "raw_reviews": 0,
+      "valid_reviews": 0,
+      "dedup_reviews": 0,
+      "quarantine_reviews": 0
+    }
+  ],
+  "Q12": [
+    {
+      "work_id": "imdb:tt0241527",
+      "title": "Harry Potter and the Sorcerer's Stone",
+      "release_year": 2001,
+      "version_count": 2,
+      "page_count": 2,
+      "success_count": 2,
+      "snapshot_refs": 2,
+      "verified_snapshots": 0,
+      "review_count": 4
+    },
+    {
+      "work_id": "imdb:tt0295297",
+      "title": "Harry Potter and the Chamber of Secrets",
+      "release_year": 2002,
+      "version_count": 4,
+      "page_count": 4,
+      "success_count": 4,
+      "snapshot_refs": 4,
+      "verified_snapshots": 0,
+      "review_count": 1408
+    },
+    {
+      "work_id": "imdb:tt0304141",
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "release_year": 2004,
+      "version_count": 1,
+      "page_count": 1,
+      "success_count": 1,
+      "snapshot_refs": 1,
+      "verified_snapshots": 0,
+      "review_count": 10
+    },
+    {
+      "work_id": "imdb:tt0330373",
+      "title": "Harry Potter and the Goblet of Fire",
+      "release_year": 2005,
+      "version_count": 5,
+      "page_count": 5,
+      "success_count": 5,
+      "snapshot_refs": 5,
+      "verified_snapshots": 0,
+      "review_count": 2785
+    },
+    {
+      "work_id": "imdb:tt0373889",
+      "title": "Harry Potter and the Order of the Phoenix",
+      "release_year": 2007,
+      "version_count": 2,
+      "page_count": 2,
+      "success_count": 2,
+      "snapshot_refs": 2,
+      "verified_snapshots": 0,
+      "review_count": 1648
+    },
+    {
+      "work_id": "imdb:tt0417741",
+      "title": "Harry Potter and the Half-Blood Prince",
+      "release_year": 2009,
+      "version_count": 1,
+      "page_count": 1,
+      "success_count": 1,
+      "snapshot_refs": 1,
+      "verified_snapshots": 0,
+      "review_count": 740
+    },
+    {
+      "work_id": "imdb:tt0926084",
+      "title": "Harry Potter and the Deathly Hallows: Part 1",
+      "release_year": 2010,
+      "version_count": 2,
+      "page_count": 2,
+      "success_count": 2,
+      "snapshot_refs": 2,
+      "verified_snapshots": 0,
+      "review_count": 1660
+    },
+    {
+      "work_id": "imdb:tt1201607",
+      "title": "Harry Potter and the Deathly Hallows: Part 2",
+      "release_year": 2011,
+      "version_count": 3,
+      "page_count": 3,
+      "success_count": 3,
+      "snapshot_refs": 3,
+      "verified_snapshots": 0,
+      "review_count": 30
+    }
+  ],
+  "Q13": [
+    {
+      "director": "David Yates",
+      "actor": "Rupert Grint",
+      "movie_count": 4,
+      "director_id": "imdb:nm0946734",
+      "actor_id": "p_7f2d82fb78a6f59651df0bdf"
+    },
+    {
+      "director": "David Yates",
+      "actor": "Daniel Radcliffe",
+      "movie_count": 4,
+      "director_id": "imdb:nm0946734",
+      "actor_id": "p_f7ada7c3bb08bc63aa3cba11"
+    },
+    {
+      "director": "Chris Columbus",
+      "actor": "Daniel Radcliffe",
+      "movie_count": 2,
+      "director_id": "imdb:nm0001060",
+      "actor_id": "p_4879edae53af76bcd2d5ba2e"
+    },
+    {
+      "director": "Chris Columbus",
+      "actor": "Rupert Grint",
+      "movie_count": 2,
+      "director_id": "imdb:nm0001060",
+      "actor_id": "p_4bce5b41027f8851bbc595e4"
+    }
+  ],
+  "Q14": [
+    {
+      "actor_a": "Rupert Grint",
+      "actor_b": "Daniel Radcliffe",
+      "actor_c": null,
+      "movie_count": 1,
+      "attention": 30,
+      "id_a": "p_7f2d82fb78a6f59651df0bdf",
+      "id_b": "p_f7ada7c3bb08bc63aa3cba11",
+      "id_c": null
+    }
+  ]
+}

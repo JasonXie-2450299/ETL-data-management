@@ -1,0 +1,497 @@
+{
+  "version": "movies-v1",
+  "dataset": "sample",
+  "exported_at": "2026-12-20T07:02:51.948638+00:00",
+  "encoding": "UTF-8",
+  "timezone": "UTC",
+  "potter_work_ids": [
+    "imdb:tt0241527",
+    "imdb:tt0295297",
+    "imdb:tt0304141",
+    "imdb:tt0330373",
+    "imdb:tt0373889",
+    "imdb:tt0417741",
+    "imdb:tt0926084",
+    "imdb:tt1201607"
+  ],
+  "quality": {
+    "works": 8,
+    "products": 20,
+    "editions": 20,
+    "pages": 20,
+    "people": 30,
+    "identity_keys": 25,
+    "work_credits": 37,
+    "role_rows": {
+      "director": 8,
+      "actor": 29
+    },
+    "genre_links": 28,
+    "films_with_director": 8,
+    "films_with_actor": 8,
+    "films_with_genre": 8,
+    "films_with_year": 8,
+    "films_with_release_date": 0,
+    "snapshot_refs": 20,
+    "verified_snapshots": 0,
+    "editions_with_field": {
+      "format": 20,
+      "language": 20,
+      "subtitles": 9,
+      "region_code": 0,
+      "cut": 0,
+      "publisher": 0,
+      "product_release_date": 0
+    },
+    "audit": [
+      {
+        "category": "movie",
+        "product_count": "20",
+        "raw_reviews": "8312",
+        "valid_reviews": "8293",
+        "dedup_reviews": "8285",
+        "quarantine_reviews": "19"
+      },
+      {
+        "category": "tv",
+        "product_count": "0",
+        "raw_reviews": "0",
+        "valid_reviews": "0",
+        "dedup_reviews": "0",
+        "quarantine_reviews": "0"
+      },
+      {
+        "category": "non_movie",
+        "product_count": "1",
+        "raw_reviews": "30",
+        "valid_reviews": "30",
+        "dedup_reviews": "30",
+        "quarantine_reviews": "0"
+      },
+      {
+        "category": "collection",
+        "product_count": "5",
+        "raw_reviews": "1783",
+        "valid_reviews": "1775",
+        "dedup_reviews": "1774",
+        "quarantine_reviews": "8"
+      },
+      {
+        "category": "other",
+        "product_count": "1",
+        "raw_reviews": "355",
+        "valid_reviews": "354",
+        "dedup_reviews": "352",
+        "quarantine_reviews": "1"
+      },
+      {
+        "category": "pending",
+        "product_count": "79",
+        "raw_reviews": "23507",
+        "valid_reviews": "23449",
+        "dedup_reviews": "23426",
+        "quarantine_reviews": "58"
+      }
+    ],
+    "potter_candidates": 106,
+    "potter_pages": 20,
+    "reviews": {
+      "review_rows": 8285,
+      "unique_source_ids": 8285,
+      "unique_logical_ids": 8285,
+      "by_part": {
+        "part-000.jsonl.gz": 8285
+      },
+      "works_with_reviews": 8,
+      "products_with_reviews": 20,
+      "utc": "passed",
+      "helpfulness": "passed",
+      "score": "passed",
+      "aggregates": "passed",
+      "exact_keys": "passed"
+    },
+    "foreign_key_checks": "passed"
+  },
+  "files": {
+    "audit.csv": {
+      "rows": 6,
+      "bytes": 236,
+      "sha256": "0eb78519b4a5238a58dabda0b4d7f0c3199f73548ac4b2bc143652e01e7baf8d",
+      "columns": [
+        "category",
+        "product_count",
+        "raw_reviews",
+        "valid_reviews",
+        "dedup_reviews",
+        "quarantine_reviews"
+      ]
+    },
+    "credit_evidence.csv": {
+      "rows": 66,
+      "bytes": 12514,
+      "sha256": "29be65bd0e0530e7a3fd0771f429e9c44d7b318da1d841969c2fff700621c70d",
+      "columns": [
+        "work_id",
+        "movie_id",
+        "person_id",
+        "role",
+        "asin",
+        "credit_order",
+        "raw_name",
+        "mention_id",
+        "assertion_id",
+        "field_path",
+        "source_kind",
+        "order_basis"
+      ]
+    },
+    "director_evidence.csv": {
+      "rows": 20,
+      "bytes": 2474,
+      "sha256": "0fb187644465cbef83450c7c99f9e98d2f8313c772dd7ffd99a899b1423ad6c7",
+      "columns": [
+        "person_id",
+        "nconst",
+        "name",
+        "name_line",
+        "movie_id",
+        "imdb_id",
+        "source_asin",
+        "mention_id"
+      ]
+    },
+    "harry_potter.csv": {
+      "rows": 8,
+      "bytes": 719,
+      "sha256": "1f37b0e8b95ed65923e6167db3e61762a6f28323ed5445bf79483e60522a86ef",
+      "columns": [
+        "work_id",
+        "title",
+        "release_year",
+        "version_count",
+        "page_count",
+        "success_count",
+        "snapshot_refs",
+        "verified_snapshots",
+        "review_count"
+      ]
+    },
+    "harry_potter_evidence.csv": {
+      "rows": 106,
+      "bytes": 114675,
+      "sha256": "8c9563086f51c4809f86edcb6b4e21f4ad022d9949abd98ee44c221efc7a5f0b",
+      "columns": [
+        "asin",
+        "title",
+        "category",
+        "work_id",
+        "movie_id",
+        "edition_id",
+        "status",
+        "http_status",
+        "original_url",
+        "final_url",
+        "fetched_at",
+        "content_sha256",
+        "source_snapshot",
+        "source_line",
+        "snapshot_verified",
+        "match_reason",
+        "match_evidence"
+      ]
+    },
+    "identity.csv": {
+      "rows": 25,
+      "bytes": 1407,
+      "sha256": "7fb51851a32a9a8ef2bb7fa03cd2963e228f13d833fe47a5c6efb8f0d9abc932",
+      "columns": [
+        "identity_key",
+        "canonical_name",
+        "status"
+      ]
+    },
+    "identity_map.csv": {
+      "rows": 30,
+      "bytes": 2294,
+      "sha256": "d91e8ffd84aba3894a0db66dd78a68944a41fa309dfede12ff9185a80b2c4a34",
+      "columns": [
+        "person_id",
+        "identity_key",
+        "rule"
+      ]
+    },
+    "imdb_manifest.json": {
+      "rows": 1,
+      "bytes": 1364,
+      "sha256": "f14782800c2c111e3a53761632a6f93329be5ffca6f6ca1f5d216e64fdfdbb92",
+      "columns": null
+    },
+    "movie_genre.csv": {
+      "rows": 28,
+      "bytes": 690,
+      "sha256": "0f7d309bbd13d94e11d7d644f6758237c0926f23d0a6945f8a50437cb7ee7e92",
+      "columns": [
+        "work_id",
+        "genre"
+      ]
+    },
+    "movie_person.csv": {
+      "rows": 42,
+      "bytes": 2221,
+      "sha256": "4164d7e69375a4abed700c2e04d70e145632cbe8ba3af6ff0d50eb32093554c7",
+      "columns": [
+        "work_id",
+        "person_id",
+        "role",
+        "source_clusters"
+      ]
+    },
+    "movies.csv": {
+      "rows": 8,
+      "bytes": 1342,
+      "sha256": "2f9b1bbc0f770f59f1a692f1514639d9db199fc5f6bcb91dc5549a46d3046e5d",
+      "columns": [
+        "work_id",
+        "imdb_id",
+        "title",
+        "original_title",
+        "release_year",
+        "release_date",
+        "precision",
+        "region",
+        "release_type",
+        "cluster_count",
+        "product_count",
+        "review_count",
+        "avg_score"
+      ]
+    },
+    "person.csv": {
+      "rows": 30,
+      "bytes": 2473,
+      "sha256": "c24494fc7fc184735c09345896e1a740f21aa00fc3ba3b5110ed85d24a7e8353",
+      "columns": [
+        "person_id",
+        "canonical_name",
+        "status",
+        "external_director_id",
+        "link_status"
+      ]
+    },
+    "person_alias.csv": {
+      "rows": 66,
+      "bytes": 8877,
+      "sha256": "d57c68c48df3bc68cf8e5048472889f7f56ef9dac510c06aa64695b28240769f",
+      "columns": [
+        "work_id",
+        "person_id",
+        "raw_name",
+        "normalized_name",
+        "asin",
+        "mention_id",
+        "field_path",
+        "parse_rule"
+      ]
+    },
+    "product_audit.csv.gz": {
+      "rows": 106,
+      "bytes": 1941,
+      "sha256": "160255de5239ca8a1542a0a20e0f68e3eda2d5901891edb0d771d926d6a5f9ee",
+      "columns": [
+        "asin",
+        "initial_category",
+        "category",
+        "reason",
+        "status",
+        "local_movie_id",
+        "work_id",
+        "raw_reviews",
+        "valid_reviews",
+        "dedup_reviews",
+        "quarantine_reviews"
+      ]
+    },
+    "product_edition.csv": {
+      "rows": 20,
+      "bytes": 7936,
+      "sha256": "6f05f294f9cc9878170869007b1c490ca774e480d9135c6f33d35eeb0ac03ddf",
+      "columns": [
+        "work_id",
+        "movie_id",
+        "asin",
+        "edition_id",
+        "title",
+        "medium",
+        "format",
+        "language",
+        "subtitles",
+        "region_code",
+        "cut",
+        "publisher",
+        "product_release_date",
+        "source_line",
+        "url",
+        "fetched_at",
+        "source_sha256",
+        "dedup_valid_count",
+        "dedup_avg_score"
+      ]
+    },
+    "product_page.csv": {
+      "rows": 20,
+      "bytes": 7235,
+      "sha256": "9d4513a4990d4d04890697a53fd438207ecb8aa7e5cba1af0ae822e155d013f4",
+      "columns": [
+        "asin",
+        "work_id",
+        "original_url",
+        "final_url",
+        "status",
+        "http_status",
+        "attempts",
+        "fetched_at",
+        "content_sha256",
+        "source_snapshot",
+        "source_line",
+        "snapshot_verified"
+      ]
+    },
+    "review_checks.json": {
+      "rows": 1,
+      "bytes": 327,
+      "sha256": "09c743635e7555556412f64406203f59cc81764eb620801466a6bb9dbcfe27ab",
+      "columns": null
+    },
+    "reviews/part-000.jsonl.gz": {
+      "rows": 8285,
+      "bytes": 4053936,
+      "sha256": "ce13d5d2e38bd60826402b01c390d95667f31d32bb55903fae386de170d8117c",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "work_credit.csv": {
+      "rows": 37,
+      "bytes": 1861,
+      "sha256": "ed395da0680b1355fb15b45c46d35f30e20cbd5977d8001afe63228af977b83f",
+      "columns": [
+        "work_id",
+        "identity_key",
+        "role",
+        "local_person_count"
+      ]
+    },
+    "work_mapping.csv": {
+      "rows": 13,
+      "bytes": 1825,
+      "sha256": "4fad936c1c8f7f8330bcddb22bfd1d7707900c62183e77756d7c35213fef9a7a",
+      "columns": [
+        "work_id",
+        "movie_id",
+        "imdb_id",
+        "match_reason",
+        "earliest_review_time",
+        "earliest_record_number",
+        "release_status"
+      ]
+    }
+  },
+  "sources": {
+    "MoviesDW_HW1/integration/warehouse.sqlite": {
+      "bytes": 217821184,
+      "sha256": "439951ea5b533d551c4bf5a9b22efb7f0bfbc2e67109f320d087625c8253beee"
+    },
+    "MoviesDW_HW1/film_layer/films.sqlite": {
+      "bytes": 220106752,
+      "sha256": "7b6200345943f2f4bb3aa9155ef5f20feefd57368d7bb18220736a8618470101"
+    },
+    "MoviesDW_HW1/people_layer/people.sqlite": {
+      "bytes": 393023488,
+      "sha256": "21ae2598fa2e4bc493ffe88ebccf9f07e5e4f0bc8b8322819a280e88e7cdbea7"
+    },
+    "MoviesDW_HW1/review_layer/reviews.sqlite": {
+      "bytes": 1299881984,
+      "sha256": "b0a2a4191e0a7d345b9026b1c08eff83a38b2951a5cda9f38e4981fc518ce105"
+    },
+    "MoviesDW_HW1/warehouse_ready/SHA256SUMS.json": {
+      "bytes": 2449,
+      "sha256": "b9aef1f8143090dcc388b98377f6915be8461ed0068d62b3465f29222331f522"
+    },
+    "MoviesDW_Full/manifest.json": {
+      "bytes": 19620,
+      "sha256": "87b79ba74c5dfa422cc57585deda8ef94fbadc6a49e0fa9c075be2f1cc21f2a4"
+    }
+  },
+  "source_checks": {
+    "sqlite_integrity": {
+      "main": "ok",
+      "f": "ok",
+      "p": "ok",
+      "r": "ok"
+    },
+    "review_base": 7911696,
+    "product_count": 253059,
+    "person_count": 238399,
+    "warehouse_works": 32722,
+    "states": {
+      "access_restricted": 54,
+      "http_error": 76,
+      "not_found": 24078,
+      "parse_failed": 16178,
+      "success": 212673
+    },
+    "postscreens": {
+      "conflict": 13,
+      "matched": 17270,
+      "missing": 6847,
+      "pending": 6017,
+      "type_conflict": 2575
+    },
+    "episode_counts": {
+      "supported_tvMiniSeries": 61,
+      "supported_tvMovie": 1562,
+      "supported_tvSeries": 15,
+      "supported_tvSpecial": 14,
+      "supported_video": 1166
+    },
+    "initial_categories": {
+      "collection": 2150,
+      "concert_other": 11349,
+      "movie": 38179,
+      "non_movie": 6,
+      "pending": 192752,
+      "series": 8623
+    },
+    "confirmed_local": 17256,
+    "source_reviews_with_asin": 7911684
+  },
+  "rules": {
+    "scope": "IMDb movie, ETL single + matched, release_year <= earliest valid review UTC year + 1 when known.",
+    "date": "IMDb startYear with year precision only. Never replace a film date by a product date or a review.",
+    "identity": "Prefer sole supported IMDb nconst and name. Otherwise retain original person_id and source display name.",
+    "review": "One retained logical_review_id, same-ASIN verified eight-field equality only; no cross-ASIN removal.",
+    "audit": "One row per ASIN; TV includes series and candidate tv* conflicts. Other includes candidate video conflicts.",
+    "potter": "Eight fixed work ids, joined by ASIN. Snapshot paths indicate historical references only.",
+    "sample": "Eight works and their complete reviews. Sample audit contains the 106 title candidates only.",
+    "roles": "actor and director only. No confirmed lead labels or shared sentiment labels in source."
+  }
+}

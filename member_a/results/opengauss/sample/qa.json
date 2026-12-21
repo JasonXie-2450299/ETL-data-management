@@ -1,0 +1,323 @@
+{
+  "engine": "opengauss",
+  "release": {
+    "version_id": "movies-v1-sample",
+    "source_hash": "47bbf0c4f55525684036ff57256c6bbda895aad05c147caec31a94b172ee4c2b",
+    "loaded_at": "2026-12-20T07:00:59.871991+00:00",
+    "stage": "optimized"
+  },
+  "tests": {
+    "invalid_release": 0,
+    "orphaned_edition": 0,
+    "missing_page": 0,
+    "bad_credit": 0,
+    "invalid_fact": 0,
+    "missing_body": 0,
+    "wrong_movie_rating": 0,
+    "wrong_product_count": 0,
+    "wrong_edition_rating": 0,
+    "hp_conflict": 0,
+    "audit_count_error": 0,
+    "invalid_review_utc": 0
+  },
+  "counts": {
+    "dim_movie": 8,
+    "dim_edition": 20,
+    "dim_genre": 6,
+    "dim_person": 25,
+    "work_credit": 37,
+    "movie_genre": 28,
+    "fact_review": 8285,
+    "review_text": 8285,
+    "hp_work": 8,
+    "hp_evidence": 106,
+    "product_page": 20,
+    "scope_audit": 6,
+    "load_progress": 1
+  },
+  "negative": {
+    "duplicate": "ERROR:  duplicate key value violates unique constraint \"dim_genre_pkey\"\nDETAIL:  Key (genre)=(Action) already exists.\n",
+    "fk": "ERROR:  insert or update on table \"movie_genre\" violates foreign key constraint \"movie_genre_work_id_fkey\"\nDETAIL:  Key (work_id)=(absent_work) is not present in table \"dim_movie\".\n",
+    "check": "ERROR:  new row for relation \"fact_review\" violates check constraint \"fact_review_score_check\"\nDETAIL:  N/A\n"
+  },
+  "queries": {
+    "Q01": {
+      "params": {
+        "start_year": 2000,
+        "end_year": 2012
+      },
+      "row_count": 8,
+      "first_two": [
+        {
+          "release_year": 2001,
+          "movie_count": 1,
+          "product_count": 2,
+          "review_count": 4
+        },
+        {
+          "release_year": 2002,
+          "movie_count": 1,
+          "product_count": 4,
+          "review_count": 1408
+        }
+      ]
+    },
+    "Q02": {
+      "params": {
+        "year": 2010,
+        "grain": "month"
+      },
+      "row_count": 12,
+      "first_two": [
+        {
+          "period_no": 1,
+          "review_count": 214,
+          "avg_score": 4.075
+        },
+        {
+          "period_no": 2,
+          "review_count": 150,
+          "avg_score": 4.34
+        }
+      ]
+    },
+    "Q03": {
+      "params": {
+        "title": "Harry Potter",
+        "limit": 20
+      },
+      "row_count": 8,
+      "first_two": [
+        {
+          "title": "Harry Potter and the Sorcerer's Stone",
+          "release_year": 2001,
+          "version_count": 2,
+          "review_count": 4,
+          "work_id": "imdb:tt0241527"
+        },
+        {
+          "title": "Harry Potter and the Chamber of Secrets",
+          "release_year": 2002,
+          "version_count": 4,
+          "review_count": 1408,
+          "work_id": "imdb:tt0295297"
+        }
+      ]
+    },
+    "Q04": {
+      "params": {
+        "director": "Steven Spielberg",
+        "limit": 20
+      },
+      "row_count": 0,
+      "first_two": []
+    },
+    "Q05": {
+      "params": {
+        "actor": "Tom Hanks",
+        "limit": 20
+      },
+      "row_count": 0,
+      "first_two": []
+    },
+    "Q06": {
+      "params": {
+        "genre": "",
+        "start_year": 1914,
+        "end_year": 2012
+      },
+      "row_count": 6,
+      "first_two": [
+        {
+          "genre": "Adventure",
+          "movie_count": 8,
+          "review_count": 8285
+        },
+        {
+          "genre": "Family",
+          "movie_count": 8,
+          "review_count": 8285
+        }
+      ]
+    },
+    "Q07": {
+      "params": {
+        "year": 2011
+      },
+      "row_count": 5,
+      "first_two": [
+        {
+          "score": 1.0,
+          "review_count": 255
+        },
+        {
+          "score": 2.0,
+          "review_count": 155
+        }
+      ]
+    },
+    "Q08": {
+      "params": {
+        "min_score": 4.0,
+        "min_reviews": 100,
+        "limit": 20
+      },
+      "row_count": 1,
+      "first_two": [
+        {
+          "title": "Harry Potter and the Chamber of Secrets",
+          "release_year": 2002,
+          "avg_score": 4.434659,
+          "review_count": 1408,
+          "work_id": "imdb:tt0295297"
+        }
+      ]
+    },
+    "Q09": {
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "row_count": 2,
+      "first_two": [
+        {
+          "actor_a": "Rupert Grint",
+          "actor_b": "Daniel Radcliffe",
+          "movie_count": 4,
+          "id_a": "p_7f2d82fb78a6f59651df0bdf",
+          "id_b": "p_f7ada7c3bb08bc63aa3cba11"
+        },
+        {
+          "actor_a": "Daniel Radcliffe",
+          "actor_b": "Rupert Grint",
+          "movie_count": 2,
+          "id_a": "p_4879edae53af76bcd2d5ba2e",
+          "id_b": "p_4bce5b41027f8851bbc595e4"
+        }
+      ]
+    },
+    "Q10": {
+      "params": {
+        "title": "",
+        "start_year": 1990,
+        "end_year": 2012,
+        "genre": "Drama",
+        "actor": "",
+        "director": "",
+        "limit": 20
+      },
+      "row_count": 2,
+      "first_two": [
+        {
+          "title": "Harry Potter and the Deathly Hallows: Part 1",
+          "release_year": 2010,
+          "avg_score": 3.883133,
+          "review_count": 1660,
+          "work_id": "imdb:tt0926084"
+        },
+        {
+          "title": "Harry Potter and the Deathly Hallows: Part 2",
+          "release_year": 2011,
+          "avg_score": 2.3,
+          "review_count": 30,
+          "work_id": "imdb:tt1201607"
+        }
+      ]
+    },
+    "Q11": {
+      "params": {},
+      "row_count": 6,
+      "first_two": [
+        {
+          "category": "待确认",
+          "product_count": 79,
+          "raw_reviews": 23507,
+          "valid_reviews": 23449,
+          "dedup_reviews": 23426,
+          "quarantine_reviews": 58
+        },
+        {
+          "category": "电影",
+          "product_count": 20,
+          "raw_reviews": 8312,
+          "valid_reviews": 8293,
+          "dedup_reviews": 8285,
+          "quarantine_reviews": 19
+        }
+      ]
+    },
+    "Q12": {
+      "params": {},
+      "row_count": 8,
+      "first_two": [
+        {
+          "work_id": "imdb:tt0241527",
+          "title": "Harry Potter and the Sorcerer's Stone",
+          "release_year": 2001,
+          "version_count": 2,
+          "page_count": 2,
+          "success_count": 2,
+          "snapshot_refs": 2,
+          "verified_snapshots": 0,
+          "review_count": 4
+        },
+        {
+          "work_id": "imdb:tt0295297",
+          "title": "Harry Potter and the Chamber of Secrets",
+          "release_year": 2002,
+          "version_count": 4,
+          "page_count": 4,
+          "success_count": 4,
+          "snapshot_refs": 4,
+          "verified_snapshots": 0,
+          "review_count": 1408
+        }
+      ]
+    },
+    "Q13": {
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "row_count": 4,
+      "first_two": [
+        {
+          "director": "David Yates",
+          "actor": "Rupert Grint",
+          "movie_count": 4,
+          "director_id": "imdb:nm0946734",
+          "actor_id": "p_7f2d82fb78a6f59651df0bdf"
+        },
+        {
+          "director": "David Yates",
+          "actor": "Daniel Radcliffe",
+          "movie_count": 4,
+          "director_id": "imdb:nm0946734",
+          "actor_id": "p_f7ada7c3bb08bc63aa3cba11"
+        }
+      ]
+    },
+    "Q14": {
+      "params": {
+        "genre": "Action",
+        "size": "2",
+        "limit": 20
+      },
+      "row_count": 1,
+      "first_two": [
+        {
+          "actor_a": "Rupert Grint",
+          "actor_b": "Daniel Radcliffe",
+          "actor_c": null,
+          "movie_count": 1,
+          "attention": 30,
+          "id_a": "p_7f2d82fb78a6f59651df0bdf",
+          "id_b": "p_f7ada7c3bb08bc63aa3cba11",
+          "id_c": null
+        }
+      ]
+    }
+  },
+  "three_actor_combos": 20,
+  "status": "passed"
+}

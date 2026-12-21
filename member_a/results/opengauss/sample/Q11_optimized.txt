@@ -1,0 +1,5 @@
+Sort  (cost=63.16..65.05 rows=756 width=78) (actual time=0.053..0.053 rows=6 loops=1)
+  Sort Key: product_count DESC
+  Sort Method: quicksort  Memory: 25kB
+  ->  Seq Scan on scope_audit  (cost=0.00..27.01 rows=756 width=78) (actual time=0.010..0.019 rows=6 loops=1)
+Total runtime: 0.112 ms

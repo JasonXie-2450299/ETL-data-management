@@ -1,0 +1,22 @@
+Limit  (cost=1171.69..1171.70 rows=4 width=75) (actual time=31.100..31.103 rows=20 loops=1)
+  InitPlan 1 (returns $0)
+    ->  Aggregate  (cost=8.27..8.28 rows=1 width=8) (actual time=0.009..0.009 rows=1 loops=1)
+          ->  Index Only Scan using idx_credit_role on work_credit  (cost=0.00..8.27 rows=1 width=0) (actual time=0.007..0.007 rows=0 loops=1)
+                Index Cond: (credit_role = 'starring'::text)
+                Heap Fetches: 0
+  ->  Sort  (cost=1163.41..1163.42 rows=4 width=75) (actual time=31.098..31.098 rows=20 loops=1)
+        Sort Key: (count(DISTINCT c.work_id)) DESC, p.identity_key
+        Sort Method: quicksort  Memory: 29kB
+        ->  GroupAggregate  (cost=1163.23..1163.37 rows=4 width=75) (actual time=31.014..31.075 rows=32 loops=1)
+              Group By Key: p.identity_key, p.canonical_name
+              ->  Sort  (cost=1163.23..1163.25 rows=6 width=59) (actual time=30.953..30.953 rows=34 loops=1)
+                    Sort Key: p.identity_key, p.canonical_name
+                    Sort Method: quicksort  Memory: 30kB
+                    ->  Nested Loop  (cost=0.00..1163.15 rows=6 width=59) (actual time=0.035..30.860 rows=34 loops=1)
+                          ->  Seq Scan on dim_person p  (cost=0.00..1112.94 rows=4 width=38) (actual time=0.019..22.907 rows=33 loops=1)
+                                Filter: (lower(canonical_name) ~~ '%tom hanks%'::text)
+                                Rows Removed by Filter: 43830
+                          ->  Index Only Scan using idx_person_credit on work_credit c  (cost=0.00..12.53 rows=2 width=44) (actual time=7.648..7.781 rows=34 loops=33)
+                                Index Cond: ((identity_key = (p.identity_key)::text) AND (credit_role = ANY ('{actor,starring}'::text[])))
+                                Heap Fetches: 34
+Total runtime: 31.235 ms

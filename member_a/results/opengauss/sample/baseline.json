@@ -1,0 +1,113 @@
+[
+  {
+    "engine": "opengauss",
+    "query_id": "Q01",
+    "version": "movies-v1-sample",
+    "mode": "baseline",
+    "params": {
+      "start_year": 2000,
+      "end_year": 2012
+    },
+    "sql": "SELECT release_year,COUNT(*) AS movie_count,SUM(product_count) AS product_count,SUM(review_count) AS review_count\nFROM dim_movie WHERE release_year BETWEEN ? AND ? GROUP BY release_year ORDER BY release_year",
+    "args": [
+      2000,
+      2012
+    ],
+    "rows": 8,
+    "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c",
+    "warmup_ms": 2.7746,
+    "times_ms": [
+      0.5625,
+      0.4991,
+      0.4485
+    ],
+    "runs": 3,
+    "median_ms": 0.4991,
+    "mean_ms": 0.5034,
+    "min_ms": 0.4485,
+    "max_ms": 0.5625
+  },
+  {
+    "engine": "opengauss",
+    "query_id": "Q02",
+    "version": "movies-v1-sample",
+    "mode": "baseline",
+    "params": {
+      "year": 2010,
+      "grain": "month"
+    },
+    "sql": "SELECT CASE CAST(? AS VARCHAR(12)) WHEN 'month' THEN d.month_no WHEN 'quarter' THEN d.quarter_no ELSE d.iso_weekday END AS period_no,\n COUNT(*) AS review_count,ROUND(CAST(AVG(r.score) AS NUMERIC),3) AS avg_score\nFROM fact_review r JOIN dim_day d ON d.day_id=r.day_id WHERE d.calendar_year=? GROUP BY 1 ORDER BY 1",
+    "args": [
+      "month",
+      2010
+    ],
+    "rows": 12,
+    "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e",
+    "warmup_ms": 11.3636,
+    "times_ms": [
+      2.5442,
+      2.5485,
+      2.5603
+    ],
+    "runs": 3,
+    "median_ms": 2.5485,
+    "mean_ms": 2.551,
+    "min_ms": 2.5442,
+    "max_ms": 2.5603
+  },
+  {
+    "engine": "opengauss",
+    "query_id": "Q07",
+    "version": "movies-v1-sample",
+    "mode": "baseline",
+    "params": {
+      "year": 2011
+    },
+    "sql": "SELECT score,COUNT(*) AS review_count FROM fact_review WHERE day_id BETWEEN ? AND ? GROUP BY score ORDER BY score",
+    "args": [
+      20110101,
+      20111231
+    ],
+    "rows": 5,
+    "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f",
+    "warmup_ms": 4.016,
+    "times_ms": [
+      1.8507,
+      1.5691,
+      1.4414
+    ],
+    "runs": 3,
+    "median_ms": 1.5691,
+    "mean_ms": 1.6204,
+    "min_ms": 1.4414,
+    "max_ms": 1.8507
+  },
+  {
+    "engine": "opengauss",
+    "query_id": "Q09",
+    "version": "movies-v1-sample",
+    "mode": "baseline",
+    "params": {
+      "min_films": 2,
+      "limit": 20
+    },
+    "sql": "SELECT p.canonical_name AS actor_a,q.canonical_name AS actor_b,x.movie_count,x.id_a,x.id_b FROM\n (SELECT a.identity_key AS id_a,b.identity_key AS id_b,COUNT(*) AS movie_count FROM work_credit a JOIN work_credit b\n ON a.work_id=b.work_id AND a.identity_key<b.identity_key\n WHERE a.credit_role='actor' AND b.credit_role='actor' GROUP BY a.identity_key,b.identity_key HAVING COUNT(*)>=?) x\n JOIN dim_person p ON x.id_a=p.identity_key JOIN dim_person q ON x.id_b=q.identity_key\n ORDER BY x.movie_count DESC,x.id_a,x.id_b LIMIT ?",
+    "args": [
+      2,
+      20
+    ],
+    "rows": 2,
+    "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9",
+    "warmup_ms": 2.6894,
+    "times_ms": [
+      1.3073,
+      1.0652,
+      1.0579
+    ],
+    "runs": 3,
+    "median_ms": 1.0652,
+    "mean_ms": 1.1435,
+    "min_ms": 1.0579,
+    "max_ms": 1.3073
+  }
+]

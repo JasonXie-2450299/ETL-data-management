@@ -1,0 +1,366 @@
+{
+  "engine": "opengauss",
+  "release": {
+    "version_id": "movies-v1",
+    "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+    "loaded_at": "2026-12-20T07:03:28.422555+00:00",
+    "stage": "optimized"
+  },
+  "tests": {
+    "invalid_release": 0,
+    "orphaned_edition": 0,
+    "missing_page": 0,
+    "bad_credit": 0,
+    "invalid_fact": 0,
+    "missing_body": 0,
+    "wrong_movie_rating": 0,
+    "wrong_product_count": 0,
+    "wrong_edition_rating": 0,
+    "hp_conflict": 0,
+    "audit_count_error": 0,
+    "invalid_review_utc": 0
+  },
+  "counts": {
+    "dim_movie": 15578,
+    "dim_edition": 21918,
+    "dim_genre": 22,
+    "dim_person": 43863,
+    "work_credit": 52570,
+    "movie_genre": 38168,
+    "fact_review": 1291792,
+    "review_text": 1291792,
+    "hp_work": 8,
+    "hp_evidence": 106,
+    "product_page": 21918,
+    "scope_audit": 6,
+    "load_progress": 10
+  },
+  "negative": {
+    "duplicate": "ERROR:  duplicate key value violates unique constraint \"dim_genre_pkey\"\nDETAIL:  Key (genre)=(Action) already exists.\n",
+    "fk": "ERROR:  insert or update on table \"movie_genre\" violates foreign key constraint \"movie_genre_work_id_fkey\"\nDETAIL:  Key (work_id)=(absent_work) is not present in table \"dim_movie\".\n",
+    "check": "ERROR:  new row for relation \"fact_review\" violates check constraint \"fact_review_score_check\"\nDETAIL:  N/A\n"
+  },
+  "queries": {
+    "Q01": {
+      "params": {
+        "start_year": 2000,
+        "end_year": 2012
+      },
+      "row_count": 13,
+      "first_two": [
+        {
+          "release_year": 2000,
+          "movie_count": 452,
+          "product_count": 668,
+          "review_count": 41926
+        },
+        {
+          "release_year": 2001,
+          "movie_count": 480,
+          "product_count": 649,
+          "review_count": 33928
+        }
+      ]
+    },
+    "Q02": {
+      "params": {
+        "year": 2010,
+        "grain": "month"
+      },
+      "row_count": 12,
+      "first_two": [
+        {
+          "period_no": 1,
+          "review_count": 12297,
+          "avg_score": 4.027
+        },
+        {
+          "period_no": 2,
+          "review_count": 11545,
+          "avg_score": 4.093
+        }
+      ]
+    },
+    "Q03": {
+      "params": {
+        "title": "Harry Potter",
+        "limit": 20
+      },
+      "row_count": 8,
+      "first_two": [
+        {
+          "title": "Harry Potter and the Sorcerer's Stone",
+          "release_year": 2001,
+          "version_count": 2,
+          "review_count": 4,
+          "work_id": "imdb:tt0241527"
+        },
+        {
+          "title": "Harry Potter and the Chamber of Secrets",
+          "release_year": 2002,
+          "version_count": 4,
+          "review_count": 1408,
+          "work_id": "imdb:tt0295297"
+        }
+      ]
+    },
+    "Q04": {
+      "params": {
+        "director": "Steven Spielberg",
+        "limit": 20
+      },
+      "row_count": 1,
+      "first_two": [
+        {
+          "canonical_name": "Steven Spielberg",
+          "movie_count": 25,
+          "first_year": 1974,
+          "last_year": 2011,
+          "identity_key": "imdb:nm0000229"
+        }
+      ]
+    },
+    "Q05": {
+      "params": {
+        "actor": "Tom Hanks",
+        "limit": 20
+      },
+      "row_count": 20,
+      "first_two": [
+        {
+          "canonical_name": "Tom Hanks",
+          "movie_count": 2,
+          "starring_count": null,
+          "identity_key": "p_8b15996ad9fd1ee3a499259c"
+        },
+        {
+          "canonical_name": "Tom Hanks",
+          "movie_count": 2,
+          "starring_count": null,
+          "identity_key": "p_939bc8538191d25ea9e8ae54"
+        }
+      ]
+    },
+    "Q06": {
+      "params": {
+        "genre": "",
+        "start_year": 1914,
+        "end_year": 2012
+      },
+      "row_count": 22,
+      "first_two": [
+        {
+          "genre": "Drama",
+          "movie_count": 9123,
+          "review_count": 700498
+        },
+        {
+          "genre": "Comedy",
+          "movie_count": 5202,
+          "review_count": 399987
+        }
+      ]
+    },
+    "Q07": {
+      "params": {
+        "year": 2011
+      },
+      "row_count": 5,
+      "first_two": [
+        {
+          "score": 1.0,
+          "review_count": 12940
+        },
+        {
+          "score": 2.0,
+          "review_count": 8191
+        }
+      ]
+    },
+    "Q08": {
+      "params": {
+        "min_score": 4.0,
+        "min_reviews": 100,
+        "limit": 20
+      },
+      "row_count": 20,
+      "first_two": [
+        {
+          "title": "Where the Red Fern Grows",
+          "release_year": 1974,
+          "avg_score": 4.928571,
+          "review_count": 112,
+          "work_id": "imdb:tt0072402"
+        },
+        {
+          "title": "Waking Ned Devine",
+          "release_year": 1998,
+          "avg_score": 4.903448,
+          "review_count": 145,
+          "work_id": "imdb:tt0166396"
+        }
+      ]
+    },
+    "Q09": {
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "row_count": 20,
+      "first_two": [
+        {
+          "actor_a": "Neve Campbell",
+          "actor_b": "David Arquette",
+          "movie_count": 4,
+          "id_a": "p_0abebf26e558c203c8288010",
+          "id_b": "p_3a3c49cbfd92934cb0c04766"
+        },
+        {
+          "actor_a": "Danny Glover",
+          "actor_b": "Mel Gibson",
+          "movie_count": 4,
+          "id_a": "p_1aeed12dd09caf0f35903388",
+          "id_b": "p_e67879334c27bbd9701c0173"
+        }
+      ]
+    },
+    "Q10": {
+      "params": {
+        "title": "",
+        "start_year": 1990,
+        "end_year": 2012,
+        "genre": "Drama",
+        "actor": "",
+        "director": "",
+        "limit": 20
+      },
+      "row_count": 20,
+      "first_two": [
+        {
+          "title": "The Departed",
+          "release_year": 2006,
+          "avg_score": 4.077381,
+          "review_count": 5880,
+          "work_id": "imdb:tt0407887"
+        },
+        {
+          "title": "The Bourne Identity",
+          "release_year": 2002,
+          "avg_score": 4.06189,
+          "review_count": 4815,
+          "work_id": "imdb:tt0258463"
+        }
+      ]
+    },
+    "Q11": {
+      "params": {},
+      "row_count": 6,
+      "first_two": [
+        {
+          "category": "待确认",
+          "product_count": 206195,
+          "raw_reviews": 5951198,
+          "valid_reviews": 5903527,
+          "dedup_reviews": 5899453,
+          "quarantine_reviews": 47671
+        },
+        {
+          "category": "电影",
+          "product_count": 21918,
+          "raw_reviews": 1303716,
+          "valid_reviews": 1292551,
+          "dedup_reviews": 1291792,
+          "quarantine_reviews": 11165
+        }
+      ]
+    },
+    "Q12": {
+      "params": {},
+      "row_count": 8,
+      "first_two": [
+        {
+          "work_id": "imdb:tt0241527",
+          "title": "Harry Potter and the Sorcerer's Stone",
+          "release_year": 2001,
+          "version_count": 2,
+          "page_count": 2,
+          "success_count": 2,
+          "snapshot_refs": 2,
+          "verified_snapshots": 0,
+          "review_count": 4
+        },
+        {
+          "work_id": "imdb:tt0295297",
+          "title": "Harry Potter and the Chamber of Secrets",
+          "release_year": 2002,
+          "version_count": 4,
+          "page_count": 4,
+          "success_count": 4,
+          "snapshot_refs": 4,
+          "verified_snapshots": 0,
+          "review_count": 1408
+        }
+      ]
+    },
+    "Q13": {
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "row_count": 20,
+      "first_two": [
+        {
+          "director": "Wes Craven",
+          "actor": "Neve Campbell",
+          "movie_count": 4,
+          "director_id": "imdb:nm0000127",
+          "actor_id": "p_0abebf26e558c203c8288010"
+        },
+        {
+          "director": "Wes Craven",
+          "actor": "David Arquette",
+          "movie_count": 4,
+          "director_id": "imdb:nm0000127",
+          "actor_id": "p_3a3c49cbfd92934cb0c04766"
+        }
+      ]
+    },
+    "Q14": {
+      "params": {
+        "genre": "Action",
+        "size": "2",
+        "limit": 20
+      },
+      "row_count": 20,
+      "first_two": [
+        {
+          "actor_a": "Dennis Quaid",
+          "actor_b": "Jake Gyllenhaal",
+          "actor_c": null,
+          "movie_count": 1,
+          "attention": 5031,
+          "id_a": "p_60e2165ec6c6f90b951d2281",
+          "id_b": "p_89005caa53d9b03378a58685",
+          "id_c": null
+        },
+        {
+          "actor_a": "Dennis Quaid",
+          "actor_b": "Jared Harris",
+          "actor_c": null,
+          "movie_count": 1,
+          "attention": 5031,
+          "id_a": "p_60e2165ec6c6f90b951d2281",
+          "id_b": "p_bb164786ce59a5d694f2ff64",
+          "id_c": null
+        }
+      ]
+    }
+  },
+  "combined_filter": [
+    "imdb:tt0362227",
+    "imdb:tt0264464",
+    "imdb:tt0120815"
+  ],
+  "three_actor_combos": 20,
+  "status": "passed"
+}

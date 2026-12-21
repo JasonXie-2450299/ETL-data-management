@@ -1,0 +1,5 @@
+Sort  (cost=35.87..37.06 rows=475 width=142) (actual time=0.005..0.005 rows=8 loops=1)
+  Sort Key: release_year, work_id
+  Sort Method: quicksort  Memory: 26kB
+  ->  Seq Scan on hp_work  (cost=0.00..14.75 rows=475 width=142) (actual time=0.002..0.003 rows=8 loops=1)
+Total runtime: 0.025 ms

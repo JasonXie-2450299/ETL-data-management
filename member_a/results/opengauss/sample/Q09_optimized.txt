@@ -1,0 +1,35 @@
+Sort  (cost=11.28..11.33 rows=20 width=84) (actual time=2.667..2.667 rows=2 loops=1)
+  Sort Key: x.movie_count DESC, x.id_a, x.id_b
+  Sort Method: quicksort  Memory: 25kB
+  ->  Hash Join  (cost=9.06..10.85 rows=20 width=84) (actual time=2.561..2.630 rows=2 loops=1)
+        Hash Cond: ((x.id_b)::text = (q.identity_key)::text)
+        ->  Hash Join  (cost=7.50..9.01 rows=20 width=70) (actual time=2.099..2.120 rows=2 loops=1)
+              Hash Cond: ((p.identity_key)::text = (x.id_a)::text)
+              ->  Seq Scan on dim_person p  (cost=0.00..1.25 rows=25 width=39) (actual time=0.006..0.018 rows=25 loops=1)
+              ->  Hash  (cost=7.25..7.25 rows=20 width=56) (actual time=1.486..1.486 rows=2 loops=1)
+                     Buckets: 32768  Batches: 1  Memory Usage: 257kB
+                    ->  Subquery Scan on x  (cost=7.00..7.25 rows=20 width=56) (actual time=1.478..1.481 rows=2 loops=1)
+                          ->  Limit  (cost=7.00..7.05 rows=20 width=64) (actual time=1.475..1.476 rows=2 loops=1)
+                                ->  Sort  (cost=7.00..7.10 rows=42 width=64) (actual time=1.473..1.473 rows=2 loops=1)
+                                      Sort Key: (count(*)) DESC, a.identity_key, b.identity_key
+                                      Sort Method: quicksort  Memory: 25kB
+                                      ->  HashAggregate  (cost=5.35..5.88 rows=42 width=64) (actual time=1.443..1.451 rows=2 loops=1)
+                                            Group By Key: a.identity_key, b.identity_key
+                                            Filter: (count(*) >= 2::bigint)
+                                            Rows Removed by Filter: 48
+                                            ->  Hash Join  (cost=1.82..4.93 rows=42 width=48) (actual time=1.218..1.281 rows=54 loops=1)
+                                                  Hash Cond: ((a.work_id)::text = (b.work_id)::text)
+                                                  Join Filter: ((a.identity_key)::text < (b.identity_key)::text)
+                                                  Rows Removed by Join Filter: 83
+                                                  ->  Seq Scan on work_credit a  (cost=0.00..1.46 rows=29 width=39) (actual time=0.010..0.017 rows=29 loops=1)
+                                                        Filter: ((credit_role)::text = 'actor'::text)
+                                                        Rows Removed by Filter: 8
+                                                  ->  Hash  (cost=1.46..1.46 rows=29 width=39) (actual time=0.054..0.054 rows=29 loops=1)
+                                                         Buckets: 32768  Batches: 1  Memory Usage: 259kB
+                                                        ->  Seq Scan on work_credit b  (cost=0.00..1.46 rows=29 width=39) (actual time=0.027..0.036 rows=29 loops=1)
+                                                              Filter: ((credit_role)::text = 'actor'::text)
+                                                              Rows Removed by Filter: 8
+        ->  Hash  (cost=1.25..1.25 rows=25 width=39) (actual time=0.032..0.032 rows=25 loops=1)
+               Buckets: 32768  Batches: 1  Memory Usage: 258kB
+              ->  Seq Scan on dim_person q  (cost=0.00..1.25 rows=25 width=39) (actual time=0.011..0.017 rows=25 loops=1)
+Total runtime: 2.877 ms

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="#ffc259">
+  <g transform="rotate(-12 5 16)"><path d="M5 9a4 4 0 014-4h28a2 2 0 012 2v5H5z"/>
+    <path d="m11 5 4 7m5-7 4 7m5-7 4 7" fill="none" stroke="#161e2a" stroke-width="3.5"/></g>
+  <path fill-rule="evenodd" d="M5 15h34v20a5 5 0 01-5 5H10a5 5 0 01-5-5zm13 7v11l10-5.5z"/>
+  <path d="M5 17h34" stroke="#161e2a" stroke-width="2"/>
+</svg>

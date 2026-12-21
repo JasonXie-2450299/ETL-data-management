@@ -1,0 +1,14 @@
+Limit  (cost=2.65..2.66 rows=3 width=71) (actual time=5.391..5.393 rows=2 loops=1)
+  ->  Sort  (cost=2.65..2.66 rows=3 width=71) (actual time=5.388..5.388 rows=2 loops=1)
+        Sort Key: m.review_count DESC, m.work_id
+        Sort Method: quicksort  Memory: 25kB
+        ->  Hash Join  (cost=1.38..2.63 rows=3 width=71) (actual time=0.371..0.373 rows=2 loops=1)
+              Hash Cond: ((m.work_id)::text = (g.work_id)::text)
+              ->  Seq Scan on dim_movie m  (cost=0.00..1.20 rows=8 width=71) (actual time=0.014..0.022 rows=8 loops=1)
+                    Filter: ((release_year >= 1990) AND (release_year <= 2012) AND ((lower(title) ~~ '%%'::text) OR (lower(original_title) ~~ '%%'::text)))
+              ->  Hash  (cost=1.35..1.35 rows=2 width=15) (actual time=0.017..0.017 rows=2 loops=1)
+                     Buckets: 32768  Batches: 1  Memory Usage: 257kB
+                    ->  Seq Scan on movie_genre g  (cost=0.00..1.35 rows=2 width=15) (actual time=0.008..0.010 rows=2 loops=1)
+                          Filter: ((genre)::text = 'Drama'::text)
+                          Rows Removed by Filter: 26
+Total runtime: 5.483 ms

@@ -1,0 +1,11 @@
+Sort  (cost=211.28..211.29 rows=1 width=17) (actual time=0.745..0.745 rows=5 loops=1)
+  Sort Key: score
+  Sort Method: quicksort  Memory: 25kB
+  ->  HashAggregate  (cost=211.26..211.27 rows=1 width=17) (actual time=0.736..0.737 rows=5 loops=1)
+        Group By Key: score
+        ->  Bitmap Heap Scan on agg_day_score  (cost=47.50..203.82 rows=1488 width=9) (actual time=0.107..0.319 rows=1825 loops=1)
+              Recheck Cond: ((day_id >= 20110101) AND (day_id <= 20111231))
+              Heap Blocks: exact=134
+              ->  Bitmap Index Scan on agg_day_score_pkey  (cost=0.00..47.13 rows=1488 width=0) (actual time=0.093..0.093 rows=1825 loops=1)
+                    Index Cond: ((day_id >= 20110101) AND (day_id <= 20111231))
+Total runtime: 0.776 ms

@@ -1,0 +1,9 @@
+Sort  (cost=69563.49..69563.49 rows=1 width=13) (actual time=346.703..346.703 rows=5 loops=1)
+  Sort Key: score
+  Sort Method: quicksort  Memory: 25kB
+  ->  HashAggregate  (cost=69563.47..69563.48 rows=1 width=13) (actual time=346.685..346.686 rows=5 loops=1)
+        Group By Key: score
+        ->  Seq Scan on fact_review  (cost=0.00..68985.36 rows=115621 width=5) (actual time=0.019..318.417 rows=126722 loops=1)
+              Filter: ((day_id >= 20110101) AND (day_id <= 20111231))
+              Rows Removed by Filter: 1165070
+Total runtime: 346.842 ms

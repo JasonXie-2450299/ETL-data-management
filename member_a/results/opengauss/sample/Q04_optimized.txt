@@ -1,0 +1,21 @@
+Limit  (cost=4.04..4.04 rows=1 width=59) (actual time=0.405..0.405 rows=0 loops=1)
+  ->  Sort  (cost=4.04..4.04 rows=1 width=59) (actual time=0.405..0.405 rows=0 loops=1)
+        Sort Key: (count(*)) DESC, p.identity_key
+        Sort Method: quicksort  Memory: 25kB
+        ->  HashAggregate  (cost=4.02..4.03 rows=1 width=59) (actual time=0.398..0.398 rows=0 loops=1)
+              Group By Key: p.identity_key, p.canonical_name
+              ->  Hash Join  (cost=2.89..4.00 rows=1 width=43) (actual time=0.387..0.387 rows=0 loops=1)
+                    Hash Cond: ((m.work_id)::text = (c.work_id)::text)
+                    ->  Seq Scan on dim_movie m  (cost=0.00..1.08 rows=8 width=19) (actual time=0.001..0.001 rows=1 loops=1)
+                    ->  Hash  (cost=2.88..2.88 rows=1 width=54) (actual time=0.231..0.231 rows=0 loops=1)
+                           Buckets: 32768  Batches: 1  Memory Usage: 256kB
+                          ->  Hash Join  (cost=1.39..2.88 rows=1 width=54) (actual time=0.231..0.231 rows=0 loops=1)
+                                Hash Cond: ((c.identity_key)::text = (p.identity_key)::text)
+                                ->  Seq Scan on work_credit c  (cost=0.00..1.46 rows=8 width=39) (actual time=0.003..0.003 rows=1 loops=1)
+                                      Filter: ((credit_role)::text = 'director'::text)
+                                ->  Hash  (cost=1.38..1.38 rows=1 width=39) (actual time=0.015..0.015 rows=0 loops=1)
+                                       Buckets: 32768  Batches: 1  Memory Usage: 256kB
+                                      ->  Seq Scan on dim_person p  (cost=0.00..1.38 rows=1 width=39) (actual time=0.014..0.014 rows=0 loops=1)
+                                            Filter: (lower(canonical_name) ~~ '%steven spielberg%'::text)
+                                            Rows Removed by Filter: 25
+Total runtime: 0.464 ms

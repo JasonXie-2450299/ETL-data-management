@@ -1,0 +1,4 @@
+Limit  (cost=0.00..20.80 rows=20 width=45) (actual time=0.048..0.086 rows=20 loops=1)
+  ->  Index Scan using idx_movie_rating on dim_movie  (cost=0.00..1390.59 rows=1337 width=45) (actual time=0.048..0.085 rows=20 loops=1)
+        Index Cond: ((avg_score >= 4.0) AND (review_count >= 100))
+Total runtime: 0.111 ms

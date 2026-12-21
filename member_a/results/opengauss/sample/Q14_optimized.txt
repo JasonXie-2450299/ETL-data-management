@@ -1,0 +1,51 @@
+Limit  (cost=9.88..9.89 rows=1 width=130) (actual time=4.642..4.643 rows=1 loops=1)
+  ->  Sort  (cost=9.88..9.89 rows=1 width=130) (actual time=4.640..4.640 rows=1 loops=1)
+        Sort Key: x.attention DESC, x.movie_count DESC, x.id_a, x.id_b, x.id_c
+        Sort Method: quicksort  Memory: 25kB
+        ->  Hash Right Join  (cost=8.55..9.87 rows=1 width=130) (actual time=4.551..4.614 rows=1 loops=1)
+              Hash Cond: ((s.identity_key)::text = (x.id_c)::text)
+              ->  Seq Scan on dim_person s  (cost=0.00..1.25 rows=25 width=39) (actual time=0.003..0.003 rows=25 loops=1)
+              ->  Hash  (cost=8.54..8.54 rows=1 width=116) (actual time=4.369..4.369 rows=1 loops=1)
+                     Buckets: 32768  Batches: 1  Memory Usage: 257kB
+                    ->  Hash Join  (cost=7.21..8.54 rows=1 width=116) (actual time=4.367..4.368 rows=1 loops=1)
+                          Hash Cond: ((q.identity_key)::text = (x.id_b)::text)
+                          ->  Seq Scan on dim_person q  (cost=0.00..1.25 rows=25 width=39) (actual time=0.005..0.005 rows=25 loops=1)
+                          ->  Hash  (cost=7.20..7.20 rows=1 width=102) (actual time=4.204..4.204 rows=1 loops=1)
+                                 Buckets: 32768  Batches: 1  Memory Usage: 257kB
+                                ->  Hash Join  (cost=5.88..7.20 rows=1 width=102) (actual time=4.200..4.203 rows=1 loops=1)
+                                      Hash Cond: ((p.identity_key)::text = (x.id_a)::text)
+                                      ->  Seq Scan on dim_person p  (cost=0.00..1.25 rows=25 width=39) (actual time=0.001..0.003 rows=25 loops=1)
+                                      ->  Hash  (cost=5.87..5.87 rows=1 width=88) (actual time=4.047..4.047 rows=1 loops=1)
+                                             Buckets: 32768  Batches: 1  Memory Usage: 257kB
+                                            ->  Subquery Scan on x  (cost=5.85..5.87 rows=1 width=88) (actual time=4.043..4.044 rows=1 loops=1)
+                                                  ->  HashAggregate  (cost=5.85..5.86 rows=1 width=92) (actual time=4.042..4.043 rows=1 loops=1)
+                                                        Group By Key: a.identity_key, b.identity_key, c.identity_key
+                                                        ->  Nested Loop Left Join  (cost=4.10..5.81 rows=3 width=76) (actual time=4.012..4.023 rows=1 loops=1)
+                                                              Join Filter: false
+                                                              ->  Hash Join  (cost=4.10..5.78 rows=3 width=52) (actual time=4.008..4.008 rows=1 loops=1)
+                                                                    Hash Cond: ((b.work_id)::text = (g.work_id)::text)
+                                                                    Join Filter: ((b.identity_key)::text > (a.identity_key)::text)
+                                                                    Rows Removed by Join Filter: 3
+                                                                    ->  Seq Scan on work_credit b  (cost=0.00..1.46 rows=29 width=39) (actual time=0.008..0.009 rows=29 loops=1)
+                                                                          Filter: ((credit_role)::text = 'actor'::text)
+                                                                          Rows Removed by Filter: 8
+                                                                    ->  Hash  (cost=4.06..4.06 rows=3 width=73) (actual time=3.834..3.834 rows=2 loops=1)
+                                                                           Buckets: 32768  Batches: 1  Memory Usage: 257kB
+                                                                          ->  Hash Join  (cost=2.49..4.06 rows=3 width=73) (actual time=3.828..3.829 rows=2 loops=1)
+                                                                                Hash Cond: ((a.work_id)::text = (g.work_id)::text)
+                                                                                ->  Seq Scan on work_credit a  (cost=0.00..1.46 rows=29 width=39) (actual time=0.002..0.006 rows=29 loops=1)
+                                                                                      Filter: ((credit_role)::text = 'actor'::text)
+                                                                                      Rows Removed by Filter: 8
+                                                                                ->  Hash  (cost=2.48..2.48 rows=1 width=34) (actual time=2.444..2.444 rows=1 loops=1)
+                                                                                       Buckets: 32768  Batches: 1  Memory Usage: 257kB
+                                                                                      ->  Hash Join  (cost=1.36..2.48 rows=1 width=34) (actual time=2.440..2.441 rows=1 loops=1)
+                                                                                            Hash Cond: ((m.work_id)::text = (g.work_id)::text)
+                                                                                            ->  Seq Scan on dim_movie m  (cost=0.00..1.08 rows=8 width=19) (actual time=0.010..0.011 rows=8 loops=1)
+                                                                                            ->  Hash  (cost=1.35..1.35 rows=1 width=15) (actual time=0.100..0.100 rows=1 loops=1)
+                                                                                                   Buckets: 32768  Batches: 1  Memory Usage: 257kB
+                                                                                                  ->  Seq Scan on movie_genre g  (cost=0.00..1.35 rows=1 width=15) (actual time=0.020..0.022 rows=1 loops=1)
+                                                                                                        Filter: ((genre)::text = 'Action'::text)
+                                                                                                        Rows Removed by Filter: 27
+                                                              ->  Result  (cost=0.00..0.01 rows=1 width=0) (actual time=0.001..0.001 rows=0 loops=1)
+                                                                    One-Time Filter: false
+Total runtime: 4.830 ms

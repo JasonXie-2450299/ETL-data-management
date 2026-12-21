@@ -1,0 +1,17 @@
+Limit  (cost=1789.97..1790.02 rows=20 width=45) (actual time=16.951..16.956 rows=20 loops=1)
+  ->  Sort  (cost=1789.97..1812.85 rows=9154 width=45) (actual time=16.948..16.949 rows=20 loops=1)
+        Sort Key: m.review_count DESC, m.work_id
+        Sort Method: top-N heapsort  Memory: 29kB
+        ->  Hash Join  (cost=734.64..1546.38 rows=9154 width=45) (actual time=3.470..15.819 rows=5351 loops=1)
+              Hash Cond: ((m.work_id)::text = (g.work_id)::text)
+              ->  Seq Scan on dim_movie m  (cost=0.00..666.45 rows=9474 width=45) (actual time=0.064..4.628 rows=9421 loops=1)
+                    Filter: ((release_year >= 1990) AND (release_year <= 2012) AND ((lower(title) ~~ '%%'::text) OR (lower(original_title) ~~ '%%'::text)))
+                    Rows Removed by Filter: 6157
+              ->  Hash  (cost=620.75..620.75 rows=9111 width=15) (actual time=2.727..2.727 rows=9123 loops=1)
+                     Buckets: 32768  Batches: 1  Memory Usage: 675kB
+                    ->  Bitmap Heap Scan on movie_genre g  (cost=258.86..620.75 rows=9111 width=15) (actual time=0.535..1.719 rows=9123 loops=1)
+                          Recheck Cond: ((genre)::text = 'Drama'::text)
+                          Heap Blocks: exact=248
+                          ->  Bitmap Index Scan on idx_genre_work  (cost=0.00..256.58 rows=9111 width=0) (actual time=0.473..0.473 rows=9123 loops=1)
+                                Index Cond: ((genre)::text = 'Drama'::text)
+Total runtime: 17.032 ms

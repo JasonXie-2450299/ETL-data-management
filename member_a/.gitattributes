@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+# Preserve the original bytes used for release verification.
+results/manifests/** -text -eol whitespace=cr-at-eol

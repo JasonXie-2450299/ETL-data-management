@@ -1,0 +1,4 @@
+{"time": "2026-12-20T07:00:59.006972+00:00", "status": "start", "version": "movies-v1-sample", "source_hash": "47bbf0c4f55525684036ff57256c6bbda895aad05c147caec31a94b172ee4c2b"}
+{"time": "2026-12-20T07:01:03.585563+00:00", "status": "dimensions_committed"}
+{"time": "2026-12-20T07:01:07.017069+00:00", "status": "committed", "part": "part-000.jsonl.gz", "rows": 8285, "elapsed_s": 12.11}
+{"time": "2026-12-20T07:01:07.477357+00:00", "status": "complete", "reviews": 8285, "elapsed_s": 12.57}

@@ -1,0 +1,43 @@
+{
+  "version": "movies-v1",
+  "query_id": "Q09",
+  "params": {
+    "min_films": 2,
+    "limit": 20
+  },
+  "engine": "opengauss",
+  "scope": "temporary table; one transaction, rolled back",
+  "build_index_and_analyze_ms": 270.8793,
+  "groups": 31669,
+  "variants": {
+    "live": {
+      "warmup_ms": 94.4768,
+      "times_ms": [
+        49.157,
+        107.7688,
+        48.9923,
+        102.3486,
+        74.9242
+      ],
+      "median_ms": 74.9242,
+      "mean_ms": 76.6382,
+      "rows": 20,
+      "verified": true
+    },
+    "temporary": {
+      "warmup_ms": 9.7507,
+      "times_ms": [
+        14.9185,
+        15.9554,
+        14.5388,
+        6.5001,
+        5.8681
+      ],
+      "median_ms": 14.5388,
+      "mean_ms": 11.5562,
+      "rows": 20,
+      "verified": true
+    }
+  },
+  "other_parameter_checks": 3
+}

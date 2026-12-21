@@ -1,0 +1,30 @@
+[
+  {
+    "query_id": "Q01",
+    "baseline_ms": 0.4991,
+    "optimized_ms": 0.3629,
+    "ratio": 1.375,
+    "verified": true
+  },
+  {
+    "query_id": "Q02",
+    "baseline_ms": 2.5485,
+    "optimized_ms": 1.4935,
+    "ratio": 1.706,
+    "verified": true
+  },
+  {
+    "query_id": "Q07",
+    "baseline_ms": 1.5691,
+    "optimized_ms": 1.1019,
+    "ratio": 1.424,
+    "verified": true
+  },
+  {
+    "query_id": "Q09",
+    "baseline_ms": 1.0652,
+    "optimized_ms": 4.0179,
+    "ratio": 0.265,
+    "verified": true
+  }
+]

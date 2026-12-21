@@ -1,0 +1,16 @@
+{"time": "2026-12-20T07:03:27.744077+00:00", "status": "start", "version": "movies-v1", "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500"}
+{"time": "2026-12-20T07:04:12.017665+00:00", "status": "dimensions_committed"}
+{"time": "2026-12-20T07:04:51.360193+00:00", "status": "committed", "part": "part-000.jsonl.gz", "rows": 134873, "elapsed_s": 189.9}
+{"time": "2026-12-20T07:04:51.369544+00:00", "status": "intentional_pause"}
+{"time": "2026-12-20T07:06:02.150485+00:00", "status": "start", "version": "movies-v1", "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500"}
+{"time": "2026-12-20T07:06:02.170990+00:00", "status": "reuse", "part": "part-000.jsonl.gz"}
+{"time": "2026-12-20T07:06:32.178029+00:00", "status": "committed", "part": "part-001.jsonl.gz", "rows": 137745, "elapsed_s": 98.62}
+{"time": "2026-12-20T07:06:54.601920+00:00", "status": "committed", "part": "part-002.jsonl.gz", "rows": 123340, "elapsed_s": 121.04}
+{"time": "2026-12-20T07:07:20.251502+00:00", "status": "committed", "part": "part-003.jsonl.gz", "rows": 129957, "elapsed_s": 146.69}
+{"time": "2026-12-20T07:07:43.888092+00:00", "status": "committed", "part": "part-004.jsonl.gz", "rows": 119687, "elapsed_s": 170.33}
+{"time": "2026-12-20T07:08:12.577231+00:00", "status": "committed", "part": "part-005.jsonl.gz", "rows": 136264, "elapsed_s": 199.02}
+{"time": "2026-12-20T07:08:42.374234+00:00", "status": "committed", "part": "part-006.jsonl.gz", "rows": 136917, "elapsed_s": 228.81}
+{"time": "2026-12-20T07:09:10.139338+00:00", "status": "committed", "part": "part-007.jsonl.gz", "rows": 127289, "elapsed_s": 256.58}
+{"time": "2026-12-20T07:09:41.280023+00:00", "status": "committed", "part": "part-008.jsonl.gz", "rows": 127845, "elapsed_s": 287.72}
+{"time": "2026-12-20T07:10:07.440312+00:00", "status": "committed", "part": "part-009.jsonl.gz", "rows": 117875, "elapsed_s": 313.88}
+{"time": "2026-12-20T07:10:47.937880+00:00", "status": "complete", "reviews": 1291792, "elapsed_s": 354.38}

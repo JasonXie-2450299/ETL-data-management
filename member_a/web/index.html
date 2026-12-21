@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#161d2a">
+<meta name="color-scheme" content="light">
+<title>电影数据仓库 · 查询工作台</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<button id="shade" aria-label="关闭查询目录" hidden></button>
+<aside id="sidebar" aria-label="查询目录">
+  <div class="brand"><img src="logo.svg" alt="" width="40" height="40"><div>电影数据仓库<small>MOVIE DATA LAB</small></div>
+    <button class="iconBtn mobile" data-icon="close" id="closeSide" aria-label="关闭目录"></button></div>
+  <label class="search"><span data-icon="search"></span><input placeholder="查找查询" id="search" type="search" aria-label="查找查询" autocomplete="off"><kbd>/</kbd></label>
+  <nav id="queries"></nav>
+  <button id="version" title="查看数据版本及范围"><span data-icon="database" class="db"></span><span>数据版本<b id="vname">连接中</b></span><span data-icon="next"></span></button>
+</aside>
+<main>
+  <header class="top">
+    <button id="openSide" class="iconBtn mobile" data-icon="menu" aria-label="打开查询目录"></button>
+    <div class="crumb"><span data-icon="grid"></span>查询工作台<span class="divider">/</span><span id="group">目录</span></div>
+    <div class="tools">
+      <span id="mode">连接中</span>
+      <button id="history" title="查询记录" aria-label="查询记录"><span data-icon="history"></span><span>查询记录</span></button>
+      <button class="iconBtn" id="config" title="接口设置" aria-label="接口设置" data-icon="settings"></button>
+    </div>
+  </header>
+  <div class="content">
+    <div id="notice" role="alert" hidden></div>
+    <section class="box hero" id="hero" hidden>
+      <div class="heading"><span id="qid"></span><h1 id="name"></h1></div>
+      <p id="description"></p>
+      <form id="params">
+        <div id="fields"></div>
+        <div class="actions">
+          <button class="primary" id="execute" type="submit" title="Ctrl + Enter"><span data-icon="play"></span><span>执行查询</span></button>
+          <button class="iconBtn" type="button" id="reset" title="恢复默认参数" aria-label="恢复默认参数" data-icon="reset"></button>
+        </div>
+      </form>
+    </section>
+    <div id="hint" hidden></div>
+    <section class="summary" id="summary" hidden>
+      <article class="box summaryBox" id="insight">
+        <div class="paneHead"><h2 id="chartTitle">数据概览</h2><select id="metric" aria-label="切换图表指标"></select></div>
+        <div id="chart" aria-live="polite"></div>
+      </article>
+      <article class="box perf">
+        <div class="paneHead"><h2>执行耗时 <small>ms</small></h2>
+          <div class="tabs"><button id="now" aria-pressed="true">本次</button><button id="bench" aria-pressed="false">基准测试</button></div>
+        </div>
+        <div id="timings"></div>
+      </article>
+    </section>
+    <section class="box gridBox" id="result" hidden>
+      <div class="resultBar">
+        <div class="resultLabel"><h2>查询结果</h2><span id="count"></span></div>
+        <div class="source"><select id="engine" aria-label="查看不同引擎的结果"></select><button class="secondary" id="export" title="导出当前引擎返回的所有行"><span data-icon="download"></span>导出 CSV</button></div>
+      </div>
+      <div class="tableContainer" id="table" tabindex="0"></div>
+      <div class="pages" id="pages"></div>
+    </section>
+    <section id="loading" class="placeholder" role="status"><span class="spinner"></span>正在连接数据服务</section>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogHeading">
+  <div class="dialogHead"><h2 id="dialogHeading"></h2><button data-icon="close" class="iconBtn" id="closeDialog" aria-label="关闭"></button></div>
+  <div id="dialogBody"></div>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<noscript>请启用 JavaScript 以访问查询工作台。</noscript>
+</body>
+</html>

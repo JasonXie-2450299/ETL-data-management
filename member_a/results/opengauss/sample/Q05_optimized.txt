@@ -1,0 +1,24 @@
+Limit  (cost=4.48..4.49 rows=1 width=76) (actual time=0.326..0.326 rows=0 loops=1)
+  InitPlan 1 (returns $0)
+    ->  Aggregate  (cost=1.46..1.47 rows=1 width=8) (Actual time: never executed)
+          ->  Seq Scan on work_credit  (cost=0.00..1.46 rows=1 width=0) (Actual time: never executed)
+                Filter: ((credit_role)::text = 'starring'::text)
+  ->  Sort  (cost=3.01..3.01 rows=1 width=76) (actual time=0.326..0.326 rows=0 loops=1)
+        Sort Key: (count(DISTINCT c.work_id)) DESC, p.identity_key
+        Sort Method: quicksort  Memory: 25kB
+        ->  GroupAggregate  (cost=2.95..3.00 rows=1 width=76) (actual time=0.314..0.314 rows=0 loops=1)
+              Group By Key: p.identity_key, p.canonical_name
+              ->  Sort  (cost=2.95..2.96 rows=2 width=60) (actual time=0.314..0.314 rows=0 loops=1)
+                    Sort Key: p.identity_key, p.canonical_name
+                    Sort Method: quicksort  Memory: 25kB
+                    ->  Hash Join  (cost=1.39..2.94 rows=2 width=60) (actual time=0.277..0.277 rows=0 loops=1)
+                          Hash Cond: ((c.identity_key)::text = (p.identity_key)::text)
+                          ->  Seq Scan on work_credit c  (cost=0.00..1.46 rows=29 width=45) (actual time=0.005..0.005 rows=1 loops=1)
+                                Filter: ((credit_role)::text = ANY ('{actor,starring}'::text[]))
+                                Rows Removed by Filter: 1
+                          ->  Hash  (cost=1.38..1.38 rows=1 width=39) (actual time=0.018..0.018 rows=0 loops=1)
+                                 Buckets: 32768  Batches: 1  Memory Usage: 256kB
+                                ->  Seq Scan on dim_person p  (cost=0.00..1.38 rows=1 width=39) (actual time=0.016..0.016 rows=0 loops=1)
+                                      Filter: (lower(canonical_name) ~~ '%tom hanks%'::text)
+                                      Rows Removed by Filter: 25
+Total runtime: 0.422 ms

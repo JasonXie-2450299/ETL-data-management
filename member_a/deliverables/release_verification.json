@@ -1,0 +1,32 @@
+{
+  "version": "movies-v1",
+  "checked_at": "2026-12-20T07:05:02.144745+00:00",
+  "packages": [
+    {
+      "name": "movies-v1-sample.zip",
+      "edition": "sample",
+      "bytes": 4093791,
+      "sha256": "f48313a3733b47d6227ef2460f919ad06ce62cde76402129844852b2333ae284",
+      "manifest_sha256": "21dd8812fc3e3465ca211354c036539fdf9713442a9f63840e45cdcffee8a9c2",
+      "data_files": 20,
+      "verified_entries": 23,
+      "zip_crc": "passed",
+      "file_sha256": "passed",
+      "inner_rows": "passed",
+      "reviews": 8285
+    },
+    {
+      "name": "movies-v1.zip",
+      "edition": "v1",
+      "bytes": 769474421,
+      "sha256": "444c7bb84bd943a20698c98c1c1189843ee5133927bae7a95a3604ef52e2342c",
+      "manifest_sha256": "353cc71984a53be296503f3585fd10b81c15572e584bd858840f8634e4c2646b",
+      "data_files": 29,
+      "verified_entries": 32,
+      "zip_crc": "passed",
+      "file_sha256": "passed",
+      "inner_rows": "passed",
+      "reviews": 1291792
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+Sort  (cost=587.04..587.04 rows=1 width=49) (actual time=6.139..6.139 rows=12 loops=1)
+  Sort Key: d.month_no
+  Sort Method: quicksort  Memory: 26kB
+  ->  HashAggregate  (cost=587.01..587.03 rows=1 width=49) (actual time=6.070..6.074 rows=12 loops=1)
+        Group By Key: d.month_no
+        ->  Hash Join  (cost=115.61..570.52 rows=2199 width=9) (actual time=0.972..4.758 rows=887 loops=1)
+              Hash Cond: (r.day_id = d.day_id)
+              ->  Seq Scan on fact_review r  (cost=0.00..401.85 rows=8285 width=9) (actual time=0.003..1.436 rows=8285 loops=1)
+              ->  Hash  (cost=111.05..111.05 rows=365 width=8) (actual time=0.770..0.770 rows=365 loops=1)
+                     Buckets: 32768  Batches: 1  Memory Usage: 271kB
+                    ->  Seq Scan on dim_day d  (cost=0.00..111.05 rows=365 width=8) (actual time=0.613..0.735 rows=365 loops=1)
+                          Filter: (calendar_year = 2010)
+                          Rows Removed by Filter: 5479
+Total runtime: 6.328 ms

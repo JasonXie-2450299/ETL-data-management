@@ -1,0 +1,7 @@
+Sort  (cost=2.69..2.72 rows=12 width=20) (actual time=0.019..0.020 rows=13 loops=1)
+  Sort Key: release_year
+  Sort Method: quicksort  Memory: 26kB
+  ->  Seq Scan on agg_release_year  (cost=0.00..2.47 rows=12 width=20) (actual time=0.006..0.009 rows=13 loops=1)
+        Filter: ((release_year >= 2000) AND (release_year <= 2012))
+        Rows Removed by Filter: 85
+Total runtime: 0.037 ms

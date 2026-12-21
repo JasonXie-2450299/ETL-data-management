@@ -1,0 +1,20 @@
+# No raw releases, credentials or runtime artefacts in the project repository.
+release/
+deliverables/*
+!deliverables/release_verification.json
+!deliverables/交接说明.md
+!deliverables/组员B和C交接说明.html
+*.zip
+results/sqlite/browser/
+results/sqlite/*/load.jsonl
+var/
+.venv*/
+.env*
+*.sqlite*
+*.db
+*.partial
+*.pending
+__pycache__/
+*.pyc
+exchange/benchmarks.json
+

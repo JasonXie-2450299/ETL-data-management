@@ -1,0 +1,8 @@
+Limit  (cost=1.13..1.14 rows=2 width=71) (actual time=0.036..0.037 rows=1 loops=1)
+  ->  Sort  (cost=1.13..1.14 rows=2 width=71) (actual time=0.034..0.035 rows=1 loops=1)
+        Sort Key: avg_score DESC, review_count DESC, work_id
+        Sort Method: quicksort  Memory: 25kB
+        ->  Seq Scan on dim_movie  (cost=0.00..1.12 rows=2 width=71) (actual time=0.016..0.019 rows=1 loops=1)
+              Filter: ((avg_score >= 4.0) AND (review_count >= 100))
+              Rows Removed by Filter: 7
+Total runtime: 0.080 ms

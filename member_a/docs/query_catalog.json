@@ -1,0 +1,1033 @@
+[
+  {
+    "id": "Q01",
+    "name": "上映年份统计",
+    "group": "电影",
+    "description": "按 IMDb 上映年份统计电影、商品版本及其有效评论。",
+    "params": [
+      {
+        "key": "start_year",
+        "label": "起始年份",
+        "default": 2000,
+        "type": "number",
+        "min": 1880,
+        "max": 2100,
+        "step": 1
+      },
+      {
+        "key": "end_year",
+        "label": "结束年份",
+        "default": 2012,
+        "type": "number",
+        "min": 1880,
+        "max": 2100,
+        "step": 1
+      }
+    ],
+    "columns": [
+      {
+        "key": "release_year",
+        "label": "上映年份",
+        "type": "int"
+      },
+      {
+        "key": "movie_count",
+        "label": "电影数",
+        "type": "int"
+      },
+      {
+        "key": "product_count",
+        "label": "商品版本",
+        "type": "int"
+      },
+      {
+        "key": "review_count",
+        "label": "评论数",
+        "type": "int"
+      }
+    ]
+  },
+  {
+    "id": "Q02",
+    "name": "评论时间分布",
+    "group": "评论",
+    "description": "按 UTC 评论时间分组，星期一为 1。上映时间只精确到年。",
+    "params": [
+      {
+        "key": "year",
+        "label": "评论年份",
+        "default": 2010,
+        "type": "number",
+        "min": 1997,
+        "max": 2012,
+        "step": 1
+      },
+      {
+        "key": "grain",
+        "label": "分组",
+        "default": "month",
+        "type": "select",
+        "options": [
+          {
+            "value": "month",
+            "label": "月份"
+          },
+          {
+            "value": "quarter",
+            "label": "季度"
+          },
+          {
+            "value": "weekday",
+            "label": "星期"
+          }
+        ]
+      }
+    ],
+    "columns": [
+      {
+        "key": "period_no",
+        "label": "时段序号",
+        "type": "int"
+      },
+      {
+        "key": "review_count",
+        "label": "评论数",
+        "type": "int"
+      },
+      {
+        "key": "avg_score",
+        "label": "平均评分",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "id": "Q03",
+    "name": "片名与版本",
+    "group": "电影",
+    "description": "按片名或原名查找，版本按不同商品编号计数。",
+    "params": [
+      {
+        "key": "title",
+        "label": "片名关键词",
+        "default": "Harry Potter",
+        "type": "text"
+      },
+      {
+        "key": "limit",
+        "label": "最多返回",
+        "default": 20,
+        "type": "number",
+        "min": 1,
+        "max": 200,
+        "step": 1
+      }
+    ],
+    "columns": [
+      {
+        "key": "title",
+        "label": "电影",
+        "type": "text"
+      },
+      {
+        "key": "release_year",
+        "label": "上映年",
+        "type": "int"
+      },
+      {
+        "key": "version_count",
+        "label": "版本数",
+        "type": "int"
+      },
+      {
+        "key": "review_count",
+        "label": "评论数",
+        "type": "int"
+      },
+      {
+        "key": "work_id",
+        "label": "作品编号",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "id": "Q04",
+    "name": "导演作品数",
+    "group": "人物",
+    "description": "姓名按关键词匹配，同名的不同身份分行显示。",
+    "params": [
+      {
+        "key": "director",
+        "label": "导演姓名",
+        "default": "Steven Spielberg",
+        "type": "text"
+      },
+      {
+        "key": "limit",
+        "label": "最多返回",
+        "default": 20,
+        "type": "number",
+        "min": 1,
+        "max": 200,
+        "step": 1
+      }
+    ],
+    "columns": [
+      {
+        "key": "canonical_name",
+        "label": "导演",
+        "type": "text"
+      },
+      {
+        "key": "movie_count",
+        "label": "作品数",
+        "type": "int"
+      },
+      {
+        "key": "first_year",
+        "label": "最早上映",
+        "type": "int"
+      },
+      {
+        "key": "last_year",
+        "label": "最晚上映",
+        "type": "int"
+      },
+      {
+        "key": "identity_key",
+        "label": "身份编号",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "id": "Q05",
+    "name": "演员参演作品",
+    "group": "人物",
+    "description": "每人每部电影只计一次。未取得可靠的主演标签，主演数留空。",
+    "params": [
+      {
+        "key": "actor",
+        "label": "演员姓名",
+        "default": "Tom Hanks",
+        "type": "text"
+      },
+      {
+        "key": "limit",
+        "label": "最多返回",
+        "default": 20,
+        "type": "number",
+        "min": 1,
+        "max": 200,
+        "step": 1
+      }
+    ],
+    "columns": [
+      {
+        "key": "canonical_name",
+        "label": "演员",
+        "type": "text"
+      },
+      {
+        "key": "movie_count",
+        "label": "参演数",
+        "type": "int"
+      },
+      {
+        "key": "starring_count",
+        "label": "主演数",
+        "type": "int"
+      },
+      {
+        "key": "identity_key",
+        "label": "身份编号",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "id": "Q06",
+    "name": "电影类型统计",
+    "group": "电影",
+    "description": "多类型作品会出现在多个类别中，不能对各类别电影数求和。",
+    "params": [
+      {
+        "key": "genre",
+        "label": "电影类型",
+        "default": "",
+        "type": "select",
+        "options": [
+          {
+            "value": "",
+            "label": "全部类型"
+          },
+          {
+            "value": "Action",
+            "label": "Action"
+          },
+          {
+            "value": "Adventure",
+            "label": "Adventure"
+          },
+          {
+            "value": "Animation",
+            "label": "Animation"
+          },
+          {
+            "value": "Biography",
+            "label": "Biography"
+          },
+          {
+            "value": "Comedy",
+            "label": "Comedy"
+          },
+          {
+            "value": "Crime",
+            "label": "Crime"
+          },
+          {
+            "value": "Documentary",
+            "label": "Documentary"
+          },
+          {
+            "value": "Drama",
+            "label": "Drama"
+          },
+          {
+            "value": "Family",
+            "label": "Family"
+          },
+          {
+            "value": "Fantasy",
+            "label": "Fantasy"
+          },
+          {
+            "value": "Film-Noir",
+            "label": "Film-Noir"
+          },
+          {
+            "value": "History",
+            "label": "History"
+          },
+          {
+            "value": "Horror",
+            "label": "Horror"
+          },
+          {
+            "value": "Music",
+            "label": "Music"
+          },
+          {
+            "value": "Musical",
+            "label": "Musical"
+          },
+          {
+            "value": "Mystery",
+            "label": "Mystery"
+          },
+          {
+            "value": "Romance",
+            "label": "Romance"
+          },
+          {
+            "value": "Sci-Fi",
+            "label": "Sci-Fi"
+          },
+          {
+            "value": "Sport",
+            "label": "Sport"
+          },
+          {
+            "value": "Thriller",
+            "label": "Thriller"
+          },
+          {
+            "value": "War",
+            "label": "War"
+          },
+          {
+            "value": "Western",
+            "label": "Western"
+          }
+        ]
+      },
+      {
+        "key": "start_year",
+        "label": "起始年份",
+        "default": 1914,
+        "type": "number",
+        "min": 1880,
+        "max": 2100,
+        "step": 1
+      },
+      {
+        "key": "end_year",
+        "label": "结束年份",
+        "default": 2012,
+        "type": "number",
+        "min": 1880,
+        "max": 2100,
+        "step": 1
+      }
+    ],
+    "columns": [
+      {
+        "key": "genre",
+        "label": "电影类型",
+        "type": "text"
+      },
+      {
+        "key": "movie_count",
+        "label": "电影数",
+        "type": "int"
+      },
+      {
+        "key": "review_count",
+        "label": "评论数",
+        "type": "int"
+      }
+    ]
+  },
+  {
+    "id": "Q07",
+    "name": "评分分布",
+    "group": "评论",
+    "description": "按指定 UTC 评论年份统计去重后各分值的评论数量。",
+    "params": [
+      {
+        "key": "year",
+        "label": "评论年份",
+        "default": 2011,
+        "type": "number",
+        "min": 1997,
+        "max": 2012,
+        "step": 1
+      }
+    ],
+    "columns": [
+      {
+        "key": "score",
+        "label": "评分",
+        "type": "number"
+      },
+      {
+        "key": "review_count",
+        "label": "评论数",
+        "type": "int"
+      }
+    ]
+  },
+  {
+    "id": "Q08",
+    "name": "高分电影",
+    "group": "评论",
+    "description": "评分下限含边界，作品均分至少保留指定数量的评论。",
+    "params": [
+      {
+        "key": "min_score",
+        "label": "最低均分",
+        "default": 4,
+        "type": "number",
+        "min": 1,
+        "max": 5,
+        "step": 0.1
+      },
+      {
+        "key": "min_reviews",
+        "label": "最少评论",
+        "default": 100,
+        "type": "number",
+        "min": 1,
+        "max": 2000000,
+        "step": 1
+      },
+      {
+        "key": "limit",
+        "label": "最多返回",
+        "default": 20,
+        "type": "number",
+        "min": 1,
+        "max": 200,
+        "step": 1
+      }
+    ],
+    "columns": [
+      {
+        "key": "title",
+        "label": "电影",
+        "type": "text"
+      },
+      {
+        "key": "release_year",
+        "label": "上映年",
+        "type": "int"
+      },
+      {
+        "key": "avg_score",
+        "label": "平均评分",
+        "type": "number"
+      },
+      {
+        "key": "review_count",
+        "label": "评论数",
+        "type": "int"
+      },
+      {
+        "key": "work_id",
+        "label": "作品编号",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "id": "Q09",
+    "name": "演员合作排行",
+    "group": "人物",
+    "description": "每部电影中按身份键组成无序演员对，按共同参演的不同电影数排序。",
+    "params": [
+      {
+        "key": "min_films",
+        "label": "最少合作部数",
+        "default": 2,
+        "type": "number",
+        "min": 1,
+        "max": 500,
+        "step": 1
+      },
+      {
+        "key": "limit",
+        "label": "最多返回",
+        "default": 20,
+        "type": "number",
+        "min": 1,
+        "max": 200,
+        "step": 1
+      }
+    ],
+    "columns": [
+      {
+        "key": "actor_a",
+        "label": "演员一",
+        "type": "text"
+      },
+      {
+        "key": "actor_b",
+        "label": "演员二",
+        "type": "text"
+      },
+      {
+        "key": "movie_count",
+        "label": "合作数",
+        "type": "int"
+      },
+      {
+        "key": "id_a",
+        "label": "身份一",
+        "type": "text"
+      },
+      {
+        "key": "id_b",
+        "label": "身份二",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "id": "Q10",
+    "name": "组合筛选",
+    "group": "电影",
+    "description": "片名、年份、类型、导演与演员条件取交集。留空表示不限制。",
+    "params": [
+      {
+        "key": "title",
+        "label": "片名",
+        "default": "",
+        "type": "text"
+      },
+      {
+        "key": "start_year",
+        "label": "起始年份",
+        "default": 1990,
+        "type": "number",
+        "min": 1880,
+        "max": 2100,
+        "step": 1
+      },
+      {
+        "key": "end_year",
+        "label": "结束年份",
+        "default": 2012,
+        "type": "number",
+        "min": 1880,
+        "max": 2100,
+        "step": 1
+      },
+      {
+        "key": "genre",
+        "label": "电影类型",
+        "default": "Drama",
+        "type": "select",
+        "options": [
+          {
+            "value": "",
+            "label": "全部类型"
+          },
+          {
+            "value": "Action",
+            "label": "Action"
+          },
+          {
+            "value": "Adventure",
+            "label": "Adventure"
+          },
+          {
+            "value": "Animation",
+            "label": "Animation"
+          },
+          {
+            "value": "Biography",
+            "label": "Biography"
+          },
+          {
+            "value": "Comedy",
+            "label": "Comedy"
+          },
+          {
+            "value": "Crime",
+            "label": "Crime"
+          },
+          {
+            "value": "Documentary",
+            "label": "Documentary"
+          },
+          {
+            "value": "Drama",
+            "label": "Drama"
+          },
+          {
+            "value": "Family",
+            "label": "Family"
+          },
+          {
+            "value": "Fantasy",
+            "label": "Fantasy"
+          },
+          {
+            "value": "Film-Noir",
+            "label": "Film-Noir"
+          },
+          {
+            "value": "History",
+            "label": "History"
+          },
+          {
+            "value": "Horror",
+            "label": "Horror"
+          },
+          {
+            "value": "Music",
+            "label": "Music"
+          },
+          {
+            "value": "Musical",
+            "label": "Musical"
+          },
+          {
+            "value": "Mystery",
+            "label": "Mystery"
+          },
+          {
+            "value": "Romance",
+            "label": "Romance"
+          },
+          {
+            "value": "Sci-Fi",
+            "label": "Sci-Fi"
+          },
+          {
+            "value": "Sport",
+            "label": "Sport"
+          },
+          {
+            "value": "Thriller",
+            "label": "Thriller"
+          },
+          {
+            "value": "War",
+            "label": "War"
+          },
+          {
+            "value": "Western",
+            "label": "Western"
+          }
+        ]
+      },
+      {
+        "key": "actor",
+        "label": "演员",
+        "default": "",
+        "type": "text"
+      },
+      {
+        "key": "director",
+        "label": "导演",
+        "default": "",
+        "type": "text"
+      },
+      {
+        "key": "limit",
+        "label": "最多返回",
+        "default": 20,
+        "type": "number",
+        "min": 1,
+        "max": 200,
+        "step": 1
+      }
+    ],
+    "columns": [
+      {
+        "key": "title",
+        "label": "电影",
+        "type": "text"
+      },
+      {
+        "key": "release_year",
+        "label": "上映年",
+        "type": "int"
+      },
+      {
+        "key": "avg_score",
+        "label": "平均评分",
+        "type": "number"
+      },
+      {
+        "key": "review_count",
+        "label": "评论数",
+        "type": "int"
+      },
+      {
+        "key": "work_id",
+        "label": "作品编号",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "id": "Q11",
+    "name": "筛选与排除审计",
+    "group": "溯源",
+    "description": "覆盖全部 ASIN。待确认包含采集失败和匹配证据不足的商品。",
+    "params": [],
+    "columns": [
+      {
+        "key": "category",
+        "label": "最终分类",
+        "type": "text"
+      },
+      {
+        "key": "product_count",
+        "label": "商品数",
+        "type": "int"
+      },
+      {
+        "key": "raw_reviews",
+        "label": "原始评论",
+        "type": "int"
+      },
+      {
+        "key": "valid_reviews",
+        "label": "有效评论",
+        "type": "int"
+      },
+      {
+        "key": "dedup_reviews",
+        "label": "去重有效",
+        "type": "int"
+      },
+      {
+        "key": "quarantine_reviews",
+        "label": "隔离评论",
+        "type": "int"
+      }
+    ]
+  },
+  {
+    "id": "Q12",
+    "name": "哈利波特溯源",
+    "group": "溯源",
+    "description": "按 8 部正传的作品编号核对。快照引用和本次已核验 HTML 分开统计。",
+    "params": [],
+    "columns": [
+      {
+        "key": "work_id",
+        "label": "作品编号",
+        "type": "text"
+      },
+      {
+        "key": "title",
+        "label": "电影",
+        "type": "text"
+      },
+      {
+        "key": "release_year",
+        "label": "年份",
+        "type": "int"
+      },
+      {
+        "key": "version_count",
+        "label": "版本",
+        "type": "int"
+      },
+      {
+        "key": "page_count",
+        "label": "商品页",
+        "type": "int"
+      },
+      {
+        "key": "success_count",
+        "label": "采集成功",
+        "type": "int"
+      },
+      {
+        "key": "snapshot_refs",
+        "label": "快照引用",
+        "type": "int"
+      },
+      {
+        "key": "verified_snapshots",
+        "label": "已核验原文",
+        "type": "int"
+      },
+      {
+        "key": "review_count",
+        "label": "评论数",
+        "type": "int"
+      }
+    ]
+  },
+  {
+    "id": "Q13",
+    "name": "导演与演员合作",
+    "group": "人物",
+    "description": "按合作作品数统计导演与演员，排除同一身份的自导自演。",
+    "params": [
+      {
+        "key": "min_films",
+        "label": "最少合作部数",
+        "default": 2,
+        "type": "number",
+        "min": 1,
+        "max": 500,
+        "step": 1
+      },
+      {
+        "key": "limit",
+        "label": "最多返回",
+        "default": 20,
+        "type": "number",
+        "min": 1,
+        "max": 200,
+        "step": 1
+      }
+    ],
+    "columns": [
+      {
+        "key": "director",
+        "label": "导演",
+        "type": "text"
+      },
+      {
+        "key": "actor",
+        "label": "演员",
+        "type": "text"
+      },
+      {
+        "key": "movie_count",
+        "label": "合作数",
+        "type": "int"
+      },
+      {
+        "key": "director_id",
+        "label": "导演编号",
+        "type": "text"
+      },
+      {
+        "key": "actor_id",
+        "label": "演员编号",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "id": "Q14",
+    "name": "类型内演员组合",
+    "group": "人物",
+    "description": "以合作电影的去重评论总数衡量关注度。每部电影对同一无序组合只计一次。",
+    "params": [
+      {
+        "key": "genre",
+        "label": "电影类型",
+        "default": "Action",
+        "type": "select",
+        "options": [
+          {
+            "value": "Action",
+            "label": "Action"
+          },
+          {
+            "value": "Adventure",
+            "label": "Adventure"
+          },
+          {
+            "value": "Animation",
+            "label": "Animation"
+          },
+          {
+            "value": "Biography",
+            "label": "Biography"
+          },
+          {
+            "value": "Comedy",
+            "label": "Comedy"
+          },
+          {
+            "value": "Crime",
+            "label": "Crime"
+          },
+          {
+            "value": "Documentary",
+            "label": "Documentary"
+          },
+          {
+            "value": "Drama",
+            "label": "Drama"
+          },
+          {
+            "value": "Family",
+            "label": "Family"
+          },
+          {
+            "value": "Fantasy",
+            "label": "Fantasy"
+          },
+          {
+            "value": "Film-Noir",
+            "label": "Film-Noir"
+          },
+          {
+            "value": "History",
+            "label": "History"
+          },
+          {
+            "value": "Horror",
+            "label": "Horror"
+          },
+          {
+            "value": "Music",
+            "label": "Music"
+          },
+          {
+            "value": "Musical",
+            "label": "Musical"
+          },
+          {
+            "value": "Mystery",
+            "label": "Mystery"
+          },
+          {
+            "value": "Romance",
+            "label": "Romance"
+          },
+          {
+            "value": "Sci-Fi",
+            "label": "Sci-Fi"
+          },
+          {
+            "value": "Sport",
+            "label": "Sport"
+          },
+          {
+            "value": "Thriller",
+            "label": "Thriller"
+          },
+          {
+            "value": "War",
+            "label": "War"
+          },
+          {
+            "value": "Western",
+            "label": "Western"
+          }
+        ]
+      },
+      {
+        "key": "size",
+        "label": "组合人数",
+        "default": "2",
+        "type": "select",
+        "options": [
+          {
+            "value": "2",
+            "label": "两人"
+          },
+          {
+            "value": "3",
+            "label": "三人"
+          }
+        ]
+      },
+      {
+        "key": "limit",
+        "label": "最多返回",
+        "default": 20,
+        "type": "number",
+        "min": 1,
+        "max": 200,
+        "step": 1
+      }
+    ],
+    "columns": [
+      {
+        "key": "actor_a",
+        "label": "演员一",
+        "type": "text"
+      },
+      {
+        "key": "actor_b",
+        "label": "演员二",
+        "type": "text"
+      },
+      {
+        "key": "actor_c",
+        "label": "演员三",
+        "type": "text"
+      },
+      {
+        "key": "movie_count",
+        "label": "电影数",
+        "type": "int"
+      },
+      {
+        "key": "attention",
+        "label": "评论总数",
+        "type": "int"
+      },
+      {
+        "key": "id_a",
+        "label": "身份一",
+        "type": "text"
+      },
+      {
+        "key": "id_b",
+        "label": "身份二",
+        "type": "text"
+      },
+      {
+        "key": "id_c",
+        "label": "身份三",
+        "type": "text"
+      }
+    ]
+  }
+]

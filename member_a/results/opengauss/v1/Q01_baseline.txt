@@ -1,0 +1,9 @@
+Sort  (cost=577.43..577.54 rows=42 width=36) (actual time=2.004..2.004 rows=13 loops=1)
+  Sort Key: release_year
+  Sort Method: quicksort  Memory: 26kB
+  ->  HashAggregate  (cost=575.88..576.30 rows=42 width=36) (actual time=1.987..1.988 rows=13 loops=1)
+        Group By Key: release_year
+        ->  Seq Scan on dim_movie  (cost=0.00..510.67 rows=6521 width=12) (actual time=0.051..1.326 rows=6521 loops=1)
+              Filter: ((release_year >= 2000) AND (release_year <= 2012))
+              Rows Removed by Filter: 9057
+Total runtime: 2.396 ms

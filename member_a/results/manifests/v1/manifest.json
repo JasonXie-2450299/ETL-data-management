@@ -1,0 +1,749 @@
+{
+  "version": "movies-v1",
+  "dataset": "v1",
+  "exported_at": "2026-12-20T07:02:58.342545+00:00",
+  "encoding": "UTF-8",
+  "timezone": "UTC",
+  "potter_work_ids": [
+    "imdb:tt0241527",
+    "imdb:tt0295297",
+    "imdb:tt0304141",
+    "imdb:tt0330373",
+    "imdb:tt0373889",
+    "imdb:tt0417741",
+    "imdb:tt0926084",
+    "imdb:tt1201607"
+  ],
+  "quality": {
+    "works": 15578,
+    "products": 21918,
+    "editions": 21918,
+    "pages": 21918,
+    "people": 53044,
+    "identity_keys": 43863,
+    "work_credits": 52570,
+    "role_rows": {
+      "director": 16636,
+      "actor": 35934
+    },
+    "genre_links": 38168,
+    "films_with_director": 15506,
+    "films_with_actor": 15198,
+    "films_with_genre": 15568,
+    "films_with_year": 15578,
+    "films_with_release_date": 0,
+    "snapshot_refs": 21918,
+    "verified_snapshots": 0,
+    "editions_with_field": {
+      "format": 21841,
+      "language": 18961,
+      "subtitles": 7493,
+      "region_code": 156,
+      "cut": 1013,
+      "publisher": 0,
+      "product_release_date": 1580
+    },
+    "audit": [
+      {
+        "category": "movie",
+        "product_count": "21918",
+        "raw_reviews": "1303716",
+        "valid_reviews": "1292551",
+        "dedup_reviews": "1291792",
+        "quarantine_reviews": "11165"
+      },
+      {
+        "category": "tv",
+        "product_count": "10275",
+        "raw_reviews": "336439",
+        "valid_reviews": "334950",
+        "dedup_reviews": "334836",
+        "quarantine_reviews": "1489"
+      },
+      {
+        "category": "non_movie",
+        "product_count": "6",
+        "raw_reviews": "36",
+        "valid_reviews": "36",
+        "dedup_reviews": "36",
+        "quarantine_reviews": "0"
+      },
+      {
+        "category": "collection",
+        "product_count": "2150",
+        "raw_reviews": "47986",
+        "valid_reviews": "47604",
+        "dedup_reviews": "47588",
+        "quarantine_reviews": "382"
+      },
+      {
+        "category": "other",
+        "product_count": "12515",
+        "raw_reviews": "272309",
+        "valid_reviews": "270842",
+        "dedup_reviews": "270771",
+        "quarantine_reviews": "1467"
+      },
+      {
+        "category": "pending",
+        "product_count": "206195",
+        "raw_reviews": "5951198",
+        "valid_reviews": "5903527",
+        "dedup_reviews": "5899453",
+        "quarantine_reviews": "47671"
+      }
+    ],
+    "potter_candidates": 106,
+    "potter_pages": 20,
+    "reviews": {
+      "review_rows": 1291792,
+      "unique_source_ids": 1291792,
+      "unique_logical_ids": 1291792,
+      "by_part": {
+        "part-000.jsonl.gz": 134873,
+        "part-001.jsonl.gz": 137745,
+        "part-002.jsonl.gz": 123340,
+        "part-003.jsonl.gz": 129957,
+        "part-004.jsonl.gz": 119687,
+        "part-005.jsonl.gz": 136264,
+        "part-006.jsonl.gz": 136917,
+        "part-007.jsonl.gz": 127289,
+        "part-008.jsonl.gz": 127845,
+        "part-009.jsonl.gz": 117875
+      },
+      "works_with_reviews": 15547,
+      "products_with_reviews": 21882,
+      "utc": "passed",
+      "helpfulness": "passed",
+      "score": "passed",
+      "aggregates": "passed",
+      "exact_keys": "passed"
+    },
+    "foreign_key_checks": "passed"
+  },
+  "files": {
+    "audit.csv": {
+      "rows": 6,
+      "bytes": 310,
+      "sha256": "5ba7679fb6eaa58b6ddbba78c123dddc0abb031fa0f573e26750546c1466b8aa",
+      "columns": [
+        "category",
+        "product_count",
+        "raw_reviews",
+        "valid_reviews",
+        "dedup_reviews",
+        "quarantine_reviews"
+      ]
+    },
+    "credit_evidence.csv": {
+      "rows": 73543,
+      "bytes": 13902548,
+      "sha256": "63c91a06ec65c5627854a730b001945d442b8be07ebeed6d2dc9be3177bc1d2d",
+      "columns": [
+        "work_id",
+        "movie_id",
+        "person_id",
+        "role",
+        "asin",
+        "credit_order",
+        "raw_name",
+        "mention_id",
+        "assertion_id",
+        "field_path",
+        "source_kind",
+        "order_basis"
+      ]
+    },
+    "director_evidence.csv": {
+      "rows": 23682,
+      "bytes": 2882222,
+      "sha256": "f09ee25926b71debe6ada1d1287a9ddf7cf6c9b720adf722b7c5fb18575c7012",
+      "columns": [
+        "person_id",
+        "nconst",
+        "name",
+        "name_line",
+        "movie_id",
+        "imdb_id",
+        "source_asin",
+        "mention_id"
+      ]
+    },
+    "harry_potter.csv": {
+      "rows": 8,
+      "bytes": 719,
+      "sha256": "1f37b0e8b95ed65923e6167db3e61762a6f28323ed5445bf79483e60522a86ef",
+      "columns": [
+        "work_id",
+        "title",
+        "release_year",
+        "version_count",
+        "page_count",
+        "success_count",
+        "snapshot_refs",
+        "verified_snapshots",
+        "review_count"
+      ]
+    },
+    "harry_potter_evidence.csv": {
+      "rows": 106,
+      "bytes": 114675,
+      "sha256": "8c9563086f51c4809f86edcb6b4e21f4ad022d9949abd98ee44c221efc7a5f0b",
+      "columns": [
+        "asin",
+        "title",
+        "category",
+        "work_id",
+        "movie_id",
+        "edition_id",
+        "status",
+        "http_status",
+        "original_url",
+        "final_url",
+        "fetched_at",
+        "content_sha256",
+        "source_snapshot",
+        "source_line",
+        "snapshot_verified",
+        "match_reason",
+        "match_evidence"
+      ]
+    },
+    "identity.csv": {
+      "rows": 43863,
+      "bytes": 2342596,
+      "sha256": "f554e94af3208bdec6f1e6a4089752fe25b62b479d0e8de36d7fa9458ba473b9",
+      "columns": [
+        "identity_key",
+        "canonical_name",
+        "status"
+      ]
+    },
+    "identity_map.csv": {
+      "rows": 53044,
+      "bytes": 3998898,
+      "sha256": "cabd0752c0d589ccd551a1d891829a1ba76367ea9f252c79cbcacf4147bf3b25",
+      "columns": [
+        "person_id",
+        "identity_key",
+        "rule"
+      ]
+    },
+    "imdb_manifest.json": {
+      "rows": 1,
+      "bytes": 1364,
+      "sha256": "f14782800c2c111e3a53761632a6f93329be5ffca6f6ca1f5d216e64fdfdbb92",
+      "columns": null
+    },
+    "movie_genre.csv": {
+      "rows": 38168,
+      "bytes": 886644,
+      "sha256": "e1ae6dde18796b0d2dc23b7f281d97e97cb539a77b851f2a73aa2f46aa704d30",
+      "columns": [
+        "work_id",
+        "genre"
+      ]
+    },
+    "movie_person.csv": {
+      "rows": 54019,
+      "bytes": 2809251,
+      "sha256": "d65120de9904e6807c68c6ab7341d13276abed9e51cdf1bef283fde8ff3b272f",
+      "columns": [
+        "work_id",
+        "person_id",
+        "role",
+        "source_clusters"
+      ]
+    },
+    "movies.csv": {
+      "rows": 15578,
+      "bytes": 1539702,
+      "sha256": "aa69f78f3c67a52e1e91ae1467c98cde60ef4301b593e7f3d9aef75e58e43872",
+      "columns": [
+        "work_id",
+        "imdb_id",
+        "title",
+        "original_title",
+        "release_year",
+        "release_date",
+        "precision",
+        "region",
+        "release_type",
+        "cluster_count",
+        "product_count",
+        "review_count",
+        "avg_score"
+      ]
+    },
+    "person.csv": {
+      "rows": 53044,
+      "bytes": 4235194,
+      "sha256": "480d2443e267c7bb900c40eb32efeee47336237e7b48457d90885418a86e5273",
+      "columns": [
+        "person_id",
+        "canonical_name",
+        "status",
+        "external_director_id",
+        "link_status"
+      ]
+    },
+    "person_alias.csv": {
+      "rows": 73543,
+      "bytes": 9787007,
+      "sha256": "3cca69c8b475b7960c1ce85296d58c76f69947cdddd43127b9cc5c89f89080e9",
+      "columns": [
+        "work_id",
+        "person_id",
+        "raw_name",
+        "normalized_name",
+        "asin",
+        "mention_id",
+        "field_path",
+        "parse_rule"
+      ]
+    },
+    "product_audit.csv.gz": {
+      "rows": 253059,
+      "bytes": 3024498,
+      "sha256": "07e41970007c6f5c12697eb509fd3634e11963ff120144ec5a64162edead17e2",
+      "columns": [
+        "asin",
+        "initial_category",
+        "category",
+        "reason",
+        "status",
+        "local_movie_id",
+        "work_id",
+        "raw_reviews",
+        "valid_reviews",
+        "dedup_reviews",
+        "quarantine_reviews"
+      ]
+    },
+    "product_edition.csv": {
+      "rows": 21918,
+      "bytes": 7240677,
+      "sha256": "86d01704c87ea669049375e0da6761733ecf5e529e5039b9f9f0552dd1ac6099",
+      "columns": [
+        "work_id",
+        "movie_id",
+        "asin",
+        "edition_id",
+        "title",
+        "medium",
+        "format",
+        "language",
+        "subtitles",
+        "region_code",
+        "cut",
+        "publisher",
+        "product_release_date",
+        "source_line",
+        "url",
+        "fetched_at",
+        "source_sha256",
+        "dedup_valid_count",
+        "dedup_avg_score"
+      ]
+    },
+    "product_page.csv": {
+      "rows": 21918,
+      "bytes": 7771475,
+      "sha256": "c71678e9aae6745c9e3de0687026a0d95b8b2572a313b6a7119c8b1c2dfe89ba",
+      "columns": [
+        "asin",
+        "work_id",
+        "original_url",
+        "final_url",
+        "status",
+        "http_status",
+        "attempts",
+        "fetched_at",
+        "content_sha256",
+        "source_snapshot",
+        "source_line",
+        "snapshot_verified"
+      ]
+    },
+    "review_checks.json": {
+      "rows": 1,
+      "bytes": 651,
+      "sha256": "2772241cda818223099d9850eb174ecf6d282969cc4815bf03e022ab999cdcb9",
+      "columns": null
+    },
+    "reviews/part-000.jsonl.gz": {
+      "rows": 134873,
+      "bytes": 79135183,
+      "sha256": "3397d44dda2578398f19a18e20b9480bc9b2e9cee6c298052680174054bde910",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-001.jsonl.gz": {
+      "rows": 137745,
+      "bytes": 79701394,
+      "sha256": "031cdc9a8dcb7ebcc40733dc00087d71b8144a81f97e75e0e9f0e57bc0ca379c",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-002.jsonl.gz": {
+      "rows": 123340,
+      "bytes": 71687126,
+      "sha256": "886047284fce5a083671c4b5fbb904b463ae65925080ffb82567ae51c76a8b32",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-003.jsonl.gz": {
+      "rows": 129957,
+      "bytes": 74663049,
+      "sha256": "3b6817d70b7e2b471739c9f08424ce3f5d42e4f05ce70b3f92bce67cfda4a455",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-004.jsonl.gz": {
+      "rows": 119687,
+      "bytes": 69711706,
+      "sha256": "9ca209c3fef843493faa925f58e465f2f43ba3338cb460542cfa8b79674010c6",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-005.jsonl.gz": {
+      "rows": 136264,
+      "bytes": 78522160,
+      "sha256": "edde73878f97b0cc9fc10804c88b8e83a28364efe973adb0b86a18531d265241",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-006.jsonl.gz": {
+      "rows": 136917,
+      "bytes": 80102287,
+      "sha256": "807b8cc2e1249fc1cbb55dfb78ee7da38730d9359a44b49c85bc72fd14deae15",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-007.jsonl.gz": {
+      "rows": 127289,
+      "bytes": 74413822,
+      "sha256": "089220e983680cabd1c13922581573affc9e9bcc4dc8812fee0ea48ffa468dff",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-008.jsonl.gz": {
+      "rows": 127845,
+      "bytes": 74193166,
+      "sha256": "1fe69a4ba8024cc5389788e2e791c27a63da0c781c1f7e92c5781a157362bf1d",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-009.jsonl.gz": {
+      "rows": 117875,
+      "bytes": 68262255,
+      "sha256": "e7bb0a28d9a9dfa2513270a4a91a9f10086e8d6b8303d60142d940607d355a03",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "work_credit.csv": {
+      "rows": 52570,
+      "bytes": 2535400,
+      "sha256": "c5f77027a327795e63ff78ff370869f630712b9cf40dcbb1d5e6f1c1c9204ed1",
+      "columns": [
+        "work_id",
+        "identity_key",
+        "role",
+        "local_person_count"
+      ]
+    },
+    "work_mapping.csv": {
+      "rows": 17256,
+      "bytes": 2291194,
+      "sha256": "5cd24d85f04a365fe00ba8218bd27365a17a531c8bd40b21fb4d84205671ba15",
+      "columns": [
+        "work_id",
+        "movie_id",
+        "imdb_id",
+        "match_reason",
+        "earliest_review_time",
+        "earliest_record_number",
+        "release_status"
+      ]
+    }
+  },
+  "sources": {
+    "MoviesDW_HW1/integration/warehouse.sqlite": {
+      "bytes": 217821184,
+      "sha256": "439951ea5b533d551c4bf5a9b22efb7f0bfbc2e67109f320d087625c8253beee"
+    },
+    "MoviesDW_HW1/film_layer/films.sqlite": {
+      "bytes": 220106752,
+      "sha256": "7b6200345943f2f4bb3aa9155ef5f20feefd57368d7bb18220736a8618470101"
+    },
+    "MoviesDW_HW1/people_layer/people.sqlite": {
+      "bytes": 393023488,
+      "sha256": "21ae2598fa2e4bc493ffe88ebccf9f07e5e4f0bc8b8322819a280e88e7cdbea7"
+    },
+    "MoviesDW_HW1/review_layer/reviews.sqlite": {
+      "bytes": 1299881984,
+      "sha256": "b0a2a4191e0a7d345b9026b1c08eff83a38b2951a5cda9f38e4981fc518ce105"
+    },
+    "MoviesDW_HW1/warehouse_ready/SHA256SUMS.json": {
+      "bytes": 2449,
+      "sha256": "b9aef1f8143090dcc388b98377f6915be8461ed0068d62b3465f29222331f522"
+    },
+    "MoviesDW_Full/manifest.json": {
+      "bytes": 19620,
+      "sha256": "87b79ba74c5dfa422cc57585deda8ef94fbadc6a49e0fa9c075be2f1cc21f2a4"
+    }
+  },
+  "source_checks": {
+    "sqlite_integrity": {
+      "main": "ok",
+      "f": "ok",
+      "p": "ok",
+      "r": "ok"
+    },
+    "review_base": 7911696,
+    "product_count": 253059,
+    "person_count": 238399,
+    "warehouse_works": 32722,
+    "states": {
+      "access_restricted": 54,
+      "http_error": 76,
+      "not_found": 24078,
+      "parse_failed": 16178,
+      "success": 212673
+    },
+    "postscreens": {
+      "conflict": 13,
+      "matched": 17270,
+      "missing": 6847,
+      "pending": 6017,
+      "type_conflict": 2575
+    },
+    "episode_counts": {
+      "supported_tvMiniSeries": 61,
+      "supported_tvMovie": 1562,
+      "supported_tvSeries": 15,
+      "supported_tvSpecial": 14,
+      "supported_video": 1166
+    },
+    "initial_categories": {
+      "collection": 2150,
+      "concert_other": 11349,
+      "movie": 38179,
+      "non_movie": 6,
+      "pending": 192752,
+      "series": 8623
+    },
+    "confirmed_local": 17256,
+    "source_reviews_with_asin": 7911684
+  },
+  "rules": {
+    "scope": "IMDb movie, ETL single + matched, release_year <= earliest valid review UTC year + 1 when known.",
+    "date": "IMDb startYear with year precision only. Never replace a film date by a product date or a review.",
+    "identity": "Prefer sole supported IMDb nconst and name. Otherwise retain original person_id and source display name.",
+    "review": "One retained logical_review_id, same-ASIN verified eight-field equality only; no cross-ASIN removal.",
+    "audit": "One row per ASIN; TV includes series and candidate tv* conflicts. Other includes candidate video conflicts.",
+    "potter": "Eight fixed work ids, joined by ASIN. Snapshot paths indicate historical references only.",
+    "sample": "Eight works and their complete reviews. Sample audit contains the 106 title candidates only.",
+    "roles": "actor and director only. No confirmed lead labels or shared sentiment labels in source."
+  }
+}

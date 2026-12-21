@@ -1,0 +1,679 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电影数据仓库 · B、C 数据与查询页面交接说明</title><style>
+:root{--paper:#fff;--line:#dfe5ec;--text:#1a3048;--ink:#10233a;--sub:#4c647c;--h:#1a5898;--gold:#ffbf53}
+*{box-sizing:border-box}html{scroll-padding-top:16px}body{margin:0;background:#f3f6fa;font:16px/1.85 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--text)}
+header{background:#14253b;color:#fff;border-top:5px solid var(--gold)}
+.inner,main{max-width:1280px;margin:auto;padding:0 36px}.inner{padding-block:35px 36px}.inner p{color:#ffc961;font-size:13px;font-weight:bold;margin:0 0 8px;letter-spacing:.13em}
+h1{font-size:clamp(25px,3.1vw,39px);line-height:1.38;letter-spacing:.012em;margin:0 0 18px;font-weight:700}.inner .flow{display:flex;gap:8px 13px;align-items:center;flex-wrap:wrap;font-size:15px;color:#c6d9ee}
+.flow b{color:white;font-weight:600}.flow span{color:#ffbe55}
+main{display:grid;grid-template-columns:214px minmax(0,1fr);gap:24px;margin:24px auto 40px;align-items:start}
+aside{position:sticky;top:16px}nav,section{border-radius:13px;border:1px solid var(--line);background:white}
+nav{padding:12px 10px}nav a{display:block;padding:9px 12px;text-decoration:none;color:#334b66;font-size:15px;font-weight:bold;border-radius:7px;margin-block:2px}
+nav a b{font:600 12px/1.4 Consolas,monospace;color:#7b8ea4;margin-right:11px}nav a:hover,nav a.active{background:#eaf3ff;color:#155ea9}nav a.active b{color:#155ea9}
+nav small{display:block;padding:5px 12px 8px;color:var(--sub);font-size:12px;letter-spacing:.12em}aside p{font-size:13px;color:#566e88;padding:4px 9px}
+article{min-width:0}section{padding:26px 33px;margin-bottom:21px;overflow-wrap:anywhere}section>*:first-child{margin-top:0}section>*:last-child{margin-bottom:0}
+#intro p:first-child{font-size:17px}#intro p:last-child{background:#fff6e4;padding:13px 17px;border-left:4px solid #f3b646;border-radius:4px}
+h2{font-size:24px;line-height:1.38;margin:0 0 17px;color:#152d4a}h2 span{background:#163657;color:#ffc668;font:700 18px/1.8 Consolas,monospace;display:inline-block;border-radius:6px;padding:0 9px;margin-right:12px;vertical-align:2px}
+h3{font-size:19px;color:#1e548b;margin:27px 0 10px;padding-top:5px}p{margin:10px 0 14px}ul,ol{padding-left:24px}li{margin:7px 0}strong{color:#0e345b}
+a{color:#145caa;text-underline-offset:3px}code,pre{font:14px/1.65 Consolas,"Cascadia Mono",monospace}code{background:#eef3fa;padding:2px 5px;color:#224d75;border-radius:4px}
+.source{margin:15px 0;background:#14273c;border-radius:10px;overflow:hidden}.actions{display:flex;align-items:center;justify-content:space-between;background:#1c354e;padding:7px 17px;color:#ffce7d;font-size:12px;font-weight:bold;letter-spacing:.07em;text-transform:uppercase}
+button.copy{cursor:pointer;color:#d7e9ff;border:1px solid #5c748c;border-radius:5px;background:none;font:inherit;padding:3px 9px}button.copy:hover{background:#345779}
+pre{margin:0;overflow:auto;padding:17px 20px;tab-size:4}pre code{color:#edf6ff;padding:0;background:none;font-size:14px}
+.scroll{overflow-x:auto;margin:15px 0 20px;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7}td,th{padding:11px 13px;vertical-align:top;text-align:left;min-width:118px}td{border-top:1px solid var(--line)}
+th{background:#eaf1f9;color:#274b71;white-space:nowrap;font-weight:bold}td:nth-child(1){color:#1d4169;font-weight:600;width:24%}td code{font-size:13px}td:last-child{min-width:180px}tr:nth-child(even){background:#fbfcfe}
+details{border-top:1px solid var(--line);margin:0}summary{cursor:pointer;line-height:1.5;padding:14px 3px;font-size:15px;font-weight:bold;color:#224263}summary b{color:#2669ac;margin:0 8px 0 4px;font-family:Consolas,monospace}summary em{float:right;font-size:14px;font-weight:400;font-style:normal;color:var(--sub)}
+.detail{padding:0 12px 12px}footer{text-align:center;padding:5px 0 30px;font-size:14px}
+@media(max-width:940px){.inner,main{padding-inline:16px}main{display:block;margin-top:16px}aside{position:static}nav{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:14px}nav a{font-size:14px;padding:5px 7px}nav small,aside p{display:none}nav a b{margin-right:5px}section{padding:22px 20px}.inner{padding-block:25px}.scroll table{min-width:600px}}
+@media(max-width:520px){.inner,main{padding-inline:11px}.inner{padding-inline:17px}section{padding:20px 15px}h2{font-size:20px}h2 span{font-size:15px}body{font-size:15px}#intro p:first-child{font-size:16px}nav a{font-size:13px}pre{padding:13px}pre code{font-size:12px}summary em{font-size:12px}summary b{margin-inline:0 3px}summary{font-size:14px}.detail{padding:0}header .flow{font-size:13px}}
+@media print{body{background:white;font-size:10pt}.inner,main{padding:0;margin:0;display:block}aside,footer,button.copy{display:none}header{background:white;color:#112d4d;padding-block:8px}.inner p,.inner .flow,.flow span,.flow b{color:#183859}section{border:none;padding:0;margin:26px 0}h1{font-size:22pt}h2{font-size:16pt}h3{font-size:13pt}.scroll,pre{overflow:visible}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{font-size:9pt}td,th{min-width:0!important;padding:6px}td code,code,pre code{font-size:8.5pt}pre code{color:#162d47}.actions,.source{background:#f0f3f8;color:#0c315b}h2,h3{break-after:avoid}tr,.source{break-inside:avoid}}
+@media screen and (max-width:670px){.scroll{border:none;margin:13px 0}.scroll table,.scroll tbody,.scroll tr,.scroll td{display:block;width:100%;min-width:0}.scroll thead{display:none}.scroll tr{border:1px solid var(--line);border-radius:9px;margin-bottom:12px;overflow:hidden}.scroll td{padding:8px 12px;line-height:1.68}.scroll td:first-child{border:none;background:#eaf1f9}.scroll td:not(:first-child)::before{display:block;content:attr(data-key);font-size:12px;color:#476882;font-weight:600}.scroll tr:last-child{margin-bottom:0}.inner .flow{display:none}.inner h1{margin-bottom:0}}
+</style></head><body id="top"><header><div class="inner"><p>电影数据仓库　/　MOVIES-V1　/　A → B + C</p>
+<h1>数据导入与查询页面交接说明</h1><div class="flow"><b>样本校验</b><span>→</span>B 导入 Spark SQL<span>＋</span>C 导入 Neo4j<span>→</span>FastAPI 联调<span>→</span><b>三库核对与计时</b></div></div></header>
+<main><aside><nav><small>按任务查阅</small><a href="#s01"><b>01</b>接收与预览</a><a href="#s02"><b>02</b>字段与关联</a><a href="#s03"><b>03</b>B · Spark 与计时</a><a href="#s04"><b>04</b>C · 图库与接口</a><a href="#s05"><b>05</b>页面联调</a><a href="#s06"><b>06</b>验收与交付</a><a href="#s07"><b>07</b>查询速查</a></nav><p>首次联调用样本<br>movies-v1-sample<br><br>正式测量用全量<br>movies-v1</p></aside>
+<article><section id="intro"><p>我已把上次作业清洗好的数据导出为同一版，并做好了 openGauss 查询和展示页面。<strong>请先用样本跑通 Q01，再分别导入正式包。</strong> 组内联调以同一份数据、同一组参数和同一行序为准。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>谁负责</th>
+<th>先完成什么</th>
+<th>联调时交给谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-key="谁负责">B · Hive / Spark SQL</td>
+<td data-key="先完成什么">核对评论、建表、实现查询，先返回 Q01</td>
+<td data-key="联调时交给谁">给 C 可调用的 <code>spark_reader</code> 或等价服务。收齐三库实测后把基准文件交给运行统一接口的人</td>
+</tr>
+<tr>
+<td data-key="谁负责">C · Neo4j / FastAPI</td>
+<td data-key="先完成什么">按统一 ID 建图，写 <code>neo4j_reader</code>，接入 A、B 两库</td>
+<td data-key="联调时交给谁">给 A 可启动的统一接口、服务根地址和测试结果。注明支持的查询、版本及启动顺序</td>
+</tr>
+<tr>
+<td data-key="谁负责">A · openGauss / 页面</td>
+<td data-key="先完成什么">提供冻结数据、查数依据、关系库适配器和页面</td>
+<td data-key="联调时交给谁">我配合启动关系库，用页面核对三库结果、计时和溯源</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第一次联调的目标</strong>　样本里只查 2001 年，三库各返回一行，结果应为 <strong>1 部电影、2 个商品版本、4 条去重评论</strong>。先让每个库独立算对，再接到同一个页面。</p>
+</section><section id="s01"><h2><span>01</span>拿到三个压缩包后</h2><p>把三个包放在同一目录。先解压 <code>member-a-project.zip</code> 得到 <code>member_a</code>，另两个数据包解压到它的 <code>release</code> 下。已拿到工程包的同学可以继续使用原包。下面以 Windows PowerShell 和 Python 3.11 以上版本为例，在空目录操作。</p>
+<div class="source"><div class="actions"><span>powershell</span><button type="button" class="copy">复制代码</button></div><pre><code>Expand-Archive .\member-a-project.zip -DestinationPath .
+Expand-Archive .\movies-v1-sample.zip -DestinationPath .\member_a\release
+Expand-Archive .\movies-v1.zip -DestinationPath .\member_a\release
+Set-Location .\member_a
+python -B tools/release.py --verify release/sample
+python -B tools/release.py --verify release/v1
+</code></pre></div>
+<p>只试样本时跳过正式包的解压和校验。后续命令均从 <code>member_a</code> 目录运行。Linux 可用 <code>python3</code>。如果校验不通过，先核对解压层级和文件散列，保留原始压缩包。不要在导出目录里写入 Parquet、索引或系统生成的额外文件。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>联调样本</th>
+<th>正式数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-key="检查项">数据压缩包</td>
+<td data-key="联调样本"><code>movies-v1-sample.zip</code></td>
+<td data-key="正式数据"><code>movies-v1.zip</code></td>
+</tr>
+<tr>
+<td data-key="检查项">应找到的清单</td>
+<td data-key="联调样本"><code>release/sample/manifest.json</code></td>
+<td data-key="正式数据"><code>release/v1/manifest.json</code></td>
+</tr>
+<tr>
+<td data-key="检查项">清单中 <code>version</code> 与 <code>dataset</code></td>
+<td data-key="联调样本"><code>movies-v1</code> 与 <code>sample</code></td>
+<td data-key="正式数据"><code>movies-v1</code> 与 <code>v1</code></td>
+</tr>
+<tr>
+<td data-key="检查项"><strong>接口及计时文件的 version</strong></td>
+<td data-key="联调样本"><strong><code>movies-v1-sample</code></strong></td>
+<td data-key="正式数据"><strong><code>movies-v1</code></strong></td>
+</tr>
+<tr>
+<td data-key="检查项">校验成功时的数据文件数</td>
+<td data-key="联调样本">20</td>
+<td data-key="正式数据">29</td>
+</tr>
+<tr>
+<td data-key="检查项">电影 / 商品 / 商品页</td>
+<td data-key="联调样本">8 / 20 / 20</td>
+<td data-key="正式数据">15,578 / 21,918 / 21,918</td>
+</tr>
+<tr>
+<td data-key="检查项">评论分片 / 去重评论</td>
+<td data-key="联调样本">1 / 8,285</td>
+<td data-key="正式数据">10 / 1,291,792</td>
+</tr>
+<tr>
+<td data-key="检查项">人物身份 / 演职关系</td>
+<td data-key="联调样本">25 / 37</td>
+<td data-key="正式数据">43,863 / 52,570</td>
+</tr>
+<tr>
+<td data-key="检查项">类型 / 作品类型关系</td>
+<td data-key="联调样本">6 / 28</td>
+<td data-key="正式数据">22 / 38,168</td>
+</tr>
+<tr>
+<td data-key="检查项">审计台账覆盖的商品数</td>
+<td data-key="联调样本">106 个标题候选</td>
+<td data-key="正式数据">253,059 个全部商品</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>样本包含在正式包里。</strong> B 分开建目录或表，C 分开建库或隔离版本。请勿追加合并、重复清洗或从旧库补行。导入时把 <code>version</code>、<code>dataset</code>、清单 SHA-256 和实际计数存入本库的发布记录，查询时从这份记录取真实版本。两个数据 ZIP 的 SHA-256 在工程内 <code>deliverables/release_verification.json</code>。数据含评论正文与用户标识，仅在授权小组内使用。</p>
+<h3>没装 openGauss 也可以预览页面</h3>
+<div class="source"><div class="actions"><span>powershell</span><button type="button" class="copy">复制代码</button></div><pre><code>python -B app/load.py --engine sqlite --edition sample
+python -B app/serve.py --engine sqlite --edition sample --port 8781
+</code></pre></div>
+<p>保持终端开启，访问 <a href="http://127.0.0.1:8781/#Q01">本机样本页面</a>。确认页面显示 SQLite 本地预览和样本版本。选「上映年份统计」，起止年份都填 2001，点击「执行查询」。预览通过后按 Ctrl+C 释放 8781 端口。这里的 SQLite 仅供看页面和查样本，不能作为三库中的一项。我的 <code>start.cmd</code> 依赖本机已配好的 WSL 与 openGauss，其他电脑按上面的预览命令即可。</p>
+</section><section id="s02"><h2><span>02</span>两边都要遵守的导入规则</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>读哪个文件</th>
+<th>如何关联</th>
+<th>用在哪些地方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-key="读哪个文件"><code>movies.csv</code></td>
+<td data-key="如何关联">一部作品一个 <code>work_id</code>，例如 <code>imdb:tt0241527</code></td>
+<td data-key="用在哪些地方">片名、上映年、商品数、评论数、均分。<code>movie_id</code> 是上游匹配簇，只供回查</td>
+</tr>
+<tr>
+<td data-key="读哪个文件"><code>product_edition.csv</code>、<code>product_page.csv</code></td>
+<td data-key="如何关联">版本表按 <code>work_id</code> 连作品，页面按 <code>asin</code> 连商品，同时核对 <code>work_id</code></td>
+<td data-key="用在哪些地方">一个 ASIN 对应一个挂牌版本。版本数不能解释为剪辑版数</td>
+</tr>
+<tr>
+<td data-key="读哪个文件"><code>reviews/part-*.jsonl.gz</code></td>
+<td data-key="如何关联">所有分片一起读，<code>logical_review_id</code> 唯一。用 <code>(work_id, asin)</code> 核对商品归属</td>
+<td data-key="用在哪些地方">评分、用户、UTC 评论时间、投票、摘要与正文。保留 <code>source_review_id</code> 和 <code>record_number</code></td>
+</tr>
+<tr>
+<td data-key="读哪个文件"><code>identity.csv</code>、<code>work_credit.csv</code></td>
+<td data-key="如何关联"><code>identity_key</code> 连人物，<code>work_id</code> 连电影。关系唯一键为 <code>(work_id, identity_key, role)</code></td>
+<td data-key="用在哪些地方"><code>role</code> 取 <code>actor</code>、<code>director</code>。姓名只做展示，不能按姓名合并</td>
+</tr>
+<tr>
+<td data-key="读哪个文件"><code>movie_genre.csv</code></td>
+<td data-key="如何关联">每个 <code>(work_id, genre)</code> 一行</td>
+<td data-key="用在哪些地方">多类型电影可出现在多个类型。不要把各类型计数直接相加</td>
+</tr>
+<tr>
+<td data-key="读哪个文件"><code>audit.csv</code>、<code>product_audit.csv.gz</code></td>
+<td data-key="如何关联">前者六类汇总，后者一行一个 ASIN</td>
+<td data-key="用在哪些地方">Q11 需要保留 TV、合集、明确非电影、其他和待确认。不能从已入仓电影反推</td>
+</tr>
+<tr>
+<td data-key="读哪个文件"><code>harry_potter.csv</code>、<code>harry_potter_evidence.csv</code></td>
+<td data-key="如何关联">正传按 <code>work_id</code> 汇总，候选按 <code>asin</code> 留证据</td>
+<td data-key="用在哪些地方">Q12 只统计 8 部正传。展示来源时筛选相应 <code>work_id</code> 和 <code>category=movie</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>其余映射、别名和证据表用于回查。特别是 <code>work_mapping.csv</code>、<code>identity_map.csv</code>、<code>movie_person.csv</code>、<code>credit_evidence.csv</code>，不要再把其中的原始关系叠加进 <code>work_credit.csv</code>。完整口径见 <code>docs/data_contract.md</code>。</p>
+<ul>
+<li><strong>字段类型</strong>　UTF-8 CSV 有表头，双引号内可能包含逗号和嵌套 JSON。空字段按缺失处理。ID 一律读为字符串，正式包有 672 个 ASIN 以 0 开头。<code>reviews</code> 里的 gzip 解压后每行是一条 JSON。</li>
+<li><strong>时间和评分</strong>　上映只有 <code>release_year</code>。月、季、星期来自 <code>review_time_utc</code>，<code>time_unix</code> 单位为秒，周一为 1。评论已按同一 ASIN 的八字段完全相同去重，不再按正文去重。评分按有效评论数加权，零评论时均分为空。正式包的 31 部无评论作品必须保留。</li>
+<li><strong>避免重复统计</strong>　先按作品汇总评论，再接类型和人物关系。两名演员乘三个类型会把同一条评论展开为六行。主演缺少可靠证据，Q05 返回 <code>starring_count=null</code>。情感标签如启用，由 B 统一给出 <code>logical_review_id、label、method_version</code>，三库用同一版。</li>
+</ul>
+</section><section id="s03"><h2><span>03</span>B 的 Spark 导入与计时</h2><h3>先把样本读进 Spark</h3>
+<p>在已创建 <code>spark</code> 会话的 PySpark 环境执行。单机模式从 <code>member_a</code> 启动。使用集群时，先把整份 <code>sample</code> 或 <code>v1</code> 上传到所有执行节点都能读取的目录，把 <code>base</code> 改成对应的 HDFS 或共享存储 URI。</p>
+<div class="source"><div class="actions"><span>python</span><button type="button" class="copy">复制代码</button></div><pre><code>from pathlib import Path
+from pyspark.sql import functions as F
+
+base = Path(&quot;release/sample&quot;).resolve().as_uri()
+spark.conf.set(&quot;spark.sql.session.timeZone&quot;, &quot;UTC&quot;)
+
+def read_csv(name):
+    return (spark.read.options(header=True, inferSchema=False, multiLine=True,
+                               quote='&quot;', escape='&quot;', mode=&quot;FAILFAST&quot;)
+            .csv(f&quot;{base}/{name}.csv&quot;))
+
+movies = read_csv(&quot;movies&quot;).selectExpr(
+    &quot;work_id&quot;, &quot;title&quot;, &quot;cast(release_year as int) as release_year&quot;,
+    &quot;cast(product_count as bigint) as product_count&quot;,
+    &quot;cast(review_count as bigint) as review_count&quot;,
+    &quot;cast(avg_score as decimal(9,6)) as avg_score&quot;)
+reviews = (spark.read.option(&quot;mode&quot;, &quot;FAILFAST&quot;)
+           .json(f&quot;{base}/reviews/part-*.jsonl.gz&quot;))
+reviews = reviews.withColumn(&quot;review_ts&quot;, F.to_timestamp(&quot;review_time_utc&quot;))
+print(movies.count(), reviews.count(), reviews.select(&quot;logical_review_id&quot;).distinct().count())
+movies.createOrReplaceTempView(&quot;movies_q01&quot;)
+spark.sql(&quot;&quot;&quot;
+    SELECT release_year, count(*) AS movie_count,
+           sum(product_count) AS product_count, sum(review_count) AS review_count
+    FROM movies_q01 WHERE release_year BETWEEN 2001 AND 2001
+    GROUP BY release_year ORDER BY release_year
+&quot;&quot;&quot;).show()
+</code></pre></div>
+<p>样本第一行打印应为 <code>8 8285 8285</code>。这段示例只为 Q01 选了需要的电影列。正式装载保留完整原始层，再转成明确类型的 Parquet 明细和 Hive 表，按评论年等字段分区。核对评论 ID 唯一性、评分 1–5、有效票不超过总票、时间转换失败数和商品关联缺失数。Q02 默认 2010 年样本有 887 条评论，1 月 214 条，均分 4.075。</p>
+<h3>给 C 的实时查询函数</h3>
+<p>B 提供 <code>spark_reader(req)</code>，C 提供 <code>neo4j_reader(req)</code>。两者都接受一个请求字典，返回一个引擎的对象。用各自的查询实现替换下例中的 <code>run_and_fetch</code>。它需要执行真实查询、拉取全部结果并转为有序的原生 Python 字典列表。</p>
+<div class="source"><div class="actions"><span>python</span><button type="button" class="copy">复制代码</button></div><pre><code>from time import perf_counter_ns
+
+def read_one(req, engine, loaded_version, run_and_fetch):
+    if loaded_version != req[&quot;version&quot;]:
+        raise ValueError(&quot;数据版本不同&quot;)
+    qid, params = req[&quot;query_id&quot;], dict(req[&quot;params&quot;])
+    t0 = perf_counter_ns()
+    rows = run_and_fetch(qid, dict(params))
+    elapsed = (perf_counter_ns() - t0) / 1_000_000
+    return dict(engine=engine, version=loaded_version, query_id=qid,
+                params=params, status=&quot;ok&quot;, rows=rows, row_count=len(rows),
+                elapsed_ms=elapsed, error=None)
+</code></pre></div>
+<p>B 的 <code>engine</code> 用 <code>spark</code>，C 用 <code>neo4j</code>。<code>loaded_version</code> 从当前库已装载的发布记录读取。Spark 必须执行 <code>collect()</code> 等实际取数操作，到最后一行取回再停止计时，不能只测创建 DataFrame。Neo4j 同样要消费完结果流。将 Row、Record、Decimal 转成约定的字典、整数、浮点数和字符串。不要返回 DataFrame 或再次套 <code>results</code>。</p>
+<h3>给页面的基准文件</h3>
+<p>页面的「本次」显示上述 <code>elapsed_ms</code>。「基准测试」单独读取 <code>exchange/benchmarks.json</code>。B 收齐 C 的 Neo4j 成绩后，在<strong>实际运行统一 API 的那台机器</strong>上放一份合并文件。每组先预热一次，再正式执行五次，单位为毫秒。记录启动、资源和缓存状态，Spark 冷启动另列。把失败的组标出来，不能用 0 补齐。</p>
+<p>下面是从 A 的正式库实测文件中摘出的格式示例。B 将示例记录替换为 <code>spark</code>、<code>neo4j</code> 的真实汇总。A 已有的同参数成绩会优先读取，勿重复写入。</p>
+<div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;version&quot;: &quot;movies-v1&quot;,
+  &quot;records&quot;: [
+    {
+      &quot;engine&quot;: &quot;opengauss&quot;,
+      &quot;query_id&quot;: &quot;Q01&quot;,
+      &quot;params&quot;: {&quot;start_year&quot;: 2000, &quot;end_year&quot;: 2012},
+      &quot;median_ms&quot;: 0.56,
+      &quot;mean_ms&quot;: 0.532,
+      &quot;runs&quot;: 5
+    }
+  ]
+}
+</code></pre></div>
+<p>保留原始五次结果、均值、中位数、最小值、最大值、执行计划和引擎配置。榜单按版本、编号、<strong>完整参数</strong>匹配。上例只匹配 2000–2012，手动改成 2001–2001 后没有对应记录是正常现象。样本文件单独使用 <code>movies-v1-sample</code>。正式三库比较要在统一条件下复测，现有单机数据可供调试。</p>
+</section><section id="s04"><h2><span>04</span>C 的 Neo4j 导入与统一接口</h2><h3>先建图，再校对关系</h3>
+<p>建议按以下顺序导入，先对每类节点的业务键建立唯一约束。节点名和边名可按自己的模型调整，返回给页面的列名要保持一致。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>建议模型</th>
+<th>验收点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-key="顺序">1</td>
+<td data-key="建议模型"><code>Movie(work_id)</code>、<code>Person(identity_key)</code>、<code>Genre(genre)</code></td>
+<td data-key="验收点">电影的 <code>release_year</code>、<code>product_count</code>、<code>review_count</code> 先转成整数。保留人物的 <code>status</code></td>
+</tr>
+<tr>
+<td data-key="顺序">2</td>
+<td data-key="建议模型"><code>Movie → HAS_EDITION → Edition(edition_id) → LISTED_AS → Product(asin)</code></td>
+<td data-key="验收点">商品页元数据可挂在 Product 上。同一 ASIN 只关联到已核对的作品</td>
+</tr>
+<tr>
+<td data-key="顺序">3</td>
+<td data-key="建议模型"><code>Person → ACTED_IN / DIRECTED → Movie</code>，<code>Movie → IN_GENRE → Genre</code></td>
+<td data-key="验收点">用 <code>work_credit.role</code> 分别建边。同一人可以在一部作品兼任两种角色。样本应有 29 条演员边、8 条导演边、28 条类型边</td>
+</tr>
+<tr>
+<td data-key="顺序">4</td>
+<td data-key="建议模型"><code>Review(logical_review_id) → REVIEWS → Product</code></td>
+<td data-key="验收点">用程序逐行读取 gzip JSONL，分批写入。先校对 ASIN 和作品，再建边。孤立评论单列排查</td>
+</tr>
+<tr>
+<td data-key="顺序">5</td>
+<td data-key="建议模型">审计与专题数据单独保存</td>
+<td data-key="验收点">Q11 读六类审计，Q12 读八部正传。候选商品只作证据，不能全部建成已确认电影</td>
+</tr>
+</tbody>
+</table></div>
+<p>样本中 Daniel Radcliffe 对应 <strong>5 个身份键</strong>。按姓名合并会改变 Q05 和 Q09。演员组合按 <code>identity_key</code> 递增生成，二人组满足 <code>A &lt; B</code>，三人组满足 <code>A &lt; B &lt; C</code>。每部电影每组只算一次。Q14 关注度累加这些作品的去重评论数。导演与演员的组合有方向，排除同一身份。</p>
+<p>采用上表的 Movie 属性时，用下列 Cypher 验证第一条查询。将参数 <code>start_year</code> 和 <code>end_year</code> 都设为整数 2001。</p>
+<div class="source"><div class="actions"><span>cypher</span><button type="button" class="copy">复制代码</button></div><pre><code>MATCH (m:Movie)
+WHERE m.release_year &gt;= $start_year AND m.release_year &lt;= $end_year
+RETURN m.release_year AS release_year, count(*) AS movie_count,
+       sum(m.product_count) AS product_count, sum(m.review_count) AS review_count
+ORDER BY release_year
+</code></pre></div>
+<h3>把三库注册到一个 FastAPI</h3>
+<p><strong>推荐让统一服务和页面在同一个地址运行。</strong> 我提供的 <code>app/fastapi_adapter.py</code> 已实现参数校验、结果比较、四条路由和静态页面。C 只需注册查询函数。不要直接双击 <code>web/index.html</code>。</p>
+<ol>
+<li>在 <code>member_a/app</code> 新建 <code>team_api.py</code>，粘贴下方模板。默认用已装载的 SQLite 样本预览，不需要先装 openGauss。</li>
+<li>B、C 把同步查询函数分别放入 <code>app/spark_reader.py</code>、<code>app/neo4j_reader.py</code>，或者按自己的模块路径调整导入。每接好一个库，就取消对应两行注释。服务已自带本地库，无需再次注册同名引擎。</li>
+<li>如果 B 提供的是独立服务，由 C 在 <code>spark_reader(req)</code> 中向配置好的后端地址发起请求并返回单库对象。不要让浏览器传数据库凭据、SQL 或任意连接地址。</li>
+</ol>
+<div class="source"><div class="actions"><span>python</span><button type="button" class="copy">复制代码</button></div><pre><code># member_a/app/team_api.py
+import os
+from fastapi_adapter import Service, create_app
+
+local = Service(os.getenv(&quot;LOCAL_ENGINE&quot;, &quot;sqlite&quot;),
+                os.getenv(&quot;EDITION&quot;, &quot;sample&quot;))
+readers = {}
+# from spark_reader import spark_reader
+# readers[&quot;spark&quot;] = spark_reader
+# from neo4j_reader import neo4j_reader
+# readers[&quot;neo4j&quot;] = neo4j_reader
+app = create_app(local, readers, with_web=True)
+</code></pre></div>
+<p>C 在 Windows 上可这样启动。先按第 01 节装载样本，并停止占用 8781 端口的预览服务。依赖已装好时只需执行最后一行。</p>
+<div class="source"><div class="actions"><span>powershell</span><button type="button" class="copy">复制代码</button></div><pre><code>python -m venv .venv-api
+.\.venv-api\Scripts\python.exe -m pip install fastapi==0.168.3 uvicorn==0.58.0
+.\.venv-api\Scripts\python.exe -B -m uvicorn --app-dir app team_api:app --host 127.0.0.1 --port 8781
+</code></pre></div>
+<p>访问 <a href="http://127.0.0.1:8781/">同源页面</a> 和 <a href="http://127.0.0.1:8781/api/catalog">接口目录</a>。若 C 已有 FastAPI 应用，可在注册同名路由之前调用 <code>register_routes(app, local, readers, with_web=True)</code>，替代最后一行 <code>create_app</code>。已有调度器时，可直接复用 <code>execute_one</code> 和 <code>compare</code>，详见 <code>docs/api_contract.md</code>。</p>
+<h3>最后切到我的 openGauss</h3>
+<p>小组演示可由 C 把入口和两个 reader 交给我，统一服务在我已有数据库的 WSL 中启动。确保该 Linux Python 环境已安装 FastAPI、Uvicorn 和各 reader 的依赖，Windows 虚拟环境不能直接复用。以下 Bash 命令只适用于 A 已部署的环境，运行位置仍为 <code>member_a</code>。</p>
+<div class="source"><div class="actions"><span>bash</span><button type="button" class="copy">复制代码</button></div><pre><code>&quot;$HOME/.local/movies-a/control.sh&quot; start
+source &quot;$HOME/.local/movies-a/env.sh&quot;
+export MOVIES_DSN=&quot;host=$PGHOST port=$PGPORT dbname=$PGDATABASE connect_timeout=10&quot;
+export LOCAL_ENGINE=opengauss
+export EDITION=sample
+python3 -B -m uvicorn --app-dir app team_api:app --host 127.0.0.1 --port 8781
+</code></pre></div>
+<p>先让 Spark、Neo4j 同时用样本。三库样本通过后，各自切到正式库，停止统一服务，把 <code>EDITION</code> 改成 <code>v1</code> 后重新启动，检查目录返回 <code>movies-v1</code>。只切换 A 的环境变量不会自动切换 B、C 的库。</p>
+<p><strong>三台电脑如何连接</strong>　<code>127.0.0.1</code> 永远指访问者自己的机器。默认的 8765 和 8781 都只监听本机，不能把地址发到群里让其他电脑直接访问。优先在演示机上打开页面，由统一服务通过组内已授权的内网地址或受控转发访问异机 reader。B、C 交接时请给出从演示机能访问的服务地址、启动命令、版本和超时设置。未部署跨机连接时，可先各自在本地校对样本。</p>
+</section><section id="s05"><h2><span>05</span>页面实际怎样调用</h2><p><strong>同源方式</strong>　直接打开统一服务的 <code>http://127.0.0.1:8781/</code>。如果以前改过地址，点右上角「接口设置」→「使用当前站点」→「连接并保存」。</p>
+<p><strong>保留 A 的 8765 页面</strong>　如需把现有页面切到 C 的服务，打开页面右上角的滑杆「接口设置」，填写浏览器能访问的<strong>服务根地址</strong>，同机示例为 <code>http://127.0.0.1:8781</code>，末尾不要加 <code>/api</code>。点「连接并保存」。两个端口属于不同来源，C 需在 FastAPI 中允许实际前端来源的跨域访问。下面的代码仅在这个示例下加到 <code>team_api.py</code> 的 <code>app</code> 创建语句后。</p>
+<div class="source"><div class="actions"><span>python</span><button type="button" class="copy">复制代码</button></div><pre><code>from fastapi.middleware.cors import CORSMiddleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[&quot;http://127.0.0.1:8765&quot;],
+    allow_methods=[&quot;GET&quot;, &quot;POST&quot;],
+    allow_headers=[&quot;Content-Type&quot;],
+)
+</code></pre></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>页面操作</th>
+<th>请求</th>
+<th>应返回什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-key="页面操作">打开页面、切换地址</td>
+<td data-key="请求"><code>GET /api/catalog</code></td>
+<td data-key="应返回什么"><code>version、mode、stats、queries</code>，含参数默认值和结果列。注册外部 reader 后 <code>mode=compare</code></td>
+</tr>
+<tr>
+<td data-key="页面操作">点击「执行查询」</td>
+<td data-key="请求"><code>POST /api/query</code></td>
+<td data-key="应返回什么"><code>version、query_id、params、results、status、consistent、difference</code></td>
+</tr>
+<tr>
+<td data-key="页面操作">点击「基准测试」</td>
+<td data-key="请求"><code>GET /api/benchmarks</code></td>
+<td data-key="应返回什么">当前版本的 <code>version、records</code>。无记录时返回空数组</td>
+</tr>
+<tr>
+<td data-key="页面操作">Q12 点「查看来源」</td>
+<td data-key="请求"><code>GET /api/lineage?work_id=imdb%3Att0241527</code></td>
+<td data-key="应返回什么"><code>version、rows</code>，首部应有 <code>B000E1MXVE</code> 和 <code>B004WQ1Z0C</code> 两条来源</td>
+</tr>
+</tbody>
+</table></div>
+<p>另开一个 PowerShell 窗口，向已启动的统一服务发送第一条请求。只传业务参数，编号保留大写 Q 和两位数字。</p>
+<div class="source"><div class="actions"><span>powershell</span><button type="button" class="copy">复制代码</button></div><pre><code>$base = 'http://127.0.0.1:8781'
+$catalog = Invoke-RestMethod &quot;$base/api/catalog&quot;
+$catalog.version
+$body = @{
+    version = 'movies-v1-sample'
+    query_id = 'Q01'
+    params = @{ start_year = 2001; end_year = 2001 }
+} | ConvertTo-Json -Depth 5
+$r = Invoke-RestMethod &quot;$base/api/query&quot; -Method Post -ContentType 'application/json' -Body $body
+$r | Format-List status,consistent,difference
+$r.results | Format-Table engine,status,row_count,elapsed_ms,error -AutoSize
+$r.results | Where-Object status -eq 'ok' | ForEach-Object { $_.rows } | Format-Table -AutoSize
+</code></pre></div>
+<p>每个已接入的引擎都应独立得到以下 <code>rows</code>。空结果也算查询成功，返回 <code>rows=[]</code>、<code>row_count=0</code> 和真实耗时。未接入的引擎由适配器标成 <code>unavailable</code>，耗时和行数留空。</p>
+<div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>[{&quot;release_year&quot;:2001,&quot;movie_count&quot;:1,&quot;product_count&quot;:2,&quot;review_count&quot;:4}]
+</code></pre></div>
+<p><strong>判断通过的条件</strong>　HTTP 200 只代表收到了响应。三个目标引擎 <code>opengauss、spark、neo4j</code> 都成功，且 <code>status=matched</code>、<code>consistent=true</code>，才能判定一致。<code>partial</code> 表示仅部分成功，<code>consistent=null</code> 表示还不能判断。<code>mismatch</code> 时先看 <code>difference</code> 给出的首个不同引擎对、行号或字段。页面有基准柱形图也不能证明实时三库已连接。</p>
+</section><section id="s06"><h2><span>06</span>联调验收与交付</h2><h3>建议先验这五项</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>样本预期</th>
+<th>正式版预期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-key="检查项">Q01 默认 2000–2012</td>
+<td data-key="样本预期">8 行，首年 2001</td>
+<td data-key="正式版预期">13 行，首年 2000</td>
+</tr>
+<tr>
+<td data-key="检查项">Q02 默认 2010 年按月</td>
+<td data-key="样本预期">12 行，共 887 条评论</td>
+<td data-key="正式版预期">12 行，共 114,985 条评论</td>
+</tr>
+<tr>
+<td data-key="检查项">Q07 默认 2011 年</td>
+<td data-key="样本预期">5 档，共 1,939 条评论</td>
+<td data-key="正式版预期">5 档，共 126,722 条评论</td>
+</tr>
+<tr>
+<td data-key="检查项">Q11 六类审计</td>
+<td data-key="样本预期">106 个候选，电影 20、待确认 79、电视 0</td>
+<td data-key="正式版预期">253,059 个商品，电影 21,918、待确认 206,195</td>
+</tr>
+<tr>
+<td data-key="检查项">Q12 正传溯源</td>
+<td data-key="样本预期">8 部、20 个商品页、8,285 条评论</td>
+<td data-key="正式版预期">同样的 8 部和 20 页。首部 2 页，2 个快照引用，已核验 HTML 为 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>再对齐剩余查询。请查看 <code>docs/query_catalog.json</code> 的参数与结果类型、<code>sql/queries.sql</code> 的排序规则，以及 <code>results/opengauss/sample/reference_results.json</code> 和 <code>results/opengauss/v1/reference_results.json</code> 的完整默认结果。它们仅供核对，业务接口需实时查各自的库。</p>
+<ul>
+<li><strong>行数相同却不一致</strong>　按约定排序再取前 N，保留并列项的主键排序。Q11 样本中“明确非电影”和“其他”各有一个商品，按现有参考结果前者在前，可用原始英文分类码升序打破并列。比较时整数精确匹配，浮点允许绝对误差 1e-6、相对误差 1e-9。空值不能换成 0 或空串。</li>
+<li><strong>参数或列名不符</strong>　用 <code>app/catalog.py</code> 的 <code>validate(qid, params)</code> 补全默认值。Q06、Q10 的全部类型传空字符串，Q14 的 <code>size</code> 是字符串 <code>&quot;2&quot;</code> 或 <code>&quot;3&quot;</code>。Q11 须把六类英文编码转成约定的中文名称。Q04、Q05 在样本上的默认查询返回空数组是正常的。</li>
+<li><strong>看不到基准数据</strong>　先查 <code>/api/benchmarks</code>，核对文件所在机器、顶层版本、引擎名和完整参数。页面点重置、重新执行，再切到「基准测试」。同一引擎同一组参数只保留一条记录。</li>
+<li><strong>接口超时</strong>　页面执行查询的上限为 120 秒，当前适配器依次调用同步函数。B 先启动并复用 Spark 会话，C 给各引擎设置超时并保留脱敏日志。切换地址时目录检查上限为 12 秒。</li>
+</ul>
+<h3>联调前请分别发给我</h3>
+<p><strong>B</strong>　样本和正式库的导入计数、Spark 查询函数或服务说明、已支持的查询编号、默认查询结果、五次原始测量和 <code>benchmarks.json</code>。如做情感分析，附标签版本和空文本规则。</p>
+<p><strong>C</strong>　Neo4j 节点及关系计数、查询函数、FastAPI 入口、依赖与启动命令、可访问的服务根地址、Q01 和 Q12 的响应，以及其余查询的差异清单。连接凭据留在各自机器上。</p>
+<p><strong>共同确认</strong>　样本查对后再换正式版。三库都返回真实结果后，我们再统一记录正式耗时和截图。缺失的接口或测量保留原状态。</p>
+</section><section id="s07"><h2><span>07</span>查询速查</h2><p>展开任一查询即可复制样本请求，查看字段类型和默认结果行数。右侧计数依次为样本和正式版的返回行数，含业务条数限制。数据取自工程包的查询目录和 openGauss 参考结果。</p><details><summary><b>Q01</b> 上映年份统计<em>8 / 13 行</em></summary><div class="detail"><p>按 IMDb 上映年份统计电影、商品版本及其有效评论。</p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;version&quot;: &quot;movies-v1-sample&quot;,
+  &quot;query_id&quot;: &quot;Q01&quot;,
+  &quot;params&quot;: {
+    &quot;start_year&quot;: 2000,
+    &quot;end_year&quot;: 2012
+  }
+}
+</code></pre></div>
+<p><strong>返回列</strong>　<code>release_year</code> int，<code>movie_count</code> int，<code>product_count</code> int，<code>review_count</code> int</p><p><strong>样本默认结果的第一行</strong></p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;release_year&quot;: 2001,
+  &quot;movie_count&quot;: 1,
+  &quot;product_count&quot;: 2,
+  &quot;review_count&quot;: 4
+}
+</code></pre></div>
+</div></details><details><summary><b>Q02</b> 评论时间分布<em>12 / 12 行</em></summary><div class="detail"><p>按 UTC 评论时间分组，星期一为 1。上映时间只精确到年。</p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;version&quot;: &quot;movies-v1-sample&quot;,
+  &quot;query_id&quot;: &quot;Q02&quot;,
+  &quot;params&quot;: {
+    &quot;year&quot;: 2010,
+    &quot;grain&quot;: &quot;month&quot;
+  }
+}
+</code></pre></div>
+<p><strong>返回列</strong>　<code>period_no</code> int，<code>review_count</code> int，<code>avg_score</code> number</p><p><strong>样本默认结果的第一行</strong></p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;period_no&quot;: 1,
+  &quot;review_count&quot;: 214,
+  &quot;avg_score&quot;: 4.075
+}
+</code></pre></div>
+</div></details><details><summary><b>Q03</b> 片名与版本<em>8 / 8 行</em></summary><div class="detail"><p>按片名或原名查找，版本按不同商品编号计数。</p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;version&quot;: &quot;movies-v1-sample&quot;,
+  &quot;query_id&quot;: &quot;Q03&quot;,
+  &quot;params&quot;: {
+    &quot;title&quot;: &quot;Harry Potter&quot;,
+    &quot;limit&quot;: 20
+  }
+}
+</code></pre></div>
+<p><strong>返回列</strong>　<code>title</code> text，<code>release_year</code> int，<code>version_count</code> int，<code>review_count</code> int，<code>work_id</code> text</p><p><strong>样本默认结果的第一行</strong></p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;title&quot;: &quot;Harry Potter and the Sorcerer's Stone&quot;,
+  &quot;release_year&quot;: 2001,
+  &quot;version_count&quot;: 2,
+  &quot;review_count&quot;: 4,
+  &quot;work_id&quot;: &quot;imdb:tt0241527&quot;
+}
+</code></pre></div>
+</div></details><details><summary><b>Q04</b> 导演作品数<em>0 / 1 行</em></summary><div class="detail"><p>姓名按关键词匹配，同名的不同身份分行显示。</p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;version&quot;: &quot;movies-v1-sample&quot;,
+  &quot;query_id&quot;: &quot;Q04&quot;,
+  &quot;params&quot;: {
+    &quot;director&quot;: &quot;Steven Spielberg&quot;,
+    &quot;limit&quot;: 20
+  }
+}
+</code></pre></div>
+<p><strong>返回列</strong>　<code>canonical_name</code> text，<code>movie_count</code> int，<code>first_year</code> int，<code>last_year</code> int，<code>identity_key</code> text</p><p>样本的默认结果为 <code>[]</code>。查询成功，行数为 0。</p></div></details><details><summary><b>Q05</b> 演员参演作品<em>0 / 20 行</em></summary><div class="detail"><p>每人每部电影只计一次。未取得可靠的主演标签，主演数留空。</p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;version&quot;: &quot;movies-v1-sample&quot;,
+  &quot;query_id&quot;: &quot;Q05&quot;,
+  &quot;params&quot;: {
+    &quot;actor&quot;: &quot;Tom Hanks&quot;,
+    &quot;limit&quot;: 20
+  }
+}
+</code></pre></div>
+<p><strong>返回列</strong>　<code>canonical_name</code> text，<code>movie_count</code> int，<code>starring_count</code> int，<code>identity_key</code> text</p><p>样本的默认结果为 <code>[]</code>。查询成功，行数为 0。</p></div></details><details><summary><b>Q06</b> 电影类型统计<em>6 / 22 行</em></summary><div class="detail"><p>多类型作品会出现在多个类别中，不能对各类别电影数求和。</p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;version&quot;: &quot;movies-v1-sample&quot;,
+  &quot;query_id&quot;: &quot;Q06&quot;,
+  &quot;params&quot;: {
+    &quot;genre&quot;: &quot;&quot;,
+    &quot;start_year&quot;: 1914,
+    &quot;end_year&quot;: 2012
+  }
+}
+</code></pre></div>
+<p><strong>返回列</strong>　<code>genre</code> text，<code>movie_count</code> int，<code>review_count</code> int</p><p><strong>样本默认结果的第一行</strong></p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;genre&quot;: &quot;Adventure&quot;,
+  &quot;movie_count&quot;: 8,
+  &quot;review_count&quot;: 8285
+}
+</code></pre></div>
+</div></details><details><summary><b>Q07</b> 评分分布<em>5 / 5 行</em></summary><div class="detail"><p>按指定 UTC 评论年份统计去重后各分值的评论数量。</p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;version&quot;: &quot;movies-v1-sample&quot;,
+  &quot;query_id&quot;: &quot;Q07&quot;,
+  &quot;params&quot;: {
+    &quot;year&quot;: 2011
+  }
+}
+</code></pre></div>
+<p><strong>返回列</strong>　<code>score</code> number，<code>review_count</code> int</p><p><strong>样本默认结果的第一行</strong></p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;score&quot;: 1.0,
+  &quot;review_count&quot;: 255
+}
+</code></pre></div>
+</div></details><details><summary><b>Q08</b> 高分电影<em>1 / 20 行</em></summary><div class="detail"><p>评分下限含边界，作品均分至少保留指定数量的评论。</p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;version&quot;: &quot;movies-v1-sample&quot;,
+  &quot;query_id&quot;: &quot;Q08&quot;,
+  &quot;params&quot;: {
+    &quot;min_score&quot;: 4,
+    &quot;min_reviews&quot;: 100,
+    &quot;limit&quot;: 20
+  }
+}
+</code></pre></div>
+<p><strong>返回列</strong>　<code>title</code> text，<code>release_year</code> int，<code>avg_score</code> number，<code>review_count</code> int，<code>work_id</code> text</p><p><strong>样本默认结果的第一行</strong></p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;title&quot;: &quot;Harry Potter and the Chamber of Secrets&quot;,
+  &quot;release_year&quot;: 2002,
+  &quot;avg_score&quot;: 4.434659,
+  &quot;review_count&quot;: 1408,
+  &quot;work_id&quot;: &quot;imdb:tt0295297&quot;
+}
+</code></pre></div>
+</div></details><details><summary><b>Q09</b> 演员合作排行<em>2 / 20 行</em></summary><div class="detail"><p>每部电影中按身份键组成无序演员对，按共同参演的不同电影数排序。</p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;version&quot;: &quot;movies-v1-sample&quot;,
+  &quot;query_id&quot;: &quot;Q09&quot;,
+  &quot;params&quot;: {
+    &quot;min_films&quot;: 2,
+    &quot;limit&quot;: 20
+  }
+}
+</code></pre></div>
+<p><strong>返回列</strong>　<code>actor_a</code> text，<code>actor_b</code> text，<code>movie_count</code> int，<code>id_a</code> text，<code>id_b</code> text</p><p><strong>样本默认结果的第一行</strong></p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;actor_a&quot;: &quot;Rupert Grint&quot;,
+  &quot;actor_b&quot;: &quot;Daniel Radcliffe&quot;,
+  &quot;movie_count&quot;: 4,
+  &quot;id_a&quot;: &quot;p_7f2d82fb78a6f59651df0bdf&quot;,
+  &quot;id_b&quot;: &quot;p_f7ada7c3bb08bc63aa3cba11&quot;
+}
+</code></pre></div>
+</div></details><details><summary><b>Q10</b> 组合筛选<em>2 / 20 行</em></summary><div class="detail"><p>片名、年份、类型、导演与演员条件取交集。留空表示不限制。</p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;version&quot;: &quot;movies-v1-sample&quot;,
+  &quot;query_id&quot;: &quot;Q10&quot;,
+  &quot;params&quot;: {
+    &quot;title&quot;: &quot;&quot;,
+    &quot;start_year&quot;: 1990,
+    &quot;end_year&quot;: 2012,
+    &quot;genre&quot;: &quot;Drama&quot;,
+    &quot;actor&quot;: &quot;&quot;,
+    &quot;director&quot;: &quot;&quot;,
+    &quot;limit&quot;: 20
+  }
+}
+</code></pre></div>
+<p><strong>返回列</strong>　<code>title</code> text，<code>release_year</code> int，<code>avg_score</code> number，<code>review_count</code> int，<code>work_id</code> text</p><p><strong>样本默认结果的第一行</strong></p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;title&quot;: &quot;Harry Potter and the Deathly Hallows: Part 1&quot;,
+  &quot;release_year&quot;: 2010,
+  &quot;avg_score&quot;: 3.883133,
+  &quot;review_count&quot;: 1660,
+  &quot;work_id&quot;: &quot;imdb:tt0926084&quot;
+}
+</code></pre></div>
+</div></details><details><summary><b>Q11</b> 筛选与排除审计<em>6 / 6 行</em></summary><div class="detail"><p>覆盖全部 ASIN。待确认包含采集失败和匹配证据不足的商品。</p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;version&quot;: &quot;movies-v1-sample&quot;,
+  &quot;query_id&quot;: &quot;Q11&quot;,
+  &quot;params&quot;: {}
+}
+</code></pre></div>
+<p><strong>返回列</strong>　<code>category</code> text，<code>product_count</code> int，<code>raw_reviews</code> int，<code>valid_reviews</code> int，<code>dedup_reviews</code> int，<code>quarantine_reviews</code> int</p><p><strong>样本默认结果的第一行</strong></p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;category&quot;: &quot;待确认&quot;,
+  &quot;product_count&quot;: 79,
+  &quot;raw_reviews&quot;: 23507,
+  &quot;valid_reviews&quot;: 23449,
+  &quot;dedup_reviews&quot;: 23426,
+  &quot;quarantine_reviews&quot;: 58
+}
+</code></pre></div>
+</div></details><details><summary><b>Q12</b> 哈利波特溯源<em>8 / 8 行</em></summary><div class="detail"><p>按 8 部正传的作品编号核对。快照引用和本次已核验 HTML 分开统计。</p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;version&quot;: &quot;movies-v1-sample&quot;,
+  &quot;query_id&quot;: &quot;Q12&quot;,
+  &quot;params&quot;: {}
+}
+</code></pre></div>
+<p><strong>返回列</strong>　<code>work_id</code> text，<code>title</code> text，<code>release_year</code> int，<code>version_count</code> int，<code>page_count</code> int，<code>success_count</code> int，<code>snapshot_refs</code> int，<code>verified_snapshots</code> int，<code>review_count</code> int</p><p><strong>样本默认结果的第一行</strong></p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;work_id&quot;: &quot;imdb:tt0241527&quot;,
+  &quot;title&quot;: &quot;Harry Potter and the Sorcerer's Stone&quot;,
+  &quot;release_year&quot;: 2001,
+  &quot;version_count&quot;: 2,
+  &quot;page_count&quot;: 2,
+  &quot;success_count&quot;: 2,
+  &quot;snapshot_refs&quot;: 2,
+  &quot;verified_snapshots&quot;: 0,
+  &quot;review_count&quot;: 4
+}
+</code></pre></div>
+</div></details><details><summary><b>Q13</b> 导演与演员合作<em>4 / 20 行</em></summary><div class="detail"><p>按合作作品数统计导演与演员，排除同一身份的自导自演。</p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;version&quot;: &quot;movies-v1-sample&quot;,
+  &quot;query_id&quot;: &quot;Q13&quot;,
+  &quot;params&quot;: {
+    &quot;min_films&quot;: 2,
+    &quot;limit&quot;: 20
+  }
+}
+</code></pre></div>
+<p><strong>返回列</strong>　<code>director</code> text，<code>actor</code> text，<code>movie_count</code> int，<code>director_id</code> text，<code>actor_id</code> text</p><p><strong>样本默认结果的第一行</strong></p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;director&quot;: &quot;David Yates&quot;,
+  &quot;actor&quot;: &quot;Rupert Grint&quot;,
+  &quot;movie_count&quot;: 4,
+  &quot;director_id&quot;: &quot;imdb:nm0946734&quot;,
+  &quot;actor_id&quot;: &quot;p_7f2d82fb78a6f59651df0bdf&quot;
+}
+</code></pre></div>
+</div></details><details><summary><b>Q14</b> 类型内演员组合<em>1 / 20 行</em></summary><div class="detail"><p>以合作电影的去重评论总数衡量关注度。每部电影对同一无序组合只计一次。</p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;version&quot;: &quot;movies-v1-sample&quot;,
+  &quot;query_id&quot;: &quot;Q14&quot;,
+  &quot;params&quot;: {
+    &quot;genre&quot;: &quot;Action&quot;,
+    &quot;size&quot;: &quot;2&quot;,
+    &quot;limit&quot;: 20
+  }
+}
+</code></pre></div>
+<p><strong>返回列</strong>　<code>actor_a</code> text，<code>actor_b</code> text，<code>actor_c</code> text，<code>movie_count</code> int，<code>attention</code> int，<code>id_a</code> text，<code>id_b</code> text，<code>id_c</code> text</p><p><strong>样本默认结果的第一行</strong></p><div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
+  &quot;actor_a&quot;: &quot;Rupert Grint&quot;,
+  &quot;actor_b&quot;: &quot;Daniel Radcliffe&quot;,
+  &quot;actor_c&quot;: null,
+  &quot;movie_count&quot;: 1,
+  &quot;attention&quot;: 30,
+  &quot;id_a&quot;: &quot;p_7f2d82fb78a6f59651df0bdf&quot;,
+  &quot;id_b&quot;: &quot;p_f7ada7c3bb08bc63aa3cba11&quot;,
+  &quot;id_c&quot;: null
+}
+</code></pre></div>
+</div></details></section><footer><a href="#top">回到顶部</a></footer></article></main>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+const src=b.closest('.source').querySelector('code');
+try{await navigator.clipboard.writeText(src.textContent);b.textContent='已复制'}
+catch{const r=document.createRange();r.selectNodeContents(src);const s=getSelection();s.removeAllRanges();s.addRange(r); b.textContent='已选中，请复制'}
+setTimeout(()=>b.textContent='复制代码',2200)
+}));
+const all=[...document.querySelectorAll('section:not(#intro)')],links=[...document.querySelectorAll('nav a')];
+function update(){let active=0;all.forEach((s,i)=>{if(s.getBoundingClientRect().top<150)active=i});links.forEach((a,i)=>a.classList.toggle('active',i===active))}
+window.addEventListener('scroll',update,{passive:true});update();
+</script></body></html>

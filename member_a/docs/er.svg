@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2700" height="1432" viewBox="0 0 2700 1432" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" xml:lang="zh-CN" role="img" aria-labelledby="title desc"><title id="title">电影关系型仓库数据模型</title><desc id="desc">openGauss，16 张基线表和 2 张优化汇总表。实线由被引用表指向外键表，虚线为逻辑关系或聚合。</desc><defs>
+<marker id="eN" viewBox="0 0 12 12" markerWidth="4.2" markerHeight="4.2" refX="10" refY="6" orient="auto"><path d="M0 0L11 6L0 12Z" fill="#226BBA"/></marker>
+<marker id="eU" viewBox="0 0 12 12" markerWidth="4.2" markerHeight="4.2" refX="10" refY="6" orient="auto"><path d="M0 0L11 6L0 12Z" fill="#008474"/></marker>
+<marker id="eL" viewBox="0 0 12 12" markerWidth="4.2" markerHeight="4.2" refX="10" refY="6" orient="auto"><path d="M0 0L11 6L0 12Z" fill="#B87B22"/></marker>
+</defs>
+<rect x="0" y="0" width="2700" height="1432" rx="0" fill="#F1F5F8" stroke="none" stroke-width="1.7"/>
+<rect x="0" y="0" width="2700" height="145" rx="0" fill="#0D2B45" stroke="none" stroke-width="1.7"/>
+<rect x="44" y="32" width="8" height="80" rx="4" fill="#67D2BE" stroke="none" stroke-width="1.7"/>
+<text x="76" y="72" font-size="45" font-weight="700" fill="#FFFFFF" >电影关系型仓库</text>
+<text x="76" y="111" font-size="21.5" font-weight="500" fill="#BCD0E3" >组员 A   /   openGauss 6.0.1   /   movies-v1     ·     16 张基线表与 2 张优化汇总表</text>
+<text x="1110" y="59" font-size="21" font-weight="600" fill="#FFFFFF" >关系读法</text>
+<text x="1110" y="103" font-size="20" font-weight="400" fill="#BCD0E3" >实线从父表指向外键表</text>
+<rect x="1425" y="41" width="76" height="31" rx="8" fill="#F1F5F8" stroke="none" stroke-width="1.7"/>
+<path d="M1433 56h58" stroke="#226BBA" stroke-width="4.2" fill="none" stroke-linejoin="round" marker-end="url(#eN)"/>
+<text x="1517" y="64" font-size="21" font-weight="600" fill="#FFFFFF" >1 对 0 至多行</text>
+<rect x="1818" y="41" width="76" height="31" rx="8" fill="#F1F5F8" stroke="none" stroke-width="1.7"/>
+<path d="M1826 56h58" stroke="#008474" stroke-width="4.2" fill="none" stroke-linejoin="round" marker-end="url(#eU)"/>
+<text x="1910" y="64" font-size="21" font-weight="600" fill="#FFFFFF" >1 对 0 或 1 行</text>
+<rect x="2228" y="41" width="76" height="31" rx="8" fill="#F1F5F8" stroke="none" stroke-width="1.7"/>
+<path d="M2236 56h58" stroke="#B87B22" stroke-width="3.4" fill="none" stroke-linejoin="round" marker-end="url(#eL)" stroke-dasharray="9 7"/>
+<text x="2320" y="64" font-size="21" font-weight="600" fill="#FFFFFF" >逻辑关联或派生</text>
+<text x="1425" y="106" font-size="20" font-weight="400" fill="#BCD0E3" >PK  主键                 FK  外键                 UK  唯一键                 同表多列 PK 共同组成主键</text>
+<g id="dim_person"><title>dim_person · 人物维度 · 每个统一身份一行</title>
+<rect x="44" y="180" width="392" height="234" rx="15" fill="#FFFFFF" stroke="#C1D1DC" stroke-width="2"/>
+<rect x="60" y="196" width="6" height="39" rx="3" fill="#135D83" stroke="none" stroke-width="1.7"/>
+<text x="79" y="211" font-size="25" font-weight="700" fill="#135D83" font-family="Consolas,monospace" >dim_person</text>
+<text x="79" y="238" font-size="18.5" font-weight="500" fill="#4D6377" >人物维度 · 每个统一身份一行</text>
+<path d="M60 255h360" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="61" y="272.46" width="41" height="22" rx="5" fill="#E0EDFC" stroke="none" stroke-width="1.7"/>
+<text x="81.5" y="289.46" font-size="15.5" font-weight="700" fill="#195EAA" font-family="Consolas,monospace" text-anchor="middle">PK</text>
+<text x="112" y="289.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >identity_key</text>
+<text x="63" y="323.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >canonical_name</text>
+<text x="63" y="357.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >identity_status</text>
+</g>
+<g id="work_credit"><title>work_credit · 演职关系 · 一人一作一角色</title>
+<rect x="488" y="180" width="392" height="234" rx="15" fill="#FFFFFF" stroke="#C1D1DC" stroke-width="2"/>
+<rect x="504" y="196" width="6" height="39" rx="3" fill="#216866" stroke="none" stroke-width="1.7"/>
+<text x="523" y="211" font-size="25" font-weight="700" fill="#216866" font-family="Consolas,monospace" >work_credit</text>
+<text x="523" y="238" font-size="18.5" font-weight="500" fill="#4D6377" >演职关系 · 一人一作一角色</text>
+<path d="M504 255h360" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="505" y="272.46" width="61" height="22" rx="5" fill="#D7EAF5" stroke="none" stroke-width="1.7"/>
+<text x="535.5" y="289.46" font-size="15.5" font-weight="700" fill="#074F78" font-family="Consolas,monospace" text-anchor="middle">PK/FK</text>
+<text x="576" y="289.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >work_id</text>
+<rect x="505" y="306.46" width="61" height="22" rx="5" fill="#D7EAF5" stroke="none" stroke-width="1.7"/>
+<text x="535.5" y="323.46" font-size="15.5" font-weight="700" fill="#074F78" font-family="Consolas,monospace" text-anchor="middle">PK/FK</text>
+<text x="576" y="323.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >identity_key</text>
+<rect x="505" y="340.46" width="41" height="22" rx="5" fill="#E0EDFC" stroke="none" stroke-width="1.7"/>
+<text x="525.5" y="357.46" font-size="15.5" font-weight="700" fill="#195EAA" font-family="Consolas,monospace" text-anchor="middle">PK</text>
+<text x="556" y="357.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >credit_role</text>
+<text x="507" y="391.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >local_person_count</text>
+</g>
+<g id="dim_genre"><title>dim_genre · 类型维度 · 每个受控类型一行</title>
+<rect x="44" y="466" width="392" height="234" rx="15" fill="#FFFFFF" stroke="#C1D1DC" stroke-width="2"/>
+<rect x="60" y="482" width="6" height="39" rx="3" fill="#135D83" stroke="none" stroke-width="1.7"/>
+<text x="79" y="497" font-size="25" font-weight="700" fill="#135D83" font-family="Consolas,monospace" >dim_genre</text>
+<text x="79" y="524" font-size="18.5" font-weight="500" fill="#4D6377" >类型维度 · 每个受控类型一行</text>
+<path d="M60 541h360" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="61" y="558.46" width="41" height="22" rx="5" fill="#E0EDFC" stroke="none" stroke-width="1.7"/>
+<text x="81.5" y="575.46" font-size="15.5" font-weight="700" fill="#195EAA" font-family="Consolas,monospace" text-anchor="middle">PK</text>
+<text x="112" y="575.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >genre</text>
+</g>
+<g id="movie_genre"><title>movie_genre · 类型关系 · 每组作品与类型一行</title>
+<rect x="488" y="466" width="392" height="234" rx="15" fill="#FFFFFF" stroke="#C1D1DC" stroke-width="2"/>
+<rect x="504" y="482" width="6" height="39" rx="3" fill="#216866" stroke="none" stroke-width="1.7"/>
+<text x="523" y="497" font-size="25" font-weight="700" fill="#216866" font-family="Consolas,monospace" >movie_genre</text>
+<text x="523" y="524" font-size="18.5" font-weight="500" fill="#4D6377" >类型关系 · 每组作品与类型一行</text>
+<path d="M504 541h360" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="505" y="558.46" width="41" height="22" rx="5" fill="#E0EDFC" stroke="none" stroke-width="1.7"/>
+<text x="525.5" y="575.46" font-size="15.5" font-weight="700" fill="#195EAA" font-family="Consolas,monospace" text-anchor="middle">PK</text>
+<text x="556" y="575.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >work_id, genre</text>
+<rect x="505" y="592.46" width="41" height="22" rx="5" fill="#D7F4ED" stroke="none" stroke-width="1.7"/>
+<text x="525.5" y="609.46" font-size="15.5" font-weight="700" fill="#007360" font-family="Consolas,monospace" text-anchor="middle">FK</text>
+<text x="556" y="609.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >work_id</text>
+<rect x="505" y="626.46" width="41" height="22" rx="5" fill="#D7F4ED" stroke="none" stroke-width="1.7"/>
+<text x="525.5" y="643.46" font-size="15.5" font-weight="700" fill="#007360" font-family="Consolas,monospace" text-anchor="middle">FK</text>
+<text x="556" y="643.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >genre</text>
+</g>
+<g id="dim_movie"><title>dim_movie · 电影作品 · 每部作品一行</title>
+<rect x="932" y="216" width="392" height="484" rx="15" fill="#FFFFFF" stroke="#135D83" stroke-width="3"/>
+<rect x="932" y="216" width="392" height="74" rx="14" fill="#135D83" stroke="none" stroke-width="1.7"/>
+<rect x="932" y="274" width="392" height="16" rx="0" fill="#135D83" stroke="none" stroke-width="1.7"/>
+<text x="951" y="247" font-size="25" font-weight="700" fill="#FFFFFF" font-family="Consolas,monospace" >dim_movie</text>
+<text x="951" y="274" font-size="18.5" font-weight="500" fill="#DFEEF7" >电影作品 · 每部作品一行</text>
+<path d="M948 291h360" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="949" y="308.46" width="41" height="22" rx="5" fill="#E0EDFC" stroke="none" stroke-width="1.7"/>
+<text x="969.5" y="325.46" font-size="15.5" font-weight="700" fill="#195EAA" font-family="Consolas,monospace" text-anchor="middle">PK</text>
+<text x="1000" y="325.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >work_id</text>
+<rect x="949" y="342.46" width="41" height="22" rx="5" fill="#EFF0F8" stroke="none" stroke-width="1.7"/>
+<text x="969.5" y="359.46" font-size="15.5" font-weight="700" fill="#4C5383" font-family="Consolas,monospace" text-anchor="middle">UK</text>
+<text x="1000" y="359.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >imdb_id</text>
+<text x="951" y="393.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >title, original_title</text>
+<text x="951" y="427.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >release_year, release_date</text>
+<text x="951" y="461.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >date_precision, region</text>
+<text x="951" y="495.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >release_type</text>
+<text x="951" y="529.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >cluster_count, product_count</text>
+<text x="951" y="563.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >review_count, avg_score</text>
+</g>
+<g id="dim_edition"><title>dim_edition · 商品版本 · 每个单片 ASIN 一行</title>
+<rect x="1376" y="216" width="392" height="484" rx="15" fill="#FFFFFF" stroke="#135D83" stroke-width="3"/>
+<rect x="1376" y="216" width="392" height="74" rx="14" fill="#135D83" stroke="none" stroke-width="1.7"/>
+<rect x="1376" y="274" width="392" height="16" rx="0" fill="#135D83" stroke="none" stroke-width="1.7"/>
+<text x="1395" y="247" font-size="25" font-weight="700" fill="#FFFFFF" font-family="Consolas,monospace" >dim_edition</text>
+<text x="1395" y="274" font-size="18.5" font-weight="500" fill="#DFEEF7" >商品版本 · 每个单片 ASIN 一行</text>
+<path d="M1392 291h360" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="1393" y="308.46" width="41" height="22" rx="5" fill="#E0EDFC" stroke="none" stroke-width="1.7"/>
+<text x="1413.5" y="325.46" font-size="15.5" font-weight="700" fill="#195EAA" font-family="Consolas,monospace" text-anchor="middle">PK</text>
+<text x="1444" y="325.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >asin</text>
+<rect x="1393" y="342.46" width="41" height="22" rx="5" fill="#D7F4ED" stroke="none" stroke-width="1.7"/>
+<text x="1413.5" y="359.46" font-size="15.5" font-weight="700" fill="#007360" font-family="Consolas,monospace" text-anchor="middle">FK</text>
+<text x="1444" y="359.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >work_id</text>
+<rect x="1393" y="376.46" width="41" height="22" rx="5" fill="#EFF0F8" stroke="none" stroke-width="1.7"/>
+<text x="1413.5" y="393.46" font-size="15.5" font-weight="700" fill="#4C5383" font-family="Consolas,monospace" text-anchor="middle">UK</text>
+<text x="1444" y="393.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >edition_id</text>
+<rect x="1393" y="410.46" width="41" height="22" rx="5" fill="#EFF0F8" stroke="none" stroke-width="1.7"/>
+<text x="1413.5" y="427.46" font-size="15.5" font-weight="700" fill="#4C5383" font-family="Consolas,monospace" text-anchor="middle">UK</text>
+<text x="1444" y="427.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >asin, work_id</text>
+<text x="1395" y="461.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >movie_id, title, medium</text>
+<text x="1395" y="495.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >format_tags, language_tags</text>
+<text x="1395" y="529.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >subtitles, region_code, cut_label</text>
+<text x="1395" y="563.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >publisher, product_release_date</text>
+<text x="1395" y="597.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >source_line, url, fetched_at</text>
+<text x="1395" y="631.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >source_sha256</text>
+<text x="1395" y="665.46" font-size="17.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >dedup_valid_count, dedup_avg_score</text>
+</g>
+<g id="fact_review"><title>fact_review · 评价事实 · 每条有效去重评论一行</title>
+<rect x="1820" y="216" width="392" height="484" rx="15" fill="#FFFFFF" stroke="#26467A" stroke-width="3"/>
+<rect x="1820" y="216" width="392" height="74" rx="14" fill="#26467A" stroke="none" stroke-width="1.7"/>
+<rect x="1820" y="274" width="392" height="16" rx="0" fill="#26467A" stroke="none" stroke-width="1.7"/>
+<text x="1839" y="247" font-size="25" font-weight="700" fill="#FFFFFF" font-family="Consolas,monospace" >fact_review</text>
+<text x="1839" y="274" font-size="18.5" font-weight="500" fill="#DFEEF7" >评价事实 · 每条有效去重评论一行</text>
+<path d="M1836 291h360" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="1837" y="308.46" width="41" height="22" rx="5" fill="#E0EDFC" stroke="none" stroke-width="1.7"/>
+<text x="1857.5" y="325.46" font-size="15.5" font-weight="700" fill="#195EAA" font-family="Consolas,monospace" text-anchor="middle">PK</text>
+<text x="1888" y="325.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >record_number</text>
+<rect x="1837" y="342.46" width="41" height="22" rx="5" fill="#EFF0F8" stroke="none" stroke-width="1.7"/>
+<text x="1857.5" y="359.46" font-size="15.5" font-weight="700" fill="#4C5383" font-family="Consolas,monospace" text-anchor="middle">UK</text>
+<text x="1888" y="359.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >logical_review_id</text>
+<rect x="1837" y="376.46" width="41" height="22" rx="5" fill="#EFF0F8" stroke="none" stroke-width="1.7"/>
+<text x="1857.5" y="393.46" font-size="15.5" font-weight="700" fill="#4C5383" font-family="Consolas,monospace" text-anchor="middle">UK</text>
+<text x="1888" y="393.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >source_review_id</text>
+<rect x="1837" y="410.46" width="41" height="22" rx="5" fill="#D7F4ED" stroke="none" stroke-width="1.7"/>
+<text x="1857.5" y="427.46" font-size="15.5" font-weight="700" fill="#007360" font-family="Consolas,monospace" text-anchor="middle">FK</text>
+<text x="1888" y="427.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >asin, work_id</text>
+<rect x="1837" y="444.46" width="41" height="22" rx="5" fill="#D7F4ED" stroke="none" stroke-width="1.7"/>
+<text x="1857.5" y="461.46" font-size="15.5" font-weight="700" fill="#007360" font-family="Consolas,monospace" text-anchor="middle">FK</text>
+<text x="1888" y="461.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >day_id</text>
+<text x="1839" y="495.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >user_id, profile_name</text>
+<text x="1839" y="529.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >helpfulness, helpfulness_ratio</text>
+<text x="1839" y="563.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >helpful_votes, total_votes</text>
+<text x="1839" y="597.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >score, time_unix, review_time_utc</text>
+<text x="1839" y="631.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >source_part, source_line</text>
+</g>
+<g id="review_text"><title>review_text · 长文本 · 依原记录序号拆分</title>
+<rect x="2264" y="180" width="392" height="234" rx="15" fill="#FFFFFF" stroke="#C1D1DC" stroke-width="2"/>
+<rect x="2280" y="196" width="6" height="39" rx="3" fill="#26467A" stroke="none" stroke-width="1.7"/>
+<text x="2299" y="211" font-size="25" font-weight="700" fill="#26467A" font-family="Consolas,monospace" >review_text</text>
+<text x="2299" y="238" font-size="18.5" font-weight="500" fill="#4D6377" >长文本 · 依原记录序号拆分</text>
+<path d="M2280 255h360" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="2281" y="272.46" width="61" height="22" rx="5" fill="#D7EAF5" stroke="none" stroke-width="1.7"/>
+<text x="2311.5" y="289.46" font-size="15.5" font-weight="700" fill="#074F78" font-family="Consolas,monospace" text-anchor="middle">PK/FK</text>
+<text x="2352" y="289.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >record_number</text>
+<text x="2283" y="323.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >summary</text>
+<text x="2283" y="357.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >body</text>
+</g>
+<g id="review_sentiment"><title>review_sentiment · 可选标签 · B 提供统一版本</title>
+<rect x="2264" y="466" width="392" height="234" rx="15" fill="#FFFFFF" stroke="#C1D1DC" stroke-width="2"/>
+<rect x="2280" y="482" width="6" height="39" rx="3" fill="#26467A" stroke="none" stroke-width="1.7"/>
+<text x="2299" y="497" font-size="25" font-weight="700" fill="#26467A" font-family="Consolas,monospace" >review_sentiment</text>
+<text x="2299" y="524" font-size="18.5" font-weight="500" fill="#4D6377" >可选标签 · B 提供统一版本</text>
+<path d="M2280 541h360" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="2281" y="558.46" width="61" height="22" rx="5" fill="#D7EAF5" stroke="none" stroke-width="1.7"/>
+<text x="2311.5" y="575.46" font-size="15.5" font-weight="700" fill="#074F78" font-family="Consolas,monospace" text-anchor="middle">PK/FK</text>
+<text x="2352" y="575.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >logical_review_id</text>
+<text x="2283" y="609.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >label</text>
+<text x="2283" y="643.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >method_version</text>
+</g>
+<g id="hp_evidence"><title>hp_evidence · 系列候选 · 保留未入仓的证据</title>
+<rect x="44" y="778" width="392" height="300" rx="15" fill="#FFFFFF" stroke="#C1D1DC" stroke-width="2"/>
+<rect x="60" y="794" width="6" height="39" rx="3" fill="#774643" stroke="none" stroke-width="1.7"/>
+<text x="79" y="809" font-size="25" font-weight="700" fill="#774643" font-family="Consolas,monospace" >hp_evidence</text>
+<text x="79" y="836" font-size="18.5" font-weight="500" fill="#4D6377" >系列候选 · 保留未入仓的证据</text>
+<path d="M60 853h360" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="61" y="865.02625" width="41" height="22" rx="5" fill="#E0EDFC" stroke="none" stroke-width="1.7"/>
+<text x="81.5" y="882.02625" font-size="15.5" font-weight="700" fill="#195EAA" font-family="Consolas,monospace" text-anchor="middle">PK</text>
+<text x="112" y="882.02625" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >asin</text>
+<text x="63" y="908.15125" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >work_id, movie_id, edition_id</text>
+<text x="63" y="934.27625" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >title, category, fetch_status</text>
+<text x="63" y="960.40125" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >http_status, fetched_at</text>
+<text x="63" y="986.52625" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >original_url, final_url</text>
+<text x="63" y="1012.65125" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >content_sha256, source_snapshot</text>
+<text x="63" y="1038.77625" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >source_line, snapshot_verified</text>
+<text x="63" y="1064.90125" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >match_reason, match_evidence</text>
+</g>
+<g id="hp_work"><title>hp_work · 正传汇总 · 每部入选作品一行</title>
+<rect x="488" y="778" width="392" height="300" rx="15" fill="#FFFFFF" stroke="#C1D1DC" stroke-width="2"/>
+<rect x="504" y="794" width="6" height="39" rx="3" fill="#774643" stroke="none" stroke-width="1.7"/>
+<text x="523" y="809" font-size="25" font-weight="700" fill="#774643" font-family="Consolas,monospace" >hp_work</text>
+<text x="523" y="836" font-size="18.5" font-weight="500" fill="#4D6377" >正传汇总 · 每部入选作品一行</text>
+<path d="M504 853h360" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="505" y="870.46" width="61" height="22" rx="5" fill="#D7EAF5" stroke="none" stroke-width="1.7"/>
+<text x="535.5" y="887.46" font-size="15.5" font-weight="700" fill="#074F78" font-family="Consolas,monospace" text-anchor="middle">PK/FK</text>
+<text x="576" y="887.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >work_id</text>
+<text x="507" y="921.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >title, release_year</text>
+<text x="507" y="955.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >version_count, page_count</text>
+<text x="507" y="989.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >success_count, snapshot_refs</text>
+<text x="507" y="1023.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >verified_snapshots, review_count</text>
+</g>
+<g id="agg_release_year"><title>agg_release_year · 上映年汇总 · 按作品维度分组</title>
+<rect x="932" y="778" width="392" height="300" rx="15" fill="#FFFFFF" stroke="#C1D1DC" stroke-width="2"/>
+<rect x="948" y="794" width="6" height="39" rx="3" fill="#895413" stroke="none" stroke-width="1.7"/>
+<text x="967" y="809" font-size="25" font-weight="700" fill="#895413" font-family="Consolas,monospace" >agg_release_year</text>
+<text x="967" y="836" font-size="18.5" font-weight="500" fill="#4D6377" >上映年汇总 · 按作品维度分组</text>
+<path d="M948 853h360" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="949" y="870.46" width="41" height="22" rx="5" fill="#E0EDFC" stroke="none" stroke-width="1.7"/>
+<text x="969.5" y="887.46" font-size="15.5" font-weight="700" fill="#195EAA" font-family="Consolas,monospace" text-anchor="middle">PK</text>
+<text x="1000" y="887.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >release_year</text>
+<text x="951" y="921.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >movie_count</text>
+<text x="951" y="955.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >product_count</text>
+<text x="951" y="989.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >review_count</text>
+</g>
+<g id="product_page"><title>product_page · 商品页面 · 每个 ASIN 至多一行</title>
+<rect x="1376" y="778" width="392" height="300" rx="15" fill="#FFFFFF" stroke="#C1D1DC" stroke-width="2"/>
+<rect x="1392" y="794" width="6" height="39" rx="3" fill="#774643" stroke="none" stroke-width="1.7"/>
+<text x="1411" y="809" font-size="25" font-weight="700" fill="#774643" font-family="Consolas,monospace" >product_page</text>
+<text x="1411" y="836" font-size="18.5" font-weight="500" fill="#4D6377" >商品页面 · 每个 ASIN 至多一行</text>
+<path d="M1392 853h360" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="1393" y="867.6014285714285" width="41" height="22" rx="5" fill="#E0EDFC" stroke="none" stroke-width="1.7"/>
+<text x="1413.5" y="884.6014285714285" font-size="15.5" font-weight="700" fill="#195EAA" font-family="Consolas,monospace" text-anchor="middle">PK</text>
+<text x="1444" y="884.6014285714285" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >asin</text>
+<rect x="1393" y="897.4585714285714" width="41" height="22" rx="5" fill="#D7F4ED" stroke="none" stroke-width="1.7"/>
+<text x="1413.5" y="914.4585714285714" font-size="15.5" font-weight="700" fill="#007360" font-family="Consolas,monospace" text-anchor="middle">FK</text>
+<text x="1444" y="914.4585714285714" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >asin, work_id</text>
+<text x="1395" y="944.3157142857143" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >original_url, final_url</text>
+<text x="1395" y="974.1728571428571" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >fetch_status, http_status</text>
+<text x="1395" y="1004.03" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >attempts, fetched_at</text>
+<text x="1395" y="1033.8871428571429" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >content_sha256, source_snapshot</text>
+<text x="1395" y="1063.7442857142858" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >source_line, snapshot_verified</text>
+</g>
+<g id="dim_day"><title>dim_day · 评论日历 · UTC 自然日</title>
+<rect x="1820" y="778" width="392" height="300" rx="15" fill="#FFFFFF" stroke="#C1D1DC" stroke-width="2"/>
+<rect x="1836" y="794" width="6" height="39" rx="3" fill="#135D83" stroke="none" stroke-width="1.7"/>
+<text x="1855" y="809" font-size="25" font-weight="700" fill="#135D83" font-family="Consolas,monospace" >dim_day</text>
+<text x="1855" y="836" font-size="18.5" font-weight="500" fill="#4D6377" >评论日历 · UTC 自然日</text>
+<path d="M1836 853h360" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="1837" y="870.46" width="41" height="22" rx="5" fill="#E0EDFC" stroke="none" stroke-width="1.7"/>
+<text x="1857.5" y="887.46" font-size="15.5" font-weight="700" fill="#195EAA" font-family="Consolas,monospace" text-anchor="middle">PK</text>
+<text x="1888" y="887.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >day_id</text>
+<rect x="1837" y="904.46" width="41" height="22" rx="5" fill="#EFF0F8" stroke="none" stroke-width="1.7"/>
+<text x="1857.5" y="921.46" font-size="15.5" font-weight="700" fill="#4C5383" font-family="Consolas,monospace" text-anchor="middle">UK</text>
+<text x="1888" y="921.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >full_date</text>
+<text x="1839" y="955.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >calendar_year, month_no</text>
+<text x="1839" y="989.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >quarter_no, iso_weekday</text>
+</g>
+<g id="agg_day_score"><title>agg_day_score · 评论日与评分汇总 · 统计事实行数</title>
+<rect x="2264" y="778" width="392" height="300" rx="15" fill="#FFFFFF" stroke="#C1D1DC" stroke-width="2"/>
+<rect x="2280" y="794" width="6" height="39" rx="3" fill="#895413" stroke="none" stroke-width="1.7"/>
+<text x="2299" y="809" font-size="25" font-weight="700" fill="#895413" font-family="Consolas,monospace" >agg_day_score</text>
+<text x="2299" y="836" font-size="18.5" font-weight="500" fill="#4D6377" >评论日与评分汇总 · 统计事实行数</text>
+<path d="M2280 853h360" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="2281" y="870.46" width="41" height="22" rx="5" fill="#E0EDFC" stroke="none" stroke-width="1.7"/>
+<text x="2301.5" y="887.46" font-size="15.5" font-weight="700" fill="#195EAA" font-family="Consolas,monospace" text-anchor="middle">PK</text>
+<text x="2332" y="887.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >day_id, score</text>
+<rect x="2281" y="904.46" width="41" height="22" rx="5" fill="#D7F4ED" stroke="none" stroke-width="1.7"/>
+<text x="2301.5" y="921.46" font-size="15.5" font-weight="700" fill="#007360" font-family="Consolas,monospace" text-anchor="middle">FK</text>
+<text x="2332" y="921.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >day_id</text>
+<text x="2283" y="955.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >review_count</text>
+</g>
+<path d="M436 297H485" stroke="#226BBA" stroke-width="4.2" fill="none" stroke-linejoin="round" marker-end="url(#eN)"/>
+<path d="M932 297H883" stroke="#226BBA" stroke-width="4.2" fill="none" stroke-linejoin="round" marker-end="url(#eN)"/>
+<path d="M436 579H485" stroke="#226BBA" stroke-width="4.2" fill="none" stroke-linejoin="round" marker-end="url(#eN)"/>
+<path d="M932 579H883" stroke="#226BBA" stroke-width="4.2" fill="none" stroke-linejoin="round" marker-end="url(#eN)"/>
+<path d="M1324 399H1373" stroke="#226BBA" stroke-width="4.2" fill="none" stroke-linejoin="round" marker-end="url(#eN)"/>
+<path d="M1768 399H1817" stroke="#226BBA" stroke-width="4.2" fill="none" stroke-linejoin="round" marker-end="url(#eN)"/>
+<path d="M2212 297H2261" stroke="#008474" stroke-width="4.2" fill="none" stroke-linejoin="round" marker-end="url(#eU)"/>
+<path d="M2212 558H2261" stroke="#008474" stroke-width="4.2" fill="none" stroke-linejoin="round" marker-end="url(#eU)"/>
+<path d="M932 650H906V903H883" stroke="#008474" stroke-width="4.2" fill="none" stroke-linejoin="round" marker-end="url(#eU)"/>
+<path d="M488 926H439" stroke="#B87B22" stroke-width="3.4" fill="none" stroke-linejoin="round" marker-end="url(#eL)" stroke-dasharray="9 7"/>
+<path d="M1128 700V775" stroke="#B87B22" stroke-width="3.4" fill="none" stroke-linejoin="round" marker-end="url(#eL)" stroke-dasharray="9 7"/>
+<path d="M1572 700V775" stroke="#008474" stroke-width="4.2" fill="none" stroke-linejoin="round" marker-end="url(#eU)"/>
+<path d="M2016 778V703" stroke="#226BBA" stroke-width="4.2" fill="none" stroke-linejoin="round" marker-end="url(#eN)"/>
+<path d="M2212 928H2261" stroke="#226BBA" stroke-width="4.2" fill="none" stroke-linejoin="round" marker-end="url(#eN)"/>
+<path d="M2212 636H2238V738H2460V775" stroke="#B87B22" stroke-width="3.4" fill="none" stroke-linejoin="round" marker-end="url(#eL)" stroke-dasharray="9 7"/>
+<text x="1144" y="746" font-size="18" font-weight="600" fill="#845516" >按上映年聚合</text>
+<text x="1588" y="746" font-size="18" font-weight="500" fill="#076F66" >商品与作品组合键</text>
+<text x="2034" y="746" font-size="18" font-weight="500" fill="#255F99" >评论日</text>
+<text x="2476" y="746" font-size="18" font-weight="600" fill="#845516" >按评论日与评分聚合</text>
+<text x="44" y="1138" font-size="27" font-weight="700" fill="#123756" >装载与审计</text>
+<text x="222" y="1138" font-size="20" font-weight="400" fill="#50687C" >3 张独立表 · 通过统一发布批次管理，无指向业务表的物理外键</text>
+<path d="M900 1130H2656" stroke="#C4D5DF" stroke-width="2" fill="none" stroke-linejoin="round" />
+<g id="scope_audit"><title>scope_audit · 筛选审计 · 每个互斥范围一行</title>
+<rect x="44" y="1161" width="836" height="181" rx="15" fill="#FFFFFF" stroke="#C1D1DC" stroke-width="2"/>
+<rect x="60" y="1177" width="6" height="39" rx="3" fill="#495A73" stroke="none" stroke-width="1.7"/>
+<text x="79" y="1192" font-size="25" font-weight="700" fill="#495A73" font-family="Consolas,monospace" >scope_audit</text>
+<text x="79" y="1219" font-size="18.5" font-weight="500" fill="#4D6377" >筛选审计 · 每个互斥范围一行</text>
+<path d="M60 1236h804" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="61" y="1250.7" width="41" height="22" rx="5" fill="#E0EDFC" stroke="none" stroke-width="1.7"/>
+<text x="81.5" y="1267.7" font-size="15.5" font-weight="700" fill="#195EAA" font-family="Consolas,monospace" text-anchor="middle">PK</text>
+<text x="112" y="1267.7" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >category</text>
+<text x="63" y="1297.7" font-size="17.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >product_count, raw_reviews, valid_reviews</text>
+<text x="63" y="1327.7" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >dedup_reviews, quarantine_reviews</text>
+</g>
+<g id="dw_release"><title>dw_release · 发布状态 · 每个数据版本一行</title>
+<rect x="932" y="1161" width="836" height="181" rx="15" fill="#FFFFFF" stroke="#C1D1DC" stroke-width="2"/>
+<rect x="948" y="1177" width="6" height="39" rx="3" fill="#495A73" stroke="none" stroke-width="1.7"/>
+<text x="967" y="1192" font-size="25" font-weight="700" fill="#495A73" font-family="Consolas,monospace" >dw_release</text>
+<text x="967" y="1219" font-size="18.5" font-weight="500" fill="#4D6377" >发布状态 · 每个数据版本一行</text>
+<path d="M948 1236h804" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="949" y="1253.46" width="41" height="22" rx="5" fill="#E0EDFC" stroke="none" stroke-width="1.7"/>
+<text x="969.5" y="1270.46" font-size="15.5" font-weight="700" fill="#195EAA" font-family="Consolas,monospace" text-anchor="middle">PK</text>
+<text x="1000" y="1270.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >version_id</text>
+<text x="951" y="1304.46" font-size="18.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >source_hash, loaded_at, stage</text>
+</g>
+<g id="load_progress"><title>load_progress · 装载断点 · 每个完成的分片一行</title>
+<rect x="1820" y="1161" width="836" height="181" rx="15" fill="#FFFFFF" stroke="#C1D1DC" stroke-width="2"/>
+<rect x="1836" y="1177" width="6" height="39" rx="3" fill="#495A73" stroke="none" stroke-width="1.7"/>
+<text x="1855" y="1192" font-size="25" font-weight="700" fill="#495A73" font-family="Consolas,monospace" >load_progress</text>
+<text x="1855" y="1219" font-size="18.5" font-weight="500" fill="#4D6377" >装载断点 · 每个完成的分片一行</text>
+<path d="M1836 1236h804" stroke="#D1DBE5" stroke-width="1" fill="none" stroke-linejoin="round" />
+<rect x="1837" y="1253.46" width="41" height="22" rx="5" fill="#E0EDFC" stroke="none" stroke-width="1.7"/>
+<text x="1857.5" y="1270.46" font-size="15.5" font-weight="700" fill="#195EAA" font-family="Consolas,monospace" text-anchor="middle">PK</text>
+<text x="1888" y="1270.46" font-size="18.1" font-weight="600" fill="#163D60" font-family="Consolas,monospace" >part_name</text>
+<text x="1839" y="1304.46" font-size="17.1" font-weight="400" fill="#324E63" font-family="Consolas,monospace" >source_hash, loaded_rows, finished_at</text>
+</g>
+<text x="44" y="1395" font-size="21" font-weight="500" fill="#2C465F" >分析主键为 work_id。movie_id 仅标识匹配前的本地作品簇。评分先按作品汇总，再连接类型与演职关系。</text>
+<text x="2656" y="1395" font-size="20" font-weight="500" fill="#496077" font-family="Consolas,monospace" text-anchor="end">01_schema.sql   +   02_optimize.sql</text>
+</svg>
