@@ -1,0 +1,429 @@
+{
+  "version": "local-hp14",
+  "records": [
+    {
+      "engine": "spark",
+      "version": "local-hp14",
+      "query_id": "Q01",
+      "params": {
+        "start_year": 2000,
+        "end_year": 2012
+      },
+      "mode": "serving",
+      "sql": "SELECT release_year,movie_count,product_count,review_count FROM ads_release_year WHERE release_year BETWEEN ? AND ? ORDER BY release_year",
+      "args": [
+        2000,
+        2012
+      ],
+      "rows": 8,
+      "result_sha256": "2cdf646fda8d2f922f077e4e747e79c068b14cb69ba697484f8478a89cd3a835",
+      "warmup_ms": 2512.7449,
+      "runs": 5,
+      "times_ms": [
+        487.9665,
+        543.0255,
+        528.5533,
+        678.6445,
+        443.2047
+      ],
+      "median_ms": 528.5533,
+      "mean_ms": 536.2789,
+      "min_ms": 443.2047,
+      "max_ms": 678.6445
+    },
+    {
+      "engine": "spark",
+      "version": "local-hp14",
+      "query_id": "Q02",
+      "params": {
+        "year": 2010,
+        "grain": "month"
+      },
+      "mode": "serving",
+      "sql": "SELECT month(review_date) AS period_no, sum(n) AS review_count, round(sum(score*n)/sum(n),3) AS avg_score FROM dws_score_day WHERE review_year=? GROUP BY 1 ORDER BY 1",
+      "args": [
+        2010
+      ],
+      "rows": 12,
+      "result_sha256": "91242d8c95eeac7cc057474b484dd28c96bda7c130d1c40351ab292d2962ccab",
+      "warmup_ms": 869.8599,
+      "runs": 5,
+      "times_ms": [
+        585.2177,
+        294.3061,
+        303.6628,
+        318.0288,
+        402.9194
+      ],
+      "median_ms": 318.0288,
+      "mean_ms": 380.82696,
+      "min_ms": 294.3061,
+      "max_ms": 585.2177
+    },
+    {
+      "engine": "spark",
+      "version": "local-hp14",
+      "query_id": "Q03",
+      "params": {
+        "title": "Harry Potter",
+        "limit": 20
+      },
+      "mode": "serving",
+      "sql": "SELECT m.title,m.release_year,COUNT(*) AS version_count,m.review_count,m.work_id FROM dim_movie m\nJOIN dim_edition e ON m.work_id=e.work_id\nWHERE lower(m.title) LIKE lower(?) ESCAPE '!' OR lower(m.original_title) LIKE lower(?) ESCAPE '!'\nGROUP BY m.work_id,m.title,m.release_year,m.review_count ORDER BY m.release_year,m.work_id LIMIT ?",
+      "args": [
+        "%Harry Potter%",
+        "%Harry Potter%",
+        20
+      ],
+      "rows": 8,
+      "result_sha256": "f281146b7f5fceea345d3441765c8ba9c937a9f4b2dc0def17b48124e35e1103",
+      "warmup_ms": 1225.4869,
+      "runs": 5,
+      "times_ms": [
+        631.1646,
+        614.8527,
+        667.2669,
+        640.5772,
+        691.0457
+      ],
+      "median_ms": 640.5772,
+      "mean_ms": 648.98142,
+      "min_ms": 614.8527,
+      "max_ms": 691.0457
+    },
+    {
+      "engine": "spark",
+      "version": "local-hp14",
+      "query_id": "Q04",
+      "params": {
+        "director": "Steven Spielberg",
+        "limit": 20
+      },
+      "mode": "serving",
+      "sql": "SELECT p.canonical_name,COUNT(*) AS movie_count,MIN(m.release_year) AS first_year,MAX(m.release_year) AS last_year,p.identity_key\nFROM dim_person p JOIN work_credit c ON p.identity_key=c.identity_key JOIN dim_movie m ON m.work_id=c.work_id\nWHERE c.credit_role='director' AND lower(p.canonical_name) LIKE lower(?) ESCAPE '!'\nGROUP BY p.identity_key,p.canonical_name ORDER BY movie_count DESC,p.identity_key LIMIT ?",
+      "args": [
+        "%Steven Spielberg%",
+        20
+      ],
+      "rows": 0,
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "warmup_ms": 701.9471,
+      "runs": 5,
+      "times_ms": [
+        172.1943,
+        244.9445,
+        168.5202,
+        382.2582,
+        200.989
+      ],
+      "median_ms": 200.989,
+      "mean_ms": 233.78124,
+      "min_ms": 168.5202,
+      "max_ms": 382.2582
+    },
+    {
+      "engine": "spark",
+      "version": "local-hp14",
+      "query_id": "Q05",
+      "params": {
+        "actor": "Tom Hanks",
+        "limit": 20
+      },
+      "mode": "serving",
+      "sql": "SELECT p.canonical_name,COUNT(DISTINCT c.work_id) AS movie_count,\n CASE WHEN (SELECT COUNT(*) FROM work_credit WHERE credit_role='starring')=0 THEN CAST(NULL AS INTEGER) ELSE COUNT(DISTINCT CASE WHEN c.credit_role='starring' THEN c.work_id END) END AS starring_count,p.identity_key\n FROM dim_person p JOIN work_credit c ON p.identity_key=c.identity_key\n WHERE c.credit_role IN ('actor','starring') AND lower(p.canonical_name) LIKE lower(?) ESCAPE '!'\n GROUP BY p.identity_key,p.canonical_name ORDER BY movie_count DESC,p.identity_key LIMIT ?",
+      "args": [
+        "%Tom Hanks%",
+        20
+      ],
+      "rows": 0,
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "warmup_ms": 322.9253,
+      "runs": 5,
+      "times_ms": [
+        184.1688,
+        244.3568,
+        308.0327,
+        541.2366,
+        412.3702
+      ],
+      "median_ms": 308.0327,
+      "mean_ms": 338.03302,
+      "min_ms": 184.1688,
+      "max_ms": 541.2366
+    },
+    {
+      "engine": "spark",
+      "version": "local-hp14",
+      "query_id": "Q06",
+      "params": {
+        "genre": "",
+        "start_year": 1914,
+        "end_year": 2012
+      },
+      "mode": "serving",
+      "sql": "SELECT g.genre,COUNT(*) AS movie_count,SUM(m.review_count) AS review_count FROM movie_genre g JOIN dim_movie m ON m.work_id=g.work_id\n WHERE (?='*' OR g.genre=?) AND m.release_year BETWEEN ? AND ? GROUP BY g.genre ORDER BY movie_count DESC,g.genre",
+      "args": [
+        "*",
+        "*",
+        1914,
+        2012
+      ],
+      "rows": 7,
+      "result_sha256": "a6542b00b34ed8704ff218a21b70dd272e310f1ebb7af832b20c7a3cfe4da53d",
+      "warmup_ms": 1004.9573,
+      "runs": 5,
+      "times_ms": [
+        646.0723,
+        683.6913,
+        657.1027,
+        493.9506,
+        537.4123
+      ],
+      "median_ms": 646.0723,
+      "mean_ms": 603.64584,
+      "min_ms": 493.9506,
+      "max_ms": 683.6913
+    },
+    {
+      "engine": "spark",
+      "version": "local-hp14",
+      "query_id": "Q07",
+      "params": {
+        "year": 2011
+      },
+      "mode": "serving",
+      "sql": "SELECT score, sum(n) AS review_count FROM dws_score_day WHERE review_year=? GROUP BY 1 ORDER BY 1",
+      "args": [
+        2011
+      ],
+      "rows": 5,
+      "result_sha256": "4d7d33fab73e27af877d9c57a76afb8a1822bca067c3e87f939a54008880179e",
+      "warmup_ms": 384.2827,
+      "runs": 5,
+      "times_ms": [
+        469.735,
+        428.2082,
+        358.2459,
+        358.4457,
+        407.1548
+      ],
+      "median_ms": 407.1548,
+      "mean_ms": 404.35792,
+      "min_ms": 358.2459,
+      "max_ms": 469.735
+    },
+    {
+      "engine": "spark",
+      "version": "local-hp14",
+      "query_id": "Q08",
+      "params": {
+        "min_score": 4.0,
+        "min_reviews": 100,
+        "limit": 20
+      },
+      "mode": "serving",
+      "sql": "SELECT title,release_year,avg_score,review_count,work_id FROM dim_movie\n WHERE avg_score>=? AND review_count>=? ORDER BY avg_score DESC,review_count DESC,work_id LIMIT ?",
+      "args": [
+        4.0,
+        100,
+        20
+      ],
+      "rows": 1,
+      "result_sha256": "a21cb070ec64e5f7588c8b8eec1df333a34d9d3ff84878dce62a0572636c4df9",
+      "warmup_ms": 263.0652,
+      "runs": 5,
+      "times_ms": [
+        312.2382,
+        166.1208,
+        145.0921,
+        203.1857,
+        125.0214
+      ],
+      "median_ms": 166.1208,
+      "mean_ms": 190.33164,
+      "min_ms": 125.0214,
+      "max_ms": 312.2382
+    },
+    {
+      "engine": "spark",
+      "version": "local-hp14",
+      "query_id": "Q09",
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "mode": "serving",
+      "sql": "SELECT p.canonical_name AS actor_a,q.canonical_name AS actor_b,x.movie_count,x.id_a,x.id_b FROM\n (SELECT a.identity_key AS id_a,b.identity_key AS id_b,COUNT(*) AS movie_count FROM work_credit a JOIN work_credit b\n ON a.work_id=b.work_id AND a.identity_key<b.identity_key\n WHERE a.credit_role='actor' AND b.credit_role='actor' GROUP BY a.identity_key,b.identity_key HAVING COUNT(*)>=?) x\n JOIN dim_person p ON x.id_a=p.identity_key JOIN dim_person q ON x.id_b=q.identity_key\n ORDER BY x.movie_count DESC,x.id_a,x.id_b LIMIT ?",
+      "args": [
+        2,
+        20
+      ],
+      "rows": 3,
+      "result_sha256": "0156063120170a5a32665b166a7655213b2775db2e92d6935387bbfafb3c08d5",
+      "warmup_ms": 446.9759,
+      "runs": 5,
+      "times_ms": [
+        348.427,
+        490.4679,
+        291.7482,
+        298.3121,
+        619.9215
+      ],
+      "median_ms": 348.427,
+      "mean_ms": 409.77534,
+      "min_ms": 291.7482,
+      "max_ms": 619.9215
+    },
+    {
+      "engine": "spark",
+      "version": "local-hp14",
+      "query_id": "Q10",
+      "params": {
+        "title": "",
+        "start_year": 1990,
+        "end_year": 2012,
+        "genre": "Drama",
+        "actor": "",
+        "director": "",
+        "limit": 20
+      },
+      "mode": "serving",
+      "sql": "SELECT m.title,m.release_year,m.avg_score,m.review_count,m.work_id FROM dim_movie m\n WHERE m.release_year BETWEEN ? AND ? AND (lower(m.title) LIKE lower(?) ESCAPE '!' OR lower(m.original_title) LIKE lower(?) ESCAPE '!')\n AND m.work_id IN (SELECT g.work_id FROM movie_genre g WHERE g.genre=?)\n ORDER BY m.review_count DESC,m.work_id LIMIT ?",
+      "args": [
+        1990,
+        2012,
+        "%%",
+        "%%",
+        "Drama",
+        20
+      ],
+      "rows": 3,
+      "result_sha256": "e03e64482f68b1507dc52b28cf187de6acf10a8ac50de7f8cfe5ac6ef6685945",
+      "warmup_ms": 317.7675,
+      "runs": 5,
+      "times_ms": [
+        201.925,
+        488.9119,
+        606.3398,
+        530.8217,
+        670.9667
+      ],
+      "median_ms": 530.8217,
+      "mean_ms": 499.79302,
+      "min_ms": 201.925,
+      "max_ms": 670.9667
+    },
+    {
+      "engine": "spark",
+      "version": "local-hp14",
+      "query_id": "Q11",
+      "params": {},
+      "mode": "serving",
+      "sql": "SELECT CASE category WHEN 'movie' THEN '电影' WHEN 'tv' THEN '电视作品' WHEN 'collection' THEN '合集'\n WHEN 'non_movie' THEN '明确非电影' WHEN 'other' THEN '其他' ELSE '待确认' END AS category,\n product_count,raw_reviews,valid_reviews,dedup_reviews,quarantine_reviews FROM scope_audit ORDER BY product_count DESC,scope_audit.category ASC",
+      "args": [],
+      "rows": 6,
+      "result_sha256": "820808438df01da8f9c7758de838638ac3b745a4c6bafa0478e7aa0f37036b14",
+      "warmup_ms": 601.5388,
+      "runs": 5,
+      "times_ms": [
+        579.2578,
+        363.0944,
+        586.7157,
+        823.6344,
+        418.8441
+      ],
+      "median_ms": 579.2578,
+      "mean_ms": 554.30928,
+      "min_ms": 363.0944,
+      "max_ms": 823.6344
+    },
+    {
+      "engine": "spark",
+      "version": "local-hp14",
+      "query_id": "Q12",
+      "params": {},
+      "mode": "serving",
+      "sql": "SELECT work_id,title,release_year,version_count,page_count,success_count,snapshot_refs,verified_snapshots,review_count FROM hp_work ORDER BY release_year,work_id",
+      "args": [],
+      "rows": 8,
+      "result_sha256": "56016639077da6a393110cd32c423813f67e888c614fb00195afc2e693940796",
+      "warmup_ms": 384.6616,
+      "runs": 5,
+      "times_ms": [
+        390.7344,
+        342.8288,
+        555.1751,
+        299.6226,
+        342.1985
+      ],
+      "median_ms": 342.8288,
+      "mean_ms": 386.11188,
+      "min_ms": 299.6226,
+      "max_ms": 555.1751
+    },
+    {
+      "engine": "spark",
+      "version": "local-hp14",
+      "query_id": "Q13",
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "mode": "serving",
+      "sql": "SELECT p.canonical_name AS director,q.canonical_name AS actor,x.movie_count,x.director_id,x.actor_id FROM\n (SELECT a.identity_key AS director_id,b.identity_key AS actor_id,COUNT(*) AS movie_count FROM work_credit a JOIN work_credit b\n ON a.work_id=b.work_id AND a.identity_key<>b.identity_key\n WHERE a.credit_role='director' AND b.credit_role='actor' GROUP BY a.identity_key,b.identity_key HAVING COUNT(*)>=?) x\n JOIN dim_person p ON x.director_id=p.identity_key JOIN dim_person q ON x.actor_id=q.identity_key\n ORDER BY x.movie_count DESC,x.director_id,x.actor_id LIMIT ?",
+      "args": [
+        2,
+        20
+      ],
+      "rows": 4,
+      "result_sha256": "792575778935247552d0e3705b7184bcef5f291ee37a0985ebf1a262fe8f099d",
+      "warmup_ms": 460.2194,
+      "runs": 5,
+      "times_ms": [
+        485.1327,
+        286.421,
+        293.3415,
+        358.1298,
+        353.4711
+      ],
+      "median_ms": 353.4711,
+      "mean_ms": 355.29922,
+      "min_ms": 286.421,
+      "max_ms": 485.1327
+    },
+    {
+      "engine": "spark",
+      "version": "local-hp14",
+      "query_id": "Q14",
+      "params": {
+        "genre": "Action",
+        "size": "2",
+        "limit": 20
+      },
+      "mode": "serving",
+      "sql": "SELECT p.canonical_name AS actor_a,q.canonical_name AS actor_b,s.canonical_name AS actor_c,x.movie_count,x.attention,x.id_a,x.id_b,x.id_c\n FROM (SELECT a.identity_key AS id_a,b.identity_key AS id_b,c.identity_key AS id_c,COUNT(*) AS movie_count,SUM(m.review_count) AS attention\n FROM movie_genre g JOIN dim_movie m ON g.work_id=m.work_id JOIN work_credit a ON a.work_id=m.work_id AND a.credit_role='actor'\n JOIN work_credit b ON b.work_id=a.work_id AND b.credit_role='actor' AND b.identity_key>a.identity_key\n LEFT JOIN work_credit c ON c.work_id=a.work_id AND c.credit_role='actor' AND c.identity_key>b.identity_key AND ?='3'\n WHERE g.genre=? AND (?='2' OR c.identity_key IS NOT NULL) GROUP BY a.identity_key,b.identity_key,c.identity_key) x\n JOIN dim_person p ON p.identity_key=x.id_a JOIN dim_person q ON q.identity_key=x.id_b LEFT JOIN dim_person s ON s.identity_key=x.id_c\n ORDER BY x.attention DESC,x.movie_count DESC,x.id_a,x.id_b,x.id_c LIMIT ?",
+      "args": [
+        "2",
+        "Action",
+        "2",
+        20
+      ],
+      "rows": 10,
+      "result_sha256": "9c35cf9b3e763f0f777abc0517be2d6d819cd4b38b973b635d49a227f0eab5ce",
+      "warmup_ms": 629.869,
+      "runs": 5,
+      "times_ms": [
+        418.405,
+        422.0225,
+        642.857,
+        497.7523,
+        770.1132
+      ],
+      "median_ms": 497.7523,
+      "mean_ms": 550.23,
+      "min_ms": 418.405,
+      "max_ms": 770.1132
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,24 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) Sort [score#51 ASC NULLS FIRST], true, 0
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 1
+         +- Exchange rangepartitioning(score#51 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=2957]
+            +- *(2) HashAggregate(keys=[score#51], functions=[sum(n#52L)], output=[score#51, review_count#676L])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 0
+                     +- Exchange hashpartitioning(score#51, 8), ENSURE_REQUIREMENTS, [plan_id=2925]
+                        +- *(1) HashAggregate(keys=[score#51], functions=[partial_sum(n#52L)], output=[score#51, sum#681L])
+                           +- *(1) Project [score#51, n#52L]
+                              +- *(1) Filter (isnotnull(review_year#49) AND (review_year#49 = 2011))
+                                 +- *(1) ColumnarToRow
+                                    +- FileScan parquet [review_year#49,score#51,n#52L] Batched: true, DataFilters: [isnotnull(review_year#49), (review_year#49 = 2011)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/layout..., PartitionFilters: [], PushedFilters: [IsNotNull(review_year), EqualTo(review_year,2011)], ReadSchema: struct<review_year:int,score:decimal(3,1),n:bigint>
++- == Initial Plan ==
+   Sort [score#51 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(score#51 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=2899]
+      +- HashAggregate(keys=[score#51], functions=[sum(n#52L)], output=[score#51, review_count#676L])
+         +- Exchange hashpartitioning(score#51, 8), ENSURE_REQUIREMENTS, [plan_id=2896]
+            +- HashAggregate(keys=[score#51], functions=[partial_sum(n#52L)], output=[score#51, sum#681L])
+               +- Project [score#51, n#52L]
+                  +- Filter (isnotnull(review_year#49) AND (review_year#49 = 2011))
+                     +- FileScan parquet [review_year#49,score#51,n#52L] Batched: true, DataFilters: [isnotnull(review_year#49), (review_year#49 = 2011)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/layout..., PartitionFilters: [], PushedFilters: [IsNotNull(review_year), EqualTo(review_year,2011)], ReadSchema: struct<review_year:int,score:decimal(3,1),n:bigint>

@@ -1,0 +1,46 @@
+{
+  "basis": "A manifests and reference results only, no B import",
+  "upstream_sha256": "87b79ba74c5dfa422cc57585deda8ef94fbadc6a49e0fa9c075be2f1cc21f2a4",
+  "editions": [
+    {
+      "edition": "sample",
+      "manifest_sha256": "21dd8812fc3e3465ca211354c036539fdf9713442a9f63840e45cdcffee8a9c2",
+      "scope": {
+        "product_count": 106,
+        "raw_reviews": 33987,
+        "valid_reviews": 33901,
+        "dedup_reviews": 33867,
+        "quarantine_reviews": 86
+      },
+      "movie_valid": 8293,
+      "movie_duplicate_excess": 8,
+      "logical_reviews": 8285,
+      "movies": 8,
+      "unreviewed": 0,
+      "unreviewed_products": 0,
+      "review_shards": 1,
+      "q02_2010": 887,
+      "q07_2011": 1939
+    },
+    {
+      "edition": "v1",
+      "manifest_sha256": "353cc71984a53be296503f3585fd10b81c15572e584bd858840f8634e4c2646b",
+      "scope": {
+        "product_count": 253059,
+        "raw_reviews": 7911684,
+        "valid_reviews": 7849510,
+        "dedup_reviews": 7844476,
+        "quarantine_reviews": 62174
+      },
+      "movie_valid": 1292551,
+      "movie_duplicate_excess": 759,
+      "logical_reviews": 1291792,
+      "movies": 15578,
+      "unreviewed": 31,
+      "unreviewed_products": 36,
+      "review_shards": 10,
+      "q02_2010": 114985,
+      "q07_2011": 126722
+    }
+  ]
+}

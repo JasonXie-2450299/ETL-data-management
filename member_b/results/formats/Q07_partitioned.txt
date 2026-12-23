@@ -1,0 +1,22 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) Sort [score#30 ASC NULLS FIRST], true, 0
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 1
+         +- Exchange rangepartitioning(score#30 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=2858]
+            +- *(2) HashAggregate(keys=[score#30], functions=[count(1)], output=[score#30, review_count#670L])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 0
+                     +- Exchange hashpartitioning(score#30, 8), ENSURE_REQUIREMENTS, [plan_id=2828]
+                        +- *(1) HashAggregate(keys=[score#30], functions=[partial_count(1)], output=[score#30, count#675L])
+                           +- *(1) Project [score#30]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [score#30,review_year#31] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/layout..., PartitionFilters: [isnotnull(review_year#31), (review_year#31 = 2011)], PushedFilters: [], ReadSchema: struct<score:decimal(3,1)>
++- == Initial Plan ==
+   Sort [score#30 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(score#30 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=2806]
+      +- HashAggregate(keys=[score#30], functions=[count(1)], output=[score#30, review_count#670L])
+         +- Exchange hashpartitioning(score#30, 8), ENSURE_REQUIREMENTS, [plan_id=2803]
+            +- HashAggregate(keys=[score#30], functions=[partial_count(1)], output=[score#30, count#675L])
+               +- Project [score#30]
+                  +- FileScan parquet [score#30,review_year#31] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/layout..., PartitionFilters: [isnotnull(review_year#31), (review_year#31 = 2011)], PushedFilters: [], ReadSchema: struct<score:decimal(3,1)>

@@ -1,0 +1,11 @@
+{
+  "defaults": 14,
+  "opengauss_reference": "not_applicable",
+  "status": "passed",
+  "quarter_weekday": true,
+  "escaping": true,
+  "starring_null": true,
+  "combined_filters": true,
+  "triples": 10,
+  "fact_totals": true
+}

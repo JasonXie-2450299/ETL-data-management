@@ -1,0 +1,22 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) Sort [period_no#122 ASC NULLS FIRST], true, 0
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 1
+         +- Exchange rangepartitioning(period_no#122 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=572]
+            +- *(2) HashAggregate(keys=[_groupingexpression#130], functions=[count(1), avg(UnscaledValue(score#30))], output=[period_no#122, review_count#123L, avg_score#124])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 0
+                     +- Exchange hashpartitioning(_groupingexpression#130, 8), ENSURE_REQUIREMENTS, [plan_id=542]
+                        +- *(1) HashAggregate(keys=[_groupingexpression#130], functions=[partial_count(1), partial_avg(UnscaledValue(score#30))], output=[_groupingexpression#130, count#134L, sum#135, count#136L])
+                           +- *(1) Project [score#30, month(cast(timestamp_seconds(time_unix#29L) as date)) AS _groupingexpression#130]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [time_unix#29L,score#30,review_year#31] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/layout..., PartitionFilters: [isnotnull(review_year#31), (review_year#31 = 2010)], PushedFilters: [], ReadSchema: struct<time_unix:bigint,score:decimal(3,1)>
++- == Initial Plan ==
+   Sort [period_no#122 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(period_no#122 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=520]
+      +- HashAggregate(keys=[_groupingexpression#130], functions=[count(1), avg(UnscaledValue(score#30))], output=[period_no#122, review_count#123L, avg_score#124])
+         +- Exchange hashpartitioning(_groupingexpression#130, 8), ENSURE_REQUIREMENTS, [plan_id=517]
+            +- HashAggregate(keys=[_groupingexpression#130], functions=[partial_count(1), partial_avg(UnscaledValue(score#30))], output=[_groupingexpression#130, count#134L, sum#135, count#136L])
+               +- Project [score#30, month(cast(timestamp_seconds(time_unix#29L) as date)) AS _groupingexpression#130]
+                  +- FileScan parquet [time_unix#29L,score#30,review_year#31] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/layout..., PartitionFilters: [isnotnull(review_year#31), (review_year#31 = 2010)], PushedFilters: [], ReadSchema: struct<time_unix:bigint,score:decimal(3,1)>

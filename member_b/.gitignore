@@ -1,0 +1,6 @@
+work/
+__pycache__/
+*.log
+metastore_db/
+spark-warehouse/
+.venv/

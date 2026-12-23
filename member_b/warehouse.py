@@ -1,0 +1,133 @@
+import argparse
+import os
+import re
+import sys
+import time
+from uuid import uuid4
+
+from common import A, B, WORK, VERSIONS, read, save, check, start_spark, elapsed
+from source_check import sha
+
+TABLES = {
+    'movies': ('dim_movie','work_id'), 'product_edition': ('dim_edition','asin'),
+    'product_page': ('product_page','asin'), 'identity': ('dim_person','identity_key'),
+    'work_credit': ('work_credit','work_id,identity_key,credit_role'),
+    'movie_genre': ('movie_genre','work_id,genre'), 'audit': ('scope_audit','category'),
+    'product_audit': ('product_audit','asin'), 'harry_potter': ('hp_work','work_id'),
+    'harry_potter_evidence': ('hp_evidence','asin')
+}
+REVIEW = """work_id STRING, record_number LONG, asin STRING, user_id STRING, profile_name STRING,
+helpfulness STRING, helpful_votes LONG, total_votes LONG, score DECIMAL(3,1), time_unix LONG,
+summary STRING, text STRING, movie_id STRING, edition_id STRING, source_review_id STRING,
+logical_review_id STRING, review_time_utc STRING, helpfulness_ratio DOUBLE, source_part STRING, source_line LONG"""
+
+
+def verify(edition):
+    folder = WORK/'demo' if edition=='demo' else A/'release'/edition
+    manifest = folder/'manifest.json'
+    check(manifest.is_file(),f'Missing {manifest}')
+    checksum = sha(manifest)
+    if edition!='demo':
+        sys.path.insert(0,str(A/'tools'))
+        from release import verify as verify_files
+        locked = read(A/'deliverables/release_verification.json')['packages']
+        check(any(p['edition']==edition and p['manifest_sha256']==checksum for p in locked),'Unfrozen manifest')
+        verify_files(folder)
+    m = read(manifest)
+    check(m['dataset']==edition and m['version']==('local-hp14' if edition=='demo' else 'movies-v1'),'Wrong dataset')
+    if edition=='demo':
+        check(all(sha(folder/k)==v['sha256'] for k,v in m['files'].items()),'Changed demo')
+    return folder,checksum,m
+
+
+def statements(name):
+    sql = (B/'sql'/name).read_text(encoding='utf8')
+    return [s.strip() for s in re.sub(r'(?m)^--.*','',sql).split(';') if s.strip()]
+
+
+def ods(spark, folder, db, m):
+    base = folder.as_posix()
+    remote = os.getenv('MOVIES_HDFS_ROOT')
+    if remote:
+        check(remote.startswith('hdfs://'),'Expected hdfs:// URI')
+        base = remote.rstrip('/')+'/'+db+'/ods'
+        path = spark._jvm.org.apache.hadoop.fs.Path
+        target = path(base)
+        fs = target.getFileSystem(spark._jsc.hadoopConfiguration())
+        check(not fs.exists(target), 'Destination exists')
+        fs.mkdirs(target.getParent())
+        fs.copyFromLocalFile(False,False,path('file:'+folder.as_posix()),target)
+    else:
+        check(spark.sparkContext.master.startswith('local['),'Cluster mode requires MOVIES_HDFS_ROOT')
+    reader = spark.read.options(header=True,multiLine=True,quote='"',escape='"',mode='FAILFAST',
+                                inferSchema=False,encoding='UTF-8',maxCharsPerColumn=16777216)
+    for name in TABLES:
+        filename = name+'.csv'+('.gz' if name=='product_audit' else '')
+        frame = reader.csv(base+'/'+filename)
+        check(frame.columns==m['files'][filename]['columns'],filename)
+        frame.createOrReplaceTempView('ods_'+name)
+    reviews = [base+'/'+k for k in m['files'] if k.startswith('reviews/') and k.endswith('.jsonl.gz')]
+    spark.read.schema(REVIEW).option('mode','FAILFAST').json(reviews).createOrReplaceTempView('ods_reviews')
+    return base
+
+
+def audit(spark,m):
+    counts, violations = {}, {}
+    for k,(table,key) in TABLES.items():
+        expected = m['files'][k+'.csv'+('.gz' if k=='product_audit' else '')]['rows']
+        n, unique = spark.sql(f'SELECT count(*), count(DISTINCT {key}) FROM {table}').first()
+        check(n==unique==expected,(table,n,unique,expected))
+        counts[table] = n
+    expected = sum(v['rows'] for k,v in m['files'].items() if k.startswith('reviews/'))
+    counts['fact_review'] = spark.table('fact_review').count()
+    check(expected==counts['fact_review'],'Fact count')
+    for stmt in statements('checks.sql'):
+        bad = spark.sql(stmt).first().asDict()
+        violations.update(bad)
+        check(all(n==0 for n in bad.values()),bad)
+    stats = spark.sql("""SELECT min(review_year) first_year,max(review_year) last_year,
+       sum(if(total_votes=0,1,0)) zero_votes, sum(if(trim(text)='',1,0)) blank_body,
+       count(DISTINCT asin) reviewed_asins, count(DISTINCT work_id) reviewed_works
+       FROM fact_review""").first().asDict()
+    stats['unreviewed_works'] = counts['dim_movie']-stats['reviewed_works']
+    stats['leading_zero_asin'] = spark.sql("SELECT count(*) FROM dim_edition WHERE asin LIKE '0%'").first()[0]
+    labels = dict(spark.sql('SELECT label,count(*) FROM review_sentiment GROUP BY label').collect())
+    check(sum(labels.values())==expected,'Label count')
+    stats['coverage'] = round(1-labels.get('unknown',0)/expected,6)
+    return dict(counts=counts,violations=violations,stats=stats,labels=labels,method_version='en-body-count-v1')
+
+
+def load(edition):
+    folder, checksum, m = verify(edition)
+    db = 'movies_b_'+edition+'_'+uuid4().hex[:10]
+    spark,info = start_spark()
+    start = time.perf_counter_ns()
+    out = B/'results'/edition
+    try:
+        spark.sql('CREATE DATABASE '+db)
+        spark.catalog.setCurrentDatabase(db)
+        base = ods(spark,folder,db,m)
+        for stmt in statements('model.sql'):
+            print(stmt.splitlines()[0],flush=True)
+            spark.sql(stmt)
+        qa = audit(spark,m)
+        version = VERSIONS[edition]
+        spark.sql("""CREATE TABLE release_info USING PARQUET AS SELECT :v version, :e dataset,
+                  :h manifest_sha256, :src ods_uri, :n review_rows, :w works, current_timestamp() loaded_at""",
+                  args=dict(v=version,e=edition,h=checksum,src=base,n=qa['counts']['fact_review'],w=qa['counts']['dim_movie']))
+        check(spark.table('release_info').first().version==version,'release info')
+        labels_path = (base.rsplit('/',1)[0]+'/labels' if base.startswith('hdfs://') else (WORK/'labels'/db).as_posix())
+        spark.table('review_sentiment').coalesce(1).write.option('header',True).csv(labels_path)
+        save(out/'quality.json',dict(version=version,dataset=edition,manifest_sha256=checksum,
+             database=db,load_ms=elapsed(start),environment=info, **qa))
+        save(WORK/(edition+'.json'),dict(database=db,manifest_sha256=checksum,labels=labels_path))
+        print('Ready',db,qa)
+        print('Labels',labels_path)
+    finally:
+        spark.stop()
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('edition',choices=VERSIONS)
+    load(parser.parse_args().edition)

@@ -1,0 +1,23 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) Sort [period_no#74 ASC NULLS FIRST], true, 0
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 1
+         +- Exchange rangepartitioning(period_no#74 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=382]
+            +- *(2) HashAggregate(keys=[_groupingexpression#82], functions=[count(1), avg(UnscaledValue(score#1))], output=[period_no#74, review_count#75L, avg_score#76])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 0
+                     +- Exchange hashpartitioning(_groupingexpression#82, 8), ENSURE_REQUIREMENTS, [plan_id=351]
+                        +- *(1) HashAggregate(keys=[_groupingexpression#82], functions=[partial_count(1), partial_avg(UnscaledValue(score#1))], output=[_groupingexpression#82, count#86L, sum#87, count#88L])
+                           +- *(1) Project [score#1, month(cast(timestamp_seconds(time_unix#0L) as date)) AS _groupingexpression#82]
+                              +- *(1) Filter (isnotnull(time_unix#0L) AND (year(cast(timestamp_seconds(time_unix#0L) as date)) = 2010))
+                                 +- FileScan csv [time_unix#0L,score#1] Batched: false, DataFilters: [isnotnull(time_unix#0L), (year(cast(timestamp_seconds(time_unix#0L) as date)) = 2010)], Format: CSV, Location: InMemoryFileIndex(50 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/upstr..., PartitionFilters: [], PushedFilters: [IsNotNull(time_unix)], ReadSchema: struct<time_unix:bigint,score:decimal(3,1)>
++- == Initial Plan ==
+   Sort [period_no#74 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(period_no#74 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=331]
+      +- HashAggregate(keys=[_groupingexpression#82], functions=[count(1), avg(UnscaledValue(score#1))], output=[period_no#74, review_count#75L, avg_score#76])
+         +- Exchange hashpartitioning(_groupingexpression#82, 8), ENSURE_REQUIREMENTS, [plan_id=328]
+            +- HashAggregate(keys=[_groupingexpression#82], functions=[partial_count(1), partial_avg(UnscaledValue(score#1))], output=[_groupingexpression#82, count#86L, sum#87, count#88L])
+               +- Project [score#1, month(cast(timestamp_seconds(time_unix#0L) as date)) AS _groupingexpression#82]
+                  +- Filter (isnotnull(time_unix#0L) AND (year(cast(timestamp_seconds(time_unix#0L) as date)) = 2010))
+                     +- FileScan csv [time_unix#0L,score#1] Batched: false, DataFilters: [isnotnull(time_unix#0L), (year(cast(timestamp_seconds(time_unix#0L) as date)) = 2010)], Format: CSV, Location: InMemoryFileIndex(50 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/upstr..., PartitionFilters: [], PushedFilters: [IsNotNull(time_unix)], ReadSchema: struct<time_unix:bigint,score:decimal(3,1)>

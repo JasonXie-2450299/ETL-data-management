@@ -1,0 +1,24 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) Sort [period_no#352 ASC NULLS FIRST], true, 0
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 1
+         +- Exchange rangepartitioning(period_no#352 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=1440]
+            +- *(2) HashAggregate(keys=[_groupingexpression#361], functions=[sum(n#213L), sum((score#212 * cast(n#213L as decimal(20,0))))], output=[period_no#352, review_count#353L, avg_score#354])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 0
+                     +- Exchange hashpartitioning(_groupingexpression#361, 8), ENSURE_REQUIREMENTS, [plan_id=1408]
+                        +- *(1) HashAggregate(keys=[_groupingexpression#361], functions=[partial_sum(n#213L), partial_sum((score#212 * cast(n#213L as decimal(20,0))))], output=[_groupingexpression#361, sum#365L, sum#366, isEmpty#367])
+                           +- *(1) Project [score#212, n#213L, month(review_date#211) AS _groupingexpression#361]
+                              +- *(1) Filter (isnotnull(review_year#210) AND (review_year#210 = 2010))
+                                 +- *(1) ColumnarToRow
+                                    +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.dws_score_day[review_year#210,review_date#211,score#212,n#213L] Batched: true, DataFilters: [isnotnull(review_year#210), (review_year#210 = 2010)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(review_year), EqualTo(review_year,2010)], ReadSchema: struct<review_year:int,review_date:date,score:decimal(3,1),n:bigint>
++- == Initial Plan ==
+   Sort [period_no#352 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(period_no#352 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=1382]
+      +- HashAggregate(keys=[_groupingexpression#361], functions=[sum(n#213L), sum((score#212 * cast(n#213L as decimal(20,0))))], output=[period_no#352, review_count#353L, avg_score#354])
+         +- Exchange hashpartitioning(_groupingexpression#361, 8), ENSURE_REQUIREMENTS, [plan_id=1379]
+            +- HashAggregate(keys=[_groupingexpression#361], functions=[partial_sum(n#213L), partial_sum((score#212 * cast(n#213L as decimal(20,0))))], output=[_groupingexpression#361, sum#365L, sum#366, isEmpty#367])
+               +- Project [score#212, n#213L, month(review_date#211) AS _groupingexpression#361]
+                  +- Filter (isnotnull(review_year#210) AND (review_year#210 = 2010))
+                     +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.dws_score_day[review_year#210,review_date#211,score#212,n#213L] Batched: true, DataFilters: [isnotnull(review_year#210), (review_year#210 = 2010)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(review_year), EqualTo(review_year,2010)], ReadSchema: struct<review_year:int,review_date:date,score:decimal(3,1),n:bigint>

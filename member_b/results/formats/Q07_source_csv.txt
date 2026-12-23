@@ -1,0 +1,23 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) Sort [score#1 ASC NULLS FIRST], true, 0
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 1
+         +- Exchange rangepartitioning(score#1 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=2668]
+            +- *(2) HashAggregate(keys=[score#1], functions=[count(1)], output=[score#1, review_count#656L])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 0
+                     +- Exchange hashpartitioning(score#1, 8), ENSURE_REQUIREMENTS, [plan_id=2637]
+                        +- *(1) HashAggregate(keys=[score#1], functions=[partial_count(1)], output=[score#1, count#661L])
+                           +- *(1) Project [score#1]
+                              +- *(1) Filter (isnotnull(time_unix#0L) AND (year(cast(timestamp_seconds(time_unix#0L) as date)) = 2011))
+                                 +- FileScan csv [time_unix#0L,score#1] Batched: false, DataFilters: [isnotnull(time_unix#0L), (year(cast(timestamp_seconds(time_unix#0L) as date)) = 2011)], Format: CSV, Location: InMemoryFileIndex(50 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/upstr..., PartitionFilters: [], PushedFilters: [IsNotNull(time_unix)], ReadSchema: struct<time_unix:bigint,score:decimal(3,1)>
++- == Initial Plan ==
+   Sort [score#1 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(score#1 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=2617]
+      +- HashAggregate(keys=[score#1], functions=[count(1)], output=[score#1, review_count#656L])
+         +- Exchange hashpartitioning(score#1, 8), ENSURE_REQUIREMENTS, [plan_id=2614]
+            +- HashAggregate(keys=[score#1], functions=[partial_count(1)], output=[score#1, count#661L])
+               +- Project [score#1]
+                  +- Filter (isnotnull(time_unix#0L) AND (year(cast(timestamp_seconds(time_unix#0L) as date)) = 2011))
+                     +- FileScan csv [time_unix#0L,score#1] Batched: false, DataFilters: [isnotnull(time_unix#0L), (year(cast(timestamp_seconds(time_unix#0L) as date)) = 2011)], Format: CSV, Location: InMemoryFileIndex(50 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/upstr..., PartitionFilters: [], PushedFilters: [IsNotNull(time_unix)], ReadSchema: struct<time_unix:bigint,score:decimal(3,1)>

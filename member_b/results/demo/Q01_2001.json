@@ -1,0 +1,21 @@
+{
+  "engine": "spark",
+  "version": "local-hp14",
+  "query_id": "Q01",
+  "params": {
+    "start_year": 2001,
+    "end_year": 2001
+  },
+  "status": "ok",
+  "rows": [
+    {
+      "release_year": 2001,
+      "movie_count": 1,
+      "product_count": 2,
+      "review_count": 4
+    }
+  ],
+  "row_count": 1,
+  "elapsed_ms": 1816.272,
+  "error": null
+}
