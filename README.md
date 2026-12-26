@@ -13,6 +13,7 @@ ETL数据管理
 | 关系库 | [ER 图与数据字典](member_a/docs/model.md) · [建表与查询](member_a/sql/) · [部署说明](member_a/env/README.md) |
 | 查询与联调 | [页面使用说明](member_a/web/README.md) · [14 个查询定义](member_a/docs/query_catalog.json) · [FastAPI 适配器](member_a/app/fastapi_adapter.py) |
 | 测试与报告 | [性能实验](member_a/docs/relational_report.md) · [治理与溯源](member_a/docs/governance.md) · [执行计划与实测记录](member_a/results/opengauss/v1/) |
+| 组员 C 交付 | [Neo4j 图模型与优化](member_c/docs/graph_model.md) · [Neo4j 导入、Q01–Q14、质量校验和 FastAPI 接入](member_c/README.md) |
 
 ### 使用样本预览
 
