@@ -36,6 +36,7 @@ const E={sqlite:"SQLite",opengauss:"openGauss",spark:"Spark SQL",neo4j:"Neo4j"};
 const targets=["opengauss","spark","neo4j"];
 const colors={opengauss:"#3f75c6",spark:"#e27832",neo4j:"#1b9687",sqlite:"#667891"};
 let base="", cat=null, q=null, data=null, rows=[], columns=[], engine="", metric="", params={}, querySeq=0, req=null, benchRows=[], benchMsg="", tab="now", page=1, size=10, sortKey="", direction=1, recent=[], toastTimer, pending=false;
+let benchSeq=0, benchWarnings="", benchSelection="";
 try{base=localStorage.getItem("movielabBase")||"";}catch{}
 function toast(t){
   $("toast").textContent=t;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,2800);
@@ -142,6 +143,7 @@ function submitting(v){
 async function boot(supplied){
   const seq=++querySeq;
   req?.abort();cat=null;q=null;data=null;benchRows=[];recent=[];benchMsg="正在读取基准结果";
+  benchWarnings="";benchSelection="";
   notice("");setPrompt("");loading("正在连接数据服务");
   $("hero").hidden=true;$("queries").replaceChildren();
   $("mode").textContent="连接中";$("mode").classList.remove("off");
@@ -163,15 +165,19 @@ async function boot(supplied){
   }
 }
 async function benchmarkData(catalog){
+  const seq=++benchSeq;
   try{
     const r=await api("benchmarks");
-    if(cat!==catalog)return;
+    if(cat!==catalog||seq!==benchSeq)return;
     if(r.version!==cat.version)throw new Error("基准数据版本与当前查询不一致。");
     if(!Array.isArray(r.records))throw new Error("基准数据格式不符合约定。");
     benchRows=r.records;
+    benchWarnings=[r.rejected>0?"已排除 "+num(r.rejected)+" 条无效记录。":"",
+                   r.file_errors>0?num(r.file_errors)+" 个基准文件读取失败。":""].join("");
     benchMsg=r.records.length?"当前查询及参数尚无同版本基准记录。":"暂无同版本基准记录。";
   } catch(err){
-    if(cat!==catalog)return;
+    if(cat!==catalog||seq!==benchSeq)return;
+    benchRows=[];benchWarnings="";
     benchMsg="基准结果不可用。"+err.message;
   }
   if(tab==="bench"&&data)timings();
@@ -226,32 +232,66 @@ function changeEngine(){
   $("export").disabled=!rows.length;
   chart();table();
 }
+function benchmarkGroups(){
+  const groups=new Map(), expected=stable(params);
+  const phases={baseline:"优化前",optimized:"优化后",unspecified:"阶段未注明"};
+  for(const row of benchRows){
+    if(row.query_id!==q.id||stable(row.params)!==expected||row.version&&row.version!==cat.version)continue;
+    const source=row.source, run=row.run_id, phase=row.phase||row.mode||"unspecified";
+    const local=source==="local";
+    // Older APIs returned all sources in a flat list. Never combine those engines.
+    const separate=local||(!source&&!run);
+    const key=JSON.stringify([source,run,phase,separate?row.engine:null]);
+    if(!groups.has(key)){
+      const label=local?"本机历史":run?"联合测试":separate?E[row.engine]:"交换文件";
+      const stage=Object.hasOwn(phases,phase)?phases[phase]:phase;
+      groups.set(key,{key,rows:[],local,unknown:!local&&!run,priority:local?2:run?0:1,
+                      label:[label,stage,run||(!local?"轮次未确认":"")].filter(Boolean).join(" · ")});
+    }
+    groups.get(key).rows.push(row);
+  }
+  return [...groups.values()].sort((a,b)=>a.priority-b.priority);
+}
 function timings(){
   const isBench=tab==="bench";
   $("bench").setAttribute("aria-pressed",String(isBench));$("now").setAttribute("aria-pressed",String(!isBench));
   if(!data)return;
-  const sample=isBench?benchRows.filter(r=>r.query_id===q.id&&stable(r.params)===stable(params)&&(!r.version||r.version===cat.version)):data.results;
-  const lookup=targets.map(id=>sample.find(r=>r.engine===id));
+  const groups=isBench?benchmarkGroups():[];
+  const group=groups.find(g=>g.key===benchSelection)||groups[0];
+  const sample=isBench?group?.rows||[]:data.results;
+  const engines=group?.local?[sample[0].engine]:targets;
+  const lookup=engines.map(id=>sample.find(r=>r.engine===id));
   const score=r=>isBench?r?.median_ms:(r?.status==="ok"?r.elapsed_ms:null);
   const measures=lookup.map(score).filter(asNumber), max=Math.max(.00001,...measures);
   const valid=lookup.filter(r=>r?.status==="ok");
   const sql=data.results.find(r=>r.engine==="sqlite"&&r.status==="ok");
   const matched=typeof data.consistent==="boolean"&&valid.length===3;
   let footer;
-  if(isBench)footer='<span>'+(measures.length?"柱长按中位数比较，均值和次数见各行。":esc(benchMsg))+"</span>";
+  if(isBench){
+    const note=!measures.length?benchMsg:group.unknown?"缺少轮次编号，无法确认是否同轮。":
+               group.local?"本机单库历史，仅展示该库中位数。":"柱长按本轮中位数比较，缺测项留空。";
+    footer='<span>'+esc(note)+'</span>'+(benchWarnings?'<span class="benchWarning" role="status">'+esc(benchWarnings)+'</span>':"");
+  }
   else footer='<span class="consistency '+(matched?(data.consistent?"good":"bad"):"")+'">'+icon(matched&&data.consistent?"check":"info",15)+
       (matched?(data.consistent?"三库结果一致":"三库结果不一致"):"三库一致性未验证")+
       '</span>'+(sql?'<span>SQLite <b>'+timeText(sql.elapsed_ms)+'</b> ms</span>':"");
-  $("timings").innerHTML=targets.map((id,i)=>{
+  const picker=groups.length?'<label class="benchPicker">轮次<select id="benchRun" aria-label="基准测试轮次" title="'+esc(group.label)+'">'+
+      groups.map((g,i)=>'<option value="'+i+'" '+(g===group?"selected":"")+'>'+esc(g.label)+'</option>').join("")+'</select></label>':"";
+  $("timings").innerHTML=picker+engines.map((id,i)=>{
     const r=lookup[i],n=score(r);
     const error=!isBench&&r?.status==="error";
-    const txt=error?"执行失败":isBench?"暂无记录":r?.status==="ok"?"未计时":"未连接";
+    const txt=error?"执行失败":isBench?(group?"缺测":"暂无记录"):r?.status==="ok"?"未计时":"未连接";
     return '<div style="--mark:'+colors[id]+'"><div class="timing"><span class="spot">'+E[id]+'</span>'+
       (asNumber(n)?'<b>'+timeText(n)+'</b>':'<small class="'+(error?"err":"")+'">'+txt+'</small>')+
       '</div><div class="track">'+(asNumber(n)?'<i style="width:'+Math.max(0,Number(n)*100/max)+'%"></i>':"")+'</div>'+
       (isBench&&asNumber(n)?'<p class="note">均值 '+timeText(r.mean_ms)+' ms · '+esc(val(r.runs))+' 次</p>':"")+
       (error?'<p class="note">'+esc(String(r.error||"接口未提供错误详情").slice(0,180))+'</p>':"")+'</div>';
   }).join("")+'<div class="footperf">'+footer+'</div>';
+  if(picker)$("benchRun").onchange=e=>{
+    benchSelection=groups[Number(e.target.value)].key;
+    timings();
+    $("benchRun").focus();
+  };
 }
 function chart(){
   const box=$("chart"), select=$("metric"), title=$("chartTitle");

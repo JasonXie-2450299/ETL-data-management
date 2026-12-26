@@ -1,5 +1,7 @@
 {
   "version": "movies-v1",
+  "run_id": "b36a6f31e6f14a1eba975201f665b3a1",
+  "phase": "optimized",
   "records": [
     {
       "engine": "opengauss",
@@ -15,21 +17,25 @@
         2000,
         2012
       ],
+      "run_id": "b36a6f31e6f14a1eba975201f665b3a1",
+      "phase": "optimized",
+      "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+      "warmups": 1,
       "rows": 13,
       "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257",
-      "warmup_ms": 2.0663,
+      "warmup_ms": 0.7369,
       "times_ms": [
-        0.56,
-        0.735,
-        0.4228,
-        0.586,
-        0.3561
+        0.2972,
+        0.2401,
+        0.2519,
+        0.2409,
+        0.2067
       ],
       "runs": 5,
-      "median_ms": 0.56,
-      "mean_ms": 0.532,
-      "min_ms": 0.3561,
-      "max_ms": 0.735
+      "median_ms": 0.2409,
+      "mean_ms": 0.2474,
+      "min_ms": 0.2067,
+      "max_ms": 0.2972
     },
     {
       "engine": "opengauss",
@@ -45,21 +51,25 @@
         "month",
         2010
       ],
+      "run_id": "b36a6f31e6f14a1eba975201f665b3a1",
+      "phase": "optimized",
+      "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+      "warmups": 1,
       "rows": 12,
       "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a",
-      "warmup_ms": 41.607,
+      "warmup_ms": 5.253,
       "times_ms": [
-        3.9134,
-        5.5622,
-        11.1288,
-        3.9781,
-        12.4565
+        3.5997,
+        3.1695,
+        2.6788,
+        5.1968,
+        3.1345
       ],
       "runs": 5,
-      "median_ms": 5.5622,
-      "mean_ms": 7.4078,
-      "min_ms": 3.9134,
-      "max_ms": 12.4565
+      "median_ms": 3.1695,
+      "mean_ms": 3.5559,
+      "min_ms": 2.6788,
+      "max_ms": 5.1968
     },
     {
       "engine": "opengauss",
@@ -76,21 +86,25 @@
         "%Harry Potter%",
         20
       ],
+      "run_id": "b36a6f31e6f14a1eba975201f665b3a1",
+      "phase": "optimized",
+      "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+      "warmups": 1,
       "rows": 8,
       "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69",
-      "warmup_ms": 22.1138,
+      "warmup_ms": 12.7583,
       "times_ms": [
-        12.079,
-        12.5565,
-        12.3481,
-        12.0381,
-        13.4228
+        12.3989,
+        10.81,
+        10.2562,
+        11.4127,
+        12.4115
       ],
       "runs": 5,
-      "median_ms": 12.3481,
-      "mean_ms": 12.4889,
-      "min_ms": 12.0381,
-      "max_ms": 13.4228
+      "median_ms": 11.4127,
+      "mean_ms": 11.4579,
+      "min_ms": 10.2562,
+      "max_ms": 12.4115
     },
     {
       "engine": "opengauss",
@@ -106,21 +120,25 @@
         "%Steven Spielberg%",
         20
       ],
+      "run_id": "b36a6f31e6f14a1eba975201f665b3a1",
+      "phase": "optimized",
+      "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+      "warmups": 1,
       "rows": 1,
       "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f",
-      "warmup_ms": 42.1781,
+      "warmup_ms": 25.577,
       "times_ms": [
-        40.3465,
-        21.4461,
-        23.353,
-        24.0978,
-        26.6715
+        22.5426,
+        23.0707,
+        29.0239,
+        19.9711,
+        20.1529
       ],
       "runs": 5,
-      "median_ms": 24.0978,
-      "mean_ms": 27.183,
-      "min_ms": 21.4461,
-      "max_ms": 40.3465
+      "median_ms": 22.5426,
+      "mean_ms": 22.9522,
+      "min_ms": 19.9711,
+      "max_ms": 29.0239
     },
     {
       "engine": "opengauss",
@@ -136,21 +154,25 @@
         "%Tom Hanks%",
         20
       ],
+      "run_id": "b36a6f31e6f14a1eba975201f665b3a1",
+      "phase": "optimized",
+      "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+      "warmups": 1,
       "rows": 20,
       "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34",
-      "warmup_ms": 40.9769,
+      "warmup_ms": 22.6104,
       "times_ms": [
-        43.7795,
-        21.802,
-        23.6172,
-        21.1134,
-        25.6349
+        19.2221,
+        20.3053,
+        20.9996,
+        20.1511,
+        21.1124
       ],
       "runs": 5,
-      "median_ms": 23.6172,
-      "mean_ms": 27.1894,
-      "min_ms": 21.1134,
-      "max_ms": 43.7795
+      "median_ms": 20.3053,
+      "mean_ms": 20.3581,
+      "min_ms": 19.2221,
+      "max_ms": 21.1124
     },
     {
       "engine": "opengauss",
@@ -169,21 +191,25 @@
         1914,
         2012
       ],
+      "run_id": "b36a6f31e6f14a1eba975201f665b3a1",
+      "phase": "optimized",
+      "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+      "warmups": 1,
       "rows": 22,
       "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280",
-      "warmup_ms": 102.5495,
+      "warmup_ms": 49.1788,
       "times_ms": [
-        54.3565,
-        42.7852,
-        40.9674,
-        83.2242,
-        48.2791
+        36.9513,
+        36.7689,
+        40.2716,
+        34.3888,
+        35.9468
       ],
       "runs": 5,
-      "median_ms": 48.2791,
-      "mean_ms": 53.9225,
-      "min_ms": 40.9674,
-      "max_ms": 83.2242
+      "median_ms": 36.7689,
+      "mean_ms": 36.8655,
+      "min_ms": 34.3888,
+      "max_ms": 40.2716
     },
     {
       "engine": "opengauss",
@@ -198,21 +224,25 @@
         20110101,
         20111231
       ],
+      "run_id": "b36a6f31e6f14a1eba975201f665b3a1",
+      "phase": "optimized",
+      "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+      "warmups": 1,
       "rows": 5,
       "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4",
-      "warmup_ms": 6.3916,
+      "warmup_ms": 3.6051,
       "times_ms": [
-        1.4041,
-        1.1524,
-        1.2051,
-        1.1113,
-        1.0747
+        1.0532,
+        0.9337,
+        0.9176,
+        0.9069,
+        0.9292
       ],
       "runs": 5,
-      "median_ms": 1.1524,
-      "mean_ms": 1.1895,
-      "min_ms": 1.0747,
-      "max_ms": 1.4041
+      "median_ms": 0.9292,
+      "mean_ms": 0.9481,
+      "min_ms": 0.9069,
+      "max_ms": 1.0532
     },
     {
       "engine": "opengauss",
@@ -230,21 +260,25 @@
         100,
         20
       ],
+      "run_id": "b36a6f31e6f14a1eba975201f665b3a1",
+      "phase": "optimized",
+      "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+      "warmups": 1,
       "rows": 20,
       "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86",
-      "warmup_ms": 5.3633,
+      "warmup_ms": 1.7964,
       "times_ms": [
-        0.9578,
-        0.6821,
-        0.5032,
-        0.4732,
-        0.4607
+        0.6354,
+        0.4381,
+        0.3691,
+        0.4028,
+        0.3874
       ],
       "runs": 5,
-      "median_ms": 0.5032,
-      "mean_ms": 0.6154,
-      "min_ms": 0.4607,
-      "max_ms": 0.9578
+      "median_ms": 0.4028,
+      "mean_ms": 0.4466,
+      "min_ms": 0.3691,
+      "max_ms": 0.6354
     },
     {
       "engine": "opengauss",
@@ -260,21 +294,25 @@
         2,
         20
       ],
+      "run_id": "b36a6f31e6f14a1eba975201f665b3a1",
+      "phase": "optimized",
+      "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+      "warmups": 1,
       "rows": 20,
       "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8",
-      "warmup_ms": 134.4446,
+      "warmup_ms": 55.5458,
       "times_ms": [
-        61.5587,
-        113.2467,
-        63.7968,
-        119.8073,
-        62.4978
+        50.9296,
+        63.651,
+        58.237,
+        65.8906,
+        72.2279
       ],
       "runs": 5,
-      "median_ms": 63.7968,
-      "mean_ms": 84.1815,
-      "min_ms": 61.5587,
-      "max_ms": 119.8073
+      "median_ms": 63.651,
+      "mean_ms": 62.1872,
+      "min_ms": 50.9296,
+      "max_ms": 72.2279
     },
     {
       "engine": "opengauss",
@@ -299,21 +337,25 @@
         "Drama",
         20
       ],
+      "run_id": "b36a6f31e6f14a1eba975201f665b3a1",
+      "phase": "optimized",
+      "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+      "warmups": 1,
       "rows": 20,
       "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb",
-      "warmup_ms": 45.0637,
+      "warmup_ms": 25.086,
       "times_ms": [
-        60.9582,
-        62.8791,
-        26.1096,
-        26.1376,
-        27.4376
+        24.7187,
+        23.3548,
+        23.2623,
+        24.6303,
+        22.9162
       ],
       "runs": 5,
-      "median_ms": 27.4376,
-      "mean_ms": 40.7044,
-      "min_ms": 26.1096,
-      "max_ms": 62.8791
+      "median_ms": 23.3548,
+      "mean_ms": 23.7765,
+      "min_ms": 22.9162,
+      "max_ms": 24.7187
     },
     {
       "engine": "opengauss",
@@ -321,23 +363,27 @@
       "version": "movies-v1",
       "mode": "optimized",
       "params": {},
-      "sql": "SELECT CASE category WHEN 'movie' THEN '电影' WHEN 'tv' THEN '电视作品' WHEN 'collection' THEN '合集'\n WHEN 'non_movie' THEN '明确非电影' WHEN 'other' THEN '其他' ELSE '待确认' END AS category,\n product_count,raw_reviews,valid_reviews,dedup_reviews,quarantine_reviews FROM scope_audit ORDER BY product_count DESC",
+      "sql": "SELECT CASE category WHEN 'movie' THEN '电影' WHEN 'tv' THEN '电视作品' WHEN 'collection' THEN '合集'\n WHEN 'non_movie' THEN '明确非电影' WHEN 'other' THEN '其他' ELSE '待确认' END AS category,\n product_count,raw_reviews,valid_reviews,dedup_reviews,quarantine_reviews FROM scope_audit ORDER BY product_count DESC, scope_audit.category ASC",
       "args": [],
+      "run_id": "b36a6f31e6f14a1eba975201f665b3a1",
+      "phase": "optimized",
+      "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+      "warmups": 1,
       "rows": 6,
       "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363",
-      "warmup_ms": 8.8574,
+      "warmup_ms": 2.772,
       "times_ms": [
-        0.5411,
-        0.4178,
-        0.4103,
-        0.3977,
-        0.357
+        0.3602,
+        0.2355,
+        0.2454,
+        0.3497,
+        0.3001
       ],
       "runs": 5,
-      "median_ms": 0.4103,
-      "mean_ms": 0.4248,
-      "min_ms": 0.357,
-      "max_ms": 0.5411
+      "median_ms": 0.3001,
+      "mean_ms": 0.2982,
+      "min_ms": 0.2355,
+      "max_ms": 0.3602
     },
     {
       "engine": "opengauss",
@@ -347,21 +393,25 @@
       "params": {},
       "sql": "SELECT work_id,title,release_year,version_count,page_count,success_count,snapshot_refs,verified_snapshots,review_count FROM hp_work ORDER BY release_year,work_id",
       "args": [],
+      "run_id": "b36a6f31e6f14a1eba975201f665b3a1",
+      "phase": "optimized",
+      "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+      "warmups": 1,
       "rows": 8,
       "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95",
-      "warmup_ms": 4.5465,
+      "warmup_ms": 1.2307,
       "times_ms": [
-        0.5578,
-        0.4103,
-        0.3659,
-        0.3532,
-        0.3844
+        0.328,
+        0.3507,
+        0.2301,
+        0.2237,
+        0.2091
       ],
       "runs": 5,
-      "median_ms": 0.3844,
-      "mean_ms": 0.4143,
-      "min_ms": 0.3532,
-      "max_ms": 0.5578
+      "median_ms": 0.2301,
+      "mean_ms": 0.2683,
+      "min_ms": 0.2091,
+      "max_ms": 0.3507
     },
     {
       "engine": "opengauss",
@@ -377,21 +427,25 @@
         2,
         20
       ],
+      "run_id": "b36a6f31e6f14a1eba975201f665b3a1",
+      "phase": "optimized",
+      "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+      "warmups": 1,
       "rows": 20,
       "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4",
-      "warmup_ms": 74.1755,
+      "warmup_ms": 59.5269,
       "times_ms": [
-        62.4853,
-        59.4296,
-        56.8428,
-        124.2016,
-        101.7411
+        63.5127,
+        64.7339,
+        51.7544,
+        51.3817,
+        48.1303
       ],
       "runs": 5,
-      "median_ms": 62.4853,
-      "mean_ms": 80.9401,
-      "min_ms": 56.8428,
-      "max_ms": 124.2016
+      "median_ms": 51.7544,
+      "mean_ms": 55.9026,
+      "min_ms": 48.1303,
+      "max_ms": 64.7339
     },
     {
       "engine": "opengauss",
@@ -410,21 +464,25 @@
         "2",
         20
       ],
+      "run_id": "b36a6f31e6f14a1eba975201f665b3a1",
+      "phase": "optimized",
+      "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+      "warmups": 1,
       "rows": 20,
       "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1",
-      "warmup_ms": 116.294,
+      "warmup_ms": 99.9416,
       "times_ms": [
-        153.5069,
-        122.3777,
-        140.3396,
-        117.3882,
-        109.4915
+        77.8879,
+        81.985,
+        75.9829,
+        85.722,
+        76.5913
       ],
       "runs": 5,
-      "median_ms": 122.3777,
-      "mean_ms": 128.6208,
-      "min_ms": 109.4915,
-      "max_ms": 153.5069
+      "median_ms": 77.8879,
+      "mean_ms": 79.6338,
+      "min_ms": 75.9829,
+      "max_ms": 85.722
     }
   ]
 }

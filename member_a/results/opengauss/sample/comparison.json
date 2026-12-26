@@ -1,30 +1,50 @@
 [
   {
     "query_id": "Q01",
-    "baseline_ms": 0.4991,
-    "optimized_ms": 0.3629,
-    "ratio": 1.375,
-    "verified": true
+    "baseline_run_id": "cd3ea3f5c0484646b2087ffbb7419bd2",
+    "optimized_run_id": "cd3ea3f5c0484646b2087ffbb7419bd2",
+    "baseline_ms": 0.2978,
+    "optimized_ms": 0.369,
+    "results_equal": true,
+    "conditions_comparable": true,
+    "differences": [],
+    "verified": true,
+    "ratio": 0.807
   },
   {
     "query_id": "Q02",
-    "baseline_ms": 2.5485,
-    "optimized_ms": 1.4935,
-    "ratio": 1.706,
-    "verified": true
+    "baseline_run_id": "cd3ea3f5c0484646b2087ffbb7419bd2",
+    "optimized_run_id": "cd3ea3f5c0484646b2087ffbb7419bd2",
+    "baseline_ms": 2.6805,
+    "optimized_ms": 1.4917,
+    "results_equal": true,
+    "conditions_comparable": true,
+    "differences": [],
+    "verified": true,
+    "ratio": 1.797
   },
   {
     "query_id": "Q07",
-    "baseline_ms": 1.5691,
-    "optimized_ms": 1.1019,
-    "ratio": 1.424,
-    "verified": true
+    "baseline_run_id": "cd3ea3f5c0484646b2087ffbb7419bd2",
+    "optimized_run_id": "cd3ea3f5c0484646b2087ffbb7419bd2",
+    "baseline_ms": 1.4328,
+    "optimized_ms": 0.4704,
+    "results_equal": true,
+    "conditions_comparable": true,
+    "differences": [],
+    "verified": true,
+    "ratio": 3.046
   },
   {
     "query_id": "Q09",
-    "baseline_ms": 1.0652,
-    "optimized_ms": 4.0179,
-    "ratio": 0.265,
-    "verified": true
+    "baseline_run_id": "cd3ea3f5c0484646b2087ffbb7419bd2",
+    "optimized_run_id": "cd3ea3f5c0484646b2087ffbb7419bd2",
+    "baseline_ms": 2.2515,
+    "optimized_ms": 1.2262,
+    "results_equal": true,
+    "conditions_comparable": true,
+    "differences": [],
+    "verified": true,
+    "ratio": 1.836
   }
 ]

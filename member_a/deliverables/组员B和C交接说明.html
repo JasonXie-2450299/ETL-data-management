@@ -235,17 +235,19 @@ def read_one(req, engine, loaded_version, run_and_fetch):
 </code></pre></div>
 <p>B 的 <code>engine</code> 用 <code>spark</code>，C 用 <code>neo4j</code>。<code>loaded_version</code> 从当前库已装载的发布记录读取。Spark 必须执行 <code>collect()</code> 等实际取数操作，到最后一行取回再停止计时，不能只测创建 DataFrame。Neo4j 同样要消费完结果流。将 Row、Record、Decimal 转成约定的字典、整数、浮点数和字符串。不要返回 DataFrame 或再次套 <code>results</code>。</p>
 <h3>给页面的基准文件</h3>
-<p>页面的「本次」显示上述 <code>elapsed_ms</code>。「基准测试」单独读取 <code>exchange/benchmarks.json</code>。B 收齐 C 的 Neo4j 成绩后，在<strong>实际运行统一 API 的那台机器</strong>上放一份合并文件。每组先预热一次，再正式执行五次，单位为毫秒。记录启动、资源和缓存状态，Spark 冷启动另列。把失败的组标出来，不能用 0 补齐。</p>
-<p>下面是从 A 的正式库实测文件中摘出的格式示例。B 将示例记录替换为 <code>spark</code>、<code>neo4j</code> 的真实汇总。A 已有的同参数成绩会优先读取，勿重复写入。</p>
+<p>页面的「本次」显示接口实测耗时。「基准测试」从 exchange/benchmarks.json 读取团队成绩，本机历史单独显示。B 在统一 API 上为每轮生成唯一的 run_id，先预热一次，再计时五次。记录引擎资源和缓存状态，冷启动时间另列。</p>
+<p>以下是 A 本机正式版的一条真实记录，仅示范格式。联合发布时请换成该轮的 run_id、phase 和完整的 openGauss、Spark、Neo4j 三库记录。B 的旧 exchange.json 省略了 openGauss，请改用同轮完整汇总。C 转发时保留轮次与阶段。缺测留空，不用历史成绩补齐。</p>
 <div class="source"><div class="actions"><span>json</span><button type="button" class="copy">复制代码</button></div><pre><code>{
   &quot;version&quot;: &quot;movies-v1&quot;,
+  &quot;run_id&quot;: &quot;b36a6f31e6f14a1eba975201f665b3a1&quot;,
+  &quot;phase&quot;: &quot;optimized&quot;,
   &quot;records&quot;: [
     {
       &quot;engine&quot;: &quot;opengauss&quot;,
       &quot;query_id&quot;: &quot;Q01&quot;,
       &quot;params&quot;: {&quot;start_year&quot;: 2000, &quot;end_year&quot;: 2012},
-      &quot;median_ms&quot;: 0.56,
-      &quot;mean_ms&quot;: 0.532,
+      &quot;median_ms&quot;: 0.2409,
+      &quot;mean_ms&quot;: 0.2474,
       &quot;runs&quot;: 5
     }
   ]
@@ -433,9 +435,9 @@ $r.results | Where-Object status -eq 'ok' | ForEach-Object { $_.rows } | Format-
 </table></div>
 <p>再对齐剩余查询。请查看 <code>docs/query_catalog.json</code> 的参数与结果类型、<code>sql/queries.sql</code> 的排序规则，以及 <code>results/opengauss/sample/reference_results.json</code> 和 <code>results/opengauss/v1/reference_results.json</code> 的完整默认结果。它们仅供核对，业务接口需实时查各自的库。</p>
 <ul>
-<li><strong>行数相同却不一致</strong>　按约定排序再取前 N，保留并列项的主键排序。Q11 样本中“明确非电影”和“其他”各有一个商品，按现有参考结果前者在前，可用原始英文分类码升序打破并列。比较时整数精确匹配，浮点允许绝对误差 1e-6、相对误差 1e-9。空值不能换成 0 或空串。</li>
+<li><strong>行数相同却不一致</strong>　按约定排序再取前 N，保留并列项的主键排序。Q11 样本中“明确非电影”和“其他”各有一个商品，统一按商品数降序、原始英文分类码升序排列。B 复用 A 的新 SQL 时无需追加排序键，C 使用 a.name 升序。比较时整数精确匹配，浮点允许绝对误差 1e-6、相对误差 1e-9。空值不能换成 0 或空串。</li>
 <li><strong>参数或列名不符</strong>　用 <code>app/catalog.py</code> 的 <code>validate(qid, params)</code> 补全默认值。Q06、Q10 的全部类型传空字符串，Q14 的 <code>size</code> 是字符串 <code>&quot;2&quot;</code> 或 <code>&quot;3&quot;</code>。Q11 须把六类英文编码转成约定的中文名称。Q04、Q05 在样本上的默认查询返回空数组是正常的。</li>
-<li><strong>看不到基准数据</strong>　先查 <code>/api/benchmarks</code>，核对文件所在机器、顶层版本、引擎名和完整参数。页面点重置、重新执行，再切到「基准测试」。同一引擎同一组参数只保留一条记录。</li>
+<li><strong>看不到基准数据</strong>　先查 <code>/api/benchmarks</code>，核对文件所在机器、顶层版本、引擎名和完整参数。页面点重置、重新执行，再切到「基准测试」。同一轮次和阶段内，同一引擎同一组参数只保留一条记录。若页面提示记录被排除，请在服务日志中查文件名与记录序号。</li>
 <li><strong>接口超时</strong>　页面执行查询的上限为 120 秒，当前适配器依次调用同步函数。B 先启动并复用 Spark 会话，C 给各引擎设置超时并保留脱敏日志。切换地址时目录检查上限为 12 秒。</li>
 </ul>
 <h3>联调前请分别发给我</h3>

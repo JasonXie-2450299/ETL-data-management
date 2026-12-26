@@ -318,6 +318,7 @@
       ]
     }
   },
+  "scope_totals": "matched",
   "three_actor_combos": 20,
   "status": "passed"
 }

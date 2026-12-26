@@ -3,7 +3,7 @@
   "release": {
     "version_id": "movies-v1",
     "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
-    "loaded_at": "2026-12-20T07:03:28.422555+00:00",
+    "loaded_at": "2026-12-26T17:48:46.769111+00:00",
     "stage": "optimized"
   },
   "tests": {
@@ -356,6 +356,7 @@
       ]
     }
   },
+  "scope_totals": "matched",
   "combined_filter": [
     "imdb:tt0362227",
     "imdb:tt0264464",

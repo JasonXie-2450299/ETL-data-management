@@ -1,6 +1,6 @@
 # B 和 C 的接入点
 
-B 将与 movies-v1 同批、同查询、同参数的测量结果保存为 benchmarks.json。具体字段见 ../docs/api_contract.md。首次启动时没有文件也可以运行。页面只在参数匹配时选择该项。建议 B 只追加 spark、neo4j，避免覆盖 A 已测得的 openGauss 成绩。
+B 将同一轮的 openGauss、Spark、Neo4j 完整计时写入 benchmarks.json，并附相同的 run_id、phase 和 version。组内以完整的 results/team/<版本>/benchmarks.json 为来源。文件格式见[接口契约](../docs/api_contract.md)。缺测项留空，A 的本机历史在独立选项中展示。没有交换文件时可单独运行。
 
 C 可把 ../app/fastapi_adapter.py 内的 execute_one 注册为只读 openGauss 适配器。SQL 与参数校验由 A 维护。请向浏览器返回同一批次的真实结果、耗时和状态，缺少任何引擎时一致性为 null。
 

@@ -90,20 +90,24 @@ FastAPI 返回对象中的每个成功 results 项都具有下列字段。FastAP
 ## 结果一致性
 
 1. 使用同一版数据清单、同一查询和全部展开后的参数。未接入、版本或参数不匹配、异常、缺字段、字段类型不符、非有限数值、行数与 rows 长度不符时，停止下三库一致性结论。部分可用为 partial，全不可用为 error，consistent 均为 null。
-2. 同一引擎只可返回一次。列名集合必须与目录完全相同。对象键书写顺序可以不同，行顺序和重复次数必须相同。按 SQL 的排序定义及末级主键打破并列，先排序后截取。不要让三库各自选取任意的并列前 N 项。
+2. 同一引擎只可返回一次。列名集合必须与目录完全相同。对象键书写顺序可以不同，行顺序和重复次数必须相同。按 SQL 的排序定义及末级主键打破并列，先排序后截取。Q11 按商品数降序、原始分类码升序排列。A 的 SQL 已包含第二排序键，B 复用时无需再追加，C 的 Cypher 应使用 `ORDER BY product_count DESC, a.name ASC`。
 3. int 列按整数精确比较，布尔值不能冒充整数。text 列逐字符比较，应保留 ASIN 前导零、中文、大小写和空格。null 只等于 null，不等于空字符串或零。number 列使用 math.isclose，绝对误差 1e-6，相对误差 1e-9，取两者允许差值的较大者。先按查询定义的精度取整，再比较返回值。Decimal、Spark Row 和 Neo4j Record 应在 reader 中显式转换为约定的 JSON 原生类型。
 4. 对三库两两比较，不使用单库做唯一参照，不把执行时间和引擎名纳入结果值。三份成功的空列表也是匹配。全部相同为 matched、consistent=true。有差异为 mismatch、consistent=false，difference 给出首对不同的引擎、列名和从 1 开始的行号。总行数不同则 field 为 row_count。
 5. 排查差异时先比较导入版本、业务主键、零评论作品是否保留、UTC 分组、类型和人物去重及候选作品排除范围。评分比对前检查评分分母。按人名查询时保留不同身份的同名行。
 
 ## B 的基准数据
 
-将正式汇总写入 member_a/exchange/benchmarks.json。服务会先读本机 results/引擎名/版本目录/benchmarks.json，再读 exchange 文件。下面是一份合法的未接入状态，里面没有测试耗时。
+将同轮的 openGauss、Spark、Neo4j 实测汇总一起写入 `member_a/exchange/benchmarks.json`。B 请使用同轮完整的 `results/team/<edition>/benchmarks.json`，在产生测量时分配唯一的 `run_id` 并记录 `phase`。C 传递时保留这两个字段。不要把各自独立的历史结果补到同一轮。下面演示尚未产生结果的文件。
 
 ~~~json
-{"version":"movies-v1","records":[]}
+{"version":"movies-v1","run_id":"team-v1-example","phase":"optimized","records":[]}
 ~~~
 
-每条记录须有 engine、query_id、params、median_ms、mean_ms、runs。engine 使用三库的准确标识，params 是展开后的完整业务参数，不含 SQL 绑定阶段附加的通配符。统计值以毫秒为单位，取同一环境、同一优化阶段、同一参数的重复运行结果。runs 为正整数。B 应另存测试明细、首次启动时间、预热次数、资源配置和失败原因。样本和正式库独立发布，同一引擎、查询及参数组合只保留一条当前汇总。存在重复时页面使用第一个匹配项，故不要在 exchange 内重复本机已发布的关系库记录。
+每条记录须有 engine、query_id、params、median_ms、mean_ms、runs。engine 使用三库的准确标识，params 是展开后的完整业务参数，不含 SQL 绑定阶段附加的通配符。统计值以毫秒为单位，取同一环境、同一优化阶段、同一参数的重复运行结果。runs 为正整数。B 应另存测试明细、首次启动时间、预热次数、资源配置和失败原因。样本和正式库分开发布。每个版本按来源、轮次、阶段、查询和参数分组。每组每个引擎最多一条，重复记录全部排除。
+
+- `run_id` 和 `phase` 可以写在文件顶层或每条记录中。若两处都写，值必须一致。包含多轮的文件把这两个字段写在记录里，阶段用 `baseline` 或 `optimized`。旧记录可读取 `mode`，没有轮次编号时页面提示未确认。
+- `GET /api/benchmarks` 返回 `version`、`records`、`rejected` 和 `file_errors`。有效记录附带 `source`、`run_id` 和 `phase`。畸形条目逐条排除，服务日志含文件名和序号。文件无法解析时单独计数。其他版本的文件不参加展示。
+- 页面优先显示有编号的联合测量。缺少某库时显示“缺测”，本机 `results/<engine>/<edition>/benchmarks.json` 单独作为历史轮次供选择。
 
 ~~~python
 from statistics import mean, median

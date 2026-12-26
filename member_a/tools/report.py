@@ -18,20 +18,30 @@ def card(c):
     i=c['query_id']
     label=names[i]
     a,b=c['baseline_ms'],c['optimized_ms']
-    assert c['verified']
+    if not (c.get('verified') and c.get('results_equal') and c.get('conditions_comparable')):
+        raise ValueError(f'{i} 缺少同轮可比数据，保留上次报告。请从空 schema 一次完成两阶段。')
     def row(title,n):
         return f'<div class="bar"><span>{title}</span><div><i style="width:{n*100/max(a,b):.4f}%"></i></div><b>{n:.2f} ms</b></div>'
     return f'<article><b class="index">{i}</b> {label}'+row('基线',a)+row('调整后',b)+f'<small>耗时{("下降" if a>b else "增加")} {abs(1-b/a)*100:.1f}%</small></article>'
 names={q['id']:q['name'] for q in read(docs/'query_catalog.json')}
 pairs=read(data/'comparison.json')
+latest=read(data/'benchmarks.json')
+run_id=latest.get('run_id')
+if not run_id or {c['query_id'] for c in pairs}!={'Q01','Q02','Q07','Q09'} or any(
+        c.get('baseline_run_id')!=run_id or c.get('optimized_run_id')!=run_id for c in pairs):
+    raise ValueError('本轮缺少配套的基线和优化记录，无法生成对照报告。')
+monthly=next(c for c in pairs if c['query_id']=='Q02')
+heading=f"月度统计的中位耗时从 {monthly['baseline_ms']:.2f} 毫秒变为 {monthly['optimized_ms']:.2f} 毫秒"
+day=read(data/'optimized_environment.json')['started_at'][:10]
 assert [r['matched'] for r in read(root/'results/comparison_reference.json').values()]==[14,14]
 assert read(data/'qa.json')['status']=='passed'
 assert len(read(og/'browser/report.json')['tested'])>=8
 charts=''.join(card(c) for c in pairs)
 table=''
-for row in read(data/'benchmarks.json')['records']:
+for row in latest['records']:
     k=row['query_id']
-    assert row['runs']==5
+    if row['runs']!=5 or row.get('run_id')!=run_id:
+        raise ValueError(f'{k} 缺少本轮五次计时')
     plan=html.escape((data/(k+'_optimized.txt')).read_text(encoding='utf8'))
     table+=f'<tr><td>{k}</td><td>{names[k]}</td><td>{row["rows"]}</td>'+''.join(f'<td>{row[t+"_ms"]:.3f}</td>' for t in ['median','mean','min','max'])+'</tr>'
     table+='<tr class="plan"><td colspan="7"><details><summary>查看 SQL、绑定值和执行计划</summary><pre>'+html.escape(row['sql']+'\n\n'+json.dumps(row['args'],ensure_ascii=False))+'\n\n'+plan+'</pre></details></td></tr>'
@@ -60,10 +70,10 @@ footer{text-align:center;padding:12px 0 40px}section{overflow-wrap:anywhere}
 @media(max-width:760px){main,nav>div,header>div{padding-inline:14px}.grid{grid-template-columns:1fr 1fr}.grid strong{font-size:23px}.cards{grid-template-columns:1fr}section{padding:19px 14px}section h1{font-size:22px}table{min-width:610px}nav>div{gap:5px 18px}}
 @media print{body{background:white;font-size:10.5pt;color:#152234}header{background:#14243a;print-color-adjust:exact}nav,footer{display:none}main{max-width:none;padding:0}section{border:none;margin:0;padding:12px 0}section+section{break-before:page}figure,tr,article{break-inside:avoid}h1,h2,h3{break-after:avoid}table{font-size:9pt}.bar{print-color-adjust:exact}.plan{display:none}th,td{padding:4px}.scroll{overflow:visible}img{max-height:245mm;object-fit:contain}}
 </style><body id="top"><header><div><b>MOVIES-V1　/　组员 A</b><h1>电影数据仓库</h1>
-<p>统一数据发布、openGauss 关系模型与查询性能　·　2026 年 12 月 20 日</p>
+<p>统一数据发布、openGauss 关系模型与查询性能　·　"""+html.escape(day)+""" UTC</p>
 <div class="grid"><div><strong>15,578</strong>电影作品</div><div><strong>21,918</strong>商品版本</div><div><strong>1,291,792</strong>去重评论</div><div><strong>14 / 14</strong>查询与对照库一致</div></div></div></header>
 <nav><div><a href="#overview">实验结论</a><a href="#performance">关系仓库</a><a href="#model">ER 图与字典</a><a href="#audit">治理与溯源</a><a href="#evidence">执行计划</a><a href="#ui">界面演示</a></div></nav>
-<main><section id="overview"><h1>按日汇总后，月统计从 414 毫秒降至 5.6 毫秒</h1>
+<main><section id="overview"><h1>"""+heading+"""</h1>
 <p>冻结版本上的四项对照都返回相同结果。按日期和评分汇总的两项查询获益最大。演员合作排行仍要从演职关系构造演员对，本轮中位耗时略有增加。</p>
 <div class="cards">"""+charts+"""</div>
 <p><small>热态五次中位数。每组条形以本组较长耗时为满格，组间请比较数字。校对库为 SQLite，尚无 Spark SQL、Neo4j 的实测成绩。</small></p></section>
