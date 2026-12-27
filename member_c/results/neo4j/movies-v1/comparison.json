@@ -1,0 +1,567 @@
+[
+  {
+    "query": "Q01",
+    "params": {
+      "start_year": 2000,
+      "end_year": 2012
+    },
+    "rows": 13,
+    "result_sha256": "ce180d6dd7b6a5fc9997d7936e3f5baf27455b6b0ff8082cfc12a56636c9d297",
+    "baseline_ms": 86.665,
+    "baseline_range": [
+      70.461,
+      233.833
+    ],
+    "baseline_hits": 106299,
+    "baseline_access": [
+      "NodeByLabelScan m:Movie"
+    ],
+    "baseline_repeat_ms": 55.504,
+    "baseline_repeat_range": [
+      53.288,
+      69.071
+    ],
+    "optimized_ms": 42.052,
+    "optimized_range": [
+      36.468,
+      52.971
+    ],
+    "optimized_hits": 81664,
+    "optimized_access": [
+      "NodeIndexSeekByRange RANGE INDEX m:Movie(release_year) WHERE release_year >= $start_year AND release_year <= $end_year, cache[m.release_year]"
+    ],
+    "optimized_repeat_ms": 38.263,
+    "optimized_repeat_range": [
+      37.626,
+      45.164
+    ],
+    "speedup": 2.0609,
+    "repeat_speedup": 1.4506,
+    "hit_reduction_pct": 23.175
+  },
+  {
+    "query": "Q02",
+    "params": {
+      "year": 2010,
+      "grain": "month"
+    },
+    "rows": 12,
+    "result_sha256": "5625a6a7dd0da695b58d5e54604e76586efcb669eac766a00981f2c045fc2f1e",
+    "baseline_ms": 1172.701,
+    "baseline_range": [
+      1155.95,
+      1642.879
+    ],
+    "baseline_hits": 2813555,
+    "baseline_access": [
+      "NodeByLabelScan r:Review"
+    ],
+    "baseline_repeat_ms": 1264.087,
+    "baseline_repeat_range": [
+      1231.236,
+      1367.1
+    ],
+    "optimized_ms": 246.009,
+    "optimized_range": [
+      233.742,
+      257.874
+    ],
+    "optimized_hits": 344956,
+    "optimized_access": [
+      "NodeIndexSeek RANGE INDEX r:Review(review_year) WHERE review_year = $year"
+    ],
+    "optimized_repeat_ms": 258.219,
+    "optimized_repeat_range": [
+      248.361,
+      308.501
+    ],
+    "speedup": 4.7669,
+    "repeat_speedup": 4.8954,
+    "hit_reduction_pct": 87.739
+  },
+  {
+    "query": "Q03",
+    "params": {
+      "title": "Harry Potter",
+      "limit": 20
+    },
+    "rows": 8,
+    "result_sha256": "be491c2b57630e32febace0ba479780800068589615735f22d9e2cb023130152",
+    "baseline_ms": 35.796,
+    "baseline_range": [
+      34.656,
+      46.435
+    ],
+    "baseline_hits": 46900,
+    "baseline_access": [
+      "NodeByLabelScan m:Movie"
+    ],
+    "baseline_repeat_ms": 37.212,
+    "baseline_repeat_range": [
+      34.277,
+      47.611
+    ],
+    "optimized_ms": 35.347,
+    "optimized_range": [
+      30.04,
+      50.105
+    ],
+    "optimized_hits": 46900,
+    "optimized_access": [
+      "NodeByLabelScan m:Movie"
+    ],
+    "optimized_repeat_ms": 37.63,
+    "optimized_repeat_range": [
+      28.691,
+      46.013
+    ],
+    "speedup": 1.0127,
+    "repeat_speedup": 0.9889,
+    "hit_reduction_pct": 0.0
+  },
+  {
+    "query": "Q04",
+    "params": {
+      "director": "Steven Spielberg",
+      "limit": 20
+    },
+    "rows": 1,
+    "result_sha256": "e75d9ce405d1fa4338d3acd3b04d72e244f5a5f42f68a0aa526daa5e2d8e0c6f",
+    "baseline_ms": 25.646,
+    "baseline_range": [
+      23.365,
+      35.556
+    ],
+    "baseline_hits": 87830,
+    "baseline_access": [
+      "NodeByLabelScan p:Person"
+    ],
+    "baseline_repeat_ms": 30.225,
+    "baseline_repeat_range": [
+      23.85,
+      41.692
+    ],
+    "optimized_ms": 20.353,
+    "optimized_range": [
+      17.783,
+      33.925
+    ],
+    "optimized_hits": 43967,
+    "optimized_access": [
+      "NodeIndexScan RANGE INDEX p:Person(name_lc) WHERE name_lc IS NOT NULL, cache[p.name_lc]"
+    ],
+    "optimized_repeat_ms": 22.675,
+    "optimized_repeat_range": [
+      18.319,
+      33.663
+    ],
+    "speedup": 1.2601,
+    "repeat_speedup": 1.333,
+    "hit_reduction_pct": 49.941
+  },
+  {
+    "query": "Q05",
+    "params": {
+      "actor": "Tom Hanks",
+      "limit": 20
+    },
+    "rows": 20,
+    "result_sha256": "3742713157537bfa94de32b8b90d8e451929a01a55c183d5e690e625441cfa9a",
+    "baseline_ms": 67.014,
+    "baseline_range": [
+      60.439,
+      76.218
+    ],
+    "baseline_hits": 193127,
+    "baseline_access": [
+      "DirectedRelationshipTypeScan (anon_0)-[s:CREDITED_ON]->(anon_1)",
+      "NodeByLabelScan p:Person"
+    ],
+    "baseline_repeat_ms": 69.793,
+    "baseline_repeat_range": [
+      66.024,
+      82.311
+    ],
+    "optimized_ms": 56.715,
+    "optimized_range": [
+      55.243,
+      59.252
+    ],
+    "optimized_hits": 149264,
+    "optimized_access": [
+      "DirectedRelationshipTypeScan (anon_0)-[s:CREDITED_ON]->(anon_1)",
+      "NodeIndexScan RANGE INDEX p:Person(name_lc) WHERE name_lc IS NOT NULL, cache[p.name_lc]"
+    ],
+    "optimized_repeat_ms": 54.358,
+    "optimized_repeat_range": [
+      51.346,
+      68.469
+    ],
+    "speedup": 1.1816,
+    "repeat_speedup": 1.284,
+    "hit_reduction_pct": 22.712
+  },
+  {
+    "query": "Q06",
+    "params": {
+      "genre": "",
+      "start_year": 1914,
+      "end_year": 2012
+    },
+    "rows": 22,
+    "result_sha256": "97b4072ac28927d468212e8044374ca05d3fcf78cd72bb98a0c64488e2162aea",
+    "baseline_ms": 107.107,
+    "baseline_range": [
+      98.685,
+      114.592
+    ],
+    "baseline_hits": 152761,
+    "baseline_access": [
+      "NodeByLabelScan g:Genre"
+    ],
+    "baseline_repeat_ms": 113.035,
+    "baseline_repeat_range": [
+      110.746,
+      126.403
+    ],
+    "optimized_ms": 139.912,
+    "optimized_range": [
+      130.036,
+      147.323
+    ],
+    "optimized_hits": 220199,
+    "optimized_access": [
+      "NodeIndexSeekByRange RANGE INDEX m:Movie(release_year) WHERE release_year >= $start_year AND release_year <= $end_year"
+    ],
+    "optimized_repeat_ms": 119.949,
+    "optimized_repeat_range": [
+      44.967,
+      147.201
+    ],
+    "speedup": 0.7655,
+    "repeat_speedup": 0.9424,
+    "hit_reduction_pct": -44.146
+  },
+  {
+    "query": "Q07",
+    "params": {
+      "year": 2011
+    },
+    "rows": 5,
+    "result_sha256": "95228a7f6e3aed97b564825292cf293d53662972f60a0dc82a9a17b5473b57b6",
+    "baseline_ms": 1203.22,
+    "baseline_range": [
+      1159.833,
+      1213.848
+    ],
+    "baseline_hits": 2710307,
+    "baseline_access": [
+      "NodeByLabelScan r:Review"
+    ],
+    "baseline_repeat_ms": 1091.667,
+    "baseline_repeat_range": [
+      1068.981,
+      1120.073
+    ],
+    "optimized_ms": 150.801,
+    "optimized_range": [
+      138.947,
+      156.842
+    ],
+    "optimized_hits": 253445,
+    "optimized_access": [
+      "NodeIndexSeek RANGE INDEX r:Review(review_year) WHERE review_year = $year"
+    ],
+    "optimized_repeat_ms": 61.143,
+    "optimized_repeat_range": [
+      59.95,
+      62.852
+    ],
+    "speedup": 7.9789,
+    "repeat_speedup": 17.8543,
+    "hit_reduction_pct": 90.649
+  },
+  {
+    "query": "Q08",
+    "params": {
+      "min_score": 4,
+      "min_reviews": 100,
+      "limit": 20
+    },
+    "rows": 20,
+    "result_sha256": "309fd8980415493abd57343a05516d6ec991fbbf4080568d6f373eaed5200a45",
+    "baseline_ms": 47.734,
+    "baseline_range": [
+      29.686,
+      161.63
+    ],
+    "baseline_hits": 35110,
+    "baseline_access": [
+      "NodeByLabelScan m:Movie"
+    ],
+    "baseline_repeat_ms": 25.554,
+    "baseline_repeat_range": [
+      25.108,
+      39.284
+    ],
+    "optimized_ms": 26.159,
+    "optimized_range": [
+      24.828,
+      34.641
+    ],
+    "optimized_hits": 35110,
+    "optimized_access": [
+      "NodeByLabelScan m:Movie"
+    ],
+    "optimized_repeat_ms": 11.017,
+    "optimized_repeat_range": [
+      10.907,
+      14.104
+    ],
+    "speedup": 1.8248,
+    "repeat_speedup": 2.3195,
+    "hit_reduction_pct": 0.0
+  },
+  {
+    "query": "Q09",
+    "params": {
+      "min_films": 2,
+      "limit": 20
+    },
+    "rows": 20,
+    "result_sha256": "d963159bb9f88b667b0b69450382774abceea21b752abe7afc2d94e1fed61fdc",
+    "baseline_ms": 386.952,
+    "baseline_range": [
+      377.23,
+      410.307
+    ],
+    "baseline_hits": 786439,
+    "baseline_access": [
+      "NodeByLabelScan m:Movie"
+    ],
+    "baseline_repeat_ms": 433.745,
+    "baseline_repeat_range": [
+      402.507,
+      482.987
+    ],
+    "optimized_ms": 431.475,
+    "optimized_range": [
+      416.065,
+      439.882
+    ],
+    "optimized_hits": 786439,
+    "optimized_access": [
+      "NodeByLabelScan m:Movie"
+    ],
+    "optimized_repeat_ms": 396.406,
+    "optimized_repeat_range": [
+      192.97,
+      453.136
+    ],
+    "speedup": 0.8968,
+    "repeat_speedup": 1.0942,
+    "hit_reduction_pct": 0.0
+  },
+  {
+    "query": "Q10",
+    "params": {
+      "title": "",
+      "start_year": 1990,
+      "end_year": 2012,
+      "genre": "Drama",
+      "actor": "",
+      "director": "",
+      "limit": 20
+    },
+    "rows": 20,
+    "result_sha256": "2d575d2127befc5356e348ae30ff6922902f6cdc553179d46f9c4c6608db7e8b",
+    "baseline_ms": 174.539,
+    "baseline_range": [
+      146.112,
+      220.438
+    ],
+    "baseline_hits": 155076,
+    "baseline_access": [
+      "NodeByLabelScan m:Movie",
+      "NodeUniqueIndexSeek UNIQUE anon_1:Genre(name) WHERE name = $genre"
+    ],
+    "baseline_repeat_ms": 163.209,
+    "baseline_repeat_range": [
+      141.66,
+      172.774
+    ],
+    "optimized_ms": 140.862,
+    "optimized_range": [
+      138.814,
+      148.175
+    ],
+    "optimized_hits": 133341,
+    "optimized_access": [
+      "NodeIndexSeekByRange RANGE INDEX m:Movie(release_year) WHERE release_year >= $start_year AND release_year <= $end_year, cache[m.release_year]",
+      "NodeUniqueIndexSeek UNIQUE anon_1:Genre(name) WHERE name = $genre"
+    ],
+    "optimized_repeat_ms": 149.155,
+    "optimized_repeat_range": [
+      146.856,
+      159.899
+    ],
+    "speedup": 1.2391,
+    "repeat_speedup": 1.0942,
+    "hit_reduction_pct": 14.016
+  },
+  {
+    "query": "Q11",
+    "params": {},
+    "rows": 6,
+    "result_sha256": "8902cc87697cd3ab7a7b49e7808c6b0081d4533c1a6563467470427214fbd2a8",
+    "baseline_ms": 3.714,
+    "baseline_range": [
+      3.369,
+      15.837
+    ],
+    "baseline_hits": 43,
+    "baseline_access": [
+      "NodeByLabelScan a:AuditCategory"
+    ],
+    "baseline_repeat_ms": 7.768,
+    "baseline_repeat_range": [
+      3.663,
+      17.124
+    ],
+    "optimized_ms": 3.745,
+    "optimized_range": [
+      3.169,
+      4.188
+    ],
+    "optimized_hits": 43,
+    "optimized_access": [
+      "NodeByLabelScan a:AuditCategory"
+    ],
+    "optimized_repeat_ms": 3.67,
+    "optimized_repeat_range": [
+      3.127,
+      22.512
+    ],
+    "speedup": 0.9917,
+    "repeat_speedup": 2.1166,
+    "hit_reduction_pct": 0.0
+  },
+  {
+    "query": "Q12",
+    "params": {},
+    "rows": 8,
+    "result_sha256": "dbca75346e71a43574e8460bc00af3d5bc31f597cd410ce49d7ecb8c747e0488",
+    "baseline_ms": 3.67,
+    "baseline_range": [
+      3.126,
+      4.418
+    ],
+    "baseline_hits": 81,
+    "baseline_access": [
+      "NodeByLabelScan p:PotterWork"
+    ],
+    "baseline_repeat_ms": 4.163,
+    "baseline_repeat_range": [
+      3.276,
+      14.273
+    ],
+    "optimized_ms": 3.735,
+    "optimized_range": [
+      3.215,
+      4.031
+    ],
+    "optimized_hits": 81,
+    "optimized_access": [
+      "NodeByLabelScan p:PotterWork"
+    ],
+    "optimized_repeat_ms": 4.109,
+    "optimized_repeat_range": [
+      3.525,
+      12.608
+    ],
+    "speedup": 0.9826,
+    "repeat_speedup": 1.0131,
+    "hit_reduction_pct": 0.0
+  },
+  {
+    "query": "Q13",
+    "params": {
+      "min_films": 2,
+      "limit": 20
+    },
+    "rows": 20,
+    "result_sha256": "c569f8a2187c67ce22f3baba5030dc6ac5290b71da440f63da77373294a7bef5",
+    "baseline_ms": 417.455,
+    "baseline_range": [
+      369.752,
+      430.06
+    ],
+    "baseline_hits": 768472,
+    "baseline_access": [
+      "NodeByLabelScan m:Movie"
+    ],
+    "baseline_repeat_ms": 412.82,
+    "baseline_repeat_range": [
+      386.954,
+      417.974
+    ],
+    "optimized_ms": 391.953,
+    "optimized_range": [
+      349.509,
+      502.587
+    ],
+    "optimized_hits": 768472,
+    "optimized_access": [
+      "NodeByLabelScan m:Movie"
+    ],
+    "optimized_repeat_ms": 399.246,
+    "optimized_repeat_range": [
+      370.251,
+      428.063
+    ],
+    "speedup": 1.0651,
+    "repeat_speedup": 1.034,
+    "hit_reduction_pct": 0.0
+  },
+  {
+    "query": "Q14",
+    "params": {
+      "genre": "Action",
+      "size": "2",
+      "limit": 20
+    },
+    "rows": 20,
+    "result_sha256": "0c1841e611a8fb21ef263a6730d05f5f93c9b82e3e5d1dfed26d14bf61171e7b",
+    "baseline_ms": 118.078,
+    "baseline_range": [
+      115.993,
+      132.048
+    ],
+    "baseline_hits": 185818,
+    "baseline_access": [
+      "NodeUniqueIndexSeek UNIQUE anon_2:Genre(name) WHERE name = $genre"
+    ],
+    "baseline_repeat_ms": 122.418,
+    "baseline_repeat_range": [
+      108.346,
+      127.416
+    ],
+    "optimized_ms": 114.069,
+    "optimized_range": [
+      104.236,
+      126.555
+    ],
+    "optimized_hits": 185818,
+    "optimized_access": [
+      "NodeUniqueIndexSeek UNIQUE anon_2:Genre(name) WHERE name = $genre"
+    ],
+    "optimized_repeat_ms": 125.766,
+    "optimized_repeat_range": [
+      121.32,
+      239.421
+    ],
+    "speedup": 1.0351,
+    "repeat_speedup": 0.9734,
+    "hit_reduction_pct": 0.0
+  }
+]

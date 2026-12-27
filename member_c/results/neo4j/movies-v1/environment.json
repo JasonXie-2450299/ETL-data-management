@@ -1,0 +1,473 @@
+{
+  "pair_id": "54375de4d65c489aacbfd57a6c6ad117",
+  "version": "movies-v1",
+  "fingerprint": "376055827680d1c313cb9ea91c5e12553a31ab300822b25a7067880760044ff4",
+  "server": [
+    {
+      "name": "Neo4j Kernel",
+      "versions": [
+        "5.26.0"
+      ],
+      "edition": "community"
+    }
+  ],
+  "database_id": "CB33AE4C3A5726AAC8A7E80FE47E0C0A6DF76DE2038A685F5BBFEAAC78B2343B",
+  "python": "3.14.3",
+  "driver": "5.28.8",
+  "os": "Windows-11-10.0.26300-SP0",
+  "manifest_sha256": "353cc71984a53be296503f3585fd10b81c15572e584bd858840f8634e4c2646b",
+  "timer": "Bolt session.run to full data() materialization, excluding session setup and conversion",
+  "protocol": "per phase: two ordered Q01-Q14 rounds with 1 warmup + 5 measured per query, then PROFILE",
+  "baseline": {
+    "indexes": [
+      {
+        "name": "audit_category_name",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "AuditCategory"
+        ],
+        "properties": [
+          "name"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "audit_category_name"
+      },
+      {
+        "name": "edition_id",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Edition"
+        ],
+        "properties": [
+          "edition_id"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "edition_id"
+      },
+      {
+        "name": "genre_name",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Genre"
+        ],
+        "properties": [
+          "name"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "genre_name"
+      },
+      {
+        "name": "hp_work_id",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "PotterWork"
+        ],
+        "properties": [
+          "work_id"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "hp_work_id"
+      },
+      {
+        "name": "index_343aff4e",
+        "type": "LOOKUP",
+        "entityType": "NODE",
+        "labelsOrTypes": null,
+        "properties": null,
+        "state": "ONLINE",
+        "owningConstraint": null
+      },
+      {
+        "name": "index_f7700477",
+        "type": "LOOKUP",
+        "entityType": "RELATIONSHIP",
+        "labelsOrTypes": null,
+        "properties": null,
+        "state": "ONLINE",
+        "owningConstraint": null
+      },
+      {
+        "name": "movie_work_id",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Movie"
+        ],
+        "properties": [
+          "work_id"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "movie_work_id"
+      },
+      {
+        "name": "person_identity_key",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Person"
+        ],
+        "properties": [
+          "identity_key"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "person_identity_key"
+      },
+      {
+        "name": "product_asin",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Product"
+        ],
+        "properties": [
+          "asin"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "product_asin"
+      },
+      {
+        "name": "release_dataset",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "DataRelease"
+        ],
+        "properties": [
+          "dataset"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "release_dataset"
+      },
+      {
+        "name": "review_id",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Review"
+        ],
+        "properties": [
+          "review_id"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "review_id"
+      },
+      {
+        "name": "source_page_asin",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "SourcePage"
+        ],
+        "properties": [
+          "asin"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "source_page_asin"
+      },
+      {
+        "name": "user_id",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "User"
+        ],
+        "properties": [
+          "user_id"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "user_id"
+      }
+    ],
+    "release": {
+      "version": "movies-v1",
+      "fingerprint": "376055827680d1c313cb9ea91c5e12553a31ab300822b25a7067880760044ff4",
+      "stage": "complete"
+    },
+    "started": "2026-12-27T10:24:08.470903+00:00",
+    "finished": "2026-12-27T10:25:08.420491+00:00"
+  },
+  "index_ddl_and_wait_seconds": 5.957,
+  "optimized": {
+    "indexes": [
+      {
+        "name": "audit_category_name",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "AuditCategory"
+        ],
+        "properties": [
+          "name"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "audit_category_name"
+      },
+      {
+        "name": "edition_id",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Edition"
+        ],
+        "properties": [
+          "edition_id"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "edition_id"
+      },
+      {
+        "name": "genre_name",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Genre"
+        ],
+        "properties": [
+          "name"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "genre_name"
+      },
+      {
+        "name": "hp_work_id",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "PotterWork"
+        ],
+        "properties": [
+          "work_id"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "hp_work_id"
+      },
+      {
+        "name": "index_343aff4e",
+        "type": "LOOKUP",
+        "entityType": "NODE",
+        "labelsOrTypes": null,
+        "properties": null,
+        "state": "ONLINE",
+        "owningConstraint": null
+      },
+      {
+        "name": "index_f7700477",
+        "type": "LOOKUP",
+        "entityType": "RELATIONSHIP",
+        "labelsOrTypes": null,
+        "properties": null,
+        "state": "ONLINE",
+        "owningConstraint": null
+      },
+      {
+        "name": "movie_release_year",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Movie"
+        ],
+        "properties": [
+          "release_year"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": null
+      },
+      {
+        "name": "movie_title_lc",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Movie"
+        ],
+        "properties": [
+          "title_lc"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": null
+      },
+      {
+        "name": "movie_work_id",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Movie"
+        ],
+        "properties": [
+          "work_id"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "movie_work_id"
+      },
+      {
+        "name": "person_identity_key",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Person"
+        ],
+        "properties": [
+          "identity_key"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "person_identity_key"
+      },
+      {
+        "name": "person_name_lc",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Person"
+        ],
+        "properties": [
+          "name_lc"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": null
+      },
+      {
+        "name": "product_asin",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Product"
+        ],
+        "properties": [
+          "asin"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "product_asin"
+      },
+      {
+        "name": "release_dataset",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "DataRelease"
+        ],
+        "properties": [
+          "dataset"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "release_dataset"
+      },
+      {
+        "name": "review_id",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Review"
+        ],
+        "properties": [
+          "review_id"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "review_id"
+      },
+      {
+        "name": "review_score",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Review"
+        ],
+        "properties": [
+          "score"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": null
+      },
+      {
+        "name": "review_time",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Review"
+        ],
+        "properties": [
+          "review_time_utc"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": null
+      },
+      {
+        "name": "review_year",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "Review"
+        ],
+        "properties": [
+          "review_year"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": null
+      },
+      {
+        "name": "source_page_asin",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "SourcePage"
+        ],
+        "properties": [
+          "asin"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "source_page_asin"
+      },
+      {
+        "name": "user_id",
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "User"
+        ],
+        "properties": [
+          "user_id"
+        ],
+        "state": "ONLINE",
+        "owningConstraint": "user_id"
+      }
+    ],
+    "release": {
+      "version": "movies-v1",
+      "fingerprint": "376055827680d1c313cb9ea91c5e12553a31ab300822b25a7067880760044ff4",
+      "stage": "complete"
+    },
+    "started": "2026-12-27T10:25:14.502225+00:00",
+    "finished": "2026-12-27T10:25:40.474625+00:00"
+  },
+  "hardware": {
+    "Name": "Intel(R) Core(TM) i7-14700HX",
+    "NumberOfLogicalProcessors": 28,
+    "NumberOfCores": 20
+  },
+  "memory_kib": 33324920,
+  "system": "Microsoft Windows 11 家庭版 中文版",
+  "source_commit": "eb05651762517c90a51d07680d6ff5ed50921906",
+  "java": "OpenJDK 17.0.2",
+  "heap_min_mib": 768,
+  "heap_max_mib": 1500,
+  "page_cache_mib": 512,
+  "runner": "Neo4j Harness Community 5.26.0, local Bolt, one JVM; no manual cache flush",
+  "zip_sha256": "444c7bb84bd943a20698c98c1c1189843ee5133927bae7a95a3604ef52e2342c",
+  "zip_hash_verified": true,
+  "input_batch_size": 2000,
+  "source_hashes": {
+    "member_a/docs/query_catalog.json": "c4f143ed5d76b08331640643f23ff688d1b1b294f1f5ba688c87f9ab7d89b794",
+    "member_a/results/opengauss/v1/reference_results.json": "2e1219ad078da9bd0d653cfd5ed948d2fca41f1f14560ec4c7b699b57c9d6fcc",
+    "member_a/results/opengauss/v1/qa.json": "ae7232cbfebe2066b01cd245c0a9951dc602c61a97bb24edec38713e268e9e27",
+    "member_a/deliverables/release_verification.json": "0a60ea065546571378b3794641a82fdc8f03c7bb2ec4775e26aa050b026287c2",
+    "member_c/graph/import_release.py": "96f91c8ebd0c6cef4badb8eaa531001187e02b3ec19d633cb1af53413707a81a",
+    "member_c/graph/verify_graph.py": "751d73b22443f382e09da18a857f6e6eecf4418e18b6d11a3358a582e78a1030",
+    "member_c/graph/reader.py": "1399bd9e96bdd233d51eb863b0be4fe9e4620fcc055357408a3768d3ff386547",
+    "member_c/graph/queries.py": "44756affc10ccad45232d49daf322b91fc2648b807132d29fd2df80ef6b89c6d",
+    "member_c/graph/bench.py": "3fc8223a7fb363f8084e180135ba3e130aef83691066fb0a0b6ff51b2cb24cc1",
+    "member_c/graph/schema.cypher": "17e512a9a09f2df344cbbc5f7cb4ddbdf68cdba2df2c376eb9367c61ee48c35e",
+    "member_c/graph/optimize.cypher": "fb3b065b71b1837702c1a879b0419904f6d83e8de8d2d961caabe6932b402c8d"
+  }
+}

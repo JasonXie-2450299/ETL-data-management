@@ -1,0 +1,3098 @@
+{
+  "run_id": "neo4j-dc93abcb056e42a39c64e21ae4e610d8",
+  "phase": "baseline",
+  "indexes": {},
+  "explain": {
+    "Q01": {
+      "args": {
+        "Order": "release_year ASC",
+        "planner-impl": "IDP",
+        "Details": "release_year, movie_count, product_count, review_count",
+        "planner-version": "5.26",
+        "runtime-version": "5.26",
+        "runtime": "SLOTTED",
+        "Id": 0,
+        "runtime-impl": "SLOTTED",
+        "EstimatedRows": 8.603699487492666,
+        "planner": "COST",
+        "version": "5"
+      },
+      "children": [
+        {
+          "args": {
+            "Order": "release_year ASC",
+            "Details": "release_year ASC",
+            "Id": 1,
+            "EstimatedRows": 8.603699487492666
+          },
+          "children": [
+            {
+              "args": {
+                "Details": "cache[m.release_year] AS release_year, count(m) AS movie_count, sum(product_count) AS product_count, sum(cache[m.review_count]) AS review_count",
+                "Id": 2,
+                "EstimatedRows": 8.603699487492666
+              },
+              "children": [
+                {
+                  "args": {
+                    "Order": "m ASC",
+                    "Details": "cache[m.release_year], cache[m.review_count]",
+                    "Id": 3,
+                    "EstimatedRows": 74.02364487108156
+                  },
+                  "children": [
+                    {
+                      "args": {
+                        "Order": "m ASC",
+                        "Details": "m, count(DISTINCT e) AS product_count",
+                        "Id": 4,
+                        "EstimatedRows": 74.02364487108156
+                      },
+                      "children": [
+                        {
+                          "args": {
+                            "Order": "m ASC",
+                            "Details": "(m)-[anon_0:HAS_EDITION]->(e) WHERE e:Edition",
+                            "Id": 5,
+                            "EstimatedRows": 5479.5
+                          },
+                          "children": [
+                            {
+                              "args": {
+                                "Order": "m ASC",
+                                "Details": "(cache[m.release_year] >= $start_year AND cache[m.release_year] <= $end_year)",
+                                "Id": 6,
+                                "EstimatedRows": 3894.5
+                              },
+                              "children": [
+                                {
+                                  "args": {
+                                    "Order": "m ASC",
+                                    "Details": "m:Movie",
+                                    "Id": 7,
+                                    "EstimatedRows": 15578.0
+                                  },
+                                  "identifiers": [
+                                    "m"
+                                  ],
+                                  "operatorType": "NodeByLabelScan@neo4j"
+                                }
+                              ],
+                              "identifiers": [
+                                "m"
+                              ],
+                              "operatorType": "Filter@neo4j"
+                            }
+                          ],
+                          "identifiers": [
+                            "m",
+                            "anon_0",
+                            "e"
+                          ],
+                          "operatorType": "OptionalExpand(All)@neo4j"
+                        }
+                      ],
+                      "identifiers": [
+                        "m",
+                        "product_count"
+                      ],
+                      "operatorType": "OrderedAggregation@neo4j"
+                    }
+                  ],
+                  "identifiers": [
+                    "m",
+                    "product_count"
+                  ],
+                  "operatorType": "CacheProperties@neo4j"
+                }
+              ],
+              "identifiers": [
+                "release_year",
+                "movie_count",
+                "product_count",
+                "review_count"
+              ],
+              "operatorType": "EagerAggregation@neo4j"
+            }
+          ],
+          "identifiers": [
+            "release_year",
+            "movie_count",
+            "product_count",
+            "review_count"
+          ],
+          "operatorType": "Sort@neo4j"
+        }
+      ],
+      "identifiers": [
+        "release_year",
+        "movie_count",
+        "product_count",
+        "review_count"
+      ],
+      "operatorType": "ProduceResults@neo4j"
+    },
+    "Q02": {
+      "args": {
+        "Order": "period_no ASC",
+        "planner-impl": "IDP",
+        "Details": "period_no, review_count, avg_score",
+        "planner-version": "5.26",
+        "runtime-version": "5.26",
+        "runtime": "SLOTTED",
+        "Id": 0,
+        "runtime-impl": "SLOTTED",
+        "EstimatedRows": 254.1448405929186,
+        "planner": "COST",
+        "version": "5"
+      },
+      "children": [
+        {
+          "args": {
+            "Order": "period_no ASC",
+            "Details": "round(anon_0 * $autodouble_2) / $autodouble_3 AS avg_score",
+            "Id": 1,
+            "EstimatedRows": 254.1448405929186
+          },
+          "children": [
+            {
+              "args": {
+                "Order": "period_no ASC",
+                "Details": "period_no ASC",
+                "Id": 2,
+                "EstimatedRows": 254.1448405929186
+              },
+              "children": [
+                {
+                  "args": {
+                    "Details": "period_no, avg(score) AS anon_0, count(*) AS review_count",
+                    "Id": 3,
+                    "EstimatedRows": 254.1448405929186
+                  },
+                  "children": [
+                    {
+                      "args": {
+                        "Details": "CASE $grain\r\n  WHEN $autostring_0 THEN r.review_month\r\n  WHEN $autostring_1 THEN r.review_quarter\r\n  ELSE r.review_weekday\r\nEND AS period_no, r.score AS score",
+                        "Id": 4,
+                        "EstimatedRows": 64589.600000000006
+                      },
+                      "children": [
+                        {
+                          "args": {
+                            "Details": "r.review_year = $year",
+                            "Id": 5,
+                            "EstimatedRows": 64589.600000000006
+                          },
+                          "children": [
+                            {
+                              "args": {
+                                "Details": "r:Review",
+                                "Id": 6,
+                                "EstimatedRows": 1291792.0
+                              },
+                              "identifiers": [
+                                "r"
+                              ],
+                              "operatorType": "NodeByLabelScan@neo4j"
+                            }
+                          ],
+                          "identifiers": [
+                            "r"
+                          ],
+                          "operatorType": "Filter@neo4j"
+                        }
+                      ],
+                      "identifiers": [
+                        "r",
+                        "period_no",
+                        "score"
+                      ],
+                      "operatorType": "Projection@neo4j"
+                    }
+                  ],
+                  "identifiers": [
+                    "period_no",
+                    "anon_0",
+                    "review_count"
+                  ],
+                  "operatorType": "EagerAggregation@neo4j"
+                }
+              ],
+              "identifiers": [
+                "period_no",
+                "anon_0",
+                "review_count"
+              ],
+              "operatorType": "Sort@neo4j"
+            }
+          ],
+          "identifiers": [
+            "period_no",
+            "anon_0",
+            "review_count",
+            "avg_score"
+          ],
+          "operatorType": "Projection@neo4j"
+        }
+      ],
+      "identifiers": [
+        "period_no",
+        "anon_0",
+        "review_count",
+        "avg_score"
+      ],
+      "operatorType": "ProduceResults@neo4j"
+    },
+    "Q03": {
+      "args": {
+        "Order": "release_year ASC, work_id ASC",
+        "planner-impl": "IDP",
+        "Details": "title, release_year, version_count, review_count, work_id",
+        "planner-version": "5.26",
+        "runtime-version": "5.26",
+        "runtime": "SLOTTED",
+        "Id": 0,
+        "runtime-impl": "SLOTTED",
+        "EstimatedRows": 11.459089754426396,
+        "planner": "COST",
+        "version": "5"
+      },
+      "children": [
+        {
+          "args": {
+            "Order": "release_year ASC, work_id ASC",
+            "Details": "cache[m.review_count] AS review_count, cache[m.title] AS title",
+            "Id": 1,
+            "EstimatedRows": 11.459089754426396
+          },
+          "children": [
+            {
+              "args": {
+                "Order": "release_year ASC, work_id ASC",
+                "Details": "cache[m.review_count], cache[m.title]",
+                "Id": 2,
+                "EstimatedRows": 11.459089754426396
+              },
+              "children": [
+                {
+                  "args": {
+                    "Order": "release_year ASC, work_id ASC",
+                    "Details": "release_year ASC, work_id ASC LIMIT $limit",
+                    "Id": 3,
+                    "EstimatedRows": 11.459089754426396
+                  },
+                  "children": [
+                    {
+                      "args": {
+                        "Order": "m ASC",
+                        "Details": "cache[m.release_year] AS release_year, cache[m.work_id] AS work_id",
+                        "Id": 4,
+                        "EstimatedRows": 11.459089754426396
+                      },
+                      "children": [
+                        {
+                          "args": {
+                            "Order": "m ASC",
+                            "Details": "cache[m.release_year], cache[m.work_id]",
+                            "Id": 5,
+                            "EstimatedRows": 11.459089754426396
+                          },
+                          "children": [
+                            {
+                              "args": {
+                                "Order": "m ASC",
+                                "Details": "m, count(*) AS version_count",
+                                "Id": 6,
+                                "EstimatedRows": 11.459089754426396
+                              },
+                              "children": [
+                                {
+                                  "args": {
+                                    "Order": "m ASC",
+                                    "Details": "anon_1:Edition",
+                                    "Id": 7,
+                                    "EstimatedRows": 131.310738
+                                  },
+                                  "children": [
+                                    {
+                                      "args": {
+                                        "Order": "m ASC",
+                                        "Details": "(m)-[anon_0:HAS_EDITION]->(anon_1)",
+                                        "Id": 8,
+                                        "EstimatedRows": 131.310738
+                                      },
+                                      "children": [
+                                        {
+                                          "args": {
+                                            "Order": "m ASC",
+                                            "Details": "(m.title_lc CONTAINS $title_lc OR m.original_title_lc CONTAINS $title_lc)",
+                                            "Id": 9,
+                                            "EstimatedRows": 93.327798
+                                          },
+                                          "children": [
+                                            {
+                                              "args": {
+                                                "Order": "m ASC",
+                                                "Details": "m:Movie",
+                                                "Id": 10,
+                                                "EstimatedRows": 15578.0
+                                              },
+                                              "identifiers": [
+                                                "m"
+                                              ],
+                                              "operatorType": "NodeByLabelScan@neo4j"
+                                            }
+                                          ],
+                                          "identifiers": [
+                                            "m"
+                                          ],
+                                          "operatorType": "Filter@neo4j"
+                                        }
+                                      ],
+                                      "identifiers": [
+                                        "m",
+                                        "anon_0",
+                                        "anon_1"
+                                      ],
+                                      "operatorType": "Expand(All)@neo4j"
+                                    }
+                                  ],
+                                  "identifiers": [
+                                    "m",
+                                    "anon_0",
+                                    "anon_1"
+                                  ],
+                                  "operatorType": "Filter@neo4j"
+                                }
+                              ],
+                              "identifiers": [
+                                "m",
+                                "version_count"
+                              ],
+                              "operatorType": "OrderedAggregation@neo4j"
+                            }
+                          ],
+                          "identifiers": [
+                            "m",
+                            "version_count"
+                          ],
+                          "operatorType": "CacheProperties@neo4j"
+                        }
+                      ],
+                      "identifiers": [
+                        "m",
+                        "version_count",
+                        "release_year",
+                        "work_id"
+                      ],
+                      "operatorType": "Projection@neo4j"
+                    }
+                  ],
+                  "identifiers": [
+                    "m",
+                    "version_count",
+                    "release_year",
+                    "work_id"
+                  ],
+                  "operatorType": "Top@neo4j"
+                }
+              ],
+              "identifiers": [
+                "m",
+                "version_count",
+                "release_year",
+                "work_id"
+              ],
+              "operatorType": "CacheProperties@neo4j"
+            }
+          ],
+          "identifiers": [
+            "release_year",
+            "m",
+            "review_count",
+            "work_id",
+            "title",
+            "version_count"
+          ],
+          "operatorType": "Projection@neo4j"
+        }
+      ],
+      "identifiers": [
+        "release_year",
+        "m",
+        "review_count",
+        "work_id",
+        "title",
+        "version_count"
+      ],
+      "operatorType": "ProduceResults@neo4j"
+    },
+    "Q04": {
+      "args": {
+        "Order": "movie_count DESC, identity_key ASC",
+        "planner-impl": "IDP",
+        "Details": "canonical_name, movie_count, first_year, last_year, identity_key",
+        "planner-version": "5.26",
+        "runtime-version": "5.26",
+        "runtime": "SLOTTED",
+        "Id": 0,
+        "runtime-impl": "SLOTTED",
+        "EstimatedRows": 2.8081132455796722,
+        "planner": "COST",
+        "version": "5"
+      },
+      "children": [
+        {
+          "args": {
+            "Order": "movie_count DESC, identity_key ASC",
+            "Details": "p.canonical_name AS canonical_name",
+            "Id": 1,
+            "EstimatedRows": 2.8081132455796722
+          },
+          "children": [
+            {
+              "args": {
+                "Order": "movie_count DESC, identity_key ASC",
+                "Details": "movie_count DESC, identity_key ASC LIMIT $limit",
+                "Id": 2,
+                "EstimatedRows": 2.8081132455796722
+              },
+              "children": [
+                {
+                  "args": {
+                    "Order": "p ASC",
+                    "Details": "p.identity_key AS identity_key",
+                    "Id": 3,
+                    "EstimatedRows": 2.8081132455796722
+                  },
+                  "children": [
+                    {
+                      "args": {
+                        "Order": "p ASC",
+                        "Details": "p, count(DISTINCT m) AS movie_count, min(cache[m.release_year]) AS first_year, max(cache[m.release_year]) AS last_year",
+                        "Id": 4,
+                        "EstimatedRows": 2.8081132455796722
+                      },
+                      "children": [
+                        {
+                          "args": {
+                            "Order": "p ASC",
+                            "Details": "anon_0.role = $autostring_0 AND m:Movie",
+                            "Id": 5,
+                            "EstimatedRows": 7.8855
+                          },
+                          "children": [
+                            {
+                              "args": {
+                                "Order": "p ASC",
+                                "Details": "(p)-[anon_0:CREDITED_ON]->(m)",
+                                "Id": 6,
+                                "EstimatedRows": 157.71
+                              },
+                              "children": [
+                                {
+                                  "args": {
+                                    "Order": "p ASC",
+                                    "Details": "p.name_lc CONTAINS $director_lc",
+                                    "Id": 7,
+                                    "EstimatedRows": 131.589
+                                  },
+                                  "children": [
+                                    {
+                                      "args": {
+                                        "Order": "p ASC",
+                                        "Details": "p:Person",
+                                        "Id": 8,
+                                        "EstimatedRows": 43863.0
+                                      },
+                                      "identifiers": [
+                                        "p"
+                                      ],
+                                      "operatorType": "NodeByLabelScan@neo4j"
+                                    }
+                                  ],
+                                  "identifiers": [
+                                    "p"
+                                  ],
+                                  "operatorType": "Filter@neo4j"
+                                }
+                              ],
+                              "identifiers": [
+                                "p",
+                                "anon_0",
+                                "m"
+                              ],
+                              "operatorType": "Expand(All)@neo4j"
+                            }
+                          ],
+                          "identifiers": [
+                            "p",
+                            "anon_0",
+                            "m"
+                          ],
+                          "operatorType": "Filter@neo4j"
+                        }
+                      ],
+                      "identifiers": [
+                        "p",
+                        "movie_count",
+                        "first_year",
+                        "last_year"
+                      ],
+                      "operatorType": "OrderedAggregation@neo4j"
+                    }
+                  ],
+                  "identifiers": [
+                    "last_year",
+                    "first_year",
+                    "movie_count",
+                    "p",
+                    "identity_key"
+                  ],
+                  "operatorType": "Projection@neo4j"
+                }
+              ],
+              "identifiers": [
+                "last_year",
+                "first_year",
+                "movie_count",
+                "p",
+                "identity_key"
+              ],
+              "operatorType": "Top@neo4j"
+            }
+          ],
+          "identifiers": [
+            "last_year",
+            "first_year",
+            "movie_count",
+            "canonical_name",
+            "p",
+            "identity_key"
+          ],
+          "operatorType": "Projection@neo4j"
+        }
+      ],
+      "identifiers": [
+        "last_year",
+        "first_year",
+        "movie_count",
+        "canonical_name",
+        "p",
+        "identity_key"
+      ],
+      "operatorType": "ProduceResults@neo4j"
+    },
+    "Q05": {
+      "args": {
+        "Order": "movie_count DESC, identity_key ASC",
+        "planner-impl": "IDP",
+        "Details": "canonical_name, movie_count, starring_count, identity_key",
+        "planner-version": "5.26",
+        "runtime-version": "5.26",
+        "runtime": "SLOTTED",
+        "Id": 0,
+        "runtime-impl": "SLOTTED",
+        "EstimatedRows": 22.662736287993667,
+        "planner": "COST",
+        "version": "5"
+      },
+      "children": [
+        {
+          "args": {
+            "Order": "movie_count DESC, identity_key ASC",
+            "Details": "p.canonical_name AS canonical_name, CASE\r\n  WHEN has_starring THEN actual_starring_count\r\n  ELSE NULL\r\nEND AS starring_count",
+            "Id": 1,
+            "EstimatedRows": 22.662736287993667
+          },
+          "children": [
+            {
+              "args": {
+                "Order": "movie_count DESC, identity_key ASC",
+                "Details": "movie_count DESC, identity_key ASC LIMIT $limit",
+                "Id": 2,
+                "EstimatedRows": 22.662736287993667
+              },
+              "children": [
+                {
+                  "args": {
+                    "Order": "p ASC",
+                    "Details": "p.identity_key AS identity_key",
+                    "Id": 3,
+                    "EstimatedRows": 22.662736287993667
+                  },
+                  "children": [
+                    {
+                      "args": {
+                        "Order": "p ASC",
+                        "Details": "p, has_starring, count(DISTINCT m.work_id) AS movie_count, count(DISTINCT CASE\r\n  WHEN cache[c.role] = $autostring_2 THEN m.work_id\r\nEND) AS actual_starring_count",
+                        "Id": 4,
+                        "EstimatedRows": 22.662736287993667
+                      },
+                      "children": [
+                        {
+                          "args": {
+                            "Order": "p ASC",
+                            "Details": "cache[c.role] IN $autolist_1 AND m:Movie",
+                            "Id": 5,
+                            "EstimatedRows": 513.599616059145
+                          },
+                          "children": [
+                            {
+                              "args": {
+                                "Order": "p ASC",
+                                "Details": "(p)-[c:CREDITED_ON]->(m)",
+                                "Id": 6,
+                                "EstimatedRows": 1577.1
+                              },
+                              "children": [
+                                {
+                                  "args": {
+                                    "Order": "p ASC",
+                                    "Details": "p.name_lc CONTAINS $actor_lc",
+                                    "Id": 7,
+                                    "EstimatedRows": 1315.8899999999999
+                                  },
+                                  "children": [
+                                    {
+                                      "args": {
+                                        "Order": "p ASC",
+                                        "Id": 8,
+                                        "EstimatedRows": 43863.0
+                                      },
+                                      "children": [
+                                        {
+                                          "args": {
+                                            "Details": "has_starring",
+                                            "Id": 10,
+                                            "EstimatedRows": 1.0
+                                          },
+                                          "children": [
+                                            {
+                                              "args": {
+                                                "EstimatedRows": 1.0,
+                                                "Id": 13
+                                              },
+                                              "identifiers": [],
+                                              "operatorType": "EmptyRow@neo4j"
+                                            },
+                                            {
+                                              "args": {
+                                                "Details": "s.role = $autostring_0",
+                                                "Id": 11,
+                                                "EstimatedRows": 1.0
+                                              },
+                                              "children": [
+                                                {
+                                                  "args": {
+                                                    "Details": "(anon_0)-[s:CREDITED_ON]->(anon_1)",
+                                                    "Id": 12,
+                                                    "EstimatedRows": 20.0
+                                                  },
+                                                  "identifiers": [
+                                                    "s",
+                                                    "anon_0",
+                                                    "anon_1"
+                                                  ],
+                                                  "operatorType": "DirectedRelationshipTypeScan@neo4j"
+                                                }
+                                              ],
+                                              "identifiers": [
+                                                "s",
+                                                "anon_0",
+                                                "anon_1"
+                                              ],
+                                              "operatorType": "Filter@neo4j"
+                                            }
+                                          ],
+                                          "identifiers": [
+                                            "has_starring"
+                                          ],
+                                          "operatorType": "LetSemiApply@neo4j"
+                                        },
+                                        {
+                                          "args": {
+                                            "Order": "p ASC",
+                                            "Details": "p:Person",
+                                            "Id": 9,
+                                            "EstimatedRows": 43863.0
+                                          },
+                                          "identifiers": [
+                                            "has_starring",
+                                            "p"
+                                          ],
+                                          "operatorType": "NodeByLabelScan@neo4j"
+                                        }
+                                      ],
+                                      "identifiers": [
+                                        "has_starring",
+                                        "p"
+                                      ],
+                                      "operatorType": "Apply@neo4j"
+                                    }
+                                  ],
+                                  "identifiers": [
+                                    "has_starring",
+                                    "p"
+                                  ],
+                                  "operatorType": "Filter@neo4j"
+                                }
+                              ],
+                              "identifiers": [
+                                "has_starring",
+                                "p",
+                                "c",
+                                "m"
+                              ],
+                              "operatorType": "Expand(All)@neo4j"
+                            }
+                          ],
+                          "identifiers": [
+                            "has_starring",
+                            "p",
+                            "c",
+                            "m"
+                          ],
+                          "operatorType": "Filter@neo4j"
+                        }
+                      ],
+                      "identifiers": [
+                        "p",
+                        "has_starring",
+                        "movie_count",
+                        "actual_starring_count"
+                      ],
+                      "operatorType": "OrderedAggregation@neo4j"
+                    }
+                  ],
+                  "identifiers": [
+                    "movie_count",
+                    "actual_starring_count",
+                    "p",
+                    "has_starring",
+                    "identity_key"
+                  ],
+                  "operatorType": "Projection@neo4j"
+                }
+              ],
+              "identifiers": [
+                "movie_count",
+                "actual_starring_count",
+                "p",
+                "has_starring",
+                "identity_key"
+              ],
+              "operatorType": "Top@neo4j"
+            }
+          ],
+          "identifiers": [
+            "starring_count",
+            "movie_count",
+            "actual_starring_count",
+            "canonical_name",
+            "p",
+            "has_starring",
+            "identity_key"
+          ],
+          "operatorType": "Projection@neo4j"
+        }
+      ],
+      "identifiers": [
+        "starring_count",
+        "movie_count",
+        "actual_starring_count",
+        "canonical_name",
+        "p",
+        "has_starring",
+        "identity_key"
+      ],
+      "operatorType": "ProduceResults@neo4j"
+    },
+    "Q06": {
+      "args": {
+        "Order": "movie_count DESC, genre ASC",
+        "planner-impl": "IDP",
+        "Details": "genre, movie_count, review_count",
+        "planner-version": "5.26",
+        "runtime-version": "5.26",
+        "runtime": "SLOTTED",
+        "Id": 0,
+        "runtime-impl": "SLOTTED",
+        "EstimatedRows": 36.6681680133402,
+        "planner": "COST",
+        "version": "5"
+      },
+      "children": [
+        {
+          "args": {
+            "Order": "movie_count DESC, genre ASC",
+            "Details": "movie_count DESC, genre ASC",
+            "Id": 1,
+            "EstimatedRows": 36.6681680133402
+          },
+          "children": [
+            {
+              "args": {
+                "Order": "g ASC",
+                "Details": "cache[g.name] AS genre",
+                "Id": 2,
+                "EstimatedRows": 36.6681680133402
+              },
+              "children": [
+                {
+                  "args": {
+                    "Order": "g ASC",
+                    "Details": "g, count(DISTINCT m) AS movie_count, sum(m.review_count) AS review_count",
+                    "Id": 3,
+                    "EstimatedRows": 36.6681680133402
+                  },
+                  "children": [
+                    {
+                      "args": {
+                        "Order": "g ASC",
+                        "Details": "(cache[m.release_year] >= $start_year AND cache[m.release_year] <= $end_year) AND m:Movie",
+                        "Id": 4,
+                        "EstimatedRows": 1344.5545454545454
+                      },
+                      "children": [
+                        {
+                          "args": {
+                            "Order": "g ASC",
+                            "Details": "(g)<-[anon_0:IN_GENRE]-(m)",
+                            "Id": 5,
+                            "EstimatedRows": 5378.218181818182
+                          },
+                          "children": [
+                            {
+                              "args": {
+                                "Order": "g ASC",
+                                "Details": "($genre = $autostring_0 OR cache[g.name] = $genre)",
+                                "Id": 6,
+                                "EstimatedRows": 3.0999999999999996
+                              },
+                              "children": [
+                                {
+                                  "args": {
+                                    "Order": "g ASC",
+                                    "Details": "g:Genre",
+                                    "Id": 7,
+                                    "EstimatedRows": 22.0
+                                  },
+                                  "identifiers": [
+                                    "g"
+                                  ],
+                                  "operatorType": "NodeByLabelScan@neo4j"
+                                }
+                              ],
+                              "identifiers": [
+                                "g"
+                              ],
+                              "operatorType": "Filter@neo4j"
+                            }
+                          ],
+                          "identifiers": [
+                            "g",
+                            "anon_0",
+                            "m"
+                          ],
+                          "operatorType": "Expand(All)@neo4j"
+                        }
+                      ],
+                      "identifiers": [
+                        "g",
+                        "anon_0",
+                        "m"
+                      ],
+                      "operatorType": "Filter@neo4j"
+                    }
+                  ],
+                  "identifiers": [
+                    "g",
+                    "movie_count",
+                    "review_count"
+                  ],
+                  "operatorType": "OrderedAggregation@neo4j"
+                }
+              ],
+              "identifiers": [
+                "g",
+                "movie_count",
+                "review_count",
+                "genre"
+              ],
+              "operatorType": "Projection@neo4j"
+            }
+          ],
+          "identifiers": [
+            "g",
+            "movie_count",
+            "review_count",
+            "genre"
+          ],
+          "operatorType": "Sort@neo4j"
+        }
+      ],
+      "identifiers": [
+        "g",
+        "movie_count",
+        "review_count",
+        "genre"
+      ],
+      "operatorType": "ProduceResults@neo4j"
+    },
+    "Q07": {
+      "args": {
+        "Order": "score ASC",
+        "planner-impl": "IDP",
+        "Details": "score, review_count",
+        "planner-version": "5.26",
+        "runtime-version": "5.26",
+        "runtime": "SLOTTED",
+        "Id": 0,
+        "runtime-impl": "SLOTTED",
+        "EstimatedRows": 254.1448405929186,
+        "planner": "COST",
+        "version": "5"
+      },
+      "children": [
+        {
+          "args": {
+            "Order": "score ASC",
+            "Details": "score ASC",
+            "Id": 1,
+            "EstimatedRows": 254.1448405929186
+          },
+          "children": [
+            {
+              "args": {
+                "Details": "toFloat(r.score) AS score, count(*) AS review_count",
+                "Id": 2,
+                "EstimatedRows": 254.1448405929186
+              },
+              "children": [
+                {
+                  "args": {
+                    "Details": "r.review_year = $year",
+                    "Id": 3,
+                    "EstimatedRows": 64589.600000000006
+                  },
+                  "children": [
+                    {
+                      "args": {
+                        "Details": "r:Review",
+                        "Id": 4,
+                        "EstimatedRows": 1291792.0
+                      },
+                      "identifiers": [
+                        "r"
+                      ],
+                      "operatorType": "NodeByLabelScan@neo4j"
+                    }
+                  ],
+                  "identifiers": [
+                    "r"
+                  ],
+                  "operatorType": "Filter@neo4j"
+                }
+              ],
+              "identifiers": [
+                "score",
+                "review_count"
+              ],
+              "operatorType": "EagerAggregation@neo4j"
+            }
+          ],
+          "identifiers": [
+            "score",
+            "review_count"
+          ],
+          "operatorType": "Sort@neo4j"
+        }
+      ],
+      "identifiers": [
+        "score",
+        "review_count"
+      ],
+      "operatorType": "ProduceResults@neo4j"
+    },
+    "Q08": {
+      "args": {
+        "Order": "avg_score DESC, review_count DESC, work_id ASC",
+        "planner-impl": "IDP",
+        "Details": "title, release_year, avg_score, review_count, work_id",
+        "planner-version": "5.26",
+        "runtime-version": "5.26",
+        "runtime": "SLOTTED",
+        "Id": 0,
+        "runtime-impl": "SLOTTED",
+        "EstimatedRows": 75.0,
+        "planner": "COST",
+        "version": "5"
+      },
+      "children": [
+        {
+          "args": {
+            "Order": "avg_score DESC, review_count DESC, work_id ASC",
+            "Details": "cache[m.release_year] AS release_year, cache[m.title] AS title",
+            "Id": 1,
+            "EstimatedRows": 75.0
+          },
+          "children": [
+            {
+              "args": {
+                "Order": "avg_score DESC, review_count DESC, work_id ASC",
+                "Details": "cache[m.release_year], cache[m.title]",
+                "Id": 2,
+                "EstimatedRows": 75.0
+              },
+              "children": [
+                {
+                  "args": {
+                    "Order": "avg_score DESC, review_count DESC, work_id ASC",
+                    "Details": "avg_score DESC, review_count DESC, work_id ASC LIMIT $limit",
+                    "Id": 3,
+                    "EstimatedRows": 75.0
+                  },
+                  "children": [
+                    {
+                      "args": {
+                        "Details": "cache[m.avg_score] AS avg_score, cache[m.review_count] AS review_count, m.work_id AS work_id",
+                        "Id": 4,
+                        "EstimatedRows": 2492.4800000000005
+                      },
+                      "children": [
+                        {
+                          "args": {
+                            "Details": "(cache[m.review_count] >= $min_reviews AND cache[m.avg_score] >= $min_score)",
+                            "Id": 5,
+                            "EstimatedRows": 2492.4800000000005
+                          },
+                          "children": [
+                            {
+                              "args": {
+                                "Details": "m:Movie",
+                                "Id": 6,
+                                "EstimatedRows": 15578.0
+                              },
+                              "identifiers": [
+                                "m"
+                              ],
+                              "operatorType": "NodeByLabelScan@neo4j"
+                            }
+                          ],
+                          "identifiers": [
+                            "m"
+                          ],
+                          "operatorType": "Filter@neo4j"
+                        }
+                      ],
+                      "identifiers": [
+                        "m",
+                        "avg_score",
+                        "review_count",
+                        "work_id"
+                      ],
+                      "operatorType": "Projection@neo4j"
+                    }
+                  ],
+                  "identifiers": [
+                    "m",
+                    "avg_score",
+                    "review_count",
+                    "work_id"
+                  ],
+                  "operatorType": "Top@neo4j"
+                }
+              ],
+              "identifiers": [
+                "m",
+                "avg_score",
+                "review_count",
+                "work_id"
+              ],
+              "operatorType": "CacheProperties@neo4j"
+            }
+          ],
+          "identifiers": [
+            "release_year",
+            "m",
+            "review_count",
+            "avg_score",
+            "work_id",
+            "title"
+          ],
+          "operatorType": "Projection@neo4j"
+        }
+      ],
+      "identifiers": [
+        "release_year",
+        "m",
+        "review_count",
+        "avg_score",
+        "work_id",
+        "title"
+      ],
+      "operatorType": "ProduceResults@neo4j"
+    },
+    "Q09": {
+      "args": {
+        "Order": "movie_count DESC, id_a ASC, id_b ASC",
+        "planner-impl": "IDP",
+        "Details": "actor_a, actor_b, movie_count, id_a, id_b",
+        "planner-version": "5.26",
+        "runtime-version": "5.26",
+        "runtime": "SLOTTED",
+        "Id": 0,
+        "runtime-impl": "SLOTTED",
+        "EstimatedRows": 1.0887963601397472,
+        "planner": "COST",
+        "version": "5"
+      },
+      "children": [
+        {
+          "args": {
+            "Order": "movie_count DESC, id_a ASC, id_b ASC",
+            "Details": "a.canonical_name AS actor_a, b.canonical_name AS actor_b",
+            "Id": 1,
+            "EstimatedRows": 1.0887963601397472
+          },
+          "children": [
+            {
+              "args": {
+                "Order": "movie_count DESC, id_a ASC, id_b ASC",
+                "Details": "movie_count DESC, id_a ASC, id_b ASC LIMIT $limit",
+                "Id": 2,
+                "EstimatedRows": 1.0887963601397472
+              },
+              "children": [
+                {
+                  "args": {
+                    "Details": "cache[a.identity_key] AS id_a, cache[b.identity_key] AS id_b",
+                    "Id": 3,
+                    "EstimatedRows": 1.0887963601397472
+                  },
+                  "children": [
+                    {
+                      "args": {
+                        "Details": "movie_count >= $min_films",
+                        "Id": 4,
+                        "EstimatedRows": 1.0887963601397472
+                      },
+                      "children": [
+                        {
+                          "args": {
+                            "Details": "a, b, count(DISTINCT m) ASC AS movie_count",
+                            "Id": 5,
+                            "EstimatedRows": 3.6293212004658244
+                          },
+                          "children": [
+                            {
+                              "args": {
+                                "Order": "m ASC",
+                                "Details": "NOT anon_1 = anon_0 AND anon_0.role = $autostring_0 AND cache[a.identity_key] < cache[b.identity_key] AND a:Person",
+                                "Id": 6,
+                                "EstimatedRows": 13.171972376150691
+                              },
+                              "children": [
+                                {
+                                  "args": {
+                                    "Order": "m ASC",
+                                    "Details": "(m)<-[anon_0:CREDITED_ON]-(a)",
+                                    "Id": 7,
+                                    "EstimatedRows": 8870.217293619207
+                                  },
+                                  "children": [
+                                    {
+                                      "args": {
+                                        "Order": "m ASC",
+                                        "Details": "cache[b.identity_key]",
+                                        "Id": 8,
+                                        "EstimatedRows": 2628.5
+                                      },
+                                      "children": [
+                                        {
+                                          "args": {
+                                            "Order": "m ASC",
+                                            "Details": "anon_1.role = $autostring_1 AND b:Person",
+                                            "Id": 9,
+                                            "EstimatedRows": 2628.5
+                                          },
+                                          "children": [
+                                            {
+                                              "args": {
+                                                "Order": "m ASC",
+                                                "Details": "(m)<-[anon_1:CREDITED_ON]-(b)",
+                                                "Id": 10,
+                                                "EstimatedRows": 52570.0
+                                              },
+                                              "children": [
+                                                {
+                                                  "args": {
+                                                    "Order": "m ASC",
+                                                    "Details": "m:Movie",
+                                                    "Id": 11,
+                                                    "EstimatedRows": 15578.0
+                                                  },
+                                                  "identifiers": [
+                                                    "m"
+                                                  ],
+                                                  "operatorType": "NodeByLabelScan@neo4j"
+                                                }
+                                              ],
+                                              "identifiers": [
+                                                "m",
+                                                "anon_1",
+                                                "b"
+                                              ],
+                                              "operatorType": "Expand(All)@neo4j"
+                                            }
+                                          ],
+                                          "identifiers": [
+                                            "m",
+                                            "anon_1",
+                                            "b"
+                                          ],
+                                          "operatorType": "Filter@neo4j"
+                                        }
+                                      ],
+                                      "identifiers": [
+                                        "m",
+                                        "anon_1",
+                                        "b"
+                                      ],
+                                      "operatorType": "CacheProperties@neo4j"
+                                    }
+                                  ],
+                                  "identifiers": [
+                                    "a",
+                                    "m",
+                                    "b",
+                                    "anon_0",
+                                    "anon_1"
+                                  ],
+                                  "operatorType": "Expand(All)@neo4j"
+                                }
+                              ],
+                              "identifiers": [
+                                "a",
+                                "m",
+                                "b",
+                                "anon_0",
+                                "anon_1"
+                              ],
+                              "operatorType": "Filter@neo4j"
+                            }
+                          ],
+                          "identifiers": [
+                            "a",
+                            "b",
+                            "movie_count"
+                          ],
+                          "operatorType": "EagerAggregation@neo4j"
+                        }
+                      ],
+                      "identifiers": [
+                        "a",
+                        "b",
+                        "movie_count"
+                      ],
+                      "operatorType": "Filter@neo4j"
+                    }
+                  ],
+                  "identifiers": [
+                    "id_a",
+                    "a",
+                    "movie_count",
+                    "id_b",
+                    "b"
+                  ],
+                  "operatorType": "Projection@neo4j"
+                }
+              ],
+              "identifiers": [
+                "id_a",
+                "a",
+                "movie_count",
+                "id_b",
+                "b"
+              ],
+              "operatorType": "Top@neo4j"
+            }
+          ],
+          "identifiers": [
+            "id_a",
+            "a",
+            "id_b",
+            "movie_count",
+            "actor_b",
+            "actor_a",
+            "b"
+          ],
+          "operatorType": "Projection@neo4j"
+        }
+      ],
+      "identifiers": [
+        "id_a",
+        "a",
+        "id_b",
+        "movie_count",
+        "actor_b",
+        "actor_a",
+        "b"
+      ],
+      "operatorType": "ProduceResults@neo4j"
+    },
+    "Q10": {
+      "args": {
+        "Order": "review_count DESC, work_id ASC",
+        "planner-impl": "IDP",
+        "Details": "title, release_year, avg_score, review_count, work_id",
+        "planner-version": "5.26",
+        "runtime-version": "5.26",
+        "runtime": "SLOTTED",
+        "Id": 0,
+        "runtime-impl": "SLOTTED",
+        "EstimatedRows": 21.561303211906786,
+        "planner": "COST",
+        "version": "5"
+      },
+      "children": [
+        {
+          "args": {
+            "Order": "review_count DESC, work_id ASC",
+            "Details": "cache[m.avg_score] AS avg_score, cache[m.release_year] AS release_year, cache[m.title] AS title",
+            "Id": 1,
+            "EstimatedRows": 21.561303211906786
+          },
+          "children": [
+            {
+              "args": {
+                "Order": "review_count DESC, work_id ASC",
+                "Details": "cache[m.avg_score], cache[m.title]",
+                "Id": 2,
+                "EstimatedRows": 21.561303211906786
+              },
+              "children": [
+                {
+                  "args": {
+                    "Order": "review_count DESC, work_id ASC",
+                    "Details": "review_count DESC, work_id ASC LIMIT $limit",
+                    "Id": 3,
+                    "EstimatedRows": 21.561303211906786
+                  },
+                  "children": [
+                    {
+                      "args": {
+                        "Details": "cache[m.review_count] AS review_count, cache[m.work_id] AS work_id",
+                        "Id": 4,
+                        "EstimatedRows": 21.561303211906786
+                      },
+                      "children": [
+                        {
+                          "args": {
+                            "Details": "cache[m.review_count], cache[m.work_id]",
+                            "Id": 5,
+                            "EstimatedRows": 114.18201994741216
+                          },
+                          "children": [
+                            {
+                              "args": {
+                                "Details": "$actor_lc = $autostring_1",
+                                "Id": 6,
+                                "EstimatedRows": 114.18201994741216
+                              },
+                              "children": [
+                                {
+                                  "args": {
+                                    "Details": "$genre = $autostring_0",
+                                    "Id": 10,
+                                    "EstimatedRows": 512.947840121567
+                                  },
+                                  "children": [
+                                    {
+                                      "args": {
+                                        "Details": "$director_lc = $autostring_3",
+                                        "Id": 13,
+                                        "EstimatedRows": 2716.41375
+                                      },
+                                      "children": [
+                                        {
+                                          "args": {
+                                            "Details": "(cache[m.release_year] >= $start_year AND cache[m.release_year] <= $end_year) AND (m.title_lc CONTAINS $title_lc OR m.original_title_lc CONTAINS $title_lc)",
+                                            "Id": 17,
+                                            "EstimatedRows": 2716.41375
+                                          },
+                                          "children": [
+                                            {
+                                              "args": {
+                                                "Details": "m:Movie",
+                                                "Id": 18,
+                                                "EstimatedRows": 15578.0
+                                              },
+                                              "identifiers": [
+                                                "m"
+                                              ],
+                                              "operatorType": "NodeByLabelScan@neo4j"
+                                            }
+                                          ],
+                                          "identifiers": [
+                                            "m"
+                                          ],
+                                          "operatorType": "Filter@neo4j"
+                                        },
+                                        {
+                                          "args": {
+                                            "Details": "(anon_3.role = $autostring_4 AND p.name_lc CONTAINS $director_lc) AND p:Person",
+                                            "Id": 14,
+                                            "EstimatedRows": 206.25510937500002
+                                          },
+                                          "children": [
+                                            {
+                                              "args": {
+                                                "Details": "(m)<-[anon_3:CREDITED_ON]-(p)",
+                                                "Id": 15,
+                                                "EstimatedRows": 9166.893750000001
+                                              },
+                                              "children": [
+                                                {
+                                                  "args": {
+                                                    "Details": "m",
+                                                    "Id": 16,
+                                                    "EstimatedRows": 2716.41375
+                                                  },
+                                                  "identifiers": [
+                                                    "m"
+                                                  ],
+                                                  "operatorType": "Argument@neo4j"
+                                                }
+                                              ],
+                                              "identifiers": [
+                                                "m",
+                                                "anon_3",
+                                                "p"
+                                              ],
+                                              "operatorType": "Expand(All)@neo4j"
+                                            }
+                                          ],
+                                          "identifiers": [
+                                            "m",
+                                            "anon_3",
+                                            "p"
+                                          ],
+                                          "operatorType": "Filter@neo4j"
+                                        }
+                                      ],
+                                      "identifiers": [
+                                        "m"
+                                      ],
+                                      "operatorType": "SelectOrSemiApply@neo4j"
+                                    },
+                                    {
+                                      "args": {
+                                        "Details": "(m)-[anon_0:IN_GENRE]->(anon_1)",
+                                        "Id": 11,
+                                        "EstimatedRows": 302.52477272727276
+                                      },
+                                      "children": [
+                                        {
+                                          "args": {
+                                            "Details": "UNIQUE anon_1:Genre(name) WHERE name = $genre",
+                                            "Id": 12,
+                                            "EstimatedRows": 2716.41375
+                                          },
+                                          "identifiers": [
+                                            "m",
+                                            "anon_1"
+                                          ],
+                                          "operatorType": "NodeUniqueIndexSeek@neo4j"
+                                        }
+                                      ],
+                                      "identifiers": [
+                                        "m",
+                                        "anon_1",
+                                        "anon_0"
+                                      ],
+                                      "operatorType": "Expand(Into)@neo4j"
+                                    }
+                                  ],
+                                  "identifiers": [
+                                    "m"
+                                  ],
+                                  "operatorType": "SelectOrSemiApply@neo4j"
+                                },
+                                {
+                                  "args": {
+                                    "Details": "(anon_2.role = $autostring_2 AND p.name_lc CONTAINS $actor_lc) AND p:Person",
+                                    "Id": 7,
+                                    "EstimatedRows": 38.94771658696832
+                                  },
+                                  "children": [
+                                    {
+                                      "args": {
+                                        "Details": "(m)<-[anon_2:CREDITED_ON]-(p)",
+                                        "Id": 8,
+                                        "EstimatedRows": 1731.009626087481
+                                      },
+                                      "children": [
+                                        {
+                                          "args": {
+                                            "Details": "m",
+                                            "Id": 9,
+                                            "EstimatedRows": 512.947840121567
+                                          },
+                                          "identifiers": [
+                                            "m"
+                                          ],
+                                          "operatorType": "Argument@neo4j"
+                                        }
+                                      ],
+                                      "identifiers": [
+                                        "m",
+                                        "anon_2",
+                                        "p"
+                                      ],
+                                      "operatorType": "Expand(All)@neo4j"
+                                    }
+                                  ],
+                                  "identifiers": [
+                                    "m",
+                                    "anon_2",
+                                    "p"
+                                  ],
+                                  "operatorType": "Filter@neo4j"
+                                }
+                              ],
+                              "identifiers": [
+                                "m"
+                              ],
+                              "operatorType": "SelectOrSemiApply@neo4j"
+                            }
+                          ],
+                          "identifiers": [
+                            "m"
+                          ],
+                          "operatorType": "CacheProperties@neo4j"
+                        }
+                      ],
+                      "identifiers": [
+                        "m",
+                        "review_count",
+                        "work_id"
+                      ],
+                      "operatorType": "Projection@neo4j"
+                    }
+                  ],
+                  "identifiers": [
+                    "m",
+                    "review_count",
+                    "work_id"
+                  ],
+                  "operatorType": "Top@neo4j"
+                }
+              ],
+              "identifiers": [
+                "m",
+                "review_count",
+                "work_id"
+              ],
+              "operatorType": "CacheProperties@neo4j"
+            }
+          ],
+          "identifiers": [
+            "release_year",
+            "m",
+            "review_count",
+            "avg_score",
+            "work_id",
+            "title"
+          ],
+          "operatorType": "Projection@neo4j"
+        }
+      ],
+      "identifiers": [
+        "release_year",
+        "m",
+        "review_count",
+        "avg_score",
+        "work_id",
+        "title"
+      ],
+      "operatorType": "ProduceResults@neo4j"
+    },
+    "Q11": {
+      "args": {
+        "Order": "product_count DESC, category_code ASC",
+        "planner-impl": "IDP",
+        "Details": "category, product_count, raw_reviews, valid_reviews, dedup_reviews, quarantine_reviews",
+        "planner-version": "5.26",
+        "runtime-version": "5.26",
+        "runtime": "SLOTTED",
+        "Id": 0,
+        "runtime-impl": "SLOTTED",
+        "EstimatedRows": 10.0,
+        "planner": "COST",
+        "version": "5"
+      },
+      "children": [
+        {
+          "args": {
+            "Order": "product_count DESC, category_code ASC",
+            "Details": "product_count DESC, category_code ASC",
+            "Id": 1,
+            "EstimatedRows": 10.0
+          },
+          "children": [
+            {
+              "args": {
+                "Details": "cache[a.name] AS category_code, cache[a.raw_reviews] AS raw_reviews, cache[a.dedup_reviews] AS dedup_reviews, CASE a.name\r\n  WHEN $autostring_0 THEN $autostring_1\r\n  WHEN $autostring_2 THEN $autostring_3\r\n  WHEN $autostring_4 THEN $autostring_5\r\n  WHEN $autostring_6 THEN $autostring_7\r\n  WHEN $autostring_8 THEN $autostring_9\r\n  ELSE $autostring_10\r\nEND AS category, cache[a.product_count] AS product_count, cache[a.quarantine_reviews] AS quarantine_reviews, cache[a.valid_reviews] AS valid_reviews",
+                "Id": 2,
+                "EstimatedRows": 10.0
+              },
+              "children": [
+                {
+                  "args": {
+                    "Details": "cache[a.product_count], cache[a.valid_reviews], cache[a.raw_reviews], cache[a.quarantine_reviews], cache[a.dedup_reviews], cache[a.name]",
+                    "Id": 3,
+                    "EstimatedRows": 10.0
+                  },
+                  "children": [
+                    {
+                      "args": {
+                        "Details": "a:AuditCategory",
+                        "Id": 4,
+                        "EstimatedRows": 10.0
+                      },
+                      "identifiers": [
+                        "a"
+                      ],
+                      "operatorType": "NodeByLabelScan@neo4j"
+                    }
+                  ],
+                  "identifiers": [
+                    "a"
+                  ],
+                  "operatorType": "CacheProperties@neo4j"
+                }
+              ],
+              "identifiers": [
+                "dedup_reviews",
+                "a",
+                "valid_reviews",
+                "product_count",
+                "raw_reviews",
+                "quarantine_reviews",
+                "category",
+                "category_code"
+              ],
+              "operatorType": "Projection@neo4j"
+            }
+          ],
+          "identifiers": [
+            "dedup_reviews",
+            "a",
+            "valid_reviews",
+            "product_count",
+            "raw_reviews",
+            "quarantine_reviews",
+            "category",
+            "category_code"
+          ],
+          "operatorType": "Sort@neo4j"
+        }
+      ],
+      "identifiers": [
+        "dedup_reviews",
+        "a",
+        "valid_reviews",
+        "product_count",
+        "raw_reviews",
+        "quarantine_reviews",
+        "category",
+        "category_code"
+      ],
+      "operatorType": "ProduceResults@neo4j"
+    },
+    "Q12": {
+      "args": {
+        "Order": "release_year ASC, work_id ASC",
+        "planner-impl": "IDP",
+        "Details": "work_id, title, release_year, version_count, page_count, success_count, snapshot_refs, verified_snapshots, review_count",
+        "planner-version": "5.26",
+        "runtime-version": "5.26",
+        "runtime": "SLOTTED",
+        "Id": 0,
+        "runtime-impl": "SLOTTED",
+        "EstimatedRows": 10.0,
+        "planner": "COST",
+        "version": "5"
+      },
+      "children": [
+        {
+          "args": {
+            "Order": "release_year ASC, work_id ASC",
+            "Details": "cache[p.review_count] AS review_count, cache[p.snapshot_refs] AS snapshot_refs, cache[p.verified_snapshots] AS verified_snapshots, cache[p.title] AS title, cache[p.version_count] AS version_count, cache[p.success_count] AS success_count, cache[p.page_count] AS page_count",
+            "Id": 1,
+            "EstimatedRows": 10.0
+          },
+          "children": [
+            {
+              "args": {
+                "Order": "release_year ASC, work_id ASC",
+                "Details": "cache[p.title], cache[p.verified_snapshots], cache[p.snapshot_refs], cache[p.review_count], cache[p.version_count], cache[p.page_count], cache[p.success_count]",
+                "Id": 2,
+                "EstimatedRows": 10.0
+              },
+              "children": [
+                {
+                  "args": {
+                    "Order": "release_year ASC, work_id ASC",
+                    "Details": "release_year ASC, work_id ASC",
+                    "Id": 3,
+                    "EstimatedRows": 10.0
+                  },
+                  "children": [
+                    {
+                      "args": {
+                        "Details": "cache[p.release_year] AS release_year, cache[p.work_id] AS work_id",
+                        "Id": 4,
+                        "EstimatedRows": 10.0
+                      },
+                      "children": [
+                        {
+                          "args": {
+                            "Details": "cache[p.release_year], cache[p.work_id]",
+                            "Id": 5,
+                            "EstimatedRows": 10.0
+                          },
+                          "children": [
+                            {
+                              "args": {
+                                "Details": "p:PotterWork",
+                                "Id": 6,
+                                "EstimatedRows": 10.0
+                              },
+                              "identifiers": [
+                                "p"
+                              ],
+                              "operatorType": "NodeByLabelScan@neo4j"
+                            }
+                          ],
+                          "identifiers": [
+                            "p"
+                          ],
+                          "operatorType": "CacheProperties@neo4j"
+                        }
+                      ],
+                      "identifiers": [
+                        "p",
+                        "release_year",
+                        "work_id"
+                      ],
+                      "operatorType": "Projection@neo4j"
+                    }
+                  ],
+                  "identifiers": [
+                    "p",
+                    "release_year",
+                    "work_id"
+                  ],
+                  "operatorType": "Sort@neo4j"
+                }
+              ],
+              "identifiers": [
+                "p",
+                "release_year",
+                "work_id"
+              ],
+              "operatorType": "CacheProperties@neo4j"
+            }
+          ],
+          "identifiers": [
+            "success_count",
+            "snapshot_refs",
+            "page_count",
+            "release_year",
+            "review_count",
+            "verified_snapshots",
+            "p",
+            "work_id",
+            "title",
+            "version_count"
+          ],
+          "operatorType": "Projection@neo4j"
+        }
+      ],
+      "identifiers": [
+        "success_count",
+        "snapshot_refs",
+        "page_count",
+        "release_year",
+        "review_count",
+        "verified_snapshots",
+        "p",
+        "work_id",
+        "title",
+        "version_count"
+      ],
+      "operatorType": "ProduceResults@neo4j"
+    },
+    "Q13": {
+      "args": {
+        "Order": "movie_count DESC, director_id ASC, actor_id ASC",
+        "planner-impl": "IDP",
+        "Details": "director, actor, movie_count, director_id, actor_id",
+        "planner-version": "5.26",
+        "runtime-version": "5.26",
+        "runtime": "SLOTTED",
+        "Id": 0,
+        "runtime-impl": "SLOTTED",
+        "EstimatedRows": 6.286168716193678,
+        "planner": "COST",
+        "version": "5"
+      },
+      "children": [
+        {
+          "args": {
+            "Order": "movie_count DESC, director_id ASC, actor_id ASC",
+            "Details": "a.canonical_name AS actor, d.canonical_name AS director",
+            "Id": 1,
+            "EstimatedRows": 6.286168716193678
+          },
+          "children": [
+            {
+              "args": {
+                "Order": "movie_count DESC, director_id ASC, actor_id ASC",
+                "Details": "movie_count DESC, director_id ASC, actor_id ASC LIMIT $limit",
+                "Id": 2,
+                "EstimatedRows": 6.286168716193678
+              },
+              "children": [
+                {
+                  "args": {
+                    "Details": "cache[d.identity_key] AS director_id, cache[a.identity_key] AS actor_id",
+                    "Id": 3,
+                    "EstimatedRows": 6.286168716193678
+                  },
+                  "children": [
+                    {
+                      "args": {
+                        "Details": "movie_count >= $min_films",
+                        "Id": 4,
+                        "EstimatedRows": 6.286168716193678
+                      },
+                      "children": [
+                        {
+                          "args": {
+                            "Details": "d, a, count(DISTINCT m) ASC AS movie_count",
+                            "Id": 5,
+                            "EstimatedRows": 20.953895720645594
+                          },
+                          "children": [
+                            {
+                              "args": {
+                                "Order": "m ASC",
+                                "Details": "NOT anon_1 = anon_0 AND anon_0.role = $autostring_0 AND NOT cache[d.identity_key] = cache[a.identity_key] AND d:Person",
+                                "Id": 6,
+                                "EstimatedRows": 439.0657458716897
+                              },
+                              "children": [
+                                {
+                                  "args": {
+                                    "Order": "m ASC",
+                                    "Details": "(m)<-[anon_0:CREDITED_ON]-(d)",
+                                    "Id": 7,
+                                    "EstimatedRows": 8870.217293619207
+                                  },
+                                  "children": [
+                                    {
+                                      "args": {
+                                        "Order": "m ASC",
+                                        "Details": "cache[a.identity_key]",
+                                        "Id": 8,
+                                        "EstimatedRows": 2628.5
+                                      },
+                                      "children": [
+                                        {
+                                          "args": {
+                                            "Order": "m ASC",
+                                            "Details": "anon_1.role = $autostring_1 AND a:Person",
+                                            "Id": 9,
+                                            "EstimatedRows": 2628.5
+                                          },
+                                          "children": [
+                                            {
+                                              "args": {
+                                                "Order": "m ASC",
+                                                "Details": "(m)<-[anon_1:CREDITED_ON]-(a)",
+                                                "Id": 10,
+                                                "EstimatedRows": 52570.0
+                                              },
+                                              "children": [
+                                                {
+                                                  "args": {
+                                                    "Order": "m ASC",
+                                                    "Details": "m:Movie",
+                                                    "Id": 11,
+                                                    "EstimatedRows": 15578.0
+                                                  },
+                                                  "identifiers": [
+                                                    "m"
+                                                  ],
+                                                  "operatorType": "NodeByLabelScan@neo4j"
+                                                }
+                                              ],
+                                              "identifiers": [
+                                                "m",
+                                                "anon_1",
+                                                "a"
+                                              ],
+                                              "operatorType": "Expand(All)@neo4j"
+                                            }
+                                          ],
+                                          "identifiers": [
+                                            "m",
+                                            "anon_1",
+                                            "a"
+                                          ],
+                                          "operatorType": "Filter@neo4j"
+                                        }
+                                      ],
+                                      "identifiers": [
+                                        "m",
+                                        "anon_1",
+                                        "a"
+                                      ],
+                                      "operatorType": "CacheProperties@neo4j"
+                                    }
+                                  ],
+                                  "identifiers": [
+                                    "a",
+                                    "m",
+                                    "d",
+                                    "anon_0",
+                                    "anon_1"
+                                  ],
+                                  "operatorType": "Expand(All)@neo4j"
+                                }
+                              ],
+                              "identifiers": [
+                                "a",
+                                "m",
+                                "d",
+                                "anon_0",
+                                "anon_1"
+                              ],
+                              "operatorType": "Filter@neo4j"
+                            }
+                          ],
+                          "identifiers": [
+                            "d",
+                            "a",
+                            "movie_count"
+                          ],
+                          "operatorType": "EagerAggregation@neo4j"
+                        }
+                      ],
+                      "identifiers": [
+                        "d",
+                        "a",
+                        "movie_count"
+                      ],
+                      "operatorType": "Filter@neo4j"
+                    }
+                  ],
+                  "identifiers": [
+                    "director_id",
+                    "a",
+                    "movie_count",
+                    "actor_id",
+                    "d"
+                  ],
+                  "operatorType": "Projection@neo4j"
+                }
+              ],
+              "identifiers": [
+                "director_id",
+                "a",
+                "movie_count",
+                "actor_id",
+                "d"
+              ],
+              "operatorType": "Top@neo4j"
+            }
+          ],
+          "identifiers": [
+            "actor",
+            "director_id",
+            "a",
+            "movie_count",
+            "director",
+            "actor_id",
+            "d"
+          ],
+          "operatorType": "Projection@neo4j"
+        }
+      ],
+      "identifiers": [
+        "actor",
+        "director_id",
+        "a",
+        "movie_count",
+        "director",
+        "actor_id",
+        "d"
+      ],
+      "operatorType": "ProduceResults@neo4j"
+    },
+    "Q14": {
+      "args": {
+        "Order": "attention DESC, movie_count DESC, id_a ASC, id_b ASC",
+        "planner-impl": "IDP",
+        "Details": "actor_a, actor_b, actor_c, movie_count, attention, id_a, id_b, id_c",
+        "planner-version": "5.26",
+        "runtime-version": "5.26",
+        "runtime": "SLOTTED",
+        "Id": 0,
+        "runtime-impl": "SLOTTED",
+        "EstimatedRows": 1.2172795329110124,
+        "planner": "COST",
+        "version": "5"
+      },
+      "children": [
+        {
+          "args": {
+            "Order": "attention DESC, movie_count DESC, id_a ASC, id_b ASC",
+            "Details": "a.canonical_name AS actor_a, NULL AS actor_c, NULL AS id_c, b.canonical_name AS actor_b",
+            "Id": 1,
+            "EstimatedRows": 1.2172795329110124
+          },
+          "children": [
+            {
+              "args": {
+                "Order": "attention DESC, movie_count DESC, id_a ASC, id_b ASC",
+                "Details": "attention DESC, movie_count DESC, id_a ASC, id_b ASC LIMIT $limit",
+                "Id": 2,
+                "EstimatedRows": 1.2172795329110124
+              },
+              "children": [
+                {
+                  "args": {
+                    "Details": "cache[a.identity_key] AS id_a, cache[b.identity_key] AS id_b",
+                    "Id": 3,
+                    "EstimatedRows": 1.2172795329110124
+                  },
+                  "children": [
+                    {
+                      "args": {
+                        "Details": "a, b, count(DISTINCT m) AS movie_count, sum(m.review_count) AS attention",
+                        "Id": 4,
+                        "EstimatedRows": 1.2172795329110124
+                      },
+                      "children": [
+                        {
+                          "args": {
+                            "Details": "anon_0.role = $autostring_0 AND cache[a.identity_key] < cache[b.identity_key] AND a:Person",
+                            "Id": 5,
+                            "EstimatedRows": 1.4817694612440526
+                          },
+                          "children": [
+                            {
+                              "args": {
+                                "Details": "(m)<-[anon_0:CREDITED_ON]-(a)",
+                                "Id": 6,
+                                "EstimatedRows": 987.8688291846834
+                              },
+                              "children": [
+                                {
+                                  "args": {
+                                    "Details": "cache[b.identity_key]",
+                                    "Id": 7,
+                                    "EstimatedRows": 292.73389045156927
+                                  },
+                                  "children": [
+                                    {
+                                      "args": {
+                                        "Details": "anon_3.role = $autostring_1 AND b:Person",
+                                        "Id": 8,
+                                        "EstimatedRows": 292.73389045156927
+                                      },
+                                      "children": [
+                                        {
+                                          "args": {
+                                            "Details": "(m)<-[anon_3:CREDITED_ON]-(b)",
+                                            "Id": 9,
+                                            "EstimatedRows": 5854.677809031385
+                                          },
+                                          "children": [
+                                            {
+                                              "args": {
+                                                "Details": "m:Movie",
+                                                "Id": 10,
+                                                "EstimatedRows": 1734.909090909091
+                                              },
+                                              "children": [
+                                                {
+                                                  "args": {
+                                                    "Details": "(anon_2)<-[anon_1:IN_GENRE]-(m)",
+                                                    "Id": 11,
+                                                    "EstimatedRows": 1734.909090909091
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "args": {
+                                                        "Details": "UNIQUE anon_2:Genre(name) WHERE name = $genre",
+                                                        "Id": 12,
+                                                        "EstimatedRows": 1.0
+                                                      },
+                                                      "identifiers": [
+                                                        "anon_2"
+                                                      ],
+                                                      "operatorType": "NodeUniqueIndexSeek@neo4j"
+                                                    }
+                                                  ],
+                                                  "identifiers": [
+                                                    "anon_2",
+                                                    "anon_1",
+                                                    "m"
+                                                  ],
+                                                  "operatorType": "Expand(All)@neo4j"
+                                                }
+                                              ],
+                                              "identifiers": [
+                                                "anon_2",
+                                                "anon_1",
+                                                "m"
+                                              ],
+                                              "operatorType": "Filter@neo4j"
+                                            }
+                                          ],
+                                          "identifiers": [
+                                            "anon_2",
+                                            "m",
+                                            "anon_1",
+                                            "b",
+                                            "anon_3"
+                                          ],
+                                          "operatorType": "Expand(All)@neo4j"
+                                        }
+                                      ],
+                                      "identifiers": [
+                                        "anon_2",
+                                        "m",
+                                        "anon_1",
+                                        "b",
+                                        "anon_3"
+                                      ],
+                                      "operatorType": "Filter@neo4j"
+                                    }
+                                  ],
+                                  "identifiers": [
+                                    "anon_2",
+                                    "m",
+                                    "anon_1",
+                                    "b",
+                                    "anon_3"
+                                  ],
+                                  "operatorType": "CacheProperties@neo4j"
+                                }
+                              ],
+                              "identifiers": [
+                                "anon_2",
+                                "a",
+                                "m",
+                                "anon_0",
+                                "anon_1",
+                                "b",
+                                "anon_3"
+                              ],
+                              "operatorType": "Expand(All)@neo4j"
+                            }
+                          ],
+                          "identifiers": [
+                            "anon_2",
+                            "a",
+                            "m",
+                            "anon_0",
+                            "anon_1",
+                            "b",
+                            "anon_3"
+                          ],
+                          "operatorType": "Filter@neo4j"
+                        }
+                      ],
+                      "identifiers": [
+                        "a",
+                        "b",
+                        "movie_count",
+                        "attention"
+                      ],
+                      "operatorType": "EagerAggregation@neo4j"
+                    }
+                  ],
+                  "identifiers": [
+                    "id_a",
+                    "movie_count",
+                    "id_b",
+                    "b",
+                    "a",
+                    "attention"
+                  ],
+                  "operatorType": "Projection@neo4j"
+                }
+              ],
+              "identifiers": [
+                "id_a",
+                "movie_count",
+                "id_b",
+                "b",
+                "a",
+                "attention"
+              ],
+              "operatorType": "Top@neo4j"
+            }
+          ],
+          "identifiers": [
+            "id_a",
+            "id_b",
+            "id_c",
+            "a",
+            "attention",
+            "actor_c",
+            "movie_count",
+            "actor_b",
+            "actor_a",
+            "b"
+          ],
+          "operatorType": "Projection@neo4j"
+        }
+      ],
+      "identifiers": [
+        "id_a",
+        "id_b",
+        "id_c",
+        "a",
+        "attention",
+        "actor_c",
+        "movie_count",
+        "actor_b",
+        "actor_a",
+        "b"
+      ],
+      "operatorType": "ProduceResults@neo4j"
+    }
+  },
+  "engine": "neo4j",
+  "version": "movies-v1",
+  "measured_at": "2026-12-27T10:24:39.343455+00:00",
+  "warmup_runs": 1,
+  "runs_per_query": 5,
+  "timer": "driver query through full result materialization",
+  "reference": "member_a/results/opengauss/v1/reference_results.json",
+  "records": [
+    {
+      "run_id": "neo4j-dc93abcb056e42a39c64e21ae4e610d8",
+      "phase": "baseline",
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q01",
+      "params": {
+        "start_year": 2000,
+        "end_year": 2012
+      },
+      "median_ms": 86.665,
+      "mean_ms": 127.564,
+      "min_ms": 70.461,
+      "max_ms": 233.833,
+      "runs": 5,
+      "elapsed_ms": [
+        233.833,
+        175.213,
+        86.665,
+        71.648,
+        70.461
+      ],
+      "rows": 13,
+      "result_sha256": "ce180d6dd7b6a5fc9997d7936e3f5baf27455b6b0ff8082cfc12a56636c9d297"
+    },
+    {
+      "run_id": "neo4j-dc93abcb056e42a39c64e21ae4e610d8",
+      "phase": "baseline",
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q02",
+      "params": {
+        "year": 2010,
+        "grain": "month"
+      },
+      "median_ms": 1172.701,
+      "mean_ms": 1263.392,
+      "min_ms": 1155.95,
+      "max_ms": 1642.879,
+      "runs": 5,
+      "elapsed_ms": [
+        1642.879,
+        1172.701,
+        1155.95,
+        1161.745,
+        1183.685
+      ],
+      "rows": 12,
+      "result_sha256": "5625a6a7dd0da695b58d5e54604e76586efcb669eac766a00981f2c045fc2f1e"
+    },
+    {
+      "run_id": "neo4j-dc93abcb056e42a39c64e21ae4e610d8",
+      "phase": "baseline",
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q03",
+      "params": {
+        "title": "Harry Potter",
+        "limit": 20
+      },
+      "median_ms": 35.796,
+      "mean_ms": 37.893,
+      "min_ms": 34.656,
+      "max_ms": 46.435,
+      "runs": 5,
+      "elapsed_ms": [
+        46.435,
+        37.208,
+        35.371,
+        34.656,
+        35.796
+      ],
+      "rows": 8,
+      "result_sha256": "be491c2b57630e32febace0ba479780800068589615735f22d9e2cb023130152"
+    },
+    {
+      "run_id": "neo4j-dc93abcb056e42a39c64e21ae4e610d8",
+      "phase": "baseline",
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q04",
+      "params": {
+        "director": "Steven Spielberg",
+        "limit": 20
+      },
+      "median_ms": 25.646,
+      "mean_ms": 27.564,
+      "min_ms": 23.365,
+      "max_ms": 35.556,
+      "runs": 5,
+      "elapsed_ms": [
+        25.403,
+        23.365,
+        27.85,
+        35.556,
+        25.646
+      ],
+      "rows": 1,
+      "result_sha256": "e75d9ce405d1fa4338d3acd3b04d72e244f5a5f42f68a0aa526daa5e2d8e0c6f"
+    },
+    {
+      "run_id": "neo4j-dc93abcb056e42a39c64e21ae4e610d8",
+      "phase": "baseline",
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q05",
+      "params": {
+        "actor": "Tom Hanks",
+        "limit": 20
+      },
+      "median_ms": 67.014,
+      "mean_ms": 67.535,
+      "min_ms": 60.439,
+      "max_ms": 76.218,
+      "runs": 5,
+      "elapsed_ms": [
+        76.218,
+        64.178,
+        69.828,
+        67.014,
+        60.439
+      ],
+      "rows": 20,
+      "result_sha256": "3742713157537bfa94de32b8b90d8e451929a01a55c183d5e690e625441cfa9a"
+    },
+    {
+      "run_id": "neo4j-dc93abcb056e42a39c64e21ae4e610d8",
+      "phase": "baseline",
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q06",
+      "params": {
+        "genre": "",
+        "start_year": 1914,
+        "end_year": 2012
+      },
+      "median_ms": 107.107,
+      "mean_ms": 106.586,
+      "min_ms": 98.685,
+      "max_ms": 114.592,
+      "runs": 5,
+      "elapsed_ms": [
+        114.592,
+        113.261,
+        107.107,
+        99.287,
+        98.685
+      ],
+      "rows": 22,
+      "result_sha256": "97b4072ac28927d468212e8044374ca05d3fcf78cd72bb98a0c64488e2162aea"
+    },
+    {
+      "run_id": "neo4j-dc93abcb056e42a39c64e21ae4e610d8",
+      "phase": "baseline",
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q07",
+      "params": {
+        "year": 2011
+      },
+      "median_ms": 1203.22,
+      "mean_ms": 1194.644,
+      "min_ms": 1159.833,
+      "max_ms": 1213.848,
+      "runs": 5,
+      "elapsed_ms": [
+        1207.713,
+        1203.22,
+        1188.607,
+        1213.848,
+        1159.833
+      ],
+      "rows": 5,
+      "result_sha256": "95228a7f6e3aed97b564825292cf293d53662972f60a0dc82a9a17b5473b57b6"
+    },
+    {
+      "run_id": "neo4j-dc93abcb056e42a39c64e21ae4e610d8",
+      "phase": "baseline",
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q08",
+      "params": {
+        "min_score": 4,
+        "min_reviews": 100,
+        "limit": 20
+      },
+      "median_ms": 47.734,
+      "mean_ms": 64.466,
+      "min_ms": 29.686,
+      "max_ms": 161.63,
+      "runs": 5,
+      "elapsed_ms": [
+        161.63,
+        32.751,
+        47.734,
+        50.53,
+        29.686
+      ],
+      "rows": 20,
+      "result_sha256": "309fd8980415493abd57343a05516d6ec991fbbf4080568d6f373eaed5200a45"
+    },
+    {
+      "run_id": "neo4j-dc93abcb056e42a39c64e21ae4e610d8",
+      "phase": "baseline",
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q09",
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "median_ms": 386.952,
+      "mean_ms": 392.491,
+      "min_ms": 377.23,
+      "max_ms": 410.307,
+      "runs": 5,
+      "elapsed_ms": [
+        403.222,
+        386.952,
+        410.307,
+        377.23,
+        384.745
+      ],
+      "rows": 20,
+      "result_sha256": "d963159bb9f88b667b0b69450382774abceea21b752abe7afc2d94e1fed61fdc"
+    },
+    {
+      "run_id": "neo4j-dc93abcb056e42a39c64e21ae4e610d8",
+      "phase": "baseline",
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q10",
+      "params": {
+        "title": "",
+        "start_year": 1990,
+        "end_year": 2012,
+        "genre": "Drama",
+        "actor": "",
+        "director": "",
+        "limit": 20
+      },
+      "median_ms": 174.539,
+      "mean_ms": 173.95,
+      "min_ms": 146.112,
+      "max_ms": 220.438,
+      "runs": 5,
+      "elapsed_ms": [
+        220.438,
+        146.112,
+        149.59,
+        174.539,
+        179.073
+      ],
+      "rows": 20,
+      "result_sha256": "2d575d2127befc5356e348ae30ff6922902f6cdc553179d46f9c4c6608db7e8b"
+    },
+    {
+      "run_id": "neo4j-dc93abcb056e42a39c64e21ae4e610d8",
+      "phase": "baseline",
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q11",
+      "params": {},
+      "median_ms": 3.714,
+      "mean_ms": 6.198,
+      "min_ms": 3.369,
+      "max_ms": 15.837,
+      "runs": 5,
+      "elapsed_ms": [
+        3.626,
+        3.369,
+        4.443,
+        15.837,
+        3.714
+      ],
+      "rows": 6,
+      "result_sha256": "8902cc87697cd3ab7a7b49e7808c6b0081d4533c1a6563467470427214fbd2a8"
+    },
+    {
+      "run_id": "neo4j-dc93abcb056e42a39c64e21ae4e610d8",
+      "phase": "baseline",
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q12",
+      "params": {},
+      "median_ms": 3.67,
+      "mean_ms": 3.655,
+      "min_ms": 3.126,
+      "max_ms": 4.418,
+      "runs": 5,
+      "elapsed_ms": [
+        4.418,
+        3.126,
+        3.318,
+        3.67,
+        3.743
+      ],
+      "rows": 8,
+      "result_sha256": "dbca75346e71a43574e8460bc00af3d5bc31f597cd410ce49d7ecb8c747e0488"
+    },
+    {
+      "run_id": "neo4j-dc93abcb056e42a39c64e21ae4e610d8",
+      "phase": "baseline",
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q13",
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "median_ms": 417.455,
+      "mean_ms": 402.893,
+      "min_ms": 369.752,
+      "max_ms": 430.06,
+      "runs": 5,
+      "elapsed_ms": [
+        417.455,
+        426.508,
+        369.752,
+        430.06,
+        370.691
+      ],
+      "rows": 20,
+      "result_sha256": "c569f8a2187c67ce22f3baba5030dc6ac5290b71da440f63da77373294a7bef5"
+    },
+    {
+      "run_id": "neo4j-dc93abcb056e42a39c64e21ae4e610d8",
+      "phase": "baseline",
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q14",
+      "params": {
+        "genre": "Action",
+        "size": "2",
+        "limit": 20
+      },
+      "median_ms": 118.078,
+      "mean_ms": 121.541,
+      "min_ms": 115.993,
+      "max_ms": 132.048,
+      "runs": 5,
+      "elapsed_ms": [
+        115.993,
+        117.612,
+        118.078,
+        123.975,
+        132.048
+      ],
+      "rows": 20,
+      "result_sha256": "0c1841e611a8fb21ef263a6730d05f5f93c9b82e3e5d1dfed26d14bf61171e7b"
+    }
+  ],
+  "pair_id": "54375de4d65c489aacbfd57a6c6ad117",
+  "round": "primary",
+  "fingerprint": "376055827680d1c313cb9ea91c5e12553a31ab300822b25a7067880760044ff4",
+  "attempts": {
+    "Q01": [
+      {
+        "rows": 13,
+        "elapsed_ms": 1061.312,
+        "result_sha256": "ce180d6dd7b6a5fc9997d7936e3f5baf27455b6b0ff8082cfc12a56636c9d297"
+      },
+      {
+        "rows": 13,
+        "elapsed_ms": 233.833,
+        "result_sha256": "ce180d6dd7b6a5fc9997d7936e3f5baf27455b6b0ff8082cfc12a56636c9d297"
+      },
+      {
+        "rows": 13,
+        "elapsed_ms": 175.213,
+        "result_sha256": "ce180d6dd7b6a5fc9997d7936e3f5baf27455b6b0ff8082cfc12a56636c9d297"
+      },
+      {
+        "rows": 13,
+        "elapsed_ms": 86.665,
+        "result_sha256": "ce180d6dd7b6a5fc9997d7936e3f5baf27455b6b0ff8082cfc12a56636c9d297"
+      },
+      {
+        "rows": 13,
+        "elapsed_ms": 71.648,
+        "result_sha256": "ce180d6dd7b6a5fc9997d7936e3f5baf27455b6b0ff8082cfc12a56636c9d297"
+      },
+      {
+        "rows": 13,
+        "elapsed_ms": 70.461,
+        "result_sha256": "ce180d6dd7b6a5fc9997d7936e3f5baf27455b6b0ff8082cfc12a56636c9d297"
+      }
+    ],
+    "Q02": [
+      {
+        "rows": 12,
+        "elapsed_ms": 2931.444,
+        "result_sha256": "5625a6a7dd0da695b58d5e54604e76586efcb669eac766a00981f2c045fc2f1e"
+      },
+      {
+        "rows": 12,
+        "elapsed_ms": 1642.879,
+        "result_sha256": "5625a6a7dd0da695b58d5e54604e76586efcb669eac766a00981f2c045fc2f1e"
+      },
+      {
+        "rows": 12,
+        "elapsed_ms": 1172.701,
+        "result_sha256": "5625a6a7dd0da695b58d5e54604e76586efcb669eac766a00981f2c045fc2f1e"
+      },
+      {
+        "rows": 12,
+        "elapsed_ms": 1155.95,
+        "result_sha256": "5625a6a7dd0da695b58d5e54604e76586efcb669eac766a00981f2c045fc2f1e"
+      },
+      {
+        "rows": 12,
+        "elapsed_ms": 1161.745,
+        "result_sha256": "5625a6a7dd0da695b58d5e54604e76586efcb669eac766a00981f2c045fc2f1e"
+      },
+      {
+        "rows": 12,
+        "elapsed_ms": 1183.685,
+        "result_sha256": "5625a6a7dd0da695b58d5e54604e76586efcb669eac766a00981f2c045fc2f1e"
+      }
+    ],
+    "Q03": [
+      {
+        "rows": 8,
+        "elapsed_ms": 244.206,
+        "result_sha256": "be491c2b57630e32febace0ba479780800068589615735f22d9e2cb023130152"
+      },
+      {
+        "rows": 8,
+        "elapsed_ms": 46.435,
+        "result_sha256": "be491c2b57630e32febace0ba479780800068589615735f22d9e2cb023130152"
+      },
+      {
+        "rows": 8,
+        "elapsed_ms": 37.208,
+        "result_sha256": "be491c2b57630e32febace0ba479780800068589615735f22d9e2cb023130152"
+      },
+      {
+        "rows": 8,
+        "elapsed_ms": 35.371,
+        "result_sha256": "be491c2b57630e32febace0ba479780800068589615735f22d9e2cb023130152"
+      },
+      {
+        "rows": 8,
+        "elapsed_ms": 34.656,
+        "result_sha256": "be491c2b57630e32febace0ba479780800068589615735f22d9e2cb023130152"
+      },
+      {
+        "rows": 8,
+        "elapsed_ms": 35.796,
+        "result_sha256": "be491c2b57630e32febace0ba479780800068589615735f22d9e2cb023130152"
+      }
+    ],
+    "Q04": [
+      {
+        "rows": 1,
+        "elapsed_ms": 189.409,
+        "result_sha256": "e75d9ce405d1fa4338d3acd3b04d72e244f5a5f42f68a0aa526daa5e2d8e0c6f"
+      },
+      {
+        "rows": 1,
+        "elapsed_ms": 25.403,
+        "result_sha256": "e75d9ce405d1fa4338d3acd3b04d72e244f5a5f42f68a0aa526daa5e2d8e0c6f"
+      },
+      {
+        "rows": 1,
+        "elapsed_ms": 23.365,
+        "result_sha256": "e75d9ce405d1fa4338d3acd3b04d72e244f5a5f42f68a0aa526daa5e2d8e0c6f"
+      },
+      {
+        "rows": 1,
+        "elapsed_ms": 27.85,
+        "result_sha256": "e75d9ce405d1fa4338d3acd3b04d72e244f5a5f42f68a0aa526daa5e2d8e0c6f"
+      },
+      {
+        "rows": 1,
+        "elapsed_ms": 35.556,
+        "result_sha256": "e75d9ce405d1fa4338d3acd3b04d72e244f5a5f42f68a0aa526daa5e2d8e0c6f"
+      },
+      {
+        "rows": 1,
+        "elapsed_ms": 25.646,
+        "result_sha256": "e75d9ce405d1fa4338d3acd3b04d72e244f5a5f42f68a0aa526daa5e2d8e0c6f"
+      }
+    ],
+    "Q05": [
+      {
+        "rows": 20,
+        "elapsed_ms": 766.182,
+        "result_sha256": "3742713157537bfa94de32b8b90d8e451929a01a55c183d5e690e625441cfa9a"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 76.218,
+        "result_sha256": "3742713157537bfa94de32b8b90d8e451929a01a55c183d5e690e625441cfa9a"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 64.178,
+        "result_sha256": "3742713157537bfa94de32b8b90d8e451929a01a55c183d5e690e625441cfa9a"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 69.828,
+        "result_sha256": "3742713157537bfa94de32b8b90d8e451929a01a55c183d5e690e625441cfa9a"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 67.014,
+        "result_sha256": "3742713157537bfa94de32b8b90d8e451929a01a55c183d5e690e625441cfa9a"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 60.439,
+        "result_sha256": "3742713157537bfa94de32b8b90d8e451929a01a55c183d5e690e625441cfa9a"
+      }
+    ],
+    "Q06": [
+      {
+        "rows": 22,
+        "elapsed_ms": 261.33,
+        "result_sha256": "97b4072ac28927d468212e8044374ca05d3fcf78cd72bb98a0c64488e2162aea"
+      },
+      {
+        "rows": 22,
+        "elapsed_ms": 114.592,
+        "result_sha256": "97b4072ac28927d468212e8044374ca05d3fcf78cd72bb98a0c64488e2162aea"
+      },
+      {
+        "rows": 22,
+        "elapsed_ms": 113.261,
+        "result_sha256": "97b4072ac28927d468212e8044374ca05d3fcf78cd72bb98a0c64488e2162aea"
+      },
+      {
+        "rows": 22,
+        "elapsed_ms": 107.107,
+        "result_sha256": "97b4072ac28927d468212e8044374ca05d3fcf78cd72bb98a0c64488e2162aea"
+      },
+      {
+        "rows": 22,
+        "elapsed_ms": 99.287,
+        "result_sha256": "97b4072ac28927d468212e8044374ca05d3fcf78cd72bb98a0c64488e2162aea"
+      },
+      {
+        "rows": 22,
+        "elapsed_ms": 98.685,
+        "result_sha256": "97b4072ac28927d468212e8044374ca05d3fcf78cd72bb98a0c64488e2162aea"
+      }
+    ],
+    "Q07": [
+      {
+        "rows": 5,
+        "elapsed_ms": 1169.165,
+        "result_sha256": "95228a7f6e3aed97b564825292cf293d53662972f60a0dc82a9a17b5473b57b6"
+      },
+      {
+        "rows": 5,
+        "elapsed_ms": 1207.713,
+        "result_sha256": "95228a7f6e3aed97b564825292cf293d53662972f60a0dc82a9a17b5473b57b6"
+      },
+      {
+        "rows": 5,
+        "elapsed_ms": 1203.22,
+        "result_sha256": "95228a7f6e3aed97b564825292cf293d53662972f60a0dc82a9a17b5473b57b6"
+      },
+      {
+        "rows": 5,
+        "elapsed_ms": 1188.607,
+        "result_sha256": "95228a7f6e3aed97b564825292cf293d53662972f60a0dc82a9a17b5473b57b6"
+      },
+      {
+        "rows": 5,
+        "elapsed_ms": 1213.848,
+        "result_sha256": "95228a7f6e3aed97b564825292cf293d53662972f60a0dc82a9a17b5473b57b6"
+      },
+      {
+        "rows": 5,
+        "elapsed_ms": 1159.833,
+        "result_sha256": "95228a7f6e3aed97b564825292cf293d53662972f60a0dc82a9a17b5473b57b6"
+      }
+    ],
+    "Q08": [
+      {
+        "rows": 20,
+        "elapsed_ms": 243.064,
+        "result_sha256": "309fd8980415493abd57343a05516d6ec991fbbf4080568d6f373eaed5200a45"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 161.63,
+        "result_sha256": "309fd8980415493abd57343a05516d6ec991fbbf4080568d6f373eaed5200a45"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 32.751,
+        "result_sha256": "309fd8980415493abd57343a05516d6ec991fbbf4080568d6f373eaed5200a45"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 47.734,
+        "result_sha256": "309fd8980415493abd57343a05516d6ec991fbbf4080568d6f373eaed5200a45"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 50.53,
+        "result_sha256": "309fd8980415493abd57343a05516d6ec991fbbf4080568d6f373eaed5200a45"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 29.686,
+        "result_sha256": "309fd8980415493abd57343a05516d6ec991fbbf4080568d6f373eaed5200a45"
+      }
+    ],
+    "Q09": [
+      {
+        "rows": 20,
+        "elapsed_ms": 872.701,
+        "result_sha256": "d963159bb9f88b667b0b69450382774abceea21b752abe7afc2d94e1fed61fdc"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 403.222,
+        "result_sha256": "d963159bb9f88b667b0b69450382774abceea21b752abe7afc2d94e1fed61fdc"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 386.952,
+        "result_sha256": "d963159bb9f88b667b0b69450382774abceea21b752abe7afc2d94e1fed61fdc"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 410.307,
+        "result_sha256": "d963159bb9f88b667b0b69450382774abceea21b752abe7afc2d94e1fed61fdc"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 377.23,
+        "result_sha256": "d963159bb9f88b667b0b69450382774abceea21b752abe7afc2d94e1fed61fdc"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 384.745,
+        "result_sha256": "d963159bb9f88b667b0b69450382774abceea21b752abe7afc2d94e1fed61fdc"
+      }
+    ],
+    "Q10": [
+      {
+        "rows": 20,
+        "elapsed_ms": 827.084,
+        "result_sha256": "2d575d2127befc5356e348ae30ff6922902f6cdc553179d46f9c4c6608db7e8b"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 220.438,
+        "result_sha256": "2d575d2127befc5356e348ae30ff6922902f6cdc553179d46f9c4c6608db7e8b"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 146.112,
+        "result_sha256": "2d575d2127befc5356e348ae30ff6922902f6cdc553179d46f9c4c6608db7e8b"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 149.59,
+        "result_sha256": "2d575d2127befc5356e348ae30ff6922902f6cdc553179d46f9c4c6608db7e8b"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 174.539,
+        "result_sha256": "2d575d2127befc5356e348ae30ff6922902f6cdc553179d46f9c4c6608db7e8b"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 179.073,
+        "result_sha256": "2d575d2127befc5356e348ae30ff6922902f6cdc553179d46f9c4c6608db7e8b"
+      }
+    ],
+    "Q11": [
+      {
+        "rows": 6,
+        "elapsed_ms": 39.902,
+        "result_sha256": "8902cc87697cd3ab7a7b49e7808c6b0081d4533c1a6563467470427214fbd2a8"
+      },
+      {
+        "rows": 6,
+        "elapsed_ms": 3.626,
+        "result_sha256": "8902cc87697cd3ab7a7b49e7808c6b0081d4533c1a6563467470427214fbd2a8"
+      },
+      {
+        "rows": 6,
+        "elapsed_ms": 3.369,
+        "result_sha256": "8902cc87697cd3ab7a7b49e7808c6b0081d4533c1a6563467470427214fbd2a8"
+      },
+      {
+        "rows": 6,
+        "elapsed_ms": 4.443,
+        "result_sha256": "8902cc87697cd3ab7a7b49e7808c6b0081d4533c1a6563467470427214fbd2a8"
+      },
+      {
+        "rows": 6,
+        "elapsed_ms": 15.837,
+        "result_sha256": "8902cc87697cd3ab7a7b49e7808c6b0081d4533c1a6563467470427214fbd2a8"
+      },
+      {
+        "rows": 6,
+        "elapsed_ms": 3.714,
+        "result_sha256": "8902cc87697cd3ab7a7b49e7808c6b0081d4533c1a6563467470427214fbd2a8"
+      }
+    ],
+    "Q12": [
+      {
+        "rows": 8,
+        "elapsed_ms": 68.189,
+        "result_sha256": "dbca75346e71a43574e8460bc00af3d5bc31f597cd410ce49d7ecb8c747e0488"
+      },
+      {
+        "rows": 8,
+        "elapsed_ms": 4.418,
+        "result_sha256": "dbca75346e71a43574e8460bc00af3d5bc31f597cd410ce49d7ecb8c747e0488"
+      },
+      {
+        "rows": 8,
+        "elapsed_ms": 3.126,
+        "result_sha256": "dbca75346e71a43574e8460bc00af3d5bc31f597cd410ce49d7ecb8c747e0488"
+      },
+      {
+        "rows": 8,
+        "elapsed_ms": 3.318,
+        "result_sha256": "dbca75346e71a43574e8460bc00af3d5bc31f597cd410ce49d7ecb8c747e0488"
+      },
+      {
+        "rows": 8,
+        "elapsed_ms": 3.67,
+        "result_sha256": "dbca75346e71a43574e8460bc00af3d5bc31f597cd410ce49d7ecb8c747e0488"
+      },
+      {
+        "rows": 8,
+        "elapsed_ms": 3.743,
+        "result_sha256": "dbca75346e71a43574e8460bc00af3d5bc31f597cd410ce49d7ecb8c747e0488"
+      }
+    ],
+    "Q13": [
+      {
+        "rows": 20,
+        "elapsed_ms": 573.005,
+        "result_sha256": "c569f8a2187c67ce22f3baba5030dc6ac5290b71da440f63da77373294a7bef5"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 417.455,
+        "result_sha256": "c569f8a2187c67ce22f3baba5030dc6ac5290b71da440f63da77373294a7bef5"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 426.508,
+        "result_sha256": "c569f8a2187c67ce22f3baba5030dc6ac5290b71da440f63da77373294a7bef5"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 369.752,
+        "result_sha256": "c569f8a2187c67ce22f3baba5030dc6ac5290b71da440f63da77373294a7bef5"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 430.06,
+        "result_sha256": "c569f8a2187c67ce22f3baba5030dc6ac5290b71da440f63da77373294a7bef5"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 370.691,
+        "result_sha256": "c569f8a2187c67ce22f3baba5030dc6ac5290b71da440f63da77373294a7bef5"
+      }
+    ],
+    "Q14": [
+      {
+        "rows": 20,
+        "elapsed_ms": 430.822,
+        "result_sha256": "0c1841e611a8fb21ef263a6730d05f5f93c9b82e3e5d1dfed26d14bf61171e7b"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 115.993,
+        "result_sha256": "0c1841e611a8fb21ef263a6730d05f5f93c9b82e3e5d1dfed26d14bf61171e7b"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 117.612,
+        "result_sha256": "0c1841e611a8fb21ef263a6730d05f5f93c9b82e3e5d1dfed26d14bf61171e7b"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 118.078,
+        "result_sha256": "0c1841e611a8fb21ef263a6730d05f5f93c9b82e3e5d1dfed26d14bf61171e7b"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 123.975,
+        "result_sha256": "0c1841e611a8fb21ef263a6730d05f5f93c9b82e3e5d1dfed26d14bf61171e7b"
+      },
+      {
+        "rows": 20,
+        "elapsed_ms": 132.048,
+        "result_sha256": "0c1841e611a8fb21ef263a6730d05f5f93c9b82e3e5d1dfed26d14bf61171e7b"
+      }
+    ]
+  },
+  "reference_matched": true
+}

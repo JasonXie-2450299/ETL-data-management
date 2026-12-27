@@ -1,0 +1,466 @@
+{
+  "pair_id": "54375de4d65c489aacbfd57a6c6ad117",
+  "params": {
+    "genre": "",
+    "start_year": 1914,
+    "end_year": 2012
+  },
+  "bound": {
+    "genre": "*",
+    "start_year": 1914,
+    "end_year": 2012
+  },
+  "version": "movies-v1",
+  "all_matched": true,
+  "rows": 22,
+  "order": "AB BA alternating, two warmup pairs and ten measured pairs",
+  "results": {
+    "default": {
+      "cypher": "\n    MATCH (m:Movie)-[:IN_GENRE]->(g:Genre)\n    WHERE m.release_year >= $start_year AND m.release_year <= $end_year\n      AND ($genre = '*' OR g.name = $genre)\n    WITH g, count(DISTINCT m) AS movie_count, sum(m.review_count) AS review_count\n    RETURN g.name AS genre, movie_count, review_count\n    ORDER BY movie_count DESC, genre\n    ",
+      "measured_ms": [
+        127.034,
+        126.488,
+        133.405,
+        133.412,
+        125.769,
+        153.022,
+        128.586,
+        128.403,
+        124.531,
+        130.903
+      ],
+      "warmup_ms": [
+        149.764,
+        180.081
+      ],
+      "median_ms": 128.49450000000002,
+      "plan": {
+        "args": {
+          "Order": "movie_count DESC, genre ASC",
+          "GlobalMemory": 1209144,
+          "planner-impl": "IDP",
+          "Memory": 0,
+          "runtime": "SLOTTED",
+          "runtime-impl": "SLOTTED",
+          "version": "5",
+          "DbHits": 0,
+          "Details": "genre, movie_count, review_count",
+          "planner-version": "5.26",
+          "runtime-version": "5.26",
+          "Id": 0,
+          "EstimatedRows": 11.607318959703054,
+          "planner": "COST",
+          "PageCacheMisses": 0,
+          "Rows": 22,
+          "PageCacheHits": 0
+        },
+        "pageCacheMisses": 0,
+        "children": [
+          {
+            "args": {
+              "Order": "movie_count DESC, genre ASC",
+              "Details": "movie_count DESC, genre ASC",
+              "Memory": 6440,
+              "Id": 1,
+              "EstimatedRows": 11.607318959703054,
+              "PageCacheMisses": 0,
+              "DbHits": 0,
+              "Rows": 22,
+              "PageCacheHits": 0
+            },
+            "pageCacheMisses": 0,
+            "children": [
+              {
+                "args": {
+                  "Details": "cache[g.name] AS genre",
+                  "Id": 2,
+                  "PageCacheMisses": 0,
+                  "EstimatedRows": 11.607318959703054,
+                  "DbHits": 22,
+                  "Rows": 22,
+                  "PageCacheHits": 0
+                },
+                "pageCacheMisses": 0,
+                "children": [
+                  {
+                    "args": {
+                      "Details": "g, count(DISTINCT m) AS movie_count, sum(m.review_count) AS review_count",
+                      "Memory": 1202952,
+                      "Id": 3,
+                      "EstimatedRows": 11.607318959703054,
+                      "PageCacheMisses": 0,
+                      "DbHits": 38168,
+                      "Rows": 22,
+                      "PageCacheHits": 0
+                    },
+                    "pageCacheMisses": 0,
+                    "children": [
+                      {
+                        "args": {
+                          "Details": "($genre = $autostring_0 OR cache[g.name] = $genre) AND g:Genre",
+                          "Id": 4,
+                          "PageCacheMisses": 0,
+                          "EstimatedRows": 134.729853432282,
+                          "DbHits": 38168,
+                          "Rows": 38168,
+                          "PageCacheHits": 0
+                        },
+                        "pageCacheMisses": 0,
+                        "children": [
+                          {
+                            "args": {
+                              "Details": "(m)-[anon_0:IN_GENRE]->(g)",
+                              "Id": 5,
+                              "PageCacheMisses": 0,
+                              "EstimatedRows": 956.1473469387756,
+                              "DbHits": 128262,
+                              "Rows": 38168,
+                              "PageCacheHits": 0
+                            },
+                            "pageCacheMisses": 0,
+                            "children": [
+                              {
+                                "args": {
+                                  "Details": "RANGE INDEX m:Movie(release_year) WHERE release_year >= $start_year AND release_year <= $end_year",
+                                  "Id": 6,
+                                  "PageCacheMisses": 0,
+                                  "EstimatedRows": 390.2447959183674,
+                                  "DbHits": 15579,
+                                  "Rows": 15578,
+                                  "PageCacheHits": 0
+                                },
+                                "pageCacheMisses": 0,
+                                "dbHits": 15579,
+                                "identifiers": [
+                                  "m"
+                                ],
+                                "operatorType": "NodeIndexSeekByRange@neo4j",
+                                "rows": 15578,
+                                "pageCacheHitRatio": 0.0,
+                                "pageCacheHits": 0
+                              }
+                            ],
+                            "dbHits": 128262,
+                            "identifiers": [
+                              "m",
+                              "anon_0",
+                              "g"
+                            ],
+                            "operatorType": "Expand(All)@neo4j",
+                            "rows": 38168,
+                            "pageCacheHitRatio": 0.0,
+                            "pageCacheHits": 0
+                          }
+                        ],
+                        "dbHits": 38168,
+                        "identifiers": [
+                          "m",
+                          "anon_0",
+                          "g"
+                        ],
+                        "operatorType": "Filter@neo4j",
+                        "rows": 38168,
+                        "pageCacheHitRatio": 0.0,
+                        "pageCacheHits": 0
+                      }
+                    ],
+                    "dbHits": 38168,
+                    "identifiers": [
+                      "g",
+                      "movie_count",
+                      "review_count"
+                    ],
+                    "operatorType": "EagerAggregation@neo4j",
+                    "rows": 22,
+                    "pageCacheHitRatio": 0.0,
+                    "pageCacheHits": 0
+                  }
+                ],
+                "dbHits": 22,
+                "identifiers": [
+                  "g",
+                  "movie_count",
+                  "review_count",
+                  "genre"
+                ],
+                "operatorType": "Projection@neo4j",
+                "rows": 22,
+                "pageCacheHitRatio": 0.0,
+                "pageCacheHits": 0
+              }
+            ],
+            "dbHits": 0,
+            "identifiers": [
+              "g",
+              "movie_count",
+              "review_count",
+              "genre"
+            ],
+            "operatorType": "Sort@neo4j",
+            "rows": 22,
+            "pageCacheHitRatio": 0.0,
+            "pageCacheHits": 0
+          }
+        ],
+        "dbHits": 0,
+        "identifiers": [
+          "g",
+          "movie_count",
+          "review_count",
+          "genre"
+        ],
+        "operatorType": "ProduceResults@neo4j",
+        "rows": 22,
+        "pageCacheHitRatio": 0.0,
+        "pageCacheHits": 0
+      },
+      "hits": 220199
+    },
+    "scan_genre": {
+      "cypher": "\n    MATCH (m:Movie)-[:IN_GENRE]->(g:Genre)\n    USING SCAN g:Genre\n    WHERE m.release_year >= $start_year AND m.release_year <= $end_year\n      AND ($genre = '*' OR g.name = $genre)\n    WITH g, count(DISTINCT m) AS movie_count, sum(m.review_count) AS review_count\n    RETURN g.name AS genre, movie_count, review_count\n    ORDER BY movie_count DESC, genre\n    ",
+      "measured_ms": [
+        132.162,
+        115.287,
+        101.997,
+        108.182,
+        112.255,
+        130.129,
+        106.457,
+        101.239,
+        110.27,
+        106.332
+      ],
+      "warmup_ms": [
+        308.485,
+        150.286
+      ],
+      "median_ms": 109.226,
+      "plan": {
+        "args": {
+          "Order": "movie_count DESC, genre ASC",
+          "GlobalMemory": 1209160,
+          "planner-impl": "IDP",
+          "Memory": 0,
+          "runtime": "SLOTTED",
+          "runtime-impl": "SLOTTED",
+          "version": "5",
+          "DbHits": 0,
+          "Details": "genre, movie_count, review_count",
+          "planner-version": "5.26",
+          "runtime-version": "5.26",
+          "Id": 0,
+          "EstimatedRows": 11.607318959703054,
+          "planner": "COST",
+          "PageCacheMisses": 0,
+          "Rows": 22,
+          "PageCacheHits": 0
+        },
+        "pageCacheMisses": 0,
+        "children": [
+          {
+            "args": {
+              "Order": "movie_count DESC, genre ASC",
+              "Details": "movie_count DESC, genre ASC",
+              "Memory": 6440,
+              "Id": 1,
+              "EstimatedRows": 11.607318959703054,
+              "PageCacheMisses": 0,
+              "DbHits": 0,
+              "Rows": 22,
+              "PageCacheHits": 0
+            },
+            "pageCacheMisses": 0,
+            "children": [
+              {
+                "args": {
+                  "Details": "cache[g.name] AS genre",
+                  "Id": 2,
+                  "PageCacheMisses": 0,
+                  "EstimatedRows": 11.607318959703054,
+                  "DbHits": 22,
+                  "Rows": 22,
+                  "PageCacheHits": 0
+                },
+                "pageCacheMisses": 0,
+                "children": [
+                  {
+                    "args": {
+                      "Details": "g, count(DISTINCT m) AS movie_count, sum(m.review_count) AS review_count",
+                      "Memory": 1202952,
+                      "Id": 3,
+                      "EstimatedRows": 11.607318959703054,
+                      "PageCacheMisses": 0,
+                      "DbHits": 38168,
+                      "Rows": 22,
+                      "PageCacheHits": 0
+                    },
+                    "pageCacheMisses": 0,
+                    "children": [
+                      {
+                        "args": {
+                          "Details": "g",
+                          "Memory": 3912,
+                          "Id": 4,
+                          "EstimatedRows": 134.729853432282,
+                          "PageCacheMisses": 0,
+                          "DbHits": 0,
+                          "Rows": 38168,
+                          "PageCacheHits": 0
+                        },
+                        "pageCacheMisses": 0,
+                        "children": [
+                          {
+                            "args": {
+                              "Order": "g ASC",
+                              "Details": "($genre = $autostring_0 OR cache[g.name] = $genre)",
+                              "Id": 7,
+                              "PageCacheMisses": 0,
+                              "EstimatedRows": 3.0999999999999996,
+                              "DbHits": 0,
+                              "Rows": 22,
+                              "PageCacheHits": 0
+                            },
+                            "pageCacheMisses": 0,
+                            "children": [
+                              {
+                                "args": {
+                                  "Order": "g ASC",
+                                  "Details": "g:Genre",
+                                  "Id": 8,
+                                  "PageCacheMisses": 0,
+                                  "EstimatedRows": 22.0,
+                                  "DbHits": 23,
+                                  "Rows": 22,
+                                  "PageCacheHits": 0
+                                },
+                                "pageCacheMisses": 0,
+                                "dbHits": 23,
+                                "identifiers": [
+                                  "g"
+                                ],
+                                "operatorType": "NodeByLabelScan@neo4j",
+                                "rows": 22,
+                                "pageCacheHitRatio": 0.0,
+                                "pageCacheHits": 0
+                              }
+                            ],
+                            "dbHits": 0,
+                            "identifiers": [
+                              "g"
+                            ],
+                            "operatorType": "Filter@neo4j",
+                            "rows": 22,
+                            "pageCacheHitRatio": 0.0,
+                            "pageCacheHits": 0
+                          },
+                          {
+                            "args": {
+                              "Details": "(m)-[anon_0:IN_GENRE]->(g)",
+                              "Id": 5,
+                              "PageCacheMisses": 0,
+                              "EstimatedRows": 956.1473469387756,
+                              "DbHits": 128262,
+                              "Rows": 38168,
+                              "PageCacheHits": 0
+                            },
+                            "pageCacheMisses": 0,
+                            "children": [
+                              {
+                                "args": {
+                                  "Details": "RANGE INDEX m:Movie(release_year) WHERE release_year >= $start_year AND release_year <= $end_year",
+                                  "Id": 6,
+                                  "PageCacheMisses": 0,
+                                  "EstimatedRows": 390.2447959183674,
+                                  "DbHits": 15579,
+                                  "Rows": 15578,
+                                  "PageCacheHits": 0
+                                },
+                                "pageCacheMisses": 0,
+                                "dbHits": 15579,
+                                "identifiers": [
+                                  "m"
+                                ],
+                                "operatorType": "NodeIndexSeekByRange@neo4j",
+                                "rows": 15578,
+                                "pageCacheHitRatio": 0.0,
+                                "pageCacheHits": 0
+                              }
+                            ],
+                            "dbHits": 128262,
+                            "identifiers": [
+                              "m",
+                              "anon_0",
+                              "g"
+                            ],
+                            "operatorType": "Expand(All)@neo4j",
+                            "rows": 38168,
+                            "pageCacheHitRatio": 0.0,
+                            "pageCacheHits": 0
+                          }
+                        ],
+                        "dbHits": 0,
+                        "identifiers": [
+                          "g",
+                          "m",
+                          "anon_0"
+                        ],
+                        "operatorType": "NodeHashJoin@neo4j",
+                        "rows": 38168,
+                        "pageCacheHitRatio": 0.0,
+                        "pageCacheHits": 0
+                      }
+                    ],
+                    "dbHits": 38168,
+                    "identifiers": [
+                      "g",
+                      "movie_count",
+                      "review_count"
+                    ],
+                    "operatorType": "EagerAggregation@neo4j",
+                    "rows": 22,
+                    "pageCacheHitRatio": 0.0,
+                    "pageCacheHits": 0
+                  }
+                ],
+                "dbHits": 22,
+                "identifiers": [
+                  "g",
+                  "movie_count",
+                  "review_count",
+                  "genre"
+                ],
+                "operatorType": "Projection@neo4j",
+                "rows": 22,
+                "pageCacheHitRatio": 0.0,
+                "pageCacheHits": 0
+              }
+            ],
+            "dbHits": 0,
+            "identifiers": [
+              "g",
+              "movie_count",
+              "review_count",
+              "genre"
+            ],
+            "operatorType": "Sort@neo4j",
+            "rows": 22,
+            "pageCacheHitRatio": 0.0,
+            "pageCacheHits": 0
+          }
+        ],
+        "dbHits": 0,
+        "identifiers": [
+          "g",
+          "movie_count",
+          "review_count",
+          "genre"
+        ],
+        "operatorType": "ProduceResults@neo4j",
+        "rows": 22,
+        "pageCacheHitRatio": 0.0,
+        "pageCacheHits": 0
+      },
+      "hits": 182054
+    }
+  }
+}

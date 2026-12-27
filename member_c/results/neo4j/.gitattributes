@@ -1,0 +1,4 @@
+# Preserve the original experiment archive byte for byte on every platform.
+movies-v1/** -text -eol whitespace=cr-at-eol
+# The exported plan viewer includes embedded CRLF in multiline operator text.
+movies-v1/chart.html -whitespace
