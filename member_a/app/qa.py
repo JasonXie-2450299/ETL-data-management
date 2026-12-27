@@ -1,8 +1,27 @@
 """Read-back assertions, negative constraint tests inside rollback, and all catalog queries."""
-import argparse,json,sys,hashlib,time
+import argparse,hashlib,json
 from db import ROOT,VERSION,database,value,split_sql
 from catalog import bind,normalize,validate,BY_ID
 from bench import optimized,write
+
+def check_scope(db,edition):
+    """The SQL checks reconcile movie facts. The manifest also covers excluded categories."""
+    manifest=(ROOT/'results/manifests'/edition/'manifest.json').read_bytes()
+    pins=json.loads((ROOT/'deliverables/release_verification.json').read_bytes())
+    digest=hashlib.sha256(manifest).hexdigest()
+    if [p['manifest_sha256'] for p in pins['packages'] if p['edition']==edition]!=[digest]:
+        raise ValueError('Unverified audit manifest for '+edition)
+    source=json.loads(manifest)
+    if source['version']!=VERSION or source['dataset']!=edition:
+        raise ValueError('Wrong audit manifest for '+edition)
+    fields=('product_count','raw_reviews','valid_reviews','dedup_reviews','quarantine_reviews')
+    def totals(rows):
+        return sorted((r['category'],*(int(r[k]) for k in fields)) for r in rows)
+    expected=totals(source['quality']['audit'])
+    actual=totals(db.sql('SELECT * FROM scope_audit'))
+    if actual!=expected:
+        raise AssertionError(('scope_audit', 'expected', expected, 'observed', actual))
+
 def audit(db,edition):
     dest=ROOT/'results'/db.engine/edition
     run=db.sql('select * from dw_release')[0]
@@ -21,9 +40,12 @@ def audit(db,edition):
     for q in split_sql((ROOT/'sql/03_checks.sql').read_text(encoding='utf8')):
         row=db.sql(q)[0]
         name,n=next(iter(row.items()))
-        assert int(n)==0,(name,n)
+        if int(n)!=0:
+            raise AssertionError((name,n))
         report['tests'][name]=int(n)
         print(name,n,flush=True)
+    check_scope(db,edition)
+    report['scope_totals']='matched'
     for key,sql in [('duplicate','INSERT INTO dim_genre SELECT * FROM dim_genre LIMIT 1'),
              ('fk',"INSERT INTO movie_genre VALUES ('absent_work','absent_genre')"),
              ('check','UPDATE fact_review SET score=6 WHERE record_number=(SELECT min(record_number) FROM fact_review)')]:

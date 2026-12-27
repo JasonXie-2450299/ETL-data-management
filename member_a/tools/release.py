@@ -132,9 +132,15 @@ def file_info(path,base,qa):
         json_data(path)
     else: raise ValueError('Unexpected file '+rel)
     return dict(rows=n,bytes=path.stat().st_size,sha256=digest(path),columns=columns)
-def verify(path):
-    m=json_data(path/'manifest.json')
+def verify(path, *, edition=None, manifest_sha256=None):
+    """Verify the exact file inventory and column order, optionally pinned by the loader."""
+    raw=(path/'manifest.json').read_bytes()
+    m=json.loads(raw)
     require(m['version']==VERSION,'Incorrect version')
+    require(m['dataset'] in ('sample','v1') and (edition is None or m['dataset']==edition),
+            'Incorrect release dataset')
+    if manifest_sha256 is not None:
+        require(hashlib.sha256(raw).hexdigest()==manifest_sha256,'Not the frozen manifest for '+m['dataset'])
     declared=set(m['files'])|{'manifest.csv','manifest.json','SHA256SUMS'}
     actual={p.relative_to(path).as_posix() for p in path.rglob('*') if p.is_file()}
     require(actual==declared,('Missing or untracked file',actual^declared))
@@ -142,8 +148,15 @@ def verify(path):
     require(tab.keys()==m['files'].keys(),'CSV and JSON manifests differ')
     for rel,details in m['files'].items():
         require(all(str(details[k])==tab[rel][k] for k in ('bytes','sha256','rows')),rel)
+        require(all(m[k]==tab[rel][k] for k in ('version','dataset','exported_at')),rel)
         target=(path/rel).resolve()
-        require(path.resolve() in target.parents and target.is_file() and target.stat().st_size==details['bytes'] and digest(target)==details['sha256'],rel)
+        require(path.resolve() in target.parents and target.is_file(),rel)
+        if rel.endswith(('.csv','.csv.gz','.jsonl.gz')):
+            with (gzip.open if rel.endswith('.gz') else open)(target,'rt',encoding='utf-8-sig',newline='') as f:
+                columns=list(json.loads(next(f))) if rel.endswith('.jsonl.gz') else next(csv.reader(f),None)
+            require(columns and columns==details['columns'],'Incorrect columns or order: '+rel)
+        require(target.stat().st_size==details['bytes'] and digest(target)==details['sha256'],
+                'File size or SHA-256 mismatch: '+rel)
     seen=set()
     for s in (path/'SHA256SUMS').read_text(encoding='utf8').splitlines():
         checksum,rel=s.split('  ',1)
@@ -153,6 +166,7 @@ def verify(path):
         require(checksum==(m['files'][rel]['sha256'] if rel in m['files'] else digest(path/rel)),rel)
     require(seen==declared-{'SHA256SUMS'},'Incomplete SHA256SUMS')
     print('Verified',m['version'],m['dataset'],len(m['files']),'data files',flush=True)
+    return m
 def publish(stage):
     if stage=='build':
         release_base.run()

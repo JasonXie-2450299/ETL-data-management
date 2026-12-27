@@ -1,0 +1,34 @@
+{
+  "release": {
+    "version_id": "movies-v1",
+    "source_hash": "fd3e174de8fbb2be2900d39e35d1b30b5baafea0003a25592918252ac4eda500",
+    "loaded_at": "2026-12-26T17:48:46.769111+00:00",
+    "stage": "optimized"
+  },
+  "cases": {
+    "missing_page": {
+      "injected": 1,
+      "after_rollback": 0
+    },
+    "wrong_product_count": {
+      "injected": 1,
+      "after_rollback": 0
+    },
+    "wrong_edition_rating": {
+      "injected": 1,
+      "after_rollback": 0
+    },
+    "invalid_review_utc": {
+      "injected": 1,
+      "after_rollback": 0
+    },
+    "audit_count_error": {
+      "injected": 1,
+      "after_rollback": 0
+    },
+    "hp_conflict": {
+      "injected": 1,
+      "after_rollback": 0
+    }
+  }
+}

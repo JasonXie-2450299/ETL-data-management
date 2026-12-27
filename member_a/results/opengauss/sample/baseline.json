@@ -13,19 +13,25 @@
       2000,
       2012
     ],
+    "run_id": "cd3ea3f5c0484646b2087ffbb7419bd2",
+    "phase": "baseline",
+    "source_hash": "47bbf0c4f55525684036ff57256c6bbda895aad05c147caec31a94b172ee4c2b",
+    "warmups": 1,
     "rows": 8,
     "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c",
-    "warmup_ms": 2.7746,
+    "warmup_ms": 1.061,
     "times_ms": [
-      0.5625,
-      0.4991,
-      0.4485
+      0.2978,
+      0.244,
+      0.2846,
+      0.5061,
+      0.4372
     ],
-    "runs": 3,
-    "median_ms": 0.4991,
-    "mean_ms": 0.5034,
-    "min_ms": 0.4485,
-    "max_ms": 0.5625
+    "runs": 5,
+    "median_ms": 0.2978,
+    "mean_ms": 0.3539,
+    "min_ms": 0.244,
+    "max_ms": 0.5061
   },
   {
     "engine": "opengauss",
@@ -41,19 +47,25 @@
       "month",
       2010
     ],
+    "run_id": "cd3ea3f5c0484646b2087ffbb7419bd2",
+    "phase": "baseline",
+    "source_hash": "47bbf0c4f55525684036ff57256c6bbda895aad05c147caec31a94b172ee4c2b",
+    "warmups": 1,
     "rows": 12,
     "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e",
-    "warmup_ms": 11.3636,
+    "warmup_ms": 6.37,
     "times_ms": [
-      2.5442,
-      2.5485,
-      2.5603
+      2.3063,
+      3.1859,
+      2.6805,
+      2.6137,
+      2.6982
     ],
-    "runs": 3,
-    "median_ms": 2.5485,
-    "mean_ms": 2.551,
-    "min_ms": 2.5442,
-    "max_ms": 2.5603
+    "runs": 5,
+    "median_ms": 2.6805,
+    "mean_ms": 2.6969,
+    "min_ms": 2.3063,
+    "max_ms": 3.1859
   },
   {
     "engine": "opengauss",
@@ -68,19 +80,25 @@
       20110101,
       20111231
     ],
+    "run_id": "cd3ea3f5c0484646b2087ffbb7419bd2",
+    "phase": "baseline",
+    "source_hash": "47bbf0c4f55525684036ff57256c6bbda895aad05c147caec31a94b172ee4c2b",
+    "warmups": 1,
     "rows": 5,
     "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f",
-    "warmup_ms": 4.016,
+    "warmup_ms": 2.2949,
     "times_ms": [
-      1.8507,
-      1.5691,
-      1.4414
+      1.9586,
+      1.7497,
+      1.3186,
+      1.3325,
+      1.4328
     ],
-    "runs": 3,
-    "median_ms": 1.5691,
-    "mean_ms": 1.6204,
-    "min_ms": 1.4414,
-    "max_ms": 1.8507
+    "runs": 5,
+    "median_ms": 1.4328,
+    "mean_ms": 1.5584,
+    "min_ms": 1.3186,
+    "max_ms": 1.9586
   },
   {
     "engine": "opengauss",
@@ -96,18 +114,24 @@
       2,
       20
     ],
+    "run_id": "cd3ea3f5c0484646b2087ffbb7419bd2",
+    "phase": "baseline",
+    "source_hash": "47bbf0c4f55525684036ff57256c6bbda895aad05c147caec31a94b172ee4c2b",
+    "warmups": 1,
     "rows": 2,
     "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9",
-    "warmup_ms": 2.6894,
+    "warmup_ms": 7.1612,
     "times_ms": [
-      1.3073,
-      1.0652,
-      1.0579
+      18.1865,
+      2.2515,
+      4.7369,
+      1.5897,
+      1.011
     ],
-    "runs": 3,
-    "median_ms": 1.0652,
-    "mean_ms": 1.1435,
-    "min_ms": 1.0579,
-    "max_ms": 1.3073
+    "runs": 5,
+    "median_ms": 2.2515,
+    "mean_ms": 5.5551,
+    "min_ms": 1.011,
+    "max_ms": 18.1865
   }
 ]

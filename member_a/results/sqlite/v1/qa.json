@@ -356,6 +356,12 @@
       ]
     }
   },
+  "scope_totals": "matched",
+  "combined_filter": [
+    "imdb:tt0362227",
+    "imdb:tt0264464",
+    "imdb:tt0120815"
+  ],
   "three_actor_combos": 20,
   "status": "passed"
 }

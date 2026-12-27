@@ -1,0 +1,11 @@
+CREATE CONSTRAINT movie_work_id IF NOT EXISTS FOR (n:Movie) REQUIRE n.work_id IS UNIQUE;
+CREATE CONSTRAINT edition_id IF NOT EXISTS FOR (n:Edition) REQUIRE n.edition_id IS UNIQUE;
+CREATE CONSTRAINT product_asin IF NOT EXISTS FOR (n:Product) REQUIRE n.asin IS UNIQUE;
+CREATE CONSTRAINT person_identity_key IF NOT EXISTS FOR (n:Person) REQUIRE n.identity_key IS UNIQUE;
+CREATE CONSTRAINT genre_name IF NOT EXISTS FOR (n:Genre) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT review_id IF NOT EXISTS FOR (n:Review) REQUIRE n.review_id IS UNIQUE;
+CREATE CONSTRAINT source_page_asin IF NOT EXISTS FOR (n:SourcePage) REQUIRE n.asin IS UNIQUE;
+CREATE CONSTRAINT audit_category_name IF NOT EXISTS FOR (n:AuditCategory) REQUIRE n.name IS UNIQUE;
+CREATE CONSTRAINT hp_work_id IF NOT EXISTS FOR (n:PotterWork) REQUIRE n.work_id IS UNIQUE;
+CREATE CONSTRAINT release_dataset IF NOT EXISTS FOR (n:DataRelease) REQUIRE n.dataset IS UNIQUE;
+CREATE CONSTRAINT user_id IF NOT EXISTS FOR (n:User) REQUIRE n.user_id IS UNIQUE;
