@@ -1,0 +1,36 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(4) Sort [movie_count#952L DESC NULLS LAST, genre#873 ASC NULLS FIRST], true, 0
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 2
+         +- Exchange rangepartitioning(movie_count#952L DESC NULLS LAST, genre#873 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=5940]
+            +- *(3) HashAggregate(keys=[genre#873], functions=[count(1), sum(review_count#64L)], output=[genre#873, movie_count#952L, review_count#953L])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 1
+                     +- Exchange hashpartitioning(genre#873, 8), ENSURE_REQUIREMENTS, [plan_id=5905]
+                        +- *(2) HashAggregate(keys=[genre#873], functions=[partial_count(1), partial_sum(review_count#64L)], output=[genre#873, count#961L, sum#962L])
+                           +- *(2) Project [genre#873, review_count#64L]
+                              +- *(2) BroadcastHashJoin [work_id#872], [work_id#53], Inner, BuildRight, false
+                                 :- *(2) Filter isnotnull(work_id#872)
+                                 :  +- *(2) ColumnarToRow
+                                 :     +- FileScan parquet spark_catalog.movies_b_sample_5304a717c8.movie_genre[work_id#872,genre#873] Batched: true, DataFilters: [isnotnull(work_id#872)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:43103/movies/hive/movies_b_sample_5304a717c8.db/movie..., PartitionFilters: [], PushedFilters: [IsNotNull(work_id)], ReadSchema: struct<work_id:string,genre:string>
+                                 +- BroadcastQueryStage 0
+                                    +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=5832]
+                                       +- *(1) Project [work_id#53, review_count#64L]
+                                          +- *(1) Filter (((isnotnull(release_year#57) AND (release_year#57 >= 1914)) AND (release_year#57 <= 2012)) AND isnotnull(work_id#53))
+                                             +- *(1) ColumnarToRow
+                                                +- FileScan parquet spark_catalog.movies_b_sample_5304a717c8.dim_movie[work_id#53,release_year#57,review_count#64L] Batched: true, DataFilters: [isnotnull(release_year#57), (release_year#57 >= 1914), (release_year#57 <= 2012), isnotnull(work..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:43103/movies/hive/movies_b_sample_5304a717c8.db/dim_m..., PartitionFilters: [], PushedFilters: [IsNotNull(release_year), GreaterThanOrEqual(release_year,1914), LessThanOrEqual(release_year,201..., ReadSchema: struct<work_id:string,release_year:int,review_count:bigint>
++- == Initial Plan ==
+   Sort [movie_count#952L DESC NULLS LAST, genre#873 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(movie_count#952L DESC NULLS LAST, genre#873 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=5800]
+      +- HashAggregate(keys=[genre#873], functions=[count(1), sum(review_count#64L)], output=[genre#873, movie_count#952L, review_count#953L])
+         +- Exchange hashpartitioning(genre#873, 8), ENSURE_REQUIREMENTS, [plan_id=5797]
+            +- HashAggregate(keys=[genre#873], functions=[partial_count(1), partial_sum(review_count#64L)], output=[genre#873, count#961L, sum#962L])
+               +- Project [genre#873, review_count#64L]
+                  +- BroadcastHashJoin [work_id#872], [work_id#53], Inner, BuildRight, false
+                     :- Filter isnotnull(work_id#872)
+                     :  +- FileScan parquet spark_catalog.movies_b_sample_5304a717c8.movie_genre[work_id#872,genre#873] Batched: true, DataFilters: [isnotnull(work_id#872)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:43103/movies/hive/movies_b_sample_5304a717c8.db/movie..., PartitionFilters: [], PushedFilters: [IsNotNull(work_id)], ReadSchema: struct<work_id:string,genre:string>
+                     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=5792]
+                        +- Project [work_id#53, review_count#64L]
+                           +- Filter (((isnotnull(release_year#57) AND (release_year#57 >= 1914)) AND (release_year#57 <= 2012)) AND isnotnull(work_id#53))
+                              +- FileScan parquet spark_catalog.movies_b_sample_5304a717c8.dim_movie[work_id#53,release_year#57,review_count#64L] Batched: true, DataFilters: [isnotnull(release_year#57), (release_year#57 >= 1914), (release_year#57 <= 2012), isnotnull(work..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:43103/movies/hive/movies_b_sample_5304a717c8.db/dim_m..., PartitionFilters: [], PushedFilters: [IsNotNull(release_year), GreaterThanOrEqual(release_year,1914), LessThanOrEqual(release_year,201..., ReadSchema: struct<work_id:string,release_year:int,review_count:bigint>

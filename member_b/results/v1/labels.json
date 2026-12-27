@@ -1,0 +1,17 @@
+{
+  "version": "movies-v1",
+  "manifest_sha256": "353cc71984a53be296503f3585fd10b81c15572e584bd858840f8634e4c2646b",
+  "file": "review_sentiment.csv",
+  "bytes": 119705275,
+  "sha256": "20592fc6e9b1a2b3e2aa917ab085bfd87dac41215ac25744e60087314452cbd0",
+  "method_version": "en-body-count-v1",
+  "unique_ids": 1291792,
+  "labels": {
+    "positive": 692400,
+    "negative": 167972,
+    "unknown": 360957,
+    "neutral": 70463
+  },
+  "coverage": 0.720577,
+  "id_set_match": true
+}

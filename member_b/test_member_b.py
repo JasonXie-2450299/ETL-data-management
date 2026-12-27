@@ -1,15 +1,141 @@
 """Contract and negative tests. Network and JVM are unnecessary."""
 import csv
+import gzip
 import sqlite3
 import unittest
+from unittest.mock import Mock, patch
+import json
+import tempfile
+from pathlib import Path
 
-from common import A,B,WORK,catalog, equal, read, summarize
+from common import A,B,WORK,catalog, compare, equal, measure, read, save, stages, summarize
+from export_labels import export
+from source_check import sha
 from spark_reader import query, catalog_sql
-from team_bench import group
+from team_bench import execute, group, probe
 from warehouse import TABLES, verify
 
 
 class ContractTests(unittest.TestCase):
+    def test_export_label_ids(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root/'release/sample'
+            part = source/'reviews/part-000.jsonl.gz'
+            part.parent.mkdir(parents=True)
+            with gzip.open(part,'wt',encoding='utf8') as f:
+                for key in ('id1','id2'):
+                    f.write(json.dumps({'logical_review_id':key})+'\n')
+            save(source/'manifest.json',{'files':{'reviews/part-000.jsonl.gz':{'sha256':sha(part)}}})
+            pointer = dict(database='test',manifest_sha256=sha(source/'manifest.json'))
+            save(root/'sample.json',pointer)
+            save(root/'sample/quality.json',dict(**pointer,counts={'fact_review':2},method_version='v1',
+                 labels={'positive':1,'unknown':1},stats={'coverage':0.5}))
+            file = root/'labels/test/part-000.csv'
+            file.parent.mkdir(parents=True)
+            with patch.multiple('export_labels',A=root,WORK=root,RESULTS=root),patch('builtins.print'):
+                header = 'logical_review_id,label,method_version\nid1,positive,v1\n'
+                file.write_text(header+'id2,unknown,v1\n',encoding='utf8')
+                export('sample')
+                receipt = read(root/'sample/labels.json')
+                self.assertEqual(receipt['unique_ids'],2)
+                for row in ('id1,unknown,v1','id3,unknown,v1','id2,unknown,v2',''):
+                    file.write_text(header+row,encoding='utf8')
+                    with self.assertRaises(ValueError):
+                        export('sample')
+                    self.assertEqual(sha(root/'exchange/movies-v1-sample/review_sentiment.csv'),receipt['sha256'])
+
+    def test_probe_results(self):
+        with patch('team_bench.request') as request,patch('team_bench.save') as save_probe,patch('builtins.print'):
+            for name in ('Q01','outage'):
+                request.return_value = read(B/'results/team/sample'/(name+'.json'))
+                probe('http://localhost','sample',name)
+                self.assertEqual(save_probe.call_args.args[1],request.return_value)
+            missing = next(r for r in request.return_value['results'] if r['status']!='ok')
+            missing['elapsed_ms']=0
+            with self.assertRaises(ValueError):
+                probe('http://localhost','sample','outage')
+
+    def test_team_run_metadata(self):
+        config = dict(hardware='unit',cache='warm',spark='test',neo4j='test',opengauss='test',extra='private')
+        cat = dict(version='movies-v1-sample',mode='compare',queries=[{'id':'Q01'}],
+                   stats=dict(movies=8,products=20,reviews=8285))
+        response = read(B/'results/team/sample/Q01.json')
+        with tempfile.TemporaryDirectory() as directory, patch('team_bench.B',Path(directory)), \
+             patch('team_bench.request',side_effect=[cat]+[response]*6),patch('builtins.print'):
+            execute('http://localhost','sample',config,{'Q01':{}},custom=True)
+            out = Path(directory)/'results/team/sample/custom'
+            env = read(out/'environment.json')
+            summary = read(out/'benchmarks.json')
+            self.assertEqual(env['started_utc'],summary['started_utc'])
+            self.assertEqual(env['started_utc'],read(out/'raw.json')[0]['started_utc'])
+            self.assertNotIn('extra',env['configuration'])
+            self.assertFalse(summary['all_defaults_matched'])
+            self.assertFalse((out.parent/'benchmarks.json').exists())
+        cat['stats']['reviews']=5810
+        with patch('team_bench.request',return_value=cat),patch('team_bench.save') as write:
+            with self.assertRaisesRegex(ValueError,'release counts'):
+                execute('http://localhost','sample',config,{'Q01':{}})
+            write.assert_not_called()
+
+    def test_collect_before_timer_stop(self):
+        calls = []
+        row = Mock()
+        row.asDict.side_effect = lambda: calls.append('asDict') or {}
+        frame = Mock()
+        frame.collect.side_effect = lambda: calls.append('collect') or [row]
+        with patch('common.time.perf_counter_ns',side_effect=lambda:calls.append('clock') or 0), \
+             patch.object(catalog,'normalize',side_effect=lambda q,r:calls.append('normalize')):
+            measure(Mock(),lambda:calls.append('sql') or frame,'group','Q01')
+        self.assertEqual(calls,['clock','sql','collect','clock','asDict','normalize'])
+
+    def test_event_log_attempt(self):
+        def event(tag, **fields):
+            return json.dumps(dict(Event='SparkListener'+tag, **fields))
+        log = [event('ApplicationStart',**{'App ID':'a1'}),
+               event('JobStart', **{'Stage IDs':[7],'Properties':{'spark.jobGroup.id':'Q02'}}),
+               event('StageSubmitted',**{'Stage Info':{'Stage ID':7,'Submission Time':14}}),
+               event('TaskStart',**{'Stage ID':7,'Task Info':{'Executor ID':'2','Host':'h','Launch Time':19}}),
+               event('StageCompleted',**{'Stage Info':{'Stage ID':7,'Completion Time':45}})]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/'a1_1').write_text('\n'.join(log),encoding='utf8')
+            row, = stages('a1',root)
+            self.assertEqual((row['stage'],row['first_task_delay_ms'],row['stage_wall_ms']),(7,5,31))
+            (root/'a2').write_text(log[0],encoding='utf8')
+            with self.assertRaises(ValueError):
+                stages('a2',root)
+            (root/'a1_2.inprogress').write_text('',encoding='utf8')
+            self.assertEqual(stages('a1',root),[row])
+            (root/'a1_2').write_text('\n'.join(log),encoding='utf8')
+            with self.assertRaises(ValueError):
+                stages('a1',root)
+
+    def test_q11_reference_order(self):
+        sql,args=query('Q11',{})
+        self.assertEqual(sql.count('scope_audit.category ASC'),1)
+        rows = read(A/'results/opengauss/sample/reference_results.json')['Q11']
+        self.assertEqual([x['category'] for x in rows if x['product_count']==1],['明确非电影','其他'])
+        db=sqlite3.connect(':memory:')
+        db.execute('CREATE TABLE scope_audit(category,product_count,raw_reviews,valid_reviews,dedup_reviews,quarantine_reviews)')
+        db.executemany('INSERT INTO scope_audit VALUES (?,1,1,1,1,0)',[('other',),('non_movie',)])
+        self.assertEqual([r[0] for r in db.execute(sql,args)],['明确非电影','其他'])
+        db.close()
+
+    def test_outage(self):
+        req=dict(query_id='Q01',version='unit',params=catalog.validate('Q01',{}))
+        engines=['spark','opengauss','neo4j']
+        for missing in engines:
+            present=[dict(**req,engine=k,status='ok',elapsed_ms=1,rows=[],row_count=0,error=None)
+                     for k in engines if k!=missing]
+            result=compare(req,present)
+            self.assertEqual(result['status'],'partial')
+            self.assertIsNone(result['consistent'])
+            missing_row=next(r for r in result['results'] if r['engine']==missing)
+            self.assertIsNone(missing_row['elapsed_ms'])
+            self.assertIsNone(missing_row['row_count'])
+            self.assertFalse(group(lambda _:result,req)[1])
+
     def test_query_catalog(self):
         self.assertEqual(len(catalog.BY_ID),14)
         self.assertEqual((B/'sql/queries.sql').read_text(encoding='utf8'),catalog_sql())
@@ -84,7 +210,7 @@ class ContractTests(unittest.TestCase):
         for q in catalog.BY_ID:
             sql,values = catalog.bind(q,{})
             if q=='Q11':
-                sql += ',scope_audit.category'
+                sql,args=query(q,{})
             rows = catalog.normalize(q,db.execute(sql,values).fetchall())
             self.assertTrue(equal(q,rows,result[q]),q)
         db.close()

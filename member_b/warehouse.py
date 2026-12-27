@@ -5,7 +5,7 @@ import sys
 import time
 from uuid import uuid4
 
-from common import A, B, WORK, VERSIONS, read, save, check, start_spark, elapsed
+from common import A, B, WORK, RESULTS, VERSIONS, read, save, check, start_spark, elapsed, public_path
 from source_check import sha
 
 TABLES = {
@@ -46,7 +46,7 @@ def statements(name):
 
 
 def ods(spark, folder, db, m):
-    base = folder.as_posix()
+    base = 'file:'+folder.as_posix()
     remote = os.getenv('MOVIES_HDFS_ROOT')
     if remote:
         check(remote.startswith('hdfs://'),'Expected hdfs:// URI')
@@ -92,9 +92,40 @@ def audit(spark,m):
     stats['unreviewed_works'] = counts['dim_movie']-stats['reviewed_works']
     stats['leading_zero_asin'] = spark.sql("SELECT count(*) FROM dim_edition WHERE asin LIKE '0%'").first()[0]
     labels = dict(spark.sql('SELECT label,count(*) FROM review_sentiment GROUP BY label').collect())
-    check(sum(labels.values())==expected,'Label count')
+    unique, wrong = spark.sql("""SELECT count(DISTINCT logical_review_id),
+        count_if(NOT (method_version <=> 'en-body-count-v1'))
+        FROM review_sentiment""").first()
+    check(sum(labels.values())==unique==expected and wrong==0 and
+          set(labels)<={'unknown','positive','negative','neutral'},'Label key or version mismatch')
     stats['coverage'] = round(1-labels.get('unknown',0)/expected,6)
     return dict(counts=counts,violations=violations,stats=stats,labels=labels,method_version='en-body-count-v1')
+
+
+def storage(spark, base):
+    """Record actual catalog locations and the files visible through Hadoop."""
+    def files(uri):
+        path = spark._jvm.org.apache.hadoop.fs.Path(uri)
+        fs = path.getFileSystem(spark._jsc.hadoopConfiguration())
+        listing = fs.listFiles(path,True)
+        rows = []
+        while listing.hasNext():
+            item = listing.next()
+            row = dict(file=public_path(item.getPath().toString()),bytes=item.getLen(),
+                       replicas=item.getReplication())
+            if uri.startswith('hdfs://'):
+                row['block_nodes'] = [list(block.getNames()) for block in item.getBlockLocations()]
+            rows.append(row)
+        return sorted(rows,key=lambda r:r['file'])
+
+    tables = {}
+    for table in sorted([t for t,_ in TABLES.values()]+['fact_review','dws_score_day',
+                         'ads_release_year','review_sentiment','release_info']):
+        desc = {r.col_name:r.data_type for r in spark.sql('DESCRIBE TABLE EXTENDED '+table).collect()}
+        location = desc['Location']
+        if base.startswith('hdfs://'):
+            check(location.startswith('hdfs://'),f'{table} is outside HDFS')
+        tables[table] = dict(location=public_path(location),provider=desc['Provider'],files=files(location))
+    return dict(ods_uri=public_path(base),ods_files=files(base),tables=tables)
 
 
 def load(edition):
@@ -102,7 +133,7 @@ def load(edition):
     db = 'movies_b_'+edition+'_'+uuid4().hex[:10]
     spark,info = start_spark()
     start = time.perf_counter_ns()
-    out = B/'results'/edition
+    out = RESULTS/edition
     try:
         spark.sql('CREATE DATABASE '+db)
         spark.catalog.setCurrentDatabase(db)
@@ -118,6 +149,14 @@ def load(edition):
         check(spark.table('release_info').first().version==version,'release info')
         labels_path = (base.rsplit('/',1)[0]+'/labels' if base.startswith('hdfs://') else (WORK/'labels'/db).as_posix())
         spark.table('review_sentiment').coalesce(1).write.option('header',True).csv(labels_path)
+        if labels_path.startswith('hdfs://'):
+            path = spark._jvm.org.apache.hadoop.fs.Path
+            source = path(labels_path)
+            fs = source.getFileSystem(spark._jsc.hadoopConfiguration())
+            dest = WORK/'labels'/db
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            fs.copyToLocalFile(False,source,path('file:'+dest.as_posix()),True)
+        save(out/'storage.json',dict(database=db,**storage(spark,base)))
         save(out/'quality.json',dict(version=version,dataset=edition,manifest_sha256=checksum,
              database=db,load_ms=elapsed(start),environment=info, **qa))
         save(WORK/(edition+'.json'),dict(database=db,manifest_sha256=checksum,labels=labels_path))

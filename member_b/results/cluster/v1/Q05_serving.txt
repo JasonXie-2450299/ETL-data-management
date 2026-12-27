@@ -1,0 +1,76 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   TakeOrderedAndProject(limit=20, orderBy=[movie_count#893L DESC NULLS LAST,identity_key#590 ASC NULLS FIRST], output=[canonical_name#591,movie_count#893L,starring_count#895L,identity_key#590])
+   +- *(4) HashAggregate(keys=[identity_key#590, canonical_name#591], functions=[count(c.work_id#909), count(CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910)], output=[canonical_name#591, movie_count#893L, starring_count#895L, identity_key#590])
+      :  +- Subquery subquery#894, [id=#6290]
+      :     +- AdaptiveSparkPlan isFinalPlan=true
+            +- == Final Plan ==
+               *(2) HashAggregate(keys=[], functions=[count(1)], output=[count(1)#897L])
+               +- ShuffleQueryStage 0
+                  +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=6537]
+                     +- *(1) HashAggregate(keys=[], functions=[partial_count(1)], output=[count#916L])
+                        +- *(1) Project
+                           +- *(1) Filter (isnotnull(credit_role#900) AND (credit_role#900 = starring))
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet spark_catalog.movies_b_v1_07d40f3308.work_credit[credit_role#900] Batched: true, DataFilters: [isnotnull(credit_role#900), (credit_role#900 = starring)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/work_credit], PartitionFilters: [], PushedFilters: [IsNotNull(credit_role), EqualTo(credit_role,starring)], ReadSchema: struct<credit_role:string>
+            +- == Initial Plan ==
+               HashAggregate(keys=[], functions=[count(1)], output=[count(1)#897L])
+               +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=6288]
+                  +- HashAggregate(keys=[], functions=[partial_count(1)], output=[count#916L])
+                     +- Project
+                        +- Filter (isnotnull(credit_role#900) AND (credit_role#900 = starring))
+                           +- FileScan parquet spark_catalog.movies_b_v1_07d40f3308.work_credit[credit_role#900] Batched: true, DataFilters: [isnotnull(credit_role#900), (credit_role#900 = starring)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/work_credit], PartitionFilters: [], PushedFilters: [IsNotNull(credit_role), EqualTo(credit_role,starring)], ReadSchema: struct<credit_role:string>
+      +- AQEShuffleRead coalesced
+         +- ShuffleQueryStage 2
+            +- Exchange hashpartitioning(identity_key#590, canonical_name#591, 8), ENSURE_REQUIREMENTS, [plan_id=6502]
+               +- *(3) HashAggregate(keys=[identity_key#590, canonical_name#591], functions=[partial_count(c.work_id#909) FILTER (WHERE (gid#908 = 1)), partial_count(CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910) FILTER (WHERE (gid#908 = 2))], output=[identity_key#590, canonical_name#591, count#913L, count#914L])
+                  +- *(3) HashAggregate(keys=[identity_key#590, canonical_name#591, c.work_id#909, CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910, gid#908], functions=[], output=[identity_key#590, canonical_name#591, c.work_id#909, CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910, gid#908])
+                     +- AQEShuffleRead coalesced
+                        +- ShuffleQueryStage 1
+                           +- Exchange hashpartitioning(identity_key#590, canonical_name#591, c.work_id#909, CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910, gid#908, 8), ENSURE_REQUIREMENTS, [plan_id=6450]
+                              +- *(2) HashAggregate(keys=[identity_key#590, canonical_name#591, c.work_id#909, CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910, gid#908], functions=[], output=[identity_key#590, canonical_name#591, c.work_id#909, CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910, gid#908])
+                                 +- *(2) Expand [[identity_key#590, canonical_name#591, work_id#593, null, 1], [identity_key#590, canonical_name#591, null, CASE WHEN (credit_role#595 = starring) THEN work_id#593 END, 2]], [identity_key#590, canonical_name#591, c.work_id#909, CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910, gid#908]
+                                    +- *(2) Project [identity_key#590, canonical_name#591, work_id#593, credit_role#595]
+                                       +- *(2) BroadcastHashJoin [identity_key#590], [identity_key#594], Inner, BuildLeft, false
+                                          :- BroadcastQueryStage 0
+                                          :  +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=6354]
+                                          :     +- *(1) Filter ((isnotnull(canonical_name#591) AND Contains(lower(canonical_name#591), tom hanks)) AND isnotnull(identity_key#590))
+                                          :        +- *(1) ColumnarToRow
+                                          :           +- FileScan parquet spark_catalog.movies_b_v1_07d40f3308.dim_person[identity_key#590,canonical_name#591] Batched: true, DataFilters: [isnotnull(canonical_name#591), Contains(lower(canonical_name#591), tom hanks), isnotnull(identit..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/dim_person], PartitionFilters: [], PushedFilters: [IsNotNull(canonical_name), IsNotNull(identity_key)], ReadSchema: struct<identity_key:string,canonical_name:string>
+                                          +- *(2) Filter (credit_role#595 IN (actor,starring) AND isnotnull(identity_key#594))
+                                             +- *(2) ColumnarToRow
+                                                +- FileScan parquet spark_catalog.movies_b_v1_07d40f3308.work_credit[work_id#593,identity_key#594,credit_role#595] Batched: true, DataFilters: [credit_role#595 IN (actor,starring), isnotnull(identity_key#594)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/work_credit], PartitionFilters: [], PushedFilters: [In(credit_role, [actor,starring]), IsNotNull(identity_key)], ReadSchema: struct<work_id:string,identity_key:string,credit_role:string>
++- == Initial Plan ==
+   TakeOrderedAndProject(limit=20, orderBy=[movie_count#893L DESC NULLS LAST,identity_key#590 ASC NULLS FIRST], output=[canonical_name#591,movie_count#893L,starring_count#895L,identity_key#590])
+   +- HashAggregate(keys=[identity_key#590, canonical_name#591], functions=[count(c.work_id#909), count(CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910)], output=[canonical_name#591, movie_count#893L, starring_count#895L, identity_key#590])
+      :  +- Subquery subquery#894, [id=#6290]
+      :     +- AdaptiveSparkPlan isFinalPlan=true
+            +- == Final Plan ==
+               *(2) HashAggregate(keys=[], functions=[count(1)], output=[count(1)#897L])
+               +- ShuffleQueryStage 0
+                  +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=6537]
+                     +- *(1) HashAggregate(keys=[], functions=[partial_count(1)], output=[count#916L])
+                        +- *(1) Project
+                           +- *(1) Filter (isnotnull(credit_role#900) AND (credit_role#900 = starring))
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet spark_catalog.movies_b_v1_07d40f3308.work_credit[credit_role#900] Batched: true, DataFilters: [isnotnull(credit_role#900), (credit_role#900 = starring)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/work_credit], PartitionFilters: [], PushedFilters: [IsNotNull(credit_role), EqualTo(credit_role,starring)], ReadSchema: struct<credit_role:string>
+            +- == Initial Plan ==
+               HashAggregate(keys=[], functions=[count(1)], output=[count(1)#897L])
+               +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=6288]
+                  +- HashAggregate(keys=[], functions=[partial_count(1)], output=[count#916L])
+                     +- Project
+                        +- Filter (isnotnull(credit_role#900) AND (credit_role#900 = starring))
+                           +- FileScan parquet spark_catalog.movies_b_v1_07d40f3308.work_credit[credit_role#900] Batched: true, DataFilters: [isnotnull(credit_role#900), (credit_role#900 = starring)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/work_credit], PartitionFilters: [], PushedFilters: [IsNotNull(credit_role), EqualTo(credit_role,starring)], ReadSchema: struct<credit_role:string>
+      +- Exchange hashpartitioning(identity_key#590, canonical_name#591, 8), ENSURE_REQUIREMENTS, [plan_id=6312]
+         +- HashAggregate(keys=[identity_key#590, canonical_name#591], functions=[partial_count(c.work_id#909) FILTER (WHERE (gid#908 = 1)), partial_count(CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910) FILTER (WHERE (gid#908 = 2))], output=[identity_key#590, canonical_name#591, count#913L, count#914L])
+            +- HashAggregate(keys=[identity_key#590, canonical_name#591, c.work_id#909, CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910, gid#908], functions=[], output=[identity_key#590, canonical_name#591, c.work_id#909, CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910, gid#908])
+               +- Exchange hashpartitioning(identity_key#590, canonical_name#591, c.work_id#909, CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910, gid#908, 8), ENSURE_REQUIREMENTS, [plan_id=6308]
+                  +- HashAggregate(keys=[identity_key#590, canonical_name#591, c.work_id#909, CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910, gid#908], functions=[], output=[identity_key#590, canonical_name#591, c.work_id#909, CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910, gid#908])
+                     +- Expand [[identity_key#590, canonical_name#591, work_id#593, null, 1], [identity_key#590, canonical_name#591, null, CASE WHEN (credit_role#595 = starring) THEN work_id#593 END, 2]], [identity_key#590, canonical_name#591, c.work_id#909, CASE WHEN (c.credit_role = 'starring') THEN c.work_id END#910, gid#908]
+                        +- Project [identity_key#590, canonical_name#591, work_id#593, credit_role#595]
+                           +- BroadcastHashJoin [identity_key#590], [identity_key#594], Inner, BuildLeft, false
+                              :- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=6302]
+                              :  +- Filter ((isnotnull(canonical_name#591) AND Contains(lower(canonical_name#591), tom hanks)) AND isnotnull(identity_key#590))
+                              :     +- FileScan parquet spark_catalog.movies_b_v1_07d40f3308.dim_person[identity_key#590,canonical_name#591] Batched: true, DataFilters: [isnotnull(canonical_name#591), Contains(lower(canonical_name#591), tom hanks), isnotnull(identit..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/dim_person], PartitionFilters: [], PushedFilters: [IsNotNull(canonical_name), IsNotNull(identity_key)], ReadSchema: struct<identity_key:string,canonical_name:string>
+                              +- Filter (credit_role#595 IN (actor,starring) AND isnotnull(identity_key#594))
+                                 +- FileScan parquet spark_catalog.movies_b_v1_07d40f3308.work_credit[work_id#593,identity_key#594,credit_role#595] Batched: true, DataFilters: [credit_role#595 IN (actor,starring), isnotnull(identity_key#594)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/work_credit], PartitionFilters: [], PushedFilters: [In(credit_role, [actor,starring]), IsNotNull(identity_key)], ReadSchema: struct<work_id:string,identity_key:string,credit_role:string>

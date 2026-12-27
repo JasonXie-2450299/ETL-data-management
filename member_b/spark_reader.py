@@ -24,7 +24,7 @@ def query(qid, params, detail=False):
         return f'SELECT {cols} FROM {table} WHERE review_year=? GROUP BY 1 ORDER BY 1',[p['year']]
     # Use A's fixed SQL and escaping for the portable joins and filters.
     sql, args = catalog.bind(qid,p)
-    if qid=='Q11':
+    if qid=='Q11' and not re.search(r'\bORDER BY\s+product_count\s+DESC\s*,',sql,re.I):
         sql += ',scope_audit.category ASC'
     return sql,args
 

@@ -1,0 +1,980 @@
+{
+  "database": "movies_b_v1_07d40f3308",
+  "ods_uri": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods",
+  "ods_files": [
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/SHA256SUMS",
+      "bytes": 2690,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:40847",
+          "127.0.0.1:32951"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/audit.csv",
+      "bytes": 310,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/credit_evidence.csv",
+      "bytes": 13902548,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/director_evidence.csv",
+      "bytes": 2882222,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:40847",
+          "127.0.0.1:32951"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/harry_potter.csv",
+      "bytes": 719,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/harry_potter_evidence.csv",
+      "bytes": 114675,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/identity.csv",
+      "bytes": 2342596,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/identity_map.csv",
+      "bytes": 3998898,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/imdb_manifest.json",
+      "bytes": 1364,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:40847",
+          "127.0.0.1:32951"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/manifest.csv",
+      "bytes": 4279,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/manifest.json",
+      "bytes": 20055,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/movie_genre.csv",
+      "bytes": 886644,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:40847",
+          "127.0.0.1:32951"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/movie_person.csv",
+      "bytes": 2809251,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/movies.csv",
+      "bytes": 1539702,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:40847",
+          "127.0.0.1:32951"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/person.csv",
+      "bytes": 4235194,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:40847",
+          "127.0.0.1:32951"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/person_alias.csv",
+      "bytes": 9787007,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/product_audit.csv.gz",
+      "bytes": 3024498,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/product_edition.csv",
+      "bytes": 7240677,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/product_page.csv",
+      "bytes": 7771475,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/review_checks.json",
+      "bytes": 651,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/reviews/part-000.jsonl.gz",
+      "bytes": 79135183,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:40847",
+          "127.0.0.1:32951"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/reviews/part-001.jsonl.gz",
+      "bytes": 79701394,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/reviews/part-002.jsonl.gz",
+      "bytes": 71687126,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:40847",
+          "127.0.0.1:32951"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/reviews/part-003.jsonl.gz",
+      "bytes": 74663049,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:40847",
+          "127.0.0.1:32951"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/reviews/part-004.jsonl.gz",
+      "bytes": 69711706,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:40847",
+          "127.0.0.1:32951"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/reviews/part-005.jsonl.gz",
+      "bytes": 78522160,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:40847",
+          "127.0.0.1:32951"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/reviews/part-006.jsonl.gz",
+      "bytes": 80102287,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:40847",
+          "127.0.0.1:32951"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/reviews/part-007.jsonl.gz",
+      "bytes": 74413822,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/reviews/part-008.jsonl.gz",
+      "bytes": 74193166,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/reviews/part-009.jsonl.gz",
+      "bytes": 68262255,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/work_credit.csv",
+      "bytes": 2535400,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:40847",
+          "127.0.0.1:32951"
+        ]
+      ]
+    },
+    {
+      "file": "hdfs://localhost:40093/movies/movies_b_v1_07d40f3308/ods/work_mapping.csv",
+      "bytes": 2291194,
+      "replicas": 2,
+      "block_nodes": [
+        [
+          "127.0.0.1:32951",
+          "127.0.0.1:40847"
+        ]
+      ]
+    }
+  ],
+  "tables": {
+    "ads_release_year": {
+      "location": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/ads_release_year",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/ads_release_year/_SUCCESS",
+          "bytes": 0,
+          "replicas": 2,
+          "block_nodes": []
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/ads_release_year/part-00000-a2ee6fb6-12f9-4d3a-9011-ee2e362eac29-c000.snappy.parquet",
+          "bytes": 3035,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        }
+      ]
+    },
+    "dim_edition": {
+      "location": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/dim_edition",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/dim_edition/_SUCCESS",
+          "bytes": 0,
+          "replicas": 2,
+          "block_nodes": []
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/dim_edition/part-00000-143c8a02-5ed8-4778-878d-2d7fa90aaaae-c000.snappy.parquet",
+          "bytes": 3347088,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        }
+      ]
+    },
+    "dim_movie": {
+      "location": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/dim_movie",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/dim_movie/_SUCCESS",
+          "bytes": 0,
+          "replicas": 2,
+          "block_nodes": []
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/dim_movie/part-00000-823208bc-edfe-415a-9c61-387834be8dbd-c000.snappy.parquet",
+          "bytes": 681254,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        }
+      ]
+    },
+    "dim_person": {
+      "location": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/dim_person",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/dim_person/_SUCCESS",
+          "bytes": 0,
+          "replicas": 2,
+          "block_nodes": []
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/dim_person/part-00000-59b5e4fa-855d-4043-a364-473ccbdd57f6-c000.snappy.parquet",
+          "bytes": 1282790,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        }
+      ]
+    },
+    "dws_score_day": {
+      "location": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/dws_score_day",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/dws_score_day/_SUCCESS",
+          "bytes": 0,
+          "replicas": 2,
+          "block_nodes": []
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/dws_score_day/part-00000-e8c678a5-3fe4-471b-8607-4f3eee97112d-c000.snappy.parquet",
+          "bytes": 101591,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        }
+      ]
+    },
+    "fact_review": {
+      "location": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/_SUCCESS",
+          "bytes": 0,
+          "replicas": 2,
+          "block_nodes": []
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=1997/part-00004-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 15743,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=1998/part-00005-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 278259,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=1999/part-00003-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 6738564,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=2000/part-00001-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 36874398,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=2001/part-00004-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 41948847,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=2002/part-00005-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 47203402,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=2003/part-00003-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 52330046,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=2004/part-00000-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 74754088,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=2005/part-00004-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 98700134,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=2006/part-00001-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 98703701,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=2007/part-00004-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 98580584,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=2008/part-00001-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 87475098,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=2009/part-00003-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 80095784,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=2010/part-00002-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 77774763,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=2011/part-00004-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 81141898,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/fact_review/review_year=2012/part-00004-9e12f9f2-435c-4a54-bf18-9063f9f15f8c.c000.snappy.parquet",
+          "bytes": 83596108,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        }
+      ]
+    },
+    "hp_evidence": {
+      "location": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/hp_evidence",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/hp_evidence/_SUCCESS",
+          "bytes": 0,
+          "replicas": 2,
+          "block_nodes": []
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/hp_evidence/part-00000-b47e2958-5485-4a23-9e94-f5383711d7af-c000.snappy.parquet",
+          "bytes": 38417,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        }
+      ]
+    },
+    "hp_work": {
+      "location": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/hp_work",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/hp_work/_SUCCESS",
+          "bytes": 0,
+          "replicas": 2,
+          "block_nodes": []
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/hp_work/part-00000-9ba2c4d2-3498-4f16-a85d-909d29db21d7-c000.snappy.parquet",
+          "bytes": 3377,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        }
+      ]
+    },
+    "movie_genre": {
+      "location": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/movie_genre",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/movie_genre/_SUCCESS",
+          "bytes": 0,
+          "replicas": 2,
+          "block_nodes": []
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/movie_genre/part-00000-ceed0a86-3ea3-4795-b089-277579801212-c000.snappy.parquet",
+          "bytes": 178193,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        }
+      ]
+    },
+    "product_audit": {
+      "location": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/product_audit",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/product_audit/_SUCCESS",
+          "bytes": 0,
+          "replicas": 2,
+          "block_nodes": []
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/product_audit/part-00000-81f22bd2-1fb2-4092-a511-ecc109c9a9d3-c000.snappy.parquet",
+          "bytes": 3783563,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        }
+      ]
+    },
+    "product_page": {
+      "location": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/product_page",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/product_page/_SUCCESS",
+          "bytes": 0,
+          "replicas": 2,
+          "block_nodes": []
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/product_page/part-00000-f94f7391-e203-493f-a74c-dcf484143d8f-c000.snappy.parquet",
+          "bytes": 3942336,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        }
+      ]
+    },
+    "release_info": {
+      "location": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/release_info",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/release_info/_SUCCESS",
+          "bytes": 0,
+          "replicas": 2,
+          "block_nodes": []
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/release_info/part-00000-a8e7b75b-64ab-4598-86d6-c8e13e90a531-c000.snappy.parquet",
+          "bytes": 2756,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        }
+      ]
+    },
+    "review_sentiment": {
+      "location": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/review_sentiment",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/review_sentiment/_SUCCESS",
+          "bytes": 0,
+          "replicas": 2,
+          "block_nodes": []
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/review_sentiment/part-00000-d965e2be-da38-401d-bc1a-ad0064ca98b8-c000.snappy.parquet",
+          "bytes": 7018608,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/review_sentiment/part-00001-d965e2be-da38-401d-bc1a-ad0064ca98b8-c000.snappy.parquet",
+          "bytes": 6757824,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/review_sentiment/part-00002-d965e2be-da38-401d-bc1a-ad0064ca98b8-c000.snappy.parquet",
+          "bytes": 8696513,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/review_sentiment/part-00003-d965e2be-da38-401d-bc1a-ad0064ca98b8-c000.snappy.parquet",
+          "bytes": 7802003,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/review_sentiment/part-00004-d965e2be-da38-401d-bc1a-ad0064ca98b8-c000.snappy.parquet",
+          "bytes": 9168951,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/review_sentiment/part-00005-d965e2be-da38-401d-bc1a-ad0064ca98b8-c000.snappy.parquet",
+          "bytes": 8113723,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/review_sentiment/part-00006-d965e2be-da38-401d-bc1a-ad0064ca98b8-c000.snappy.parquet",
+          "bytes": 7466070,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/review_sentiment/part-00007-d965e2be-da38-401d-bc1a-ad0064ca98b8-c000.snappy.parquet",
+          "bytes": 7361212,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/review_sentiment/part-00008-d965e2be-da38-401d-bc1a-ad0064ca98b8-c000.snappy.parquet",
+          "bytes": 9075810,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/review_sentiment/part-00009-d965e2be-da38-401d-bc1a-ad0064ca98b8-c000.snappy.parquet",
+          "bytes": 6995415,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/review_sentiment/part-00010-d965e2be-da38-401d-bc1a-ad0064ca98b8-c000.snappy.parquet",
+          "bytes": 4242031,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        }
+      ]
+    },
+    "scope_audit": {
+      "location": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/scope_audit",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/scope_audit/_SUCCESS",
+          "bytes": 0,
+          "replicas": 2,
+          "block_nodes": []
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/scope_audit/part-00000-0803165b-b1b5-480a-927b-92f022acd01d-c000.snappy.parquet",
+          "bytes": 2097,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:40847",
+              "127.0.0.1:32951"
+            ]
+          ]
+        }
+      ]
+    },
+    "work_credit": {
+      "location": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/work_credit",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/work_credit/_SUCCESS",
+          "bytes": 0,
+          "replicas": 2,
+          "block_nodes": []
+        },
+        {
+          "file": "hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/work_credit/part-00000-86247c31-538b-4972-a8af-075da177ce6b-c000.snappy.parquet",
+          "bytes": 1240566,
+          "replicas": 2,
+          "block_nodes": [
+            [
+              "127.0.0.1:32951",
+              "127.0.0.1:40847"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

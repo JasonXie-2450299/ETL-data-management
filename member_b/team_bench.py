@@ -29,6 +29,10 @@ def group(call, req, expected=None):
             entry['http_ms'] = elapsed(t)
             check(all(response[k]==v for k,v in req.items()),'Response scope changed')
             verified = compare(req,response['results'])
+            entry.update(comparison=verified['status'],consistent=verified['consistent'],
+                         difference=verified['difference'])
+            check(response.get('status')==verified['status'] and
+                  response.get('consistent') is verified['consistent'],'Invalid comparison state')
             for r in verified['results']:
                 if r['engine'] in ENGINES:
                     state = {k:r[k] for k in ('status','row_count','elapsed_ms','error')}
@@ -54,29 +58,64 @@ def group(call, req, expected=None):
                           **summarize(times[1:])) for e,times in tags.items()]
 
 
-def execute(base, edition, config, cases):
+def probe(base, edition, name):
+    """Capture a live Q01 response without starting or stopping any services."""
+    req = dict(version=VERSIONS[edition],query_id='Q01',params=catalog.validate('Q01',{}))
+    response = request(base+'/api/query',req)
+    check(all(response[k]==v for k,v in req.items()),'Unexpected probe parameters')
+    verified = compare(req,response['results'])
+    expected = 'matched' if name=='Q01' else 'partial'
+    check(verified['status']==response['status']==expected and
+          verified['consistent'] is response['consistent'],'Unexpected probe status')
+    rows = read(A/'results/opengauss'/edition/'reference_results.json')['Q01']
+    check(len(response['results'])==3 and
+          sum(r['status']=='ok' for r in response['results'])==(3 if name=='Q01' else 2),'Probe engine count')
+    for r in response['results']:
+        if r['status']=='ok':
+            check(equal('Q01',r['rows'],rows),'Probe reference mismatch')
+        else:
+            check(r['elapsed_ms'] is None and r['row_count'] is None,'Missing engine must have null metrics')
+    save(B/'results/team'/edition/(name+'.json'),response)
+    print(edition,name,expected)
+
+
+def execute(base, edition, config, cases, custom=False):
     version = VERSIONS[edition]
-    check(all(config.get(k) for k in (*ENGINES,'hardware','cache')),'Record hardware, cache and all engine configurations')
+    fields = (*ENGINES,'hardware','cache')
+    check(all(config.get(k) for k in fields),'Record hardware, cache and all engine configurations')
+    config = {k:config[k] for k in fields}
     cat = request(base+'/api/catalog')
     check(cat['version']==version and cat['mode']=='compare','Wrong API version or no comparison')
     check({q['id'] for q in cat['queries']}>=set(cases),'Queries missing in API')
+    pkg = next(p for p in read(A/'deliverables/release_verification.json')['packages'] if p['edition']==edition)
+    qa = read(A/'results/manifests'/edition/'manifest.json')['quality']
+    counts = dict(movies=qa['works'],products=qa['products'],reviews=pkg['reviews'])
+    check(all(cat['stats'].get(k)==v for k,v in counts.items()),'API release counts differ from the manifest')
     out = B/'results/team'/edition
+    if custom:
+        out = out/'custom'
     ref = read(A/'results/opengauss'/edition/'reference_results.json')
     raw, records, failures = [], [], []
-    save(out/'environment.json',dict(started_utc=datetime.now(timezone.utc).isoformat(),
+    started = datetime.now(timezone.utc).isoformat()
+    save(out/'environment.json',dict(started_utc=started,api_counts=counts,manifest_sha256=pkg['manifest_sha256'],
+         timer='Per-engine query submission until last result fetched. Exclude setup, normalization and HTTP.',
          configuration=config,warmup=1,repeats=5,version=version))
     for qid,p in cases.items():
         params = catalog.validate(qid,p)
         req = dict(version=version,query_id=qid,params=params)
         expected = ref[qid] if params==catalog.validate(qid,{}) else None
         attempts, rows = group(lambda r:request(base+'/api/query',r),req,expected)
-        raw.append(dict(**req,attempts=attempts))
+        raw.append(dict(**req,started_utc=started,attempts=attempts))
         records.extend(rows)
         if not rows:
             failures.append(req)
         save(out/'raw.json',raw)
         print(qid, 'matched' if rows else 'failed',flush=True)
-    save(out/'benchmarks.json',dict(version=version,records=records,failures=failures))
+    full = set(cases)==set(catalog.BY_ID) and all(catalog.validate(q,p)==catalog.validate(q,{})
+                                                for q,p in cases.items())
+    complete = full and not failures and len(records)==len(catalog.BY_ID)*len(ENGINES)
+    save(out/'benchmarks.json',dict(version=version,started_utc=started,records=records,failures=failures,
+                                     all_defaults_matched=complete))
     # A's existing local records are loaded separately by Service.benchmarks().
     save(out/'exchange.json',dict(version=version,records=[r for r in records if r['engine']!='opengauss']))
     check(not failures,'Failed groups excluded, see raw.json')
@@ -86,9 +125,16 @@ if __name__=='__main__':
     p = argparse.ArgumentParser()
     p.add_argument('edition',choices=['sample','v1'])
     p.add_argument('--base',default='http://127.0.0.1:8781')
-    p.add_argument('--config',type=Path,required=True)
+    action = p.add_mutually_exclusive_group(required=True)
+    action.add_argument('--config',type=Path)
+    action.add_argument('--probe',choices=['Q01','outage'])
     p.add_argument('--cases',type=Path)
     args = p.parse_args()
+    if args.probe:
+        if args.cases:
+            p.error('--probe does not use --cases')
+        probe(args.base.rstrip('/'),args.edition,args.probe)
+        raise SystemExit(0)
     cases = read(args.cases) if args.cases else {q:{} for q in catalog.BY_ID}
     check(isinstance(cases,dict) and cases,'Empty cases')
-    execute(args.base.rstrip('/'),args.edition,read(args.config),cases)
+    execute(args.base.rstrip('/'),args.edition,read(args.config),cases,custom=args.cases is not None)

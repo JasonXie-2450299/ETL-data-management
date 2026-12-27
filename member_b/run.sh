@@ -21,4 +21,8 @@ esac
 run warehouse.py "$edition"
 run bench.py "$edition"
 run charts.py "$edition"
+if [ "$edition" != demo ]; then
+  run export_labels.py "$edition"
+  run verify_results.py "$edition"
+fi
 run -m unittest -v test_member_b

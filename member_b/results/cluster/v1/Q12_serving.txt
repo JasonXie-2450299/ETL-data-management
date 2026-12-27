@@ -1,0 +1,12 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(2) Sort [release_year#1375 ASC NULLS FIRST, work_id#1373 ASC NULLS FIRST], true, 0
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 0
+         +- Exchange rangepartitioning(release_year#1375 ASC NULLS FIRST, work_id#1373 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=12182]
+            +- *(1) ColumnarToRow
+               +- FileScan parquet spark_catalog.movies_b_v1_07d40f3308.hp_work[work_id#1373,title#1374,release_year#1375,version_count#1376L,page_count#1377L,success_count#1378L,snapshot_refs#1379L,verified_snapshots#1380L,review_count#1381L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/hp_work], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<work_id:string,title:string,release_year:int,version_count:bigint,page_count:bigint,succes...
++- == Initial Plan ==
+   Sort [release_year#1375 ASC NULLS FIRST, work_id#1373 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(release_year#1375 ASC NULLS FIRST, work_id#1373 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=12172]
+      +- FileScan parquet spark_catalog.movies_b_v1_07d40f3308.hp_work[work_id#1373,title#1374,release_year#1375,version_count#1376L,page_count#1377L,success_count#1378L,snapshot_refs#1379L,verified_snapshots#1380L,review_count#1381L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:40093/movies/hive/movies_b_v1_07d40f3308.db/hp_work], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<work_id:string,title:string,release_year:int,version_count:bigint,page_count:bigint,succes...

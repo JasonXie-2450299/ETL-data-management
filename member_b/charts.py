@@ -11,19 +11,36 @@ h2{font-size:21px;margin:0 0 12px}p{margin:6px 0;color:#475a6a}section{padding:2
 .grid{display:grid;grid-template-columns:minmax(95px,1.4fr) minmax(60px,3.5fr) 1fr 1fr 1.7fr;gap:12px;align-items:center;text-align:right;padding:10px 0;border-bottom:1px solid #edf0ef;font-variant-numeric:tabular-nums}
 .grid>*:first-child{text-align:left}.head{font-size:13px;color:#506678}.bar{height:13px;background:#e6eeef;border-radius:2px}.bar i{display:block;height:100%;background:#147c70;border-radius:2px}.base i{background:#506989}
 details{margin-top:15px;color:#3b5668}summary{cursor:pointer}code{font-size:13px;white-space:normal;overflow-wrap:anywhere}footer{color:#536876;font-size:13px}
+.spark i{background:#b46823}.neo4j i{background:#5366a6}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:7px 10px;border-bottom:1px solid #e6eeef;text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+th{color:#4c6273;font-size:14px}a{color:#0f645c;text-underline-offset:3px}.scroll{overflow:auto}
 @media(max-width:660px){section{padding:14px}.grid{font-size:13px;grid-template-columns:88px 1fr 66px;gap:6px}.grid>*:nth-child(n+4){display:none}}
 @media print{section{break-inside:avoid}body{background:white}main{padding:0}.bar i{print-color-adjust:exact}}
 """
 
 
-def panel(title, items):
+def overview(groups):
+    names = ('opengauss','spark','neo4j')
+    rows = []
+    for qid,items in sorted(groups.items()):
+        values = {k:r['median_ms'] for k,r in items}
+        check(len(items)==3 and set(values)==set(names),'Incomplete team query')
+        cells = ''.join(f'<td>{values[k]:,.2f}</td>' for k in names)
+        label = escape(qid+' '+catalog.BY_ID[qid]['name'])
+        rows.append(f'<tr><td><a href="#{qid}">{label}</a></td>{cells}</tr>')
+    return ('<section><h2>同轮中位耗时（毫秒）</h2><div class="scroll"><table>'
+            '<thead><tr><th>查询</th><th>openGauss</th><th>Spark SQL</th><th>Neo4j</th></tr></thead>'
+            '<tbody>'+''.join(rows)+'</tbody></table></div></section>')
+
+
+def panel(title, items, anchor=''):
     maximum = max(r['median_ms'] for _,r in items) or 1
-    lines = [f'<section><h2>{escape(title)}</h2><div class="grid head"><span>方案</span><span>中位耗时</span><span>中位数</span><span>平均值</span><span>最小值 – 最大值</span></div>']
+    lines = [f'<section id="{escape(anchor)}"><h2>{escape(title)}</h2><div class="grid head"><span>方案</span><span>中位耗时</span><span>中位数</span><span>平均值</span><span>最小值 – 最大值</span></div>']
     detail = []
     for label,r in items:
         check(len(r['times_ms'])==5 and r['runs']==5,'Incomplete benchmark')
-        name = escape(label)
-        base = 'base' if label in ('CSV','明细') else ''
+        name = escape({'opengauss':'openGauss','spark':'Spark SQL','neo4j':'Neo4j'}.get(label,label))
+        base = label if label in ('spark','neo4j') else 'base' if label in ('CSV','明细') else ''
         lines.append(f"""<div class="grid"><span>{name}</span><div class="bar {base}"><i style="width:{100*r['median_ms']/maximum:.3f}%"></i></div>
         <b>{r['median_ms']:,.2f}</b><span>{r['mean_ms']:,.2f}</span><span>{r['min_ms']:,.2f} – {r['max_ms']:,.2f}</span></div>""")
         detail.append(f"<p>{name}　<code>"+' / '.join(f'{x:.4f}' for x in r['times_ms'])
@@ -35,6 +52,7 @@ def panel(title, items):
 def build(target):
     root = B/'results'/target
     groups = {}
+    team = target.startswith('team/')
     if target=='formats':
         data = read(root/'comparison.json')
         env = data['environment']
@@ -46,22 +64,29 @@ def build(target):
         foot = '此实验包含电视及未确认商品。Q02 按月，Q07 按星级，四种布局的每次结果都已核对。'
     else:
         data = read(root/'benchmarks.json')
-        team = target.startswith('team/')
         head = '三库查询实测' if team else 'Spark SQL 查询实测'
         note = data['version'] + (' · 本地验证集 · 8 部作品 / 14 个商品 / 5,810 条评论' if target=='demo' else '')
+        if team:
+            check(data.get('all_defaults_matched') and not data['failures'] and
+                  len(data['records'])==3*len(catalog.BY_ID),'Run all default queries successfully first')
+            env = read(root/'environment.json')
+            check(env['version']==data['version'] and env['started_utc']==data['started_utc'],'Wrong environment')
+            note += f" · {len(catalog.BY_ID)} 项查询全部一致 · {env['configuration']['hardware']}"
+        elif target.startswith('cluster/'):
+            note += ' · 单机双执行器 · HDFS 双副本'
         if not team:
             for r in read(root/'baseline.json'):
                 groups[r['query_id']] = [('明细',r)]
         for r in data['records']:
             groups.setdefault(r['query_id'],[]).append((r['engine'] if team else '查询层',r))
         foot = '失败组数 '+str(len(data.get('failures',[])))+'。缺测项不参与比较。'
-    panels = []
+    panels = [overview(groups)] if team else []
     for qid,items in sorted(groups.items()):
         name = qid+'　'+catalog.BY_ID[qid]['name']
         if target=='formats':
             name += ' · '+str(items[0][1]['params']['year'])+' 年'
         if len(items)>1:
-            panels.append(panel(name,items))
+            panels.append(panel(name,items,qid))
     single = [(qid+' '+catalog.BY_ID[qid]['name'],v[0][1]) for qid,v in sorted(groups.items()) if len(v)==1]
     if single:
         panels.append(panel('其余查询',single))
@@ -74,5 +99,5 @@ def build(target):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('target',choices=['formats','demo','sample','v1','team/sample','team/v1'])
+    p.add_argument('target',choices=['formats','demo','sample','v1','cluster/sample','cluster/v1','team/sample','team/v1'])
     build(p.parse_args().target)

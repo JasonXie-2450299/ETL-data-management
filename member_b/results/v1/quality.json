@@ -1,0 +1,79 @@
+{
+  "version": "movies-v1",
+  "dataset": "v1",
+  "manifest_sha256": "353cc71984a53be296503f3585fd10b81c15572e584bd858840f8634e4c2646b",
+  "database": "movies_b_v1_638743b544",
+  "load_ms": 196505.0462,
+  "environment": {
+    "started_utc": "2026-12-27T02:40:11.754111+00:00",
+    "startup_ms": 21272.2266,
+    "spark": "3.5.6",
+    "java": "17.0.21.1",
+    "timer": "spark.sql submission through collect() return, excluding Row.asDict and catalog.normalize",
+    "event_log": null,
+    "fs_default": "file:///",
+    "python": "3.12.3",
+    "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpus": 24,
+    "master": "local[4]",
+    "app_id": "local-1798339192712",
+    "driver_memory": "3g",
+    "cache": "No persist/cache. OS page cache retained.",
+    "warmup": 1,
+    "repeats": 5,
+    "settings": {
+      "session.timeZone": "UTC",
+      "shuffle.partitions": "8",
+      "catalogImplementation": "hive",
+      "adaptive.enabled": "true",
+      "parquet.compression.codec": "snappy"
+    }
+  },
+  "counts": {
+    "dim_movie": 15578,
+    "dim_edition": 21918,
+    "product_page": 21918,
+    "dim_person": 43863,
+    "work_credit": 52570,
+    "movie_genre": 38168,
+    "scope_audit": 6,
+    "product_audit": 253059,
+    "hp_work": 8,
+    "hp_evidence": 106,
+    "fact_review": 1291792
+  },
+  "violations": {
+    "bad_review": 0,
+    "duplicate_logical": 0,
+    "duplicate_source": 0,
+    "duplicate_record": 0,
+    "orphan_review": 0,
+    "bad_movie_rollup": 0,
+    "bad_edition_rollup": 0,
+    "bad_products": 0,
+    "bad_pages": 0,
+    "bad_credits": 0,
+    "bad_genres": 0,
+    "bad_audit": 0,
+    "bad_hp": 0,
+    "bad_dws": 0
+  },
+  "stats": {
+    "first_year": 1997,
+    "last_year": 2012,
+    "zero_votes": 299532,
+    "blank_body": 0,
+    "reviewed_asins": 21882,
+    "reviewed_works": 15547,
+    "unreviewed_works": 31,
+    "leading_zero_asin": 672,
+    "coverage": 0.720577
+  },
+  "labels": {
+    "positive": 692400,
+    "unknown": 360957,
+    "negative": 167972,
+    "neutral": 70463
+  },
+  "method_version": "en-body-count-v1"
+}

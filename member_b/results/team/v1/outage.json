@@ -1,0 +1,207 @@
+{
+  "version": "movies-v1",
+  "query_id": "Q01",
+  "params": {
+    "start_year": 2000,
+    "end_year": 2012
+  },
+  "results": [
+    {
+      "engine": "opengauss",
+      "status": "error",
+      "elapsed_ms": null,
+      "row_count": null,
+      "rows": [],
+      "error": "引擎未能完成查询"
+    },
+    {
+      "engine": "spark",
+      "status": "ok",
+      "rows": [
+        {
+          "release_year": 2000,
+          "movie_count": 452,
+          "product_count": 668,
+          "review_count": 41926
+        },
+        {
+          "release_year": 2001,
+          "movie_count": 480,
+          "product_count": 649,
+          "review_count": 33928
+        },
+        {
+          "release_year": 2002,
+          "movie_count": 480,
+          "product_count": 678,
+          "review_count": 49499
+        },
+        {
+          "release_year": 2003,
+          "movie_count": 437,
+          "product_count": 606,
+          "review_count": 42370
+        },
+        {
+          "release_year": 2004,
+          "movie_count": 487,
+          "product_count": 670,
+          "review_count": 78050
+        },
+        {
+          "release_year": 2005,
+          "movie_count": 557,
+          "product_count": 809,
+          "review_count": 90411
+        },
+        {
+          "release_year": 2006,
+          "movie_count": 638,
+          "product_count": 849,
+          "review_count": 87860
+        },
+        {
+          "release_year": 2007,
+          "movie_count": 631,
+          "product_count": 816,
+          "review_count": 72767
+        },
+        {
+          "release_year": 2008,
+          "movie_count": 633,
+          "product_count": 820,
+          "review_count": 57896
+        },
+        {
+          "release_year": 2009,
+          "movie_count": 604,
+          "product_count": 766,
+          "review_count": 54453
+        },
+        {
+          "release_year": 2010,
+          "movie_count": 504,
+          "product_count": 644,
+          "review_count": 47016
+        },
+        {
+          "release_year": 2011,
+          "movie_count": 451,
+          "product_count": 602,
+          "review_count": 52260
+        },
+        {
+          "release_year": 2012,
+          "movie_count": 167,
+          "product_count": 218,
+          "review_count": 15254
+        }
+      ],
+      "row_count": 13,
+      "elapsed_ms": 330.1693,
+      "error": null,
+      "version": "movies-v1",
+      "query_id": "Q01",
+      "params": {
+        "start_year": 2000,
+        "end_year": 2012
+      }
+    },
+    {
+      "engine": "neo4j",
+      "status": "ok",
+      "rows": [
+        {
+          "release_year": 2000,
+          "movie_count": 452,
+          "product_count": 668,
+          "review_count": 41926
+        },
+        {
+          "release_year": 2001,
+          "movie_count": 480,
+          "product_count": 649,
+          "review_count": 33928
+        },
+        {
+          "release_year": 2002,
+          "movie_count": 480,
+          "product_count": 678,
+          "review_count": 49499
+        },
+        {
+          "release_year": 2003,
+          "movie_count": 437,
+          "product_count": 606,
+          "review_count": 42370
+        },
+        {
+          "release_year": 2004,
+          "movie_count": 487,
+          "product_count": 670,
+          "review_count": 78050
+        },
+        {
+          "release_year": 2005,
+          "movie_count": 557,
+          "product_count": 809,
+          "review_count": 90411
+        },
+        {
+          "release_year": 2006,
+          "movie_count": 638,
+          "product_count": 849,
+          "review_count": 87860
+        },
+        {
+          "release_year": 2007,
+          "movie_count": 631,
+          "product_count": 816,
+          "review_count": 72767
+        },
+        {
+          "release_year": 2008,
+          "movie_count": 633,
+          "product_count": 820,
+          "review_count": 57896
+        },
+        {
+          "release_year": 2009,
+          "movie_count": 604,
+          "product_count": 766,
+          "review_count": 54453
+        },
+        {
+          "release_year": 2010,
+          "movie_count": 504,
+          "product_count": 644,
+          "review_count": 47016
+        },
+        {
+          "release_year": 2011,
+          "movie_count": 451,
+          "product_count": 602,
+          "review_count": 52260
+        },
+        {
+          "release_year": 2012,
+          "movie_count": 167,
+          "product_count": 218,
+          "review_count": 15254
+        }
+      ],
+      "row_count": 13,
+      "elapsed_ms": 12.789,
+      "error": null,
+      "version": "movies-v1",
+      "query_id": "Q01",
+      "params": {
+        "start_year": 2000,
+        "end_year": 2012
+      }
+    }
+  ],
+  "status": "partial",
+  "consistent": null,
+  "difference": null
+}

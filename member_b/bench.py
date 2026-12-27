@@ -1,6 +1,6 @@
 """Measure a single Spark deployment and verify the query contract before publishing."""
 import argparse
-from common import (B,A,VERSIONS, catalog, save, check, read, stages,
+from common import (RESULTS,A,VERSIONS, catalog, save, check, read, stages, public_path,
                     digest, equal, summarize)
 from fastapi_adapter import _checked
 from spark_reader import Reader, query
@@ -23,6 +23,9 @@ def exercise(reader,edition):
     check(run('Q03',title='%%_!missing')==[],'LIKE escaping')
     check(run('Q05',actor='Daniel Radcliffe')[0]['starring_count'] is None,'Unknown starring')
     check(run('Q10',genre='',title='Potter',actor='Daniel',director='Chris Columbus'),'Q10 semi joins')
+    if edition=='sample':
+        tied = [r['category'] for r in run('Q11') if r['product_count']==1]
+        check(tied==['明确非电影','其他'], 'Q11 tie order')
     triples = run('Q14',size='3',genre='Adventure')
     check(all(x['id_a']<x['id_b']<x['id_c'] for x in triples),'Q14 order')
     if edition=='demo':
@@ -33,11 +36,12 @@ def exercise(reader,edition):
                                 args=[catalog.validate(qid,{})['year']]).first()[0]
         check(sum(x['review_count'] for x in rows)==fact,qid)
     return dict(status='passed',quarter_weekday=True,escaping=True,starring_null=True,
-                combined_filters=True,triples=len(triples),fact_totals=True)
+                combined_filters=True,triples=len(triples),fact_totals=True,
+                q11_tied_categories=tied if edition=='sample' else None)
 
 
 def bench(edition):
-    out = B/'results'/edition
+    out = RESULTS/edition
     out.mkdir(exist_ok=True,parents=True)
     reader = Reader(edition,events=True)
     records, failures, results, baseline = [], [], {}, []
@@ -62,7 +66,8 @@ def bench(edition):
                         if reference is not None:
                             check(equal(qid,rows,reference[qid]),'openGauss reference mismatch')
                     sql,args = query(qid,params,detail)
-                    (out/f'{qid}_{mode}.txt').write_text(frame._jdf.queryExecution().executedPlan().toString(),encoding='utf8')
+                    plan = frame._jdf.queryExecution().executedPlan().toString()
+                    (out/f'{qid}_{mode}.txt').write_text(public_path(plan),encoding='utf8')
                     row = dict(engine='spark',**req,mode=mode,sql=sql,args=args,rows=len(rows),result_sha256=digest(rows),
                                warmup_ms=times[0],**summarize(times[1:]))
                     (baseline if detail else records).append(row)
@@ -74,13 +79,15 @@ def bench(edition):
         save(out/'baseline.json',baseline)
         save(out/'benchmarks.json',dict(version=reader.version,records=records,failures=failures))
         check(not failures,failures)
-        save(out/'tests.json',dict(defaults=len(results),opengauss_reference='matched' if reference else 'not_applicable',
-                                   **exercise(reader,edition)))
+        tests = dict(defaults=len(results),opengauss_reference='matched' if reference else 'not_applicable',
+                     **exercise(reader,edition))
         positive = reader.spark.sql('SELECT * FROM ads_positive ORDER BY positive_reviews DESC,work_id LIMIT 20')
         save(out/'positive.json',[r.asDict() for r in positive.collect()])
     finally:
         reader.spark.stop()
-        save(out/'stages.json',stages(reader.info['app_id']))
+    events = stages(reader.info['app_id'])
+    save(out/'stages.json',events)
+    save(out/'tests.json',dict(**tests,app_id=reader.info['app_id'],stage_count=len(events)))
 
 
 if __name__=='__main__':

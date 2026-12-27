@@ -1,0 +1,57 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   TakeOrderedAndProject(limit=20, orderBy=[movie_count#1211L DESC NULLS LAST,id_a#1209 ASC NULLS FIRST,id_b#1210 ASC NULLS FIRST], output=[actor_a#1212,actor_b#1213,movie_count#1211L,id_a#1209,id_b#1210])
+   +- *(5) Project [canonical_name#591 AS actor_a#1212, canonical_name#1221 AS actor_b#1213, movie_count#1211L, id_a#1209, id_b#1210]
+      +- *(5) BroadcastHashJoin [id_b#1210], [identity_key#1220], Inner, BuildRight, false
+         :- *(5) Project [id_a#1209, id_b#1210, movie_count#1211L, canonical_name#591]
+         :  +- *(5) BroadcastHashJoin [id_a#1209], [identity_key#590], Inner, BuildRight, false
+         :     :- *(5) Filter (movie_count#1211L >= 2)
+         :     :  +- *(5) HashAggregate(keys=[identity_key#594, identity_key#1217], functions=[count(1)], output=[id_a#1209, id_b#1210, movie_count#1211L])
+         :     :     +- AQEShuffleRead coalesced
+         :     :        +- ShuffleQueryStage 4
+         :     :           +- Exchange hashpartitioning(identity_key#594, identity_key#1217, 8), ENSURE_REQUIREMENTS, [plan_id=9307]
+         :     :              +- *(4) HashAggregate(keys=[identity_key#594, identity_key#1217], functions=[partial_count(1)], output=[identity_key#594, identity_key#1217, count#1231L])
+         :     :                 +- *(4) Project [identity_key#594, identity_key#1217]
+         :     :                    +- *(4) BroadcastHashJoin [work_id#593], [work_id#1216], Inner, BuildRight, (identity_key#594 < identity_key#1217), false
+         :     :                       :- *(4) Project [work_id#593, identity_key#594]
+         :     :                       :  +- *(4) Filter (((isnotnull(credit_role#595) AND (credit_role#595 = actor)) AND isnotnull(work_id#593)) AND isnotnull(identity_key#594))
+         :     :                       :     +- *(4) ColumnarToRow
+         :     :                       :        +- FileScan parquet spark_catalog.movies_b_sample_5304a717c8.work_credit[work_id#593,identity_key#594,credit_role#595] Batched: true, DataFilters: [isnotnull(credit_role#595), (credit_role#595 = actor), isnotnull(work_id#593), isnotnull(identit..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:43103/movies/hive/movies_b_sample_5304a717c8.db/work_..., PartitionFilters: [], PushedFilters: [IsNotNull(credit_role), EqualTo(credit_role,actor), IsNotNull(work_id), IsNotNull(identity_key)], ReadSchema: struct<work_id:string,identity_key:string,credit_role:string>
+         :     :                       +- BroadcastQueryStage 0
+         :     :                          +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=9130]
+         :     :                             +- *(1) Project [work_id#1216, identity_key#1217]
+         :     :                                +- *(1) Filter (((isnotnull(credit_role#1218) AND (credit_role#1218 = actor)) AND isnotnull(work_id#1216)) AND isnotnull(identity_key#1217))
+         :     :                                   +- *(1) ColumnarToRow
+         :     :                                      +- FileScan parquet spark_catalog.movies_b_sample_5304a717c8.work_credit[work_id#1216,identity_key#1217,credit_role#1218] Batched: true, DataFilters: [isnotnull(credit_role#1218), (credit_role#1218 = actor), isnotnull(work_id#1216), isnotnull(iden..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:43103/movies/hive/movies_b_sample_5304a717c8.db/work_..., PartitionFilters: [], PushedFilters: [IsNotNull(credit_role), EqualTo(credit_role,actor), IsNotNull(work_id), IsNotNull(identity_key)], ReadSchema: struct<work_id:string,identity_key:string,credit_role:string>
+         :     +- BroadcastQueryStage 1
+         :        +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=9157]
+         :           +- *(2) Filter isnotnull(identity_key#590)
+         :              +- *(2) ColumnarToRow
+         :                 +- FileScan parquet spark_catalog.movies_b_sample_5304a717c8.dim_person[identity_key#590,canonical_name#591] Batched: true, DataFilters: [isnotnull(identity_key#590)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:43103/movies/hive/movies_b_sample_5304a717c8.db/dim_p..., PartitionFilters: [], PushedFilters: [IsNotNull(identity_key)], ReadSchema: struct<identity_key:string,canonical_name:string>
+         +- BroadcastQueryStage 3
+            +- ReusedExchange [identity_key#1220, canonical_name#1221], BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=9157]
++- == Initial Plan ==
+   TakeOrderedAndProject(limit=20, orderBy=[movie_count#1211L DESC NULLS LAST,id_a#1209 ASC NULLS FIRST,id_b#1210 ASC NULLS FIRST], output=[actor_a#1212,actor_b#1213,movie_count#1211L,id_a#1209,id_b#1210])
+   +- Project [canonical_name#591 AS actor_a#1212, canonical_name#1221 AS actor_b#1213, movie_count#1211L, id_a#1209, id_b#1210]
+      +- BroadcastHashJoin [id_b#1210], [identity_key#1220], Inner, BuildRight, false
+         :- Project [id_a#1209, id_b#1210, movie_count#1211L, canonical_name#591]
+         :  +- BroadcastHashJoin [id_a#1209], [identity_key#590], Inner, BuildRight, false
+         :     :- Filter (movie_count#1211L >= 2)
+         :     :  +- HashAggregate(keys=[identity_key#594, identity_key#1217], functions=[count(1)], output=[id_a#1209, id_b#1210, movie_count#1211L])
+         :     :     +- Exchange hashpartitioning(identity_key#594, identity_key#1217, 8), ENSURE_REQUIREMENTS, [plan_id=9090]
+         :     :        +- HashAggregate(keys=[identity_key#594, identity_key#1217], functions=[partial_count(1)], output=[identity_key#594, identity_key#1217, count#1231L])
+         :     :           +- Project [identity_key#594, identity_key#1217]
+         :     :              +- BroadcastHashJoin [work_id#593], [work_id#1216], Inner, BuildRight, (identity_key#594 < identity_key#1217), false
+         :     :                 :- Project [work_id#593, identity_key#594]
+         :     :                 :  +- Filter (((isnotnull(credit_role#595) AND (credit_role#595 = actor)) AND isnotnull(work_id#593)) AND isnotnull(identity_key#594))
+         :     :                 :     +- FileScan parquet spark_catalog.movies_b_sample_5304a717c8.work_credit[work_id#593,identity_key#594,credit_role#595] Batched: true, DataFilters: [isnotnull(credit_role#595), (credit_role#595 = actor), isnotnull(work_id#593), isnotnull(identit..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:43103/movies/hive/movies_b_sample_5304a717c8.db/work_..., PartitionFilters: [], PushedFilters: [IsNotNull(credit_role), EqualTo(credit_role,actor), IsNotNull(work_id), IsNotNull(identity_key)], ReadSchema: struct<work_id:string,identity_key:string,credit_role:string>
+         :     :                 +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=9085]
+         :     :                    +- Project [work_id#1216, identity_key#1217]
+         :     :                       +- Filter (((isnotnull(credit_role#1218) AND (credit_role#1218 = actor)) AND isnotnull(work_id#1216)) AND isnotnull(identity_key#1217))
+         :     :                          +- FileScan parquet spark_catalog.movies_b_sample_5304a717c8.work_credit[work_id#1216,identity_key#1217,credit_role#1218] Batched: true, DataFilters: [isnotnull(credit_role#1218), (credit_role#1218 = actor), isnotnull(work_id#1216), isnotnull(iden..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:43103/movies/hive/movies_b_sample_5304a717c8.db/work_..., PartitionFilters: [], PushedFilters: [IsNotNull(credit_role), EqualTo(credit_role,actor), IsNotNull(work_id), IsNotNull(identity_key)], ReadSchema: struct<work_id:string,identity_key:string,credit_role:string>
+         :     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=9094]
+         :        +- Filter isnotnull(identity_key#590)
+         :           +- FileScan parquet spark_catalog.movies_b_sample_5304a717c8.dim_person[identity_key#590,canonical_name#591] Batched: true, DataFilters: [isnotnull(identity_key#590)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:43103/movies/hive/movies_b_sample_5304a717c8.db/dim_p..., PartitionFilters: [], PushedFilters: [IsNotNull(identity_key)], ReadSchema: struct<identity_key:string,canonical_name:string>
+         +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=9098]
+            +- Filter isnotnull(identity_key#1220)
+               +- FileScan parquet spark_catalog.movies_b_sample_5304a717c8.dim_person[identity_key#1220,canonical_name#1221] Batched: true, DataFilters: [isnotnull(identity_key#1220)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:43103/movies/hive/movies_b_sample_5304a717c8.db/dim_p..., PartitionFilters: [], PushedFilters: [IsNotNull(identity_key)], ReadSchema: struct<identity_key:string,canonical_name:string>

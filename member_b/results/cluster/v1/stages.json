@@ -1,0 +1,6462 @@
+[
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-0",
+    "stage": 1,
+    "attempt": 0,
+    "first_task_delay_ms": 9,
+    "stage_wall_ms": 1246,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-0",
+    "stage": 2,
+    "attempt": 0,
+    "first_task_delay_ms": 9,
+    "stage_wall_ms": 235,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-0",
+    "stage": 4,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 146,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-1",
+    "stage": 5,
+    "attempt": 0,
+    "first_task_delay_ms": 7,
+    "stage_wall_ms": 60,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-1",
+    "stage": 6,
+    "attempt": 0,
+    "first_task_delay_ms": 6,
+    "stage_wall_ms": 47,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-1",
+    "stage": 8,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 166,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-2",
+    "stage": 9,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 59,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-2",
+    "stage": 10,
+    "attempt": 0,
+    "first_task_delay_ms": 6,
+    "stage_wall_ms": 61,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-2",
+    "stage": 12,
+    "attempt": 0,
+    "first_task_delay_ms": 8,
+    "stage_wall_ms": 35,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-3",
+    "stage": 13,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 44,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-3",
+    "stage": 14,
+    "attempt": 0,
+    "first_task_delay_ms": 6,
+    "stage_wall_ms": 102,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-3",
+    "stage": 16,
+    "attempt": 0,
+    "first_task_delay_ms": 5,
+    "stage_wall_ms": 34,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-4",
+    "stage": 17,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 44,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-4",
+    "stage": 18,
+    "attempt": 0,
+    "first_task_delay_ms": 7,
+    "stage_wall_ms": 64,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-4",
+    "stage": 20,
+    "attempt": 0,
+    "first_task_delay_ms": 8,
+    "stage_wall_ms": 33,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-5",
+    "stage": 21,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 43,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-5",
+    "stage": 22,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 44,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-serving-5",
+    "stage": 24,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 24,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-0",
+    "stage": 25,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 161,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-0",
+    "stage": 27,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 47,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-0",
+    "stage": 29,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 108,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-0",
+    "stage": 32,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 38,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-1",
+    "stage": 33,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 113,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-1",
+    "stage": 35,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 32,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-1",
+    "stage": 37,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 39,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-1",
+    "stage": 40,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 23,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-2",
+    "stage": 41,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 68,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-2",
+    "stage": 43,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 24,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-2",
+    "stage": 45,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 27,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-2",
+    "stage": 48,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 33,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-3",
+    "stage": 49,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 60,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-3",
+    "stage": 51,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 29,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-3",
+    "stage": 53,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 36,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-3",
+    "stage": 56,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 23,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-4",
+    "stage": 57,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 67,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-4",
+    "stage": 59,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 54,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-4",
+    "stage": 61,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 60,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-4",
+    "stage": 64,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 22,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-5",
+    "stage": 65,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 56,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-5",
+    "stage": 67,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 24,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-5",
+    "stage": 69,
+    "attempt": 0,
+    "first_task_delay_ms": 8,
+    "stage_wall_ms": 42,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q01-detail-5",
+    "stage": 72,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 21,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-0",
+    "stage": 73,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 110,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-0",
+    "stage": 75,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 37,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-0",
+    "stage": 77,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 25,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-0",
+    "stage": 80,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 32,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-1",
+    "stage": 81,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 42,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-1",
+    "stage": 83,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 66,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-1",
+    "stage": 85,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 26,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-1",
+    "stage": 88,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 23,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-2",
+    "stage": 89,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 71,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-2",
+    "stage": 91,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 24,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-2",
+    "stage": 93,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 22,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-2",
+    "stage": 96,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 28,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-3",
+    "stage": 97,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 90,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-3",
+    "stage": 99,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 25,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-3",
+    "stage": 101,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 24,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-3",
+    "stage": 104,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 22,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-4",
+    "stage": 105,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 51,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-4",
+    "stage": 107,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 21,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-4",
+    "stage": 109,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 21,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-4",
+    "stage": 112,
+    "attempt": 0,
+    "first_task_delay_ms": 7,
+    "stage_wall_ms": 31,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-5",
+    "stage": 113,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 43,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-5",
+    "stage": 115,
+    "attempt": 0,
+    "first_task_delay_ms": 12,
+    "stage_wall_ms": 30,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-5",
+    "stage": 117,
+    "attempt": 0,
+    "first_task_delay_ms": 19,
+    "stage_wall_ms": 38,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-serving-5",
+    "stage": 120,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 18,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-0",
+    "stage": 121,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 176,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-0",
+    "stage": 123,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 65,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-0",
+    "stage": 125,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 34,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-0",
+    "stage": 128,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 23,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-1",
+    "stage": 129,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 99,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-1",
+    "stage": 131,
+    "attempt": 0,
+    "first_task_delay_ms": 8,
+    "stage_wall_ms": 28,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-1",
+    "stage": 133,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 56,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-1",
+    "stage": 136,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 22,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-2",
+    "stage": 137,
+    "attempt": 0,
+    "first_task_delay_ms": 121,
+    "stage_wall_ms": 195,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-2",
+    "stage": 139,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 21,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-2",
+    "stage": 141,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 23,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-2",
+    "stage": 144,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 21,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-3",
+    "stage": 145,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 62,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-3",
+    "stage": 147,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 23,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-3",
+    "stage": 149,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 24,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-3",
+    "stage": 152,
+    "attempt": 0,
+    "first_task_delay_ms": 8,
+    "stage_wall_ms": 30,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-4",
+    "stage": 153,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 57,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-4",
+    "stage": 155,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 29,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-4",
+    "stage": 157,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 31,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-4",
+    "stage": 160,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 22,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-5",
+    "stage": 161,
+    "attempt": 0,
+    "first_task_delay_ms": 8,
+    "stage_wall_ms": 64,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-5",
+    "stage": 163,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 21,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-5",
+    "stage": 165,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 23,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q02-detail-5",
+    "stage": 168,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 27,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-0",
+    "stage": 169,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 84,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-0",
+    "stage": 170,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 128,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-0",
+    "stage": 172,
+    "attempt": 0,
+    "first_task_delay_ms": 5,
+    "stage_wall_ms": 51,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-1",
+    "stage": 173,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 62,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-1",
+    "stage": 174,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 123,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-1",
+    "stage": 176,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 25,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-2",
+    "stage": 177,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 47,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-2",
+    "stage": 178,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 60,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-2",
+    "stage": 180,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 29,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-3",
+    "stage": 181,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 54,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-3",
+    "stage": 182,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 96,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-3",
+    "stage": 184,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 55,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-4",
+    "stage": 185,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 57,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-4",
+    "stage": 186,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 67,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-4",
+    "stage": 188,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 25,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-5",
+    "stage": 189,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 50,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-5",
+    "stage": 190,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 55,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q03-serving-5",
+    "stage": 192,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 31,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-0",
+    "stage": 193,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 51,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-0",
+    "stage": 194,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 68,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-0",
+    "stage": 195,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 132,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-0",
+    "stage": 197,
+    "attempt": 0,
+    "first_task_delay_ms": 7,
+    "stage_wall_ms": 33,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-1",
+    "stage": 198,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 53,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-1",
+    "stage": 199,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 60,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-1",
+    "stage": 200,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 76,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-1",
+    "stage": 202,
+    "attempt": 0,
+    "first_task_delay_ms": 10,
+    "stage_wall_ms": 25,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-2",
+    "stage": 203,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 69,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-2",
+    "stage": 204,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 51,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-2",
+    "stage": 205,
+    "attempt": 0,
+    "first_task_delay_ms": 5,
+    "stage_wall_ms": 83,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-2",
+    "stage": 207,
+    "attempt": 0,
+    "first_task_delay_ms": 8,
+    "stage_wall_ms": 32,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-3",
+    "stage": 208,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 46,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-3",
+    "stage": 209,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 76,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-3",
+    "stage": 210,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 91,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-3",
+    "stage": 212,
+    "attempt": 0,
+    "first_task_delay_ms": 7,
+    "stage_wall_ms": 24,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-4",
+    "stage": 213,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 48,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-4",
+    "stage": 214,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 47,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-4",
+    "stage": 215,
+    "attempt": 0,
+    "first_task_delay_ms": 8,
+    "stage_wall_ms": 91,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-4",
+    "stage": 217,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 41,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-5",
+    "stage": 218,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 45,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-5",
+    "stage": 219,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 45,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-5",
+    "stage": 220,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 65,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q04-serving-5",
+    "stage": 222,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 14,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-0",
+    "stage": 223,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 61,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-0",
+    "stage": 224,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 137,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-0",
+    "stage": 226,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 49,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-0",
+    "stage": 227,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 45,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-0",
+    "stage": 229,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 21,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-0",
+    "stage": 232,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 59,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-1",
+    "stage": 233,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 49,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-1",
+    "stage": 234,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 62,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-1",
+    "stage": 236,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 55,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-1",
+    "stage": 237,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 35,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-1",
+    "stage": 239,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 21,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-1",
+    "stage": 242,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 37,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-2",
+    "stage": 243,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 50,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-2",
+    "stage": 244,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 93,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-2",
+    "stage": 246,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 26,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-2",
+    "stage": 247,
+    "attempt": 0,
+    "first_task_delay_ms": 8,
+    "stage_wall_ms": 33,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-2",
+    "stage": 249,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 17,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-2",
+    "stage": 252,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 17,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-3",
+    "stage": 253,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 38,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-3",
+    "stage": 254,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 85,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-3",
+    "stage": 256,
+    "attempt": 0,
+    "first_task_delay_ms": 10,
+    "stage_wall_ms": 29,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-3",
+    "stage": 257,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 27,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-3",
+    "stage": 259,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 15,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-3",
+    "stage": 262,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 17,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-4",
+    "stage": 263,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 39,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-4",
+    "stage": 264,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 50,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-4",
+    "stage": 266,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 28,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-4",
+    "stage": 267,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 26,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-4",
+    "stage": 269,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 11,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-4",
+    "stage": 272,
+    "attempt": 0,
+    "first_task_delay_ms": 8,
+    "stage_wall_ms": 25,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-5",
+    "stage": 273,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 45,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-5",
+    "stage": 274,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 52,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-5",
+    "stage": 276,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 30,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-5",
+    "stage": 277,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 26,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-5",
+    "stage": 279,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 18,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q05-serving-5",
+    "stage": 282,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 20,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-0",
+    "stage": 283,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 48,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-0",
+    "stage": 284,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 91,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-0",
+    "stage": 286,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 32,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-0",
+    "stage": 288,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 20,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-0",
+    "stage": 291,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 27,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-1",
+    "stage": 292,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 55,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-1",
+    "stage": 293,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 93,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-1",
+    "stage": 295,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 13,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-1",
+    "stage": 297,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 15,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-1",
+    "stage": 300,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 15,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-2",
+    "stage": 301,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 38,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-2",
+    "stage": 302,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 62,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-2",
+    "stage": 304,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 24,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-2",
+    "stage": 306,
+    "attempt": 0,
+    "first_task_delay_ms": 12,
+    "stage_wall_ms": 27,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-2",
+    "stage": 309,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 26,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-3",
+    "stage": 310,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 47,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-3",
+    "stage": 311,
+    "attempt": 0,
+    "first_task_delay_ms": 11,
+    "stage_wall_ms": 69,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-3",
+    "stage": 313,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 24,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-3",
+    "stage": 315,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 18,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-3",
+    "stage": 318,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 15,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-4",
+    "stage": 319,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 30,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-4",
+    "stage": 320,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 56,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-4",
+    "stage": 322,
+    "attempt": 0,
+    "first_task_delay_ms": 5,
+    "stage_wall_ms": 25,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-4",
+    "stage": 324,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 14,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-4",
+    "stage": 327,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 23,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-5",
+    "stage": 328,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 36,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-5",
+    "stage": 329,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 56,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-5",
+    "stage": 331,
+    "attempt": 0,
+    "first_task_delay_ms": 8,
+    "stage_wall_ms": 20,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-5",
+    "stage": 333,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 13,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q06-serving-5",
+    "stage": 336,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 18,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-0",
+    "stage": 337,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 65,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-0",
+    "stage": 339,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 22,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-0",
+    "stage": 341,
+    "attempt": 0,
+    "first_task_delay_ms": 10,
+    "stage_wall_ms": 53,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-0",
+    "stage": 344,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 35,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-1",
+    "stage": 345,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 59,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-1",
+    "stage": 347,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 16,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-1",
+    "stage": 349,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 13,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-1",
+    "stage": 352,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 27,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-2",
+    "stage": 353,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 38,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-2",
+    "stage": 355,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 21,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-2",
+    "stage": 357,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 17,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-2",
+    "stage": 360,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 12,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-3",
+    "stage": 361,
+    "attempt": 0,
+    "first_task_delay_ms": 5,
+    "stage_wall_ms": 37,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-3",
+    "stage": 363,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 19,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-3",
+    "stage": 365,
+    "attempt": 0,
+    "first_task_delay_ms": 5,
+    "stage_wall_ms": 21,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-3",
+    "stage": 368,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 15,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-4",
+    "stage": 369,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 39,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-4",
+    "stage": 371,
+    "attempt": 0,
+    "first_task_delay_ms": 6,
+    "stage_wall_ms": 22,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-4",
+    "stage": 373,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 14,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-4",
+    "stage": 376,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 16,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-5",
+    "stage": 377,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 35,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-5",
+    "stage": 379,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 16,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-5",
+    "stage": 381,
+    "attempt": 0,
+    "first_task_delay_ms": 11,
+    "stage_wall_ms": 24,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-serving-5",
+    "stage": 384,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 17,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-0",
+    "stage": 385,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 48,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-0",
+    "stage": 387,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 21,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-0",
+    "stage": 389,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 14,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-0",
+    "stage": 392,
+    "attempt": 0,
+    "first_task_delay_ms": 11,
+    "stage_wall_ms": 22,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-1",
+    "stage": 393,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 42,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-1",
+    "stage": 395,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 31,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-1",
+    "stage": 397,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 14,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-1",
+    "stage": 400,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 15,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-2",
+    "stage": 401,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 36,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-2",
+    "stage": 403,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 18,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-2",
+    "stage": 405,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 14,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-2",
+    "stage": 408,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 16,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-3",
+    "stage": 409,
+    "attempt": 0,
+    "first_task_delay_ms": 7,
+    "stage_wall_ms": 47,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-3",
+    "stage": 411,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 13,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-3",
+    "stage": 413,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 13,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-3",
+    "stage": 416,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 15,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-4",
+    "stage": 417,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 36,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-4",
+    "stage": 419,
+    "attempt": 0,
+    "first_task_delay_ms": 7,
+    "stage_wall_ms": 17,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-4",
+    "stage": 421,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 16,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-4",
+    "stage": 424,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 15,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-5",
+    "stage": 425,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 35,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-5",
+    "stage": 427,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 16,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-5",
+    "stage": 429,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 14,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q07-detail-5",
+    "stage": 432,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 13,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q08-serving-0",
+    "stage": 433,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 51,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q08-serving-1",
+    "stage": 434,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 45,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q08-serving-2",
+    "stage": 435,
+    "attempt": 0,
+    "first_task_delay_ms": 5,
+    "stage_wall_ms": 40,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q08-serving-3",
+    "stage": 436,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 29,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q08-serving-4",
+    "stage": 437,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 30,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q08-serving-5",
+    "stage": 438,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 33,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-0",
+    "stage": 439,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 97,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-0",
+    "stage": 440,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 94,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-0",
+    "stage": 441,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 163,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-0",
+    "stage": 443,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 90,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-1",
+    "stage": 444,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 57,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-1",
+    "stage": 445,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 79,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-1",
+    "stage": 446,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 93,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-1",
+    "stage": 448,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 46,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-2",
+    "stage": 449,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 49,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-2",
+    "stage": 450,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 63,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-2",
+    "stage": 451,
+    "attempt": 0,
+    "first_task_delay_ms": 10,
+    "stage_wall_ms": 80,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-2",
+    "stage": 453,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 63,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-3",
+    "stage": 454,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 42,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-3",
+    "stage": 455,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 44,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-3",
+    "stage": 456,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 69,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-3",
+    "stage": 458,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 44,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-4",
+    "stage": 459,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 46,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-4",
+    "stage": 460,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 42,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-4",
+    "stage": 461,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 120,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-4",
+    "stage": 463,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 42,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-5",
+    "stage": 464,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 47,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-5",
+    "stage": 465,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 51,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-5",
+    "stage": 466,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 82,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q09-serving-5",
+    "stage": 468,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 43,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q10-serving-0",
+    "stage": 469,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 48,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q10-serving-0",
+    "stage": 470,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 64,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q10-serving-1",
+    "stage": 471,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 41,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q10-serving-1",
+    "stage": 472,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 52,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q10-serving-2",
+    "stage": 473,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 33,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q10-serving-2",
+    "stage": 474,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 37,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q10-serving-3",
+    "stage": 475,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 26,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q10-serving-3",
+    "stage": 476,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 38,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q10-serving-4",
+    "stage": 477,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 23,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q10-serving-4",
+    "stage": 478,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 45,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q10-serving-5",
+    "stage": 479,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 32,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q10-serving-5",
+    "stage": 480,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 45,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-0",
+    "stage": 481,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 31,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-0",
+    "stage": 482,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 37,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-0",
+    "stage": 484,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 30,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-1",
+    "stage": 485,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 33,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-1",
+    "stage": 486,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 32,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-1",
+    "stage": 488,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 32,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-2",
+    "stage": 489,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 31,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-2",
+    "stage": 490,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 30,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-2",
+    "stage": 492,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 15,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-3",
+    "stage": 493,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 25,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-3",
+    "stage": 494,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 25,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-3",
+    "stage": 496,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 12,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-4",
+    "stage": 497,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 24,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-4",
+    "stage": 498,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 17,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-4",
+    "stage": 500,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 11,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-5",
+    "stage": 501,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 29,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-5",
+    "stage": 502,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 26,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q11-serving-5",
+    "stage": 504,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 15,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-0",
+    "stage": 505,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 31,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-0",
+    "stage": 506,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 19,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-0",
+    "stage": 508,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 22,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-1",
+    "stage": 509,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 31,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-1",
+    "stage": 510,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 19,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-1",
+    "stage": 512,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 11,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-2",
+    "stage": 513,
+    "attempt": 0,
+    "first_task_delay_ms": 5,
+    "stage_wall_ms": 34,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-2",
+    "stage": 514,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 27,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-2",
+    "stage": 516,
+    "attempt": 0,
+    "first_task_delay_ms": 7,
+    "stage_wall_ms": 18,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-3",
+    "stage": 517,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 34,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-3",
+    "stage": 518,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 25,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-3",
+    "stage": 520,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 23,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-4",
+    "stage": 521,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 39,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-4",
+    "stage": 522,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 40,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-4",
+    "stage": 524,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 20,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-5",
+    "stage": 525,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 26,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-5",
+    "stage": 526,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 18,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q12-serving-5",
+    "stage": 528,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 11,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-0",
+    "stage": 529,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 37,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-0",
+    "stage": 530,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 44,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-0",
+    "stage": 531,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 84,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-0",
+    "stage": 533,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 48,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-1",
+    "stage": 534,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 36,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-1",
+    "stage": 535,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 47,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-1",
+    "stage": 536,
+    "attempt": 0,
+    "first_task_delay_ms": 5,
+    "stage_wall_ms": 91,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-1",
+    "stage": 538,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 38,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-2",
+    "stage": 539,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 46,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-2",
+    "stage": 540,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 35,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-2",
+    "stage": 541,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 98,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-2",
+    "stage": 543,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 50,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-3",
+    "stage": 544,
+    "attempt": 0,
+    "first_task_delay_ms": 6,
+    "stage_wall_ms": 43,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-3",
+    "stage": 545,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 37,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-3",
+    "stage": 546,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 65,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-3",
+    "stage": 548,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 33,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-4",
+    "stage": 549,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 48,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-4",
+    "stage": 550,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 39,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-4",
+    "stage": 551,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 57,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-4",
+    "stage": 553,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 35,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-5",
+    "stage": 554,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 41,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-5",
+    "stage": 555,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 47,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-5",
+    "stage": 556,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 70,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q13-serving-5",
+    "stage": 558,
+    "attempt": 0,
+    "first_task_delay_ms": 5,
+    "stage_wall_ms": 39,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-0",
+    "stage": 559,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 57,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-0",
+    "stage": 560,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 61,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-0",
+    "stage": 561,
+    "attempt": 0,
+    "first_task_delay_ms": 38,
+    "stage_wall_ms": 81,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-0",
+    "stage": 562,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 90,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-0",
+    "stage": 564,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 89,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-1",
+    "stage": 565,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 67,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-1",
+    "stage": 566,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 36,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-1",
+    "stage": 567,
+    "attempt": 0,
+    "first_task_delay_ms": 33,
+    "stage_wall_ms": 88,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-1",
+    "stage": 568,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 59,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-1",
+    "stage": 570,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 51,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-2",
+    "stage": 571,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 36,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-2",
+    "stage": 572,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 48,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-2",
+    "stage": 573,
+    "attempt": 0,
+    "first_task_delay_ms": 33,
+    "stage_wall_ms": 90,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-2",
+    "stage": 574,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 84,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-2",
+    "stage": 576,
+    "attempt": 0,
+    "first_task_delay_ms": 5,
+    "stage_wall_ms": 50,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-3",
+    "stage": 577,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 42,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-3",
+    "stage": 578,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 55,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-3",
+    "stage": 579,
+    "attempt": 0,
+    "first_task_delay_ms": 33,
+    "stage_wall_ms": 95,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-3",
+    "stage": 580,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 69,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-3",
+    "stage": 582,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 49,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-4",
+    "stage": 583,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 50,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-4",
+    "stage": 584,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 52,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-4",
+    "stage": 585,
+    "attempt": 0,
+    "first_task_delay_ms": 37,
+    "stage_wall_ms": 113,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-4",
+    "stage": 586,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 157,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-4",
+    "stage": 588,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 41,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-5",
+    "stage": 589,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 59,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-5",
+    "stage": 590,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 49,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-5",
+    "stage": 591,
+    "attempt": 0,
+    "first_task_delay_ms": 42,
+    "stage_wall_ms": 73,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-5",
+    "stage": 592,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 63,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "Q14-serving-5",
+    "stage": 594,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 32,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 595,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 38,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 597,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 26,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 599,
+    "attempt": 0,
+    "first_task_delay_ms": 5,
+    "stage_wall_ms": 22,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 602,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 13,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 603,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 59,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 605,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 19,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 607,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 21,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 610,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 10,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 611,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 45,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 613,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 12,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 615,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 18,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 618,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 13,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 619,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 46,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 620,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 36,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 621,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 66,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 623,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 38,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 624,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 28,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 626,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 16,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 629,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 19,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 630,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 70,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 631,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 40,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 632,
+    "attempt": 0,
+    "first_task_delay_ms": 37,
+    "stage_wall_ms": 79,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 633,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 66,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 634,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 83,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 638,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 67,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 639,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 26,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 640,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 59,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 641,
+    "attempt": 0,
+    "first_task_delay_ms": 18,
+    "stage_wall_ms": 67,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 642,
+    "attempt": 0,
+    "first_task_delay_ms": 3,
+    "stage_wall_ms": 84,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 644,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 46,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 645,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 42,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 647,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 11,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 649,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 15,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 652,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 10,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 653,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 36,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 655,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 9,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 656,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 33,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 658,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 10,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 660,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 25,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 663,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 15,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 664,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 22,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 666,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 9,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 667,
+    "attempt": 0,
+    "first_task_delay_ms": 5,
+    "stage_wall_ms": 38,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 668,
+    "attempt": 0,
+    "first_task_delay_ms": 1,
+    "stage_wall_ms": 554,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 6
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 5
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 669,
+    "attempt": 0,
+    "first_task_delay_ms": 485,
+    "stage_wall_ms": 830,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 1
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 672,
+    "attempt": 0,
+    "first_task_delay_ms": 4,
+    "stage_wall_ms": 1231,
+    "workers": [
+      {
+        "executor": "0",
+        "host": "127.0.0.1",
+        "tasks": 2
+      },
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  },
+  {
+    "app_id": "app-20261227162758-0000",
+    "group": "api",
+    "stage": 676,
+    "attempt": 0,
+    "first_task_delay_ms": 2,
+    "stage_wall_ms": 41,
+    "workers": [
+      {
+        "executor": "1",
+        "host": "127.0.0.1",
+        "tasks": 1
+      }
+    ]
+  }
+]

@@ -1,0 +1,89 @@
+[
+  {
+    "engine": "spark",
+    "version": "movies-v1",
+    "query_id": "Q01",
+    "params": {
+      "start_year": 2000,
+      "end_year": 2012
+    },
+    "mode": "detail",
+    "sql": "SELECT release_year,COUNT(*) AS movie_count,SUM(product_count) AS product_count,SUM(review_count) AS review_count\nFROM dim_movie WHERE release_year BETWEEN ? AND ? GROUP BY release_year ORDER BY release_year",
+    "args": [
+      2000,
+      2012
+    ],
+    "rows": 13,
+    "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257",
+    "warmup_ms": 665.6183,
+    "runs": 5,
+    "times_ms": [
+      307.5437,
+      328.5979,
+      302.5615,
+      320.9137,
+      418.4551
+    ],
+    "median_ms": 320.9137,
+    "mean_ms": 335.61438,
+    "min_ms": 302.5615,
+    "max_ms": 418.4551
+  },
+  {
+    "engine": "spark",
+    "version": "movies-v1",
+    "query_id": "Q02",
+    "params": {
+      "year": 2010,
+      "grain": "month"
+    },
+    "mode": "detail",
+    "sql": "SELECT month(review_date) AS period_no, count(*) AS review_count, round(sum(score)/count(*),3) AS avg_score FROM fact_review WHERE review_year=? GROUP BY 1 ORDER BY 1",
+    "args": [
+      2010
+    ],
+    "rows": 12,
+    "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a",
+    "warmup_ms": 590.5074,
+    "runs": 5,
+    "times_ms": [
+      235.8617,
+      197.0463,
+      173.0359,
+      223.4459,
+      237.7721
+    ],
+    "median_ms": 223.4459,
+    "mean_ms": 213.43238,
+    "min_ms": 173.0359,
+    "max_ms": 237.7721
+  },
+  {
+    "engine": "spark",
+    "version": "movies-v1",
+    "query_id": "Q07",
+    "params": {
+      "year": 2011
+    },
+    "mode": "detail",
+    "sql": "SELECT score, count(*) AS review_count FROM fact_review WHERE review_year=? GROUP BY 1 ORDER BY 1",
+    "args": [
+      2011
+    ],
+    "rows": 5,
+    "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4",
+    "warmup_ms": 258.8238,
+    "runs": 5,
+    "times_ms": [
+      167.9793,
+      166.2184,
+      156.7531,
+      167.0086,
+      223.6664
+    ],
+    "median_ms": 167.0086,
+    "mean_ms": 176.32516,
+    "min_ms": 156.7531,
+    "max_ms": 223.6664
+  }
+]

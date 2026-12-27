@@ -1,0 +1,977 @@
+{
+  "version": "movies-v1",
+  "started_utc": "2026-12-27T08:32:12.875573+00:00",
+  "records": [
+    {
+      "engine": "opengauss",
+      "version": "movies-v1",
+      "query_id": "Q01",
+      "params": {
+        "start_year": 2000,
+        "end_year": 2012
+      },
+      "rows": 13,
+      "warmup_ms": 0.459,
+      "runs": 5,
+      "times_ms": [
+        0.543,
+        0.478,
+        0.663,
+        0.436,
+        0.569
+      ],
+      "median_ms": 0.543,
+      "mean_ms": 0.5378,
+      "min_ms": 0.436,
+      "max_ms": 0.663
+    },
+    {
+      "engine": "spark",
+      "version": "movies-v1",
+      "query_id": "Q01",
+      "params": {
+        "start_year": 2000,
+        "end_year": 2012
+      },
+      "rows": 13,
+      "warmup_ms": 396.1278,
+      "runs": 5,
+      "times_ms": [
+        418.2724,
+        318.9624,
+        368.9764,
+        319.8496,
+        307.1338
+      ],
+      "median_ms": 319.8496,
+      "mean_ms": 346.63892,
+      "min_ms": 307.1338,
+      "max_ms": 418.2724
+    },
+    {
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q01",
+      "params": {
+        "start_year": 2000,
+        "end_year": 2012
+      },
+      "rows": 13,
+      "warmup_ms": 41.332,
+      "runs": 5,
+      "times_ms": [
+        16.206,
+        12.455,
+        10.904,
+        12.032,
+        11.873
+      ],
+      "median_ms": 12.032,
+      "mean_ms": 12.694,
+      "min_ms": 10.904,
+      "max_ms": 16.206
+    },
+    {
+      "engine": "opengauss",
+      "version": "movies-v1",
+      "query_id": "Q02",
+      "params": {
+        "year": 2010,
+        "grain": "month"
+      },
+      "rows": 12,
+      "warmup_ms": 10.847,
+      "runs": 5,
+      "times_ms": [
+        8.357,
+        4.368,
+        3.987,
+        3.709,
+        4.032
+      ],
+      "median_ms": 4.032,
+      "mean_ms": 4.8906,
+      "min_ms": 3.709,
+      "max_ms": 8.357
+    },
+    {
+      "engine": "spark",
+      "version": "movies-v1",
+      "query_id": "Q02",
+      "params": {
+        "year": 2010,
+        "grain": "month"
+      },
+      "rows": 12,
+      "warmup_ms": 638.7465,
+      "runs": 5,
+      "times_ms": [
+        272.555,
+        258.6656,
+        274.6269,
+        298.4327,
+        279.9305
+      ],
+      "median_ms": 274.6269,
+      "mean_ms": 276.84214,
+      "min_ms": 258.6656,
+      "max_ms": 298.4327
+    },
+    {
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q02",
+      "params": {
+        "year": 2010,
+        "grain": "month"
+      },
+      "rows": 12,
+      "warmup_ms": 400.855,
+      "runs": 5,
+      "times_ms": [
+        143.404,
+        69.036,
+        70.212,
+        63.384,
+        65.377
+      ],
+      "median_ms": 69.036,
+      "mean_ms": 82.2826,
+      "min_ms": 63.384,
+      "max_ms": 143.404
+    },
+    {
+      "engine": "opengauss",
+      "version": "movies-v1",
+      "query_id": "Q03",
+      "params": {
+        "title": "Harry Potter",
+        "limit": 20
+      },
+      "rows": 8,
+      "warmup_ms": 12.356,
+      "runs": 5,
+      "times_ms": [
+        12.829,
+        12.89,
+        10.734,
+        11.651,
+        12.475
+      ],
+      "median_ms": 12.475,
+      "mean_ms": 12.1158,
+      "min_ms": 10.734,
+      "max_ms": 12.89
+    },
+    {
+      "engine": "spark",
+      "version": "movies-v1",
+      "query_id": "Q03",
+      "params": {
+        "title": "Harry Potter",
+        "limit": 20
+      },
+      "rows": 8,
+      "warmup_ms": 1118.1381,
+      "runs": 5,
+      "times_ms": [
+        373.4482,
+        329.3627,
+        502.696,
+        319.0589,
+        328.7072
+      ],
+      "median_ms": 329.3627,
+      "mean_ms": 370.6546,
+      "min_ms": 319.0589,
+      "max_ms": 502.696
+    },
+    {
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q03",
+      "params": {
+        "title": "Harry Potter",
+        "limit": 20
+      },
+      "rows": 8,
+      "warmup_ms": 168.383,
+      "runs": 5,
+      "times_ms": [
+        11.978,
+        12.023,
+        10.417,
+        9.297,
+        8.886
+      ],
+      "median_ms": 10.417,
+      "mean_ms": 10.5202,
+      "min_ms": 8.886,
+      "max_ms": 12.023
+    },
+    {
+      "engine": "opengauss",
+      "version": "movies-v1",
+      "query_id": "Q04",
+      "params": {
+        "director": "Steven Spielberg",
+        "limit": 20
+      },
+      "rows": 1,
+      "warmup_ms": 44.534,
+      "runs": 5,
+      "times_ms": [
+        22.44,
+        35.626,
+        24.008,
+        22.609,
+        21.565
+      ],
+      "median_ms": 22.609,
+      "mean_ms": 25.2496,
+      "min_ms": 21.565,
+      "max_ms": 35.626
+    },
+    {
+      "engine": "spark",
+      "version": "movies-v1",
+      "query_id": "Q04",
+      "params": {
+        "director": "Steven Spielberg",
+        "limit": 20
+      },
+      "rows": 1,
+      "warmup_ms": 1079.328,
+      "runs": 5,
+      "times_ms": [
+        408.0597,
+        443.704,
+        541.6253,
+        319.2532,
+        409.7375
+      ],
+      "median_ms": 409.7375,
+      "mean_ms": 424.47594,
+      "min_ms": 319.2532,
+      "max_ms": 541.6253
+    },
+    {
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q04",
+      "params": {
+        "director": "Steven Spielberg",
+        "limit": 20
+      },
+      "rows": 1,
+      "warmup_ms": 168.392,
+      "runs": 5,
+      "times_ms": [
+        6.265,
+        6.383,
+        6.101,
+        6.495,
+        7.788
+      ],
+      "median_ms": 6.383,
+      "mean_ms": 6.6064,
+      "min_ms": 6.101,
+      "max_ms": 7.788
+    },
+    {
+      "engine": "opengauss",
+      "version": "movies-v1",
+      "query_id": "Q05",
+      "params": {
+        "actor": "Tom Hanks",
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 24.572,
+      "runs": 5,
+      "times_ms": [
+        23.934,
+        21.314,
+        28.902,
+        36.713,
+        27.055
+      ],
+      "median_ms": 27.055,
+      "mean_ms": 27.5836,
+      "min_ms": 21.314,
+      "max_ms": 36.713
+    },
+    {
+      "engine": "spark",
+      "version": "movies-v1",
+      "query_id": "Q05",
+      "params": {
+        "actor": "Tom Hanks",
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 1214.5976,
+      "runs": 5,
+      "times_ms": [
+        856.5017,
+        644.9491,
+        619.3217,
+        445.7173,
+        456.4693
+      ],
+      "median_ms": 619.3217,
+      "mean_ms": 604.59182,
+      "min_ms": 445.7173,
+      "max_ms": 856.5017
+    },
+    {
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q05",
+      "params": {
+        "actor": "Tom Hanks",
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 248.402,
+      "runs": 5,
+      "times_ms": [
+        20.865,
+        19.841,
+        23.411,
+        22.208,
+        18.023
+      ],
+      "median_ms": 20.865,
+      "mean_ms": 20.8696,
+      "min_ms": 18.023,
+      "max_ms": 23.411
+    },
+    {
+      "engine": "opengauss",
+      "version": "movies-v1",
+      "query_id": "Q06",
+      "params": {
+        "genre": "",
+        "start_year": 1914,
+        "end_year": 2012
+      },
+      "rows": 22,
+      "warmup_ms": 61.879,
+      "runs": 5,
+      "times_ms": [
+        36.782,
+        45.637,
+        35.756,
+        35.65,
+        36.821
+      ],
+      "median_ms": 36.782,
+      "mean_ms": 38.1292,
+      "min_ms": 35.65,
+      "max_ms": 45.637
+    },
+    {
+      "engine": "spark",
+      "version": "movies-v1",
+      "query_id": "Q06",
+      "params": {
+        "genre": "",
+        "start_year": 1914,
+        "end_year": 2012
+      },
+      "rows": 22,
+      "warmup_ms": 624.9938,
+      "runs": 5,
+      "times_ms": [
+        415.3599,
+        427.8764,
+        301.9634,
+        480.1768,
+        454.3854
+      ],
+      "median_ms": 427.8764,
+      "mean_ms": 415.95238,
+      "min_ms": 301.9634,
+      "max_ms": 480.1768
+    },
+    {
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q06",
+      "params": {
+        "genre": "",
+        "start_year": 1914,
+        "end_year": 2012
+      },
+      "rows": 22,
+      "warmup_ms": 96.794,
+      "runs": 5,
+      "times_ms": [
+        31.767,
+        30.988,
+        42.265,
+        30.661,
+        31.458
+      ],
+      "median_ms": 31.458,
+      "mean_ms": 33.4278,
+      "min_ms": 30.661,
+      "max_ms": 42.265
+    },
+    {
+      "engine": "opengauss",
+      "version": "movies-v1",
+      "query_id": "Q07",
+      "params": {
+        "year": 2011
+      },
+      "rows": 5,
+      "warmup_ms": 1.776,
+      "runs": 5,
+      "times_ms": [
+        1.143,
+        1.221,
+        1.466,
+        1.408,
+        2.436
+      ],
+      "median_ms": 1.408,
+      "mean_ms": 1.5348,
+      "min_ms": 1.143,
+      "max_ms": 2.436
+    },
+    {
+      "engine": "spark",
+      "version": "movies-v1",
+      "query_id": "Q07",
+      "params": {
+        "year": 2011
+      },
+      "rows": 5,
+      "warmup_ms": 235.9638,
+      "runs": 5,
+      "times_ms": [
+        211.1599,
+        199.5112,
+        476.9394,
+        403.4913,
+        338.8196
+      ],
+      "median_ms": 338.8196,
+      "mean_ms": 325.98428,
+      "min_ms": 199.5112,
+      "max_ms": 476.9394
+    },
+    {
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q07",
+      "params": {
+        "year": 2011
+      },
+      "rows": 5,
+      "warmup_ms": 119.215,
+      "runs": 5,
+      "times_ms": [
+        37.559,
+        36.386,
+        36.298,
+        37.292,
+        37.492
+      ],
+      "median_ms": 37.292,
+      "mean_ms": 37.0054,
+      "min_ms": 36.298,
+      "max_ms": 37.559
+    },
+    {
+      "engine": "opengauss",
+      "version": "movies-v1",
+      "query_id": "Q08",
+      "params": {
+        "min_score": 4.0,
+        "min_reviews": 100,
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 1.074,
+      "runs": 5,
+      "times_ms": [
+        0.788,
+        0.77,
+        0.95,
+        0.774,
+        1.176
+      ],
+      "median_ms": 0.788,
+      "mean_ms": 0.8916,
+      "min_ms": 0.77,
+      "max_ms": 1.176
+    },
+    {
+      "engine": "spark",
+      "version": "movies-v1",
+      "query_id": "Q08",
+      "params": {
+        "min_score": 4.0,
+        "min_reviews": 100,
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 282.3017,
+      "runs": 5,
+      "times_ms": [
+        223.4073,
+        119.2943,
+        110.5021,
+        236.689,
+        183.7307
+      ],
+      "median_ms": 183.7307,
+      "mean_ms": 174.72468,
+      "min_ms": 110.5021,
+      "max_ms": 236.689
+    },
+    {
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q08",
+      "params": {
+        "min_score": 4.0,
+        "min_reviews": 100,
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 72.539,
+      "runs": 5,
+      "times_ms": [
+        9.244,
+        7.517,
+        6.835,
+        7.069,
+        7.958
+      ],
+      "median_ms": 7.517,
+      "mean_ms": 7.7246,
+      "min_ms": 6.835,
+      "max_ms": 9.244
+    },
+    {
+      "engine": "opengauss",
+      "version": "movies-v1",
+      "query_id": "Q09",
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 52.603,
+      "runs": 5,
+      "times_ms": [
+        50.14,
+        52.055,
+        55.308,
+        64.362,
+        54.613
+      ],
+      "median_ms": 54.613,
+      "mean_ms": 55.2956,
+      "min_ms": 50.14,
+      "max_ms": 64.362
+    },
+    {
+      "engine": "spark",
+      "version": "movies-v1",
+      "query_id": "Q09",
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 726.8996,
+      "runs": 5,
+      "times_ms": [
+        541.7119,
+        501.3976,
+        560.9914,
+        526.2266,
+        660.6874
+      ],
+      "median_ms": 541.7119,
+      "mean_ms": 558.20298,
+      "min_ms": 501.3976,
+      "max_ms": 660.6874
+    },
+    {
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q09",
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 292.792,
+      "runs": 5,
+      "times_ms": [
+        126.006,
+        119.249,
+        138.82,
+        122.215,
+        124.115
+      ],
+      "median_ms": 124.115,
+      "mean_ms": 126.081,
+      "min_ms": 119.249,
+      "max_ms": 138.82
+    },
+    {
+      "engine": "opengauss",
+      "version": "movies-v1",
+      "query_id": "Q10",
+      "params": {
+        "title": "",
+        "start_year": 1990,
+        "end_year": 2012,
+        "genre": "Drama",
+        "actor": "",
+        "director": "",
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 26.219,
+      "runs": 5,
+      "times_ms": [
+        24.114,
+        24.074,
+        21.528,
+        22.699,
+        25.278
+      ],
+      "median_ms": 24.074,
+      "mean_ms": 23.5386,
+      "min_ms": 21.528,
+      "max_ms": 25.278
+    },
+    {
+      "engine": "spark",
+      "version": "movies-v1",
+      "query_id": "Q10",
+      "params": {
+        "title": "",
+        "start_year": 1990,
+        "end_year": 2012,
+        "genre": "Drama",
+        "actor": "",
+        "director": "",
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 462.1373,
+      "runs": 5,
+      "times_ms": [
+        354.0936,
+        329.4893,
+        350.1284,
+        329.363,
+        331.4756
+      ],
+      "median_ms": 331.4756,
+      "mean_ms": 338.90998,
+      "min_ms": 329.363,
+      "max_ms": 354.0936
+    },
+    {
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q10",
+      "params": {
+        "title": "",
+        "start_year": 1990,
+        "end_year": 2012,
+        "genre": "Drama",
+        "actor": "",
+        "director": "",
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 233.534,
+      "runs": 5,
+      "times_ms": [
+        41.422,
+        35.096,
+        35.229,
+        27.814,
+        31.089
+      ],
+      "median_ms": 35.096,
+      "mean_ms": 34.13,
+      "min_ms": 27.814,
+      "max_ms": 41.422
+    },
+    {
+      "engine": "opengauss",
+      "version": "movies-v1",
+      "query_id": "Q11",
+      "params": {},
+      "rows": 6,
+      "warmup_ms": 0.896,
+      "runs": 5,
+      "times_ms": [
+        0.562,
+        1.867,
+        0.994,
+        0.675,
+        0.703
+      ],
+      "median_ms": 0.703,
+      "mean_ms": 0.9602,
+      "min_ms": 0.562,
+      "max_ms": 1.867
+    },
+    {
+      "engine": "spark",
+      "version": "movies-v1",
+      "query_id": "Q11",
+      "params": {},
+      "rows": 6,
+      "warmup_ms": 463.631,
+      "runs": 5,
+      "times_ms": [
+        218.8069,
+        307.5767,
+        329.8412,
+        381.7027,
+        295.0078
+      ],
+      "median_ms": 307.5767,
+      "mean_ms": 306.58706,
+      "min_ms": 218.8069,
+      "max_ms": 381.7027
+    },
+    {
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q11",
+      "params": {},
+      "rows": 6,
+      "warmup_ms": 40.966,
+      "runs": 5,
+      "times_ms": [
+        1.499,
+        1.502,
+        1.347,
+        1.676,
+        1.531
+      ],
+      "median_ms": 1.502,
+      "mean_ms": 1.511,
+      "min_ms": 1.347,
+      "max_ms": 1.676
+    },
+    {
+      "engine": "opengauss",
+      "version": "movies-v1",
+      "query_id": "Q12",
+      "params": {},
+      "rows": 8,
+      "warmup_ms": 0.9,
+      "runs": 5,
+      "times_ms": [
+        0.613,
+        0.714,
+        0.65,
+        0.737,
+        0.612
+      ],
+      "median_ms": 0.65,
+      "mean_ms": 0.6652,
+      "min_ms": 0.612,
+      "max_ms": 0.737
+    },
+    {
+      "engine": "spark",
+      "version": "movies-v1",
+      "query_id": "Q12",
+      "params": {},
+      "rows": 8,
+      "warmup_ms": 513.9297,
+      "runs": 5,
+      "times_ms": [
+        658.3175,
+        547.0,
+        348.6246,
+        198.8332,
+        353.1074
+      ],
+      "median_ms": 353.1074,
+      "mean_ms": 421.17654,
+      "min_ms": 198.8332,
+      "max_ms": 658.3175
+    },
+    {
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q12",
+      "params": {},
+      "rows": 8,
+      "warmup_ms": 36.765,
+      "runs": 5,
+      "times_ms": [
+        3.839,
+        1.863,
+        1.674,
+        1.627,
+        1.651
+      ],
+      "median_ms": 1.674,
+      "mean_ms": 2.1308,
+      "min_ms": 1.627,
+      "max_ms": 3.839
+    },
+    {
+      "engine": "opengauss",
+      "version": "movies-v1",
+      "query_id": "Q13",
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 50.298,
+      "runs": 5,
+      "times_ms": [
+        49.24,
+        48.732,
+        49.421,
+        44.481,
+        46.111
+      ],
+      "median_ms": 48.732,
+      "mean_ms": 47.597,
+      "min_ms": 44.481,
+      "max_ms": 49.421
+    },
+    {
+      "engine": "spark",
+      "version": "movies-v1",
+      "query_id": "Q13",
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 573.0426,
+      "runs": 5,
+      "times_ms": [
+        411.1159,
+        338.5744,
+        498.3918,
+        419.1464,
+        405.1418
+      ],
+      "median_ms": 411.1159,
+      "mean_ms": 414.47406,
+      "min_ms": 338.5744,
+      "max_ms": 498.3918
+    },
+    {
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q13",
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 224.146,
+      "runs": 5,
+      "times_ms": [
+        118.019,
+        111.539,
+        112.864,
+        108.391,
+        110.982
+      ],
+      "median_ms": 111.539,
+      "mean_ms": 112.359,
+      "min_ms": 108.391,
+      "max_ms": 118.019
+    },
+    {
+      "engine": "opengauss",
+      "version": "movies-v1",
+      "query_id": "Q14",
+      "params": {
+        "genre": "Action",
+        "size": "2",
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 79.591,
+      "runs": 5,
+      "times_ms": [
+        76.279,
+        75.168,
+        72.642,
+        75.104,
+        70.125
+      ],
+      "median_ms": 75.104,
+      "mean_ms": 73.8636,
+      "min_ms": 70.125,
+      "max_ms": 76.279
+    },
+    {
+      "engine": "spark",
+      "version": "movies-v1",
+      "query_id": "Q14",
+      "params": {
+        "genre": "Action",
+        "size": "2",
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 374.3819,
+      "runs": 5,
+      "times_ms": [
+        424.1252,
+        343.6264,
+        314.3875,
+        469.3424,
+        383.5096
+      ],
+      "median_ms": 383.5096,
+      "mean_ms": 386.99822,
+      "min_ms": 314.3875,
+      "max_ms": 469.3424
+    },
+    {
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q14",
+      "params": {
+        "genre": "Action",
+        "size": "2",
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 133.356,
+      "runs": 5,
+      "times_ms": [
+        72.613,
+        35.939,
+        35.374,
+        33.687,
+        34.352
+      ],
+      "median_ms": 35.374,
+      "mean_ms": 42.393,
+      "min_ms": 33.687,
+      "max_ms": 72.613
+    }
+  ],
+  "failures": [],
+  "all_defaults_matched": true
+}

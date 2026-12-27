@@ -1,87 +1,102 @@
-# B 组交付 · Hive、Spark SQL 与性能实验
+# 成员 B · Hive、Spark SQL 与三库性能验收
 
-[报告章节](报告章节.md) · [上游存储实验图](results/formats/chart.html) · [本地查询图](results/demo/chart.html) · [质量检查](results/demo/quality.json) · [实时接口示例](results/demo/Q01_2001.json) · [十四项结果](results/demo/reference_results.json)
+[正式版三库图表](results/team/v1/chart.html) · [审核意见与验收证据](审核整改与验收.md) · [报告章节](报告章节.md) · [正式版 Spark 图表](results/v1/chart.html) · [正式版 HDFS 图表](results/cluster/v1/chart.html) · [三库样本图表](results/team/sample/chart.html)
 
-本目录和 `member_a` 同级，复用 A 的参数、字段、通用 SQL 与校验器。移交压缩包只含 `member_b`，解压到已有工程根目录。原始评论、用户标识、Hive 库、事件日志、标签明细和 Java 环境均留在本机，不打包。查看报告及 HTML 不需要启动服务。
+本目录与 `member_a` 同级。Spark 仓库复用 A 的发行清单、参数绑定与结果契约。单库、脱机复核只需要 A 和 B。三库在线运行还需要 C 的代码和三个同版数据库。Git 包含源码、统计结果和可离线打开的 HTML，发行数据、完整评论、逐条标签、数据库及依赖都留在工作目录。
 
-[14 项 Spark SQL](sql/queries.sql) 按默认参数导出，问号按各段注释中的数组顺序绑定。修改公共目录后可运行 `python3 -c "from spark_reader import catalog_sql; from pathlib import Path; Path('sql/queries.sql').write_text(catalog_sql(),encoding='utf8')"` 刷新。单元测试会核对导出文本与实时查询模板。
+| 数据范围 | 作品 | 商品 | 去重评论 | 用途 |
+|---|---:|---:|---:|---|
+| [movies-v1-sample](results/sample/quality.json) | 8 | 20 | 8,285 | Spark 验收、Q11 并列顺序、三库联调 |
+| [movies-v1](results/v1/quality.json) | 15,578 | 21,918 | 1,291,792 | 正式电影仓库、三库实测及报告 |
+| [local-hp14](results/demo/chart.html) | 8 | 14 | 5,810 | 早期本地回归，不能替代 A 的样本 |
+| [MoviesDW_Full](results/formats/chart.html) | — | 253,059 | 7,844,476 | 包含 TV 和待确认商品的上游布局实验 |
 
-| 版本或范围 | 实际状态 | 用途 |
-|---|---|---|
-| MoviesDW_Full 上游 | 已核验 111 个文件、50 片有效评论、253,059 个 ASIN，已实测 4 种布局 | 全品类性能实验，包含电视和待确认 |
-| local-hp14 | 本地 Hive 装载及 Spark 实测通过。8 部作品，14 个 ASIN，5,810 条评论 | 单机演示与接口回归。不得发到 A 的正式页面 |
-| movies-v1-sample / movies-v1 | 仅有 A 的清单和参考输出，未取得两份数据包 | 收包后按下文校验、装载，对比 openGauss 参考结果 |
-| 三库 | 有计时程序和协议测试，尚无同条件实测 | 需要 C 的统一接口接入三个真实引擎 |
+## 先复核现有结果
 
-## 在这台电脑上查看或复跑
+从 `member_b/` 执行，Python 3.11 或 3.12 即可，无需 Java、服务或原始数据。缺少本地演示输入时，独立 SQLite 回归会跳过。SQLite 只用于单元测试。下列脚本不会向数据库写入数据。
 
-PowerShell 在本目录执行。第一条只读取已经装载的库，首次启动 Spark 和 Hive 需要几十秒。第二条和第三条分别重跑本地验证与大样本实验，会刷新各自的结果文件。每次装载都创建独立的 Hive 数据库。内嵌 Derby 仅允许一个 JVM 访问，请串行运行。
+```bash
+python3 -B -m unittest -v test_member_b
+python3 -B verify_results.py sample
+python3 -B verify_results.py v1
+python3 -B verify_results.py cluster/sample
+python3 -B verify_results.py cluster/v1
+python3 -B verify_results.py team/sample --probes
+python3 -B verify_results.py team/v1 --probes
+```
 
-~~~powershell
-wsl.exe -d Ubuntu-24.04 -- bash local.sh query.py demo Q01
-wsl.exe -d Ubuntu-24.04 -- bash run.sh demo
-wsl.exe -d Ubuntu-24.04 -- bash run.sh formats
-~~~
+[复核程序](verify_results.py)根据 A 的同版参考结果、清单和每轮原值检查行数、字段、顺序、结果摘要、计时统计、事件记录和三库状态。`--probes` 另外检查在线与断库的真实 Q01 响应。重新做普通计时不产生断库探针，可以省略该参数。
 
-在 WSL 的 Bash 里可以直接传 JSON 参数。第一次启动会先输出环境信息，后面是查询响应。
+## 装载并复跑 Spark
 
-~~~bash
-bash local.sh query.py demo Q01 '{"start_year":2001,"end_year":2001}'
-bash local.sh query.py demo Q02 '{"year":2010,"grain":"weekday"}'
-bash local.sh query.py demo Q14 '{"genre":"Adventure","size":"3"}'
-~~~
+在 Linux 或 WSL2 的 Bash 中使用 Java 17 和 Python 虚拟环境。先设置 `JAVA_HOME`，再执行 `python3 -m pip install -r requirements.txt`。本机已有 PySpark 3.5.6 和 Java 17 时，[local.sh](local.sh) 可复用课程目录 `../../../warehouse/.runtime` 和 `work/linux/runtime`。Windows 可在本目录运行 `wsl.exe -d Ubuntu-24.04 -- bash run.sh sample`。
 
-当前机器使用同一课程目录已有的 `../../../warehouse/.runtime` 中的 PySpark 3.5.6，以及本项目 `work/linux/runtime` 下的 Java 17。没有安装系统级 Java 包。换机推荐在 Linux 或 WSL 下使用 Python 3.11/3.12、Java 17，在虚拟环境执行 `python -m pip install -r requirements.txt`。确保 `java -version` 和 `python3 -c "import pyspark"` 可用。`local.sh` 找不到本机专用路径时沿用外部环境。脚本路径相对本目录。
+按 [A 的交接说明](../member_a/deliverables/交接说明.md)解压两份发布包，确认 `../member_a/release/sample/manifest.json` 与 `../member_a/release/v1/manifest.json` 存在。无需复制评论到 B。内嵌 Derby 只允许一个 JVM 访问，装载、基准和 API 串行运行。重跑会更新对应结果目录。
 
-上游目录为 `../../MoviesDW_Full`，只读。首次运行 `bash run.sh demo` 或 `bash run.sh formats` 会在缺少中间文件时运行 `source_check.py`。更换源文件后必须先手动执行 `bash local.sh source_check.py` 重新校验并生成实验输入，再运行下游。若只有 A 的发布包，可直接运行 sample 或 v1，不依赖上游目录。脚本按固定的上游清单哈希和已发布的版本校验，变更数据需重新约定版本。
-
-## 收到 A 的发布包后
-
-按 [A 的交接说明](../member_a/deliverables/交接说明.md) 解压，确保找到 `../member_a/release/sample/manifest.json` 与 `../member_a/release/v1/manifest.json`。无需复制评论到本目录。依次执行下面的命令，样本通过后再运行正式版。
-
-~~~bash
+```bash
 bash run.sh sample
 bash run.sh v1
-~~~
+bash local.sh query.py v1 Q01 '{"start_year":2001,"end_year":2001}'
+bash local.sh query.py v1 Q02 '{"year":2010,"grain":"weekday"}'
+bash local.sh query.py v1 Q14 '{"genre":"Adventure","size":"3"}'
+```
 
-1. `warehouse.py` 校验 A 公布的清单 SHA-256，再调用 A 的只读校验器逐文件核验。CSV 按字符串读入，JSONL 按显式类型读取全部分片。分层定义在 [model.sql](sql/model.sql)，约束与对账在 [checks.sql](sql/checks.sql)。
-2. 每次在独立库装载并检查，最后写入 `release_info` 和 `work/<edition>.json` 指针。加载失败不会更新指针，排查后重新运行。标签 CSV 位于指针中 labels 目录的 `part-*.csv`，含表头。只给 A、C 传递同一正式版本的文件及对应质量报告。保留原有 work_id 和 logical_review_id。
-3. `bench.py` 复用会话执行 14 项默认查询，Q01、Q02、Q07 加跑明细基线。正式与样本逐项对照 A 的同版 openGauss 参考输出。各库参数定义见 [目录](../member_a/docs/query_catalog.json)，SQL 由 [spark_reader.py](spark_reader.py) 和 [A 的 catalog.bind](../member_a/app/catalog.py) 绑定。每条实际执行的 SQL 和参数保存在 benchmarks.json 或 baseline.json 中。
-4. `results/<edition>/` 保存质量、测试、原始时长、物理计划、默认结果和图表。核对 `quality.json` 和 `environment.json` 的库名及清单散列，确认 `tests.json` 通过后再交付。不要将历史图表当作失败重跑的新结果。单独运行 `bash local.sh -m unittest -v test_member_b` 可验证协议。小样本输入不存在时独立 SQLite 检查自动跳过。
+1. [warehouse.py](warehouse.py) 校验清单 SHA-256，调用 A 的校验器检查发布文件。按字符串读取 CSV，按显式类型读评论分片。每次装载创建独立 Hive 库。[分层定义](sql/model.sql)和[质量检查](sql/checks.sql)通过后，写入 `release_info` 和 `work/<edition>.json`。装载失败保持原指针。
+2. [bench.py](bench.py) 执行 [14 条查询](sql/queries.sql)，Q01、Q02、Q07 另跑明细基线。每组预热 1 次，测量 5 次，逐次核对 A 的同版有序结果。参数和 SQL 随记录保存。查询契约见 [A 的目录](../member_a/docs/query_catalog.json)与 [Spark 适配器](spark_reader.py)。
+3. `results/<edition>/` 保存质量报告、Hive 地址和文件清单、实测环境、各轮耗时、执行计划、默认结果、阶段及测试记录。核对版本、库名、应用 ID 和 `tests.json`，避免把失败重跑前的旧图表作为本轮成绩。
+4. [export_labels.py](export_labels.py) 重新检查评论分片哈希，将全部逻辑评论键与标签逐条对账，生成 `work/exchange/movies-v1[-sample]/review_sentiment.csv` 和 `manifest.json`。可单独运行 `bash local.sh export_labels.py v1`。A、C 私下接收同版文件，按 `logical_review_id` 关联。Git 仅保留[样本回执](results/sample/labels.json)和[正式回执](results/v1/labels.json)。正式包的 `ads_positive` 结果见 [positive.json](results/v1/positive.json)，不计入三库 14 项。
 
-### 迁移到已有集群
+## 验证 HDFS 与执行器
 
-在可访问本地发布包的 Spark 客户端运行。配置好团队的 Hadoop 与 Hive 配置文件，将 hive-site.xml 放在 Spark 配置目录，确认 metastore 和仓库目录指向实际共享服务，当前用户可创建库。以集群的真实值设置 `HADOOP_CONF_DIR`、`SPARK_CONF_DIR`、`MOVIES_MASTER`（例如 yarn）、`MOVIES_EXTERNAL_HIVE=1`、`MOVIES_HDFS_ROOT`（hdfs:// 开头的可写 ODS 根路径）和 `MOVIES_SHUFFLE`。配置好 Python 和 PySpark 后直接执行 `python3 warehouse.py sample`、`python3 bench.py sample`。正式版替换末尾的 sample。驱动端需可访问本地 work 和 results。
+[cluster_lab.py](cluster_lab.py) 在本机临时启动 1 个 NameNode、2 个 DataNode 和 Spark 的两个执行器进程。需设置 Java 17 的 `JAVA_HOME`，使用 PySpark 3.5.6 对应的 Hadoop 3.3.4 测试运行库。脚本在启动前校验 JAR 的 SHA-256。使用本机已有 JAR 时可跳过下载。
 
-装载程序将完整已校验目录复制到 HDFS 唯一子目录，Spark 在共享 Hive 仓库创建 Parquet 表。查询端用相同 Hive 配置和版本指针。集群路径未在本机实测。本次只验证了 WSL 本地模式，未部署常驻 HDFS、HiveServer2 或外部 metastore。
+```bash
+mkdir -p work/cluster
+curl -fL https://repo.maven.apache.org/maven2/org/apache/hadoop/hadoop-client-minicluster/3.3.4/hadoop-client-minicluster-3.3.4.jar -o work/cluster/hadoop-client-minicluster-3.3.4.jar
+bash local.sh cluster_lab.py sample
+python3 verify_results.py cluster/sample
+python3 charts.py cluster/sample
+bash local.sh cluster_lab.py v1
+python3 verify_results.py cluster/v1
+python3 charts.py cluster/v1
+```
 
-## C 如何接入
+本实验把 `fs.defaultFS` 设为 HDFS，ODS 和 15 张物理表都使用 HDFS。Spark 事件日志显式使用驱动端的 `file://` 绝对 URI，应用停止后按应用 ID 定位已关闭的日志，校验内部 ID 并统计每个阶段和执行器。服务、HDFS 数据和临时 Derby 随实验结束释放，留存[正式版 HDFS 文件和块位置](results/cluster/v1/storage.json)、[环境](results/cluster/v1/environment.json)、[阶段](results/cluster/v1/stages.json)及[样本图表](results/cluster/sample/chart.html)。集群实验中的标签导出只用于验证。不同执行器的 CSV 输出行序可能不同，对外交接使用本地导出目录和随附清单。临时 URI 仅供回溯。此实验验证单机多进程运行，跨物理主机及外部 Hive metastore 仍需另测。
 
-用同一台可访问 Hive 库的机器启动统一服务。将本目录和 `member_a/app` 加入 Python 模块路径。在 A 的服务入口创建 app 之前加入下面两行注册代码和一次初始化。先设置 `MOVIES_B_EDITION=sample` 或 `v1`，使它与 `EDITION` 一致。使用内嵌 metastore 时启动一个服务进程，装载、独立基准和服务不要并发。该进程也要有 Java 和 PySpark。
+接入课程集群时，在可读取发行包的客户端配置 `HADOOP_CONF_DIR`、`SPARK_CONF_DIR` 和 `hive-site.xml`。按实际值设置 `MOVIES_MASTER`、`MOVIES_EXTERNAL_HIVE=1`、`MOVIES_HDFS_ROOT=hdfs://<主机:端口>/<可写目录>` 和 `MOVIES_SHUFFLE`。仓库使用根目录下的 `hive/`，ODS 放在独立库目录。用相同的配置执行 `bash run.sh sample`，再执行 `bash run.sh v1`。驱动端必须可读写本地 `work/` 和 `results/`。统计程序与驱动共享本地路径，未实现从远端历史服务器读取日志。
 
-~~~python
-from spark_reader import initialize, spark_reader
-initialize()
-readers["spark"] = spark_reader
-~~~
+## 三库联合运行
 
-函数接收 version、query_id、params，返回带 rows、row_count 和 elapsed_ms 的单引擎对象。版本取自 Hive。版本不匹配或非法参数会抛出异常，由 C 的适配器处理。当前版本没有在页面目录增加第十五个查询。情感结果可从 `ads_positive` 视图读取，也可看 `positive.json`。
+本次隔离联测基于 A 的 `e8c80a1`、C 的 `6bbed54` 及 [team-contract.patch](team-contract.patch)。补丁供合并时审阅，B 分支不直接修改 A、C。补丁统一 Q11 并列排序，调整 A 的预热、C 的会话计时边界，并提供页面只读同轮成绩的开关。三个目录都已在集成分支就位时，在**仓库根目录**执行。若检查不通过或对方已有等效改动，逐项核对，避免重复应用。
 
-## 统一三库测试
+```bash
+git apply --check member_b/team-contract.patch
+git apply member_b/team-contract.patch
+python3 -m pip install -r member_c/requirements.txt
+```
 
-复制 `team-env.example.json` 到 `work/team-env.json`，填入机器、缓存、三个引擎版本与资源配置，不填写密码。保持统一 API 和三个引擎在线。运行下面的测试时，客户端只需要 Python 标准库和相邻的 A 工程。示例使用 Bash。
+按 A、C 各自说明在独立的同版库加载并优化。Neo4j 使用 C 的导入器和 `--optimize`，两版使用不同的空库。配置好 `NEO4J_URI`、`NEO4J_USER`、`NEO4J_PASSWORD`、`NEO4J_DATABASE`，以及 openGauss 的 `MOVIES_DSN` 与可用的 `MOVIES_LIBPQ`。不要把凭据填进实验配置。B 先完成相同版本的 `run.sh`。以下两组命令均在 `member_b/` 执行。
 
-~~~bash
+```bash
+# 终端一。用单进程启动 C 的 FastAPI，注册 Spark reader，挂载 A 的页面
+export MOVIES_TEAM_BENCHMARKS="$PWD/results/team/sample/benchmarks.json"
+bash local.sh team_api.py sample --port 8781
+```
+
+```bash
+# 终端二。首次复制配置后填写实际环境
+cp -n team-env.example.json work/team-env.json
+python3 team_bench.py sample --probe Q01
 python3 team_bench.py sample --config work/team-env.json --base http://127.0.0.1:8781
+python3 verify_results.py team/sample
 python3 charts.py team/sample
-~~~
+```
 
-正式版将 sample 换成 v1。默认跑 14 项，也支持 `--cases work/cases.json`，内容例如 `{"Q01":{"start_year":2001,"end_year":2001},"Q02":{"year":2010,"grain":"quarter"}}`。每组一次预热、五次正式，单次 HTTP 超时 120 秒。工具既检查服务的 matched 状态，又用 A 的逐字段比较器复核三份有序结果，默认参数还校对同版参考答案。一次失败就排除整组，并在 raw.json 中记录失败情况。SQLite 不计入三库。
+切换到正式版时，先停止样本服务，再将数据库、环境配置、路径及命令中的 `sample` 全部换为 `v1`。在隔离测试库中停用一个引擎、保留 API 和另两个引擎后执行 `python3 team_bench.py sample --probe outage`，再执行 `python3 verify_results.py team/sample --probes`。探针只发送请求，不会操作数据库进程。正常使用时保持三个服务在线。
 
-- `results/team/<edition>/raw.json` 记录每次 HTTP 耗时、引擎耗时、行数、结果摘要和状态。
-- `benchmarks.json` 与 `chart.html` 展示同轮三库成绩，用于报告。
-- `exchange.json` 仅保留 Spark 和 Neo4j。交给运行 API 的同学，核对版本后放到 `member_a/exchange/benchmarks.json`。A 页面会优先读 A 自带的 openGauss 记录，因此页面历史基准可能跨轮。答辩的同条件比较以本轮完整表为准。失败时不要拿旧记录补齐。
+- [team_bench.py](team_bench.py) 固定同版、同参数，单次 HTTP 超时 120 秒。逐次检查三库状态、顺序及 A 的默认参考值。失败组不发布成绩。自定义 `--cases work/cases.json` 可传入 `{"Q02":{"year":2010,"grain":"quarter"}}`，输出到版本目录下的 `custom/`，保留默认验收结果。
+- `results/team/<edition>/raw.json` 保存每轮引擎耗时、HTTP 往返、状态与摘要。`benchmarks.json` 是同轮完整表，配合 `environment.json` 与 `chart.html` 使用。设置上述开关后，页面只展示完整、版本正确的 42 条记录。旧版 A 若仅接收 `exchange.json` 中的 Spark、Neo4j 两库成绩，可能沿用更早的 openGauss 计时，不能作为同轮比较。
 
-## 交付边界
+## 历史实验
 
-`work/` 存放可重建的中间数据与本机环境，已忽略。以 [分工表](../../分工_修改版_复用既有ETL.md) 为准，B 建议占新增工作量 35%，最终以小组核定为准。B 的实验图可直接用于答辩，三库横向比较需要同版同轮结果。
+读取 `../../MoviesDW_Full` 的独立入口为 `bash run.sh demo` 与 `bash run.sh formats`。换源后先运行 `bash local.sh source_check.py` 重新校验。历史图表包含字段转换耗时，新测试在 `collect()` 返回时停止计时。旧实验单独解释，不能合并进正式三库计时表。

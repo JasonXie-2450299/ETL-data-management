@@ -1,0 +1,533 @@
+{
+  "database": "movies_b_v1_638743b544",
+  "ods_uri": "file:<repo>/member_a/release/v1",
+  "ods_files": [
+    {
+      "file": "file:<repo>/member_a/release/v1/SHA256SUMS",
+      "bytes": 2690,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/audit.csv",
+      "bytes": 310,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/credit_evidence.csv",
+      "bytes": 13902548,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/director_evidence.csv",
+      "bytes": 2882222,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/harry_potter.csv",
+      "bytes": 719,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/harry_potter_evidence.csv",
+      "bytes": 114675,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/identity.csv",
+      "bytes": 2342596,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/identity_map.csv",
+      "bytes": 3998898,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/imdb_manifest.json",
+      "bytes": 1364,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/manifest.csv",
+      "bytes": 4279,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/manifest.json",
+      "bytes": 20055,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/movie_genre.csv",
+      "bytes": 886644,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/movie_person.csv",
+      "bytes": 2809251,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/movies.csv",
+      "bytes": 1539702,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/person.csv",
+      "bytes": 4235194,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/person_alias.csv",
+      "bytes": 9787007,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/product_audit.csv.gz",
+      "bytes": 3024498,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/product_edition.csv",
+      "bytes": 7240677,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/product_page.csv",
+      "bytes": 7771475,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/review_checks.json",
+      "bytes": 651,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/reviews/part-000.jsonl.gz",
+      "bytes": 79135183,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/reviews/part-001.jsonl.gz",
+      "bytes": 79701394,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/reviews/part-002.jsonl.gz",
+      "bytes": 71687126,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/reviews/part-003.jsonl.gz",
+      "bytes": 74663049,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/reviews/part-004.jsonl.gz",
+      "bytes": 69711706,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/reviews/part-005.jsonl.gz",
+      "bytes": 78522160,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/reviews/part-006.jsonl.gz",
+      "bytes": 80102287,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/reviews/part-007.jsonl.gz",
+      "bytes": 74413822,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/reviews/part-008.jsonl.gz",
+      "bytes": 74193166,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/reviews/part-009.jsonl.gz",
+      "bytes": 68262255,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/work_credit.csv",
+      "bytes": 2535400,
+      "replicas": 1
+    },
+    {
+      "file": "file:<repo>/member_a/release/v1/work_mapping.csv",
+      "bytes": 2291194,
+      "replicas": 1
+    }
+  ],
+  "tables": {
+    "ads_release_year": {
+      "location": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/ads_release_year",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/ads_release_year/_SUCCESS",
+          "bytes": 0,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/ads_release_year/part-00000-4dd99db5-25d2-41ff-90c5-686644fd3490-c000.snappy.parquet",
+          "bytes": 3035,
+          "replicas": 1
+        }
+      ]
+    },
+    "dim_edition": {
+      "location": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/dim_edition",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/dim_edition/_SUCCESS",
+          "bytes": 0,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/dim_edition/part-00000-f489fed2-e6db-464b-849a-fdc512882dd7-c000.snappy.parquet",
+          "bytes": 3347088,
+          "replicas": 1
+        }
+      ]
+    },
+    "dim_movie": {
+      "location": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/dim_movie",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/dim_movie/_SUCCESS",
+          "bytes": 0,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/dim_movie/part-00000-ae35bc07-ea02-4e2d-ba4c-80325a09d429-c000.snappy.parquet",
+          "bytes": 681254,
+          "replicas": 1
+        }
+      ]
+    },
+    "dim_person": {
+      "location": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/dim_person",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/dim_person/_SUCCESS",
+          "bytes": 0,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/dim_person/part-00000-3263b219-bfa1-4d3c-88b1-cedc7f3ebed2-c000.snappy.parquet",
+          "bytes": 1282790,
+          "replicas": 1
+        }
+      ]
+    },
+    "dws_score_day": {
+      "location": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/dws_score_day",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/dws_score_day/_SUCCESS",
+          "bytes": 0,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/dws_score_day/part-00000-99e7f491-483c-4c52-a3c5-72adf85532ed-c000.snappy.parquet",
+          "bytes": 101575,
+          "replicas": 1
+        }
+      ]
+    },
+    "fact_review": {
+      "location": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/_SUCCESS",
+          "bytes": 0,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=1997/part-00004-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 15747,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=1998/part-00005-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 278159,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=1999/part-00003-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 6693083,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=2000/part-00001-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 36588375,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=2001/part-00004-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 41788332,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=2002/part-00005-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 47166509,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=2003/part-00003-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 51842955,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=2004/part-00000-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 74776720,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=2005/part-00004-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 98358239,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=2006/part-00001-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 97699278,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=2007/part-00004-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 98118652,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=2008/part-00001-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 86655271,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=2009/part-00003-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 79485709,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=2010/part-00002-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 77732171,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=2011/part-00004-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 80861332,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/fact_review/review_year=2012/part-00004-85dbf005-96da-443c-8b11-31d716355058.c000.snappy.parquet",
+          "bytes": 83272519,
+          "replicas": 1
+        }
+      ]
+    },
+    "hp_evidence": {
+      "location": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/hp_evidence",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/hp_evidence/_SUCCESS",
+          "bytes": 0,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/hp_evidence/part-00000-5262b4a4-449d-455f-bb76-d47e7843c583-c000.snappy.parquet",
+          "bytes": 38417,
+          "replicas": 1
+        }
+      ]
+    },
+    "hp_work": {
+      "location": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/hp_work",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/hp_work/_SUCCESS",
+          "bytes": 0,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/hp_work/part-00000-5012a676-2eac-4798-a75b-f3f31c04811f-c000.snappy.parquet",
+          "bytes": 3377,
+          "replicas": 1
+        }
+      ]
+    },
+    "movie_genre": {
+      "location": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/movie_genre",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/movie_genre/_SUCCESS",
+          "bytes": 0,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/movie_genre/part-00000-a969e6d0-bd56-4928-9fb2-717a8b27d5b4-c000.snappy.parquet",
+          "bytes": 178193,
+          "replicas": 1
+        }
+      ]
+    },
+    "product_audit": {
+      "location": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/product_audit",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/product_audit/_SUCCESS",
+          "bytes": 0,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/product_audit/part-00000-ae66241e-1de2-4fe6-bca7-50b3793ba18c-c000.snappy.parquet",
+          "bytes": 3783563,
+          "replicas": 1
+        }
+      ]
+    },
+    "product_page": {
+      "location": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/product_page",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/product_page/_SUCCESS",
+          "bytes": 0,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/product_page/part-00000-8cefc533-5f13-47cc-a7f2-34860cad1a3f-c000.snappy.parquet",
+          "bytes": 3942336,
+          "replicas": 1
+        }
+      ]
+    },
+    "release_info": {
+      "location": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/release_info",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/release_info/_SUCCESS",
+          "bytes": 0,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/release_info/part-00000-05991a01-58c8-4163-bda3-9e0c46cd0de9-c000.snappy.parquet",
+          "bytes": 2984,
+          "replicas": 1
+        }
+      ]
+    },
+    "review_sentiment": {
+      "location": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/review_sentiment",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/review_sentiment/_SUCCESS",
+          "bytes": 0,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/review_sentiment/part-00000-0fdd931e-cb8a-48a7-b3e3-6cf0abb91823-c000.snappy.parquet",
+          "bytes": 6758444,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/review_sentiment/part-00001-0fdd931e-cb8a-48a7-b3e3-6cf0abb91823-c000.snappy.parquet",
+          "bytes": 8695411,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/review_sentiment/part-00002-0fdd931e-cb8a-48a7-b3e3-6cf0abb91823-c000.snappy.parquet",
+          "bytes": 7018120,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/review_sentiment/part-00003-0fdd931e-cb8a-48a7-b3e3-6cf0abb91823-c000.snappy.parquet",
+          "bytes": 7801923,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/review_sentiment/part-00004-0fdd931e-cb8a-48a7-b3e3-6cf0abb91823-c000.snappy.parquet",
+          "bytes": 9166799,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/review_sentiment/part-00005-0fdd931e-cb8a-48a7-b3e3-6cf0abb91823-c000.snappy.parquet",
+          "bytes": 8113008,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/review_sentiment/part-00006-0fdd931e-cb8a-48a7-b3e3-6cf0abb91823-c000.snappy.parquet",
+          "bytes": 7465847,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/review_sentiment/part-00007-0fdd931e-cb8a-48a7-b3e3-6cf0abb91823-c000.snappy.parquet",
+          "bytes": 7361247,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/review_sentiment/part-00008-0fdd931e-cb8a-48a7-b3e3-6cf0abb91823-c000.snappy.parquet",
+          "bytes": 9074533,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/review_sentiment/part-00009-0fdd931e-cb8a-48a7-b3e3-6cf0abb91823-c000.snappy.parquet",
+          "bytes": 10416514,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/review_sentiment/part-00010-0fdd931e-cb8a-48a7-b3e3-6cf0abb91823-c000.snappy.parquet",
+          "bytes": 821430,
+          "replicas": 1
+        }
+      ]
+    },
+    "scope_audit": {
+      "location": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/scope_audit",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/scope_audit/_SUCCESS",
+          "bytes": 0,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/scope_audit/part-00000-824c51c1-8d77-4ffb-b233-66f59ebf78eb-c000.snappy.parquet",
+          "bytes": 2097,
+          "replicas": 1
+        }
+      ]
+    },
+    "work_credit": {
+      "location": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/work_credit",
+      "provider": "PARQUET",
+      "files": [
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/work_credit/_SUCCESS",
+          "bytes": 0,
+          "replicas": 1
+        },
+        {
+          "file": "file:<repo>/member_b/work/hive/movies_b_v1_638743b544.db/work_credit/part-00000-948b5c8b-28eb-4274-b442-69a104f62f6c-c000.snappy.parquet",
+          "bytes": 1240566,
+          "replicas": 1
+        }
+      ]
+    }
+  }
+}
