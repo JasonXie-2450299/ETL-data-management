@@ -59,8 +59,37 @@ def group(call, req, expected=None):
                           **summarize(times[1:])) for e,times in tags.items()]
 
 
+def check_history(data, web):
+    """Only the published run can supply the three columns, even with local history."""
+    check(web['version']==data['version'] and web['rejected']==web['file_errors']==0,
+          'Wrong page version or rejected records')
+    check(data.get('all_defaults_matched') and data['run_id'] and not data['failures'],'Incomplete team run')
+    keys = {(q,e) for q in catalog.BY_ID for e in ENGINES}
+    actual = [r for r in web['records'] if r['source']=='exchange' and r['run_id']==data['run_id']
+              and r['phase']==data['phase']]
+    fields = ('version','params','median_ms','mean_ms','runs')
+    def keyed(rows):
+        entries = {(r['query_id'],r['engine']):[r[k] for k in fields] for r in rows}
+        check(set(entries)==keys and len(entries)==len(rows),'Missing or duplicate published rows')
+        return entries
+    check(keyed(actual)==keyed(data['records']),'Displayed benchmarks differ from this run')
+    return dict(version=data['version'],run_id=data['run_id'],phase=data['phase'],
+                exchange_matches=len(actual),local_history=sum(r['source']=='local' for r in web['records']),
+                rejected=web['rejected'],file_errors=web['file_errors'])
+
+
 def probe(base, edition, name):
     """Capture a live Q01 response without starting or stopping any services."""
+    if name=='history':
+        out = B/'results/team'/edition
+        data = read(out/'benchmarks.json')
+        check(data['version']==VERSIONS[edition],'Wrong edition')
+        with urlopen(base+'/',timeout=20) as res:
+            check(res.status==200 and res.read(),'Missing homepage')
+        result = check_history(data,request(base+'/api/benchmarks'))
+        save(out/'page_qa.json',dict(result,homepage_status=200))
+        print(edition,data['run_id'],result['exchange_matches'],'verified page records')
+        return
     req = dict(version=VERSIONS[edition],query_id='Q01',params=catalog.validate('Q01',{}))
     response = request(base+'/api/query',req)
     check(all(response[k]==v for k,v in req.items()),'Unexpected probe parameters')
@@ -132,7 +161,7 @@ if __name__=='__main__':
     p.add_argument('--base',default='http://127.0.0.1:8781')
     action = p.add_mutually_exclusive_group(required=True)
     action.add_argument('--config',type=Path)
-    action.add_argument('--probe',choices=['Q01','outage'])
+    action.add_argument('--probe',choices=['Q01','outage','history'])
     p.add_argument('--cases',type=Path)
     args = p.parse_args()
     if args.probe:

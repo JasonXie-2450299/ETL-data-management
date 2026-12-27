@@ -1,6 +1,9 @@
 """Contract and negative tests. Network and JVM are unnecessary."""
+import asyncio
+from contextlib import asynccontextmanager
 import csv
 import gzip
+import os
 import sqlite3
 import unittest
 from unittest.mock import Mock, patch
@@ -12,11 +15,62 @@ from common import A,B,WORK,catalog, compare, equal, measure, read, save, stages
 from export_labels import export
 from source_check import sha
 from spark_reader import query, catalog_sql
-from team_bench import execute, group, probe
+from team_bench import check_history, execute, group, probe
 from warehouse import TABLES, verify
 
 
 class ContractTests(unittest.TestCase):
+    def test_page_does_not_fill_from_another_run(self):
+        from benchmark_history import read_benchmarks
+        data = read(B/'results/team/sample/benchmarks.json')
+        data.update(run_id='test-run',phase='optimized')
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            save(d/'exchange/benchmarks.json',data)
+            web = read_benchmarks(d,'opengauss','sample',data['version'])
+            self.assertEqual(check_history(data,web)['exchange_matches'],42)
+            web['records'].reverse()
+            self.assertEqual(check_history(data,web)['exchange_matches'],42)
+            for changed in (dict(source='local'),dict(run_id='other'),dict(phase='baseline'),dict(runs=4)):
+                tampered = dict(web,records=[dict(web['records'][0],**changed),*web['records'][1:]])
+                with self.assertRaises(ValueError):
+                    check_history(data,tampered)
+
+    def test_team_lifespan(self):
+        import team_api
+        events = []
+
+        @asynccontextmanager
+        async def graph_lifespan(app):
+            events.append('graph start')
+            try:
+                yield {'graph': 'ready'}
+            finally:
+                events.append('graph close')
+
+        async def use_app(app):
+            async with app.router.lifespan_context(app) as state:
+                self.assertEqual(state,{'graph':'ready'})
+
+        with patch.dict(os.environ,{'MOVIES_B_EDITION':'sample','EDITION':'sample'}), \
+             patch('team_api.initialize') as init,patch('member_c.api.create_app') as create:
+            reader = init.return_value
+            reader.version = 'movies-v1-sample'
+            reader.spark.stop.side_effect = lambda:events.append('spark stop')
+            create.return_value.router.lifespan_context = graph_lifespan
+            with self.assertRaises(ValueError):
+                team_api.create_app('v1')
+            init.assert_not_called()
+            asyncio.run(use_app(team_api.create_app('sample')))
+            self.assertEqual(events,['graph start','graph close','spark stop'])
+
+    def test_phase_required_before_query(self):
+        with patch('team_bench.request') as request:
+            for phase in (None,'','unspecified'):
+                with self.assertRaisesRegex(ValueError,'phase'):
+                    execute('http://localhost','v1',dict(phase=phase),{})
+            request.assert_not_called()
+
     def test_export_label_ids(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

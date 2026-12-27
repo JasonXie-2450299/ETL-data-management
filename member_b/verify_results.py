@@ -69,7 +69,33 @@ def spark_results(scope):
     print(scope,tests['defaults'],'queries,',len(stages),'stages, task starts by executor',dict(workers))
 
 
-def team_results(edition, probes=False):
+def verify_acceptance(dr, env, pkg, manifest):
+    page = read(dr/'page_qa.json')
+    check(all(page[k]==env[k] for k in ('version','run_id','phase')) and
+          page['homepage_status']==200 and page['exchange_matches']==len(catalog.BY_ID)*len(ENGINES)
+          and page['file_errors']==page['rejected']==0,'Page benchmark history')
+    gauss = read(dr/'opengauss_qa.json')
+    check(gauss['version']==env['version'] and gauss['phase']==env['phase']
+          and gauss['status']=='passed' and gauss['scope_totals']=='matched'
+          and len(gauss['tests'])==12 and all(n==0 for n in gauss['tests'].values()),'openGauss checks')
+    graph = read(dr/'graph_qa.json')
+    record = graph['release_record']
+    check(graph['passed'] and not graph['failures'] and record['observed']==record['expected']
+          and record['observed']['version']==env['version'] and record['observed']['stage']=='complete'
+          and record['observed']['fingerprint']==read(dr/'graph.json')['content_fingerprint'],'Neo4j release')
+    check(len(graph['nodes'])==10 and len(graph['relationships'])==9 and
+          all(item['pass'] and item['expected']==item['observed'] and item['difference']==0
+              for key in ('nodes','relationships') for item in graph[key].values()),'Neo4j counts')
+    if env['phase']=='optimized':
+        check(len(graph['indexes'])==6 and all(v=='ONLINE' for v in graph['indexes'].values()),'Neo4j indexes')
+    spark = read(ROOT/dr.name/'quality.json')
+    for name,node,expected in [('dim_movie','Movie',manifest['quality']['works']),
+                               ('dim_edition','Edition',manifest['quality']['products']),
+                               ('fact_review','Review',pkg['reviews'])]:
+        check(spark['counts'][name]==gauss['counts'][name]==graph['nodes'][node]['observed']==expected,name)
+
+
+def team_results(edition, probes=False, full=False):
     dr = ROOT/'team'/edition
     bench = read(dr/'benchmarks.json')
     raw = read(dr/'raw.json')
@@ -88,11 +114,10 @@ def team_results(edition, probes=False):
     check(env['manifest_sha256']==pkg['manifest_sha256'] and
           env['api_counts']==dict(movies=qa['works'],products=qa['products'],reviews=pkg['reviews']),'API counts')
     check(all(g['started_utc']==env['started_utc']==bench['started_utc'] for g in raw),'Mixed benchmark runs')
-    if any('run_id' in row or 'phase' in row for row in [env,bench,*raw]):
-        check(env.get('phase') in ('baseline','optimized') and env.get('run_id') and
-              all(row.get('run_id')==env['run_id'] and row.get('phase')==env['phase']
-                  for row in [bench,*raw]),'Run ID or phase mismatch')
-        check(read(dr/'exchange.json')==bench,'Team exchange is incomplete')
+    check(env.get('phase') in ('baseline','optimized') and env.get('run_id') and
+          all(row.get('run_id')==env['run_id'] and row.get('phase')==env['phase']
+              for row in [bench,*raw]),'Run ID or phase mismatch')
+    check(read(dr/'exchange.json')==bench,'Team exchange is incomplete')
     check(env['version']==bench['version'] and env['warmup']==1 and env['repeats']==5,'team settings')
     check(bench['version']==VERSIONS[edition] and bench['all_defaults_matched'] and not bench['failures'],'team status')
     groups = {(r['query_id'],r['engine']):r for r in bench['records']}
@@ -112,7 +137,9 @@ def team_results(edition, probes=False):
                       and a['engines'][e]['result_sha256']==digest(ref[q]) for a in attempts),(q,e,'result digest'))
             check([a['engines'][e]['elapsed_ms'] for a in attempts]==[r['warmup_ms']]+r['times_ms'],q)
             verify_times(r)
-    if probes:
+    if full:
+        verify_acceptance(dr,env,pkg,manifest)
+    if probes or full:
         req = dict(version=bench['version'],query_id='Q01',params=catalog.validate('Q01',{}))
         for name,state in [('Q01','matched'),('outage','partial')]:
             response = read(dr/(name+'.json'))
@@ -132,9 +159,12 @@ if __name__=='__main__':
     p = argparse.ArgumentParser()
     p.add_argument('scope',choices=['sample','v1','cluster/sample','cluster/v1','team/sample','team/v1'])
     p.add_argument('--probes',action='store_true',help='Also check the online and outage Q01 responses')
+    p.add_argument('--full',action='store_true',help='Check team probes, warehouse counts, graph indexes and web results')
     args = p.parse_args()
     scope = args.scope
     if scope.startswith('team/'):
-        team_results(scope.split('/')[1],args.probes)
+        team_results(scope.split('/')[1],args.probes,args.full)
     else:
+        if args.full or args.probes:
+            p.error('--full and --probes require a team scope')
         spark_results(scope)

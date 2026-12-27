@@ -70,8 +70,9 @@ def build(target):
             check(data.get('all_defaults_matched') and not data['failures'] and
                   len(data['records'])==3*len(catalog.BY_ID),'Run all default queries successfully first')
             env = read(root/'environment.json')
-            check(env['version']==data['version'] and env['started_utc']==data['started_utc'],'Wrong environment')
+            check(all(env[k]==data[k] for k in ('version','run_id','phase','started_utc')),'Wrong environment')
             note += f" · {len(catalog.BY_ID)} 项查询全部一致 · {env['configuration']['hardware']}"
+            note += f" · {data['phase']} · 轮次 {data['run_id']}"
         elif target.startswith('cluster/'):
             note += ' · 单机双执行器 · HDFS 双副本'
         if not team:
