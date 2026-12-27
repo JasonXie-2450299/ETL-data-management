@@ -1,5 +1,14 @@
-# ETL-data-management
-ETL数据管理
+# 电影数据仓库与查询平台
+
+[项目报告 PDF](docs/项目报告.pdf) · [报告源稿](docs/项目报告.md) · [数据存储设计说明与测试](docs/数据存储设计说明.md) · [提交前收尾清单](docs/提交前收尾清单.md)
+
+正式版 `movies-v1` 已完成 Q01–Q14 的同轮三库核对。Q15 为附加用例，尚缺 openGauss 实机及正式三库同轮结果。各成员章节保留各自实验当时的范围，整体验收状态以总报告和清单为准。
+
+| 模块 | 实现与实测 |
+|---|---|
+| A　数据发布、openGauss、页面 | [工程说明](member_a/README.md) · [关系库实验](member_a/docs/relational_report.md) |
+| B　Hive、Spark SQL、三库联测 | [工程说明](member_b/README.md) · [分布式实验](member_b/报告章节.md) · [三库同轮结果](member_b/results/team/v1/benchmarks.json) |
+| C　Neo4j、FastAPI | [工程说明](member_c/README.md) · [索引优化与执行计划](member_c/results/neo4j/movies-v1/报告.md) · [复核方法](member_c/results/neo4j/movies-v1/README.md) |
 
 ## 电影数据仓库 · 组员 A
 
