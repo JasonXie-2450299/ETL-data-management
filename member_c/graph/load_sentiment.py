@@ -4,13 +4,16 @@ from pathlib import Path
 
 from member_c import api  # Make the shared member_a/app modules importable.
 from .import_release import batched
-from .reader import Neo4jReader
+from .reader import Neo4jReader, sentiment_sources
 from sentiment import METHOD, VERSIONS, handoff, rows
 
 
 def install(reader, source, receipt):
     if reader.check_version() != receipt["version"]:
         raise ValueError("Neo4j 发布版本不一致")
+    label_source = sentiment_sources(receipt["version"]).get(receipt["sha256"])
+    if not label_source:
+        raise ValueError("标签摘要未在当前发布版本中登记。")
     with reader.driver.session(database=reader.database) as s:
         if s.run("MATCH (r:Review) RETURN count(r) AS n").single()["n"] != receipt["unique_ids"]:
             raise ValueError("评论数量不匹配")
@@ -38,8 +41,8 @@ def install(reader, source, receipt):
             if count != totals['positive']:
                 raise ValueError("正面评论与电影关联数量不一致")
             tx.run("""MATCH (d:DataRelease) SET d.sentiment_stage='complete',
-                      d.sentiment_method=$method,d.sentiment_sha256=$digest""",
-                   method=METHOD,digest=receipt["sha256"]).consume()
+                      d.sentiment_method=$method,d.sentiment_sha256=$digest,d.sentiment_source=$source""",
+                   method=METHOD,digest=receipt["sha256"],source=label_source).consume()
             tx.commit()
     return totals
 

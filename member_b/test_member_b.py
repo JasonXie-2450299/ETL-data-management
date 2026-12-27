@@ -238,6 +238,38 @@ class ContractTests(unittest.TestCase):
             self.assertEqual(sum(x['review_count'] for x in ref['Q07']),1939 if edition=='sample' else 126722)
             self.assertEqual(sum(x['page_count'] for x in ref['Q12']),20)
 
+    def test_v2_reference_grains_and_missing_starring(self):
+        from common import release_pin
+        pin = release_pin('v2')
+        self.assertEqual((pin['version'],pin['reviews']),('movies-v2',645264))
+        manifest = A/'results/manifests/v2/manifest.json'
+        self.assertEqual(sha(manifest),pin['manifest_sha256'])
+        labels = read(B/'results/v2/labels.json')
+        self.assertEqual((labels['version'],labels['manifest_sha256'],labels['unique_ids']),
+                         (pin['version'],pin['manifest_sha256'],pin['reviews']))
+        ref = read(A/'results/opengauss/v2/reference_results.json')
+        self.assertEqual(set(ref),set(catalog.BASE_IDS))
+        self.assertTrue(ref['Q05'])
+        self.assertTrue(all(row['starring_count'] is None for row in ref['Q05']))
+        movies, = (r for r in ref['Q11'] if r['category']=='电影')
+        self.assertEqual((movies['product_count'],movies['dedup_reviews']),(21918,1291792))
+        self.assertEqual(sum(r['review_count'] for r in ref['Q12']),3325)
+
+    def test_q05_partial_starring_evidence(self):
+        # Execute the exact portable statement used by the Spark reader.
+        db = sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
+        db.executescript("""
+            CREATE TABLE dim_person(identity_key TEXT, canonical_name TEXT);
+            CREATE TABLE work_credit(work_id TEXT, identity_key TEXT, credit_role TEXT);
+            INSERT INTO dim_person VALUES ('p1','Same Name'),('p2','Same Name');
+            INSERT INTO work_credit VALUES ('w1','p1','actor'),('w2','p1','actor'),
+                ('w1','p1','starring'),('w1','p2','actor');
+        """)
+        sql, args = query('Q05',{'actor':'Same Name'})
+        self.assertEqual(db.execute(sql,args).fetchall(),
+                         [('Same Name',2,1,'p1'),('Same Name',1,None,'p2')])
+
     @unittest.skipUnless((B/'results/demo/reference_results.json').exists() and (WORK/'demo').exists(),'Run local demo first')
     def test_local_sql_oracle(self):
         # A separate in-memory SQL execution for the small local fixture only.

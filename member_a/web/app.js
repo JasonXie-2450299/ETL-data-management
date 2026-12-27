@@ -359,7 +359,7 @@ function chart(){
     title.textContent=q.id==="Q11"?"商品筛选审计":"指标排行";
     const display=points.slice().sort((a,b)=>b.v-a.v).slice(0,q.id==="Q11"?12:5);
     box.innerHTML='<div class="rank">'+display.map(p=>'<div class="rankRow"><span title="'+esc(p.k)+'">'+esc(p.k)+'</span><div class="track"><i style="width:'+Math.max(0,p.v*100/max)+'%"></i></div><b>'+num(p.v)+'</b></div>').join("")+'</div>'+
-      (q.id==="Q11"?'<p class="note">未确认项单列，不能直接计入非电影商品。</p>':points.length>display.length?'<p class="note">按所选指标展示当前结果前五项。</p>':"");
+      (q.id==="Q11"?'<p class="note">Q11 统计商品内去重评论。待确认商品单列，不能直接计入非电影商品。</p>':points.length>display.length?'<p class="note">按所选指标展示当前结果前五项。</p>':"");
   }
 }
 function facts(items){return '<div class="facts">'+items.map(([k,v])=>'<div class="fact">'+esc(k)+'<b>'+esc(val(v))+'</b></div>').join("")+'</div>';}
@@ -462,7 +462,8 @@ function showHistory(){
 $("version").onclick=()=>{
   if(!cat){config();return;}
   const s=cat.stats||{};
-  dialog("数据版本 · "+cat.version,facts([["电影作品",s.movies],["商品版本",s.products],["有效去重评论",s.reviews],["人物身份标识",s.people]])+
+  dialog("数据版本 · "+cat.version,facts([["电影作品",s.movies],["商品版本",s.products],[cat.version==="movies-v2"?"作品去重评论":"商品内去重评论",s.reviews],["人物身份标识",s.people]])+
+      (cat.version==="movies-v2"?'<p class="note">电影评分、关注度与正面评论按作品去重，Q11 保留商品内去重数。42 部作品仍有同名演员待复核。</p>':"")+
       '<p class="note">按作品编号统计电影，按 ASIN 统计商品。上映年份与评论时间分别统计，快照引用不等于已验证快照。</p><p class="note">SQLite 预览耗时独立列出，不计入三库基准结果。</p>');
 };
 $("history").onclick=showHistory;$("config").onclick=config;

@@ -1,0 +1,137 @@
+[
+  {
+    "engine": "opengauss",
+    "query_id": "Q01",
+    "version": "movies-v2",
+    "mode": "baseline",
+    "params": {
+      "start_year": 2000,
+      "end_year": 2012
+    },
+    "sql": "SELECT release_year,COUNT(*) AS movie_count,SUM(product_count) AS product_count,SUM(review_count) AS review_count\nFROM dim_movie WHERE release_year BETWEEN ? AND ? GROUP BY release_year ORDER BY release_year",
+    "args": [
+      2000,
+      2012
+    ],
+    "run_id": "784e9b20f5574360a82a0fba0acb179a",
+    "phase": "baseline",
+    "source_hash": "0019b6f80dbc59a1dea128abac0674cc912e60f79104ee07f0d7bb9fa89f3c4f",
+    "warmups": 1,
+    "rows": 13,
+    "result_sha256": "9b73a38ed516ea237315d8da99694646253b0f0bdfaf16cae98f7951a32bb928",
+    "warmup_ms": 3.1363,
+    "times_ms": [
+      2.4854,
+      2.3332,
+      3.5359,
+      2.1436,
+      2.2196
+    ],
+    "runs": 5,
+    "median_ms": 2.3332,
+    "mean_ms": 2.5435,
+    "min_ms": 2.1436,
+    "max_ms": 3.5359
+  },
+  {
+    "engine": "opengauss",
+    "query_id": "Q02",
+    "version": "movies-v2",
+    "mode": "baseline",
+    "params": {
+      "year": 2010,
+      "grain": "month"
+    },
+    "sql": "SELECT CASE CAST(? AS VARCHAR(12)) WHEN 'month' THEN d.month_no WHEN 'quarter' THEN d.quarter_no ELSE d.iso_weekday END AS period_no,\n COUNT(*) AS review_count,ROUND(CAST(AVG(r.score) AS NUMERIC),3) AS avg_score\nFROM fact_review r JOIN dim_day d ON d.day_id=r.day_id WHERE d.calendar_year=? GROUP BY 1 ORDER BY 1",
+    "args": [
+      "month",
+      2010
+    ],
+    "run_id": "784e9b20f5574360a82a0fba0acb179a",
+    "phase": "baseline",
+    "source_hash": "0019b6f80dbc59a1dea128abac0674cc912e60f79104ee07f0d7bb9fa89f3c4f",
+    "warmups": 1,
+    "rows": 12,
+    "result_sha256": "a927be1243a94f3d122cdf61a9a318563d15c33db0f8193b1df4f913f8b5165a",
+    "warmup_ms": 155.6535,
+    "times_ms": [
+      125.9518,
+      113.497,
+      111.3181,
+      126.2395,
+      135.9637
+    ],
+    "runs": 5,
+    "median_ms": 125.9518,
+    "mean_ms": 122.594,
+    "min_ms": 111.3181,
+    "max_ms": 135.9637
+  },
+  {
+    "engine": "opengauss",
+    "query_id": "Q07",
+    "version": "movies-v2",
+    "mode": "baseline",
+    "params": {
+      "year": 2011
+    },
+    "sql": "SELECT score,COUNT(*) AS review_count FROM fact_review WHERE day_id BETWEEN ? AND ? GROUP BY score ORDER BY score",
+    "args": [
+      20110101,
+      20111231
+    ],
+    "run_id": "784e9b20f5574360a82a0fba0acb179a",
+    "phase": "baseline",
+    "source_hash": "0019b6f80dbc59a1dea128abac0674cc912e60f79104ee07f0d7bb9fa89f3c4f",
+    "warmups": 1,
+    "rows": 5,
+    "result_sha256": "e2e41a153b3e831acb52bb1386273a1097a037856c14bf3eb18a06406d63e71f",
+    "warmup_ms": 179.3929,
+    "times_ms": [
+      156.0792,
+      123.4784,
+      181.5892,
+      183.7835,
+      119.5165
+    ],
+    "runs": 5,
+    "median_ms": 156.0792,
+    "mean_ms": 152.8894,
+    "min_ms": 119.5165,
+    "max_ms": 183.7835
+  },
+  {
+    "engine": "opengauss",
+    "query_id": "Q09",
+    "version": "movies-v2",
+    "mode": "baseline",
+    "params": {
+      "min_films": 2,
+      "limit": 20
+    },
+    "sql": "SELECT p.canonical_name AS actor_a,q.canonical_name AS actor_b,x.movie_count,x.id_a,x.id_b FROM\n (SELECT a.identity_key AS id_a,b.identity_key AS id_b,COUNT(*) AS movie_count FROM work_credit a JOIN work_credit b\n ON a.work_id=b.work_id AND a.identity_key<b.identity_key\n WHERE a.credit_role='actor' AND b.credit_role='actor' GROUP BY a.identity_key,b.identity_key HAVING COUNT(*)>=?) x\n JOIN dim_person p ON x.id_a=p.identity_key JOIN dim_person q ON x.id_b=q.identity_key\n ORDER BY x.movie_count DESC,x.id_a,x.id_b LIMIT ?",
+    "args": [
+      2,
+      20
+    ],
+    "run_id": "784e9b20f5574360a82a0fba0acb179a",
+    "phase": "baseline",
+    "source_hash": "0019b6f80dbc59a1dea128abac0674cc912e60f79104ee07f0d7bb9fa89f3c4f",
+    "warmups": 1,
+    "rows": 20,
+    "result_sha256": "1d9b8b9236e88205b1d0f15d33dc9c5ff916a4bca1e1242d9d8741a66c2d51ac",
+    "warmup_ms": 116.7746,
+    "times_ms": [
+      65.4257,
+      49.2267,
+      39.7265,
+      81.9899,
+      45.8747
+    ],
+    "runs": 5,
+    "median_ms": 49.2267,
+    "mean_ms": 56.4487,
+    "min_ms": 39.7265,
+    "max_ms": 81.9899
+  }
+]

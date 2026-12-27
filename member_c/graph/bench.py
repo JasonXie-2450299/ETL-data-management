@@ -1,6 +1,6 @@
 """Run the shared Q01–Q14 catalog and export benchmark records.
 
-Use A's reference for the original catalog and B's Spark result for optional Q15.
+Use A's reference for the original catalog and B's verified label reference for optional Q15.
 """
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ if str(APP) not in sys.path:
 
 from catalog import BASE_IDS, BY_ID
 from fastapi_adapter import _checked, _same
+from .import_release import EDITIONS
 from .reader import Neo4jReader
 
 
@@ -75,7 +76,7 @@ def check_phase(reader, phase):
 
 
 def benchmark(dataset: str, runs: int, query_ids: list[str] | None = None, reader=None, *, phase=None) -> dict:
-    edition = "sample" if dataset == "movies-v1-sample" else "v1"
+    edition = EDITIONS[dataset]
     catalog_path = ROOT / "member_a" / "docs" / "query_catalog.json"
     queries = json.loads(catalog_path.read_text(encoding="utf-8"))
     reference = reference_results(dataset, edition)
@@ -153,6 +154,8 @@ def merge_shared(shared: Path, dataset: str, records: list[dict]) -> Path:
         candidate = json.loads(shared.read_text(encoding="utf-8-sig"))
         if not isinstance(candidate, dict) or not isinstance(candidate.get("records"), list):
             raise ValueError("共享计时文件格式错误，已保留原文件。")
+        if candidate.get("version") != dataset and "movies-v2" in (dataset, candidate.get("version")):
+            raise ValueError("v2 必须使用单独的计时文件，已保留原文件。")
         if candidate.get("version") == dataset:
             replaced = {record_key(r) for r in records}
             defaults = {k: candidate[k] for k in ("run_id", "phase", "mode") if k in candidate}
@@ -170,7 +173,7 @@ def merge_shared(shared: Path, dataset: str, records: list[dict]) -> Path:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", choices=["movies-v1", "movies-v1-sample"], default="movies-v1")
+    parser.add_argument("--dataset", choices=sorted(EDITIONS), default="movies-v1")
     parser.add_argument("--runs", type=int, default=5)
     parser.add_argument("--query", action="append", dest="queries")
     parser.add_argument("--phase", choices=["baseline", "optimized"], required=True)
@@ -182,7 +185,10 @@ def main():
     out = ROOT / "member_c" / "results" / "neo4j" / args.dataset / f"{args.phase}{suffix}.json"
     write_report(out, report)
     if args.phase == "optimized":
-        print(merge_shared(ROOT / "member_a" / "exchange" / "benchmarks.json", args.dataset, report["records"]))
+        exchange = ROOT / "member_a" / "exchange"
+        if EDITIONS[args.dataset] == "v2":
+            exchange = exchange / "v2"
+        print(merge_shared(exchange / "benchmarks.json", args.dataset, report["records"]))
     print(out)
     print(json.dumps({"records": len(report["records"]), "phase": args.phase}, ensure_ascii=False))
 

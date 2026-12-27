@@ -14,13 +14,13 @@ MEMBER_B = ROOT / "member_b"
 if str(MEMBER_A_APP) not in sys.path:
     sys.path.insert(0, str(MEMBER_A_APP))
 
-EDITIONS = {"movies-v1": "v1", "movies-v1-sample": "sample"}
+from .graph.import_release import EDITIONS
 
 
 def resolve_dataset(dataset=None) -> str:
     dataset = dataset or os.environ.get("MOVIES_DATASET", "movies-v1")
     if dataset not in EDITIONS:
-        raise ValueError("MOVIES_DATASET 必须为 movies-v1 或 movies-v1-sample。")
+        raise ValueError("MOVIES_DATASET 必须为 movies-v1、movies-v1-sample 或 movies-v2。")
     return dataset
 
 

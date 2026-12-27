@@ -2,7 +2,9 @@
 
 [项目报告 PDF](docs/项目报告.pdf) · [报告源稿](docs/项目报告.md) · [数据存储设计说明与测试](docs/数据存储设计说明.md) · [提交前收尾清单](docs/提交前收尾清单.md)
 
-正式版 `movies-v1` 已完成 Q01–Q14 的同轮三库核对。Q15 已在独立联测轮次完成 openGauss、Spark SQL 和 Neo4j 三库核对。各成员章节保留各自实验当时的范围，整体验收状态以总报告和清单为准。
+**优先使用 [movies-v2 修订版](docs/修订版说明.md)**。相同的 15,578 部电影和 21,918 个商品，按作品去重后保留 645,264 条评论。参见[上游 ETL](upstream/README.md)、[发布清单](member_a/results/manifests/v2/manifest.json)和 [openGauss 复测](member_a/results/opengauss/v2/qa.json)。v2 已接入三库代码，Spark 与 Neo4j 的 v2 全量实测待复跑。下文原始样本和三库性能证据属于 v1。
+
+原版 `movies-v1` 已完成 Q01–Q14 的同轮三库核对。Q15 已在独立联测轮次完成 openGauss、Spark SQL 和 Neo4j 三库核对。各成员章节保留各自实验当时的范围，整体验收状态以总报告和清单为准。
 
 | 模块 | 实现与实测 |
 |---|---|
@@ -14,7 +16,7 @@
 
 [工程与运行说明](member_a/README.md) · [B、C 交接说明](member_a/deliverables/交接说明.md) · [数据契约](member_a/docs/data_contract.md) · [接口约定](member_a/docs/api_contract.md)
 
-组员 A 负责统一数据导出、openGauss 关系仓库和查询页面。正式版包含 15,578 部电影、21,918 个商品和 1,291,792 条去重评论。仓库保存源代码、版本清单、测试结果与报告。评论数据包和数据库通过组内渠道另行提供。
+组员 A 负责统一数据导出、openGauss 关系仓库和查询页面。原版按商品内去重得到 1,291,792 条评论观测。仓库保存源代码、版本清单、测试结果与报告。评论数据包和数据库通过组内渠道另行提供。
 
 | 需要查看的内容 | 入口 |
 |---|---|

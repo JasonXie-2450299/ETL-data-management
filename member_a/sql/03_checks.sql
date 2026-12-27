@@ -35,7 +35,10 @@ WHERE a.n IS NULL OR a.n<>h.page_count OR a.v<>h.version_count OR a.checked_html
 -- qa.py also checks every category's five totals against the frozen manifest.
 SELECT CASE WHEN COUNT(*)=6
     AND COUNT(DISTINCT CASE WHEN category IN ('movie','tv','non_movie','collection','other','pending') THEN category END)=6
-    AND MAX(CASE WHEN category='movie' THEN dedup_reviews END)=(SELECT COUNT(*) FROM fact_review)
+    -- Q11 always counts ASIN observations. qa.check_scope reconciles v2's exact delta with its sealed manifest.
+    AND (MAX(CASE WHEN category='movie' THEN dedup_reviews END)=(SELECT COUNT(*) FROM fact_review)
+         OR ((SELECT version_id FROM dw_release)='movies-v2'
+             AND MAX(CASE WHEN category='movie' THEN dedup_reviews END)>(SELECT COUNT(*) FROM fact_review)))
     AND MAX(CASE WHEN category='movie' THEN product_count END)=(SELECT COUNT(*) FROM dim_edition)
     THEN 0 ELSE 1 END AS audit_count_error FROM scope_audit;
 -- openGauss division may retain fractions. Apply FLOOR explicitly at each boundary.

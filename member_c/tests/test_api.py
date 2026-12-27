@@ -35,6 +35,28 @@ class ApiTests(unittest.TestCase):
             spark.assert_called_once_with(version)
             self.assertEqual(graph.return_value.close.call_count, 2)
 
+    def test_v2_q15_uses_matching_readers_and_rejects_v1(self):
+        from fastapi.testclient import TestClient
+        version = "movies-v2"
+        query = dict(version=version, query_id="Q15", params={})
+        result = dict(status="ok", row_count=1, elapsed_ms=1, error=None,
+                      rows=[dict(work_id="w1", title="Test", positive_reviews=3)])
+        with patch("fastapi_adapter.Service") as service, patch("member_c.graph.reader.Neo4jReader") as graph, \
+                patch.object(api, "load_spark_reader") as spark:
+            local = service.return_value
+            local.engine, local.version = "opengauss", version
+            local.request.side_effect = lambda req: dict(req, results=[dict(result,engine="opengauss")])
+            graph.return_value.execute.side_effect = lambda req: dict(req, **result, engine="neo4j")
+            spark.return_value = lambda req: dict(req, **result, engine="spark")
+            with TestClient(api.create_app(version)) as client:
+                self.assertEqual(client.post("/api/query", json=query).json()["status"], "matched")
+                old = dict(query,version="movies-v1")
+                self.assertEqual(client.post("/api/query", json=old).status_code, 400)
+            service.assert_called_once_with("opengauss", "v2")
+            graph.assert_called_once_with(version=version)
+            spark.assert_called_once_with(version)
+            graph.return_value.execute.assert_called_once()
+
     def test_failed_spark_start_closes_graph(self):
         with patch("fastapi_adapter.Service"), patch("member_c.graph.reader.Neo4jReader") as graph, \
                 patch.object(api, "load_spark_reader", side_effect=RuntimeError("Spark unavailable")):

@@ -4,7 +4,7 @@
 
 ## Q15 正面评价电影
 
-向 `POST /api/query` 提交 `{"version":"movies-v1","query_id":"Q15","params":{"min_positive":1,"limit":20}}`。两个参数均为可选整数，范围分别为 1–2,000,000 和 1–200。样本使用 movies-v1-sample。按 positive_reviews 降序、work_id 升序返回 work_id、title、positive_reviews。缺少同版标签的引擎返回 unavailable，成功查无结果返回 ok 和空数组。离线 SQLite 无法替代 openGauss 参与 matched 判定。详见[验收说明](../../docs/Q15情感标签接入与验收.md)。
+向 `POST /api/query` 提交 `{"version":"movies-v2","query_id":"Q15","params":{"min_positive":1,"limit":20}}`。两个参数均为可选整数，范围分别为 1–2,000,000 和 1–200。样本使用 movies-v1-sample。按 positive_reviews 降序、work_id 升序返回 work_id、title、positive_reviews。缺少同版标签的引擎返回 unavailable，成功查无结果返回 ok 和空数组。离线 SQLite 无法替代 openGauss 参与 matched 判定。详见[验收说明](../../docs/Q15情感标签接入与验收.md)。
 
 ## 启动和接入
 
@@ -72,7 +72,7 @@ def attach_to_existing_api(app, a, spark_reader, neo4j_reader):
 | GET /api/benchmarks | 返回当前版本可用的基准记录。空数组表示尚无数据 |
 | GET /api/lineage?work_id=imdb%3Att0241527 | 返回 version 和 rows。按 ASIN 展示正传商品的状态、原始和最终 URL、证据路径、抓取时间、网页哈希、匹配理由及本地核验标记 |
 
-正式版本为 movies-v1，样本为 movies-v1-sample。两者的参数、排序和响应结构相同。切换数据集后须重新读目录。非本次版本的请求返回 HTTP 400，不能混合两版行数和耗时。请求参数的合法范围、默认值及结果列见 [查询目录](query_catalog.json)，确定排序见 [关系库 SQL](../sql/queries.sql)。完整查询结果只受业务 limit 约束，页面分页不改变结果比较的行数。
+修订版为 movies-v2，历史版为 movies-v1，样本为 movies-v1-sample。三者的参数、排序和响应结构相同。v2 的评论按作品去重，Q11 保留原始商品内去重统计。切换数据集后须重新读目录。非本次版本的请求返回 HTTP 400，不能混合两版行数和耗时。请求参数的合法范围、默认值及结果列见 [查询目录](query_catalog.json)，确定排序见 [关系库 SQL](../sql/queries.sql)。完整查询结果只受业务 limit 约束，页面分页不改变结果比较的行数。
 
 ~~~json
 {"version":"movies-v1-sample","query_id":"Q01","params":{"start_year":2000,"end_year":2012}}

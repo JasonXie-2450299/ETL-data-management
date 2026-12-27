@@ -36,11 +36,17 @@ def classify(text):
     return 'positive' if score > 0 else 'negative' if score < 0 else 'neutral'
 
 
-def rebuild(edition):
+def rebuild(edition, bootstrap=False):
+    check(not bootstrap or edition == 'v2', 'Bootstrap is only available for movies-v2')
     folder, checksum, manifest = verify(edition)
-    ref = read(B / 'results' / edition / 'labels.json')
-    check(ref['method_version'] == METHOD and ref['manifest_sha256'] == checksum and
-          ref['version'] == VERSIONS[edition], 'Label reference version mismatch')
+    reference = B / 'results' / edition
+    # Bootstrap generates private candidate files only. Published references
+    # remain mandatory for subsequent rebuilds, even if --bootstrap is supplied.
+    first = bootstrap and not (reference / 'labels.json').exists()
+    if not first:
+        ref = read(reference / 'labels.json')
+        check(ref['method_version'] == METHOD and ref['manifest_sha256'] == checksum and
+              ref['version'] == VERSIONS[edition], 'Label reference version mismatch')
     out = WORK / 'q15' / edition
     out.mkdir(parents=True, exist_ok=True)
     target = out / 'review_sentiment.csv'
@@ -64,20 +70,31 @@ def rebuild(edition):
                         movies[row['work_id']] += 1
                     writer.writerow((key, label, METHOD))
             print(name, len(seen), flush=True)
-    check(totals == ref['labels'] and len(seen) == ref['unique_ids'], 'Label counts differ from Spark')
+    expected = sum(meta['rows'] for name, meta in manifest['files'].items() if name.startswith('reviews/'))
+    check(len(seen) == expected and expected > 0, 'Review count differs from manifest')
     top = sorted(movies.items(), key=lambda item: (-item[1], item[0]))[:20]
-    check(top == [(x['work_id'], x['positive_reviews']) for x in read(B/'results'/edition/'positive.json')],
-          'Q15 ranking differs from Spark')
-    receipt = dict(ref, file=target.name, sha256=sha(pending), bytes=pending.stat().st_size,
-                   source='frozen shards in manifest order', positive_works=len(movies), id_set_match=True)
-    pin = read(B.parent/'member_a/docs/q15_labels.json')[edition]
-    check(receipt['sha256'] == pin['sha256'], 'Label content differs from the frozen rebuild')
+    with (folder / 'movies.csv').open(encoding='utf-8-sig', newline='') as stream:
+        titles = {r['work_id']: r['title'] for r in csv.DictReader(stream)}
+    ranking = [dict(work_id=key, title=titles[key], positive_reviews=n) for key, n in top]
+    receipt = dict(version=VERSIONS[edition], manifest_sha256=checksum, file=target.name,
+                   sha256=sha(pending), bytes=pending.stat().st_size, method_version=METHOD,
+                   unique_ids=len(seen), labels=totals, coverage=round(1-totals['unknown']/expected, 6),
+                   id_set_match=True, source='Python rebuild from frozen shards in manifest order',
+                   positive_works=len(movies))
+    if not first:
+        check(totals == ref['labels'] and len(seen) == ref['unique_ids'], 'Label counts differ from reference')
+        check(ranking == read(reference / 'positive.json'), 'Q15 ranking differs from reference')
+        pin = read(B.parent/'member_a/docs/q15_labels.json')[edition]
+        check(receipt['sha256'] == pin['sha256'], 'Label content differs from the frozen rebuild')
     pending.replace(target)
     save(out / 'manifest.json', receipt)
+    save(out / 'positive.json', ranking)
     print(receipt)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('edition', choices=['sample', 'v1'])
-    rebuild(parser.parse_args().edition)
+    parser.add_argument('edition', choices=['sample', 'v1', 'v2'])
+    parser.add_argument('--bootstrap', action='store_true', help='Generate the first private v2 reference before publication')
+    args = parser.parse_args()
+    rebuild(args.edition, args.bootstrap)

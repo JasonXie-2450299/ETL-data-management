@@ -2,10 +2,25 @@
 from __future__ import annotations
 
 import time
+import hashlib
 import json
 
-from .import_release import MEMBER_A, content_fingerprint
+from .import_release import EDITIONS, MEMBER_A, content_fingerprint, frozen_manifest_hash, manifest_version
 from .queries import parameters
+
+
+def sentiment_sources(version):
+    """Identify a handoff by its pinned bytes, independently of the query engine."""
+    edition = EDITIONS[version]
+    ref = json.loads((MEMBER_A.parent / "member_b/results" / edition / "labels.json").read_bytes())
+    rebuilt = json.loads((MEMBER_A / "docs/q15_labels.json").read_bytes())[edition]
+    digest = frozen_manifest_hash(edition)
+    for pin in (ref, rebuilt):
+        if (pin["version"] != version or pin["manifest_sha256"] != digest
+                or pin["method_version"] != "en-body-count-v1"):
+            raise ValueError("情感标签与数据版本不匹配。")
+    return {ref["sha256"]: ref.get("source", "Spark SQL review_sentiment"),
+            rebuilt["sha256"]: "Python rebuild from frozen shards in manifest order"}
 
 
 class Neo4jReader:
@@ -16,9 +31,14 @@ class Neo4jReader:
         self.password = password or os.environ.get("NEO4J_PASSWORD")
         self.database = database or os.environ.get("NEO4J_DATABASE", "neo4j")
         self.version = version
-        edition = {"movies-v1": "v1", "movies-v1-sample": "sample"}[version]
+        edition = EDITIONS[version]
         manifest = MEMBER_A / "results" / "manifests" / edition / "manifest.json"
-        self.fingerprint = content_fingerprint(json.loads(manifest.read_bytes()))
+        raw = manifest.read_bytes()
+        data = json.loads(raw)
+        if (data["dataset"] != edition or data["version"] != manifest_version(edition)
+                or hashlib.sha256(raw).hexdigest() != frozen_manifest_hash(edition)):
+            raise ValueError("图数据库参考清单的版本或摘要错误。")
+        self.fingerprint = content_fingerprint(data)
         if not self.password:
             raise RuntimeError("请设置 NEO4J_PASSWORD。")
         from neo4j import GraphDatabase
@@ -68,8 +88,9 @@ class Neo4jReader:
         with self.driver.session(database=self.database) as session:
             if query_id == "Q15":
                 ready = session.run("""MATCH (d:DataRelease {version:$version, sentiment_stage:'complete',
-                                    sentiment_method:'en-body-count-v1'}) RETURN count(d) AS n""",
-                                    version=version).single()["n"]
+                                    sentiment_method:'en-body-count-v1'})
+                                    WHERE d.sentiment_sha256 IN $digests RETURN count(d) AS n""",
+                                    version=version, digests=list(sentiment_sources(version))).single()["n"]
                 if ready != 1:
                     return dict(request,engine="neo4j",status="unavailable",elapsed_ms=None,
                                 row_count=None,rows=[],error="Neo4j 尚未装载同版情感标签。")

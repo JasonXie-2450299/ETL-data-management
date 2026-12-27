@@ -1,5 +1,9 @@
 # 电影数据仓库 · 组员 A
 
+**[movies-v2 运行说明](../docs/修订版说明.md)**　新版采用作品级评论和经核实的演员身份。已装载 v2 的机器可双击 [start-v2.cmd](start-v2.cmd) 或使用 `bash member_a/env/warehouse.sh serve --edition v2 --port 8766`。下文 `start.cmd`、样本和 v1 试验保留旧版口径。
+
+**补充测试**　[完整上映日期与主演身份的可行性评估](deliverables/a_submission/pentaho_supplement/supplement_feasibility.md)　[全量统计和回归结果](deliverables/a_submission/pentaho_supplement/supplement_feasibility.json)。候选数据未写入 movies-v1。
+
 **从 GitHub 克隆后**　先读 [B、C 交接说明](deliverables/交接说明.md)。仓库已包含工程源码，可跳过工程 ZIP 的解压步骤。组内数据包需另行取得。首次预览请按[仓库首页](../README.md)的样本命令操作。
 
 **本机演示**　访问 [电影查询工作台](http://127.0.0.1:8765/)。如果服务已关闭，双击 [start.cmd](start.cmd)，看到网址后打开浏览器。窗口要保持开启，按 Ctrl+C 可停止该查询进程。数据库没有设置开机自启。已有正式库无需重复装载。

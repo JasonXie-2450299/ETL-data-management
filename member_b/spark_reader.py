@@ -3,7 +3,7 @@ import json
 import os
 import re
 import threading
-from common import B, WORK, VERSIONS, catalog, check, read, start_spark, measure
+from common import B, WORK, VERSIONS, catalog, check, read, release_pin, start_spark, measure
 
 PERIOD = {'month':'month(review_date)', 'quarter':'quarter(review_date)', 'weekday':'weekday(review_date)+1'}
 
@@ -43,6 +43,8 @@ class Reader:
         pointer = read(WORK/(edition+'.json'))
         database = pointer['database']
         check(re.fullmatch('movies_b_'+edition+'_[a-f0-9]{10}',database),'Invalid database')
+        if edition != 'demo':
+            check(pointer['manifest_sha256']==release_pin(edition)['manifest_sha256'],'Unfrozen Hive release')
         self.spark,self.info = start_spark(events=events)
         self.spark.catalog.setCurrentDatabase(database)
         meta = self.spark.table('release_info').collect()
@@ -58,6 +60,10 @@ class Reader:
         if edition == 'demo':
             return False
         ref = read(B/'results'/edition/'labels.json')
+        pin = release_pin(edition)
+        if (ref['version'] != self.version or ref['manifest_sha256'] != pin['manifest_sha256']
+                or ref['unique_ids'] != pin['reviews'] or ref['method_version'] != 'en-body-count-v1'):
+            return False
         counts = self.spark.sql("""SELECT label,method_version,count(*) AS n FROM review_sentiment
                                     GROUP BY label,method_version""").collect()
         return {(r.label,r.method_version):r.n for r in counts} == {

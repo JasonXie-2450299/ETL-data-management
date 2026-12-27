@@ -53,6 +53,7 @@ def replay(edition, graph, spark):
     ref = read(B/'results'/edition/'positive.json')
     adapters = {}
     report = dict(version=service.version, reference=f'member_b/results/{edition}/positive.json',
+                  reference_source=read(B/'results'/edition/'labels.json').get('source','Spark SQL review_sentiment'),
                   stats=service.stats, queries=[])
     if spark:
         adapters['spark'], report['spark'] = spark_adapter(spark, edition)
@@ -80,7 +81,7 @@ def replay(edition, graph, spark):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('edition', choices=['sample','v1'])
+    p.add_argument('edition', choices=['sample','v1','v2'])
     p.add_argument('--neo4j', action='store_true')
     p.add_argument('--spark', action='store_true')
     p.add_argument('--output',type=Path,required=True)

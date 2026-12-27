@@ -38,13 +38,13 @@ add('导演作品数','人物','姓名按关键词匹配，同名的不同身份
 FROM dim_person p JOIN work_credit c ON p.identity_key=c.identity_key JOIN dim_movie m ON m.work_id=c.work_id
 WHERE c.credit_role='director' AND lower(p.canonical_name) LIKE lower(:director) ESCAPE '!'
 GROUP BY p.identity_key,p.canonical_name ORDER BY movie_count DESC,p.identity_key LIMIT :limit""")
-add('演员参演作品','人物','每人每部电影只计一次。未取得可靠的主演标签，主演数留空。',[text('actor','演员姓名','Tom Hanks'),lim],
+add('演员参演作品','人物','每人每部电影只计一次。主演数只计已核实的作品，缺乏证据时留空。',[text('actor','演员姓名','Tom Hanks'),lim],
  'canonical_name|演员|text movie_count|参演数|int starring_count|主演数|int identity_key|身份编号|text',
 """SELECT p.canonical_name,COUNT(DISTINCT c.work_id) AS movie_count,
- COUNT(DISTINCT CASE WHEN c.credit_role='starring' THEN c.work_id END) AS starring_count,p.identity_key
+ NULLIF(COUNT(DISTINCT CASE WHEN c.credit_role='starring' THEN c.work_id END),0) AS starring_count,p.identity_key
  FROM dim_person p JOIN work_credit c ON p.identity_key=c.identity_key
  WHERE c.credit_role IN ('actor','starring') AND lower(p.canonical_name) LIKE lower(:actor) ESCAPE '!'
- GROUP BY p.identity_key,p.canonical_name ORDER BY movie_count DESC,p.identity_key LIMIT :limit""".replace("COUNT(DISTINCT CASE WHEN c.credit_role='starring' THEN c.work_id END)","CASE WHEN (SELECT COUNT(*) FROM work_credit WHERE credit_role='starring')=0 THEN CAST(NULL AS INTEGER) ELSE COUNT(DISTINCT CASE WHEN c.credit_role='starring' THEN c.work_id END) END"))
+ GROUP BY p.identity_key,p.canonical_name ORDER BY movie_count DESC,p.identity_key LIMIT :limit""")
 add('电影类型统计','电影','多类型作品会出现在多个类别中，不能对各类别电影数求和。',[genre('',True),*years(1914,2012)],
  'genre|电影类型|text movie_count|电影数|int review_count|评论数|int',
 """SELECT g.genre,COUNT(*) AS movie_count,SUM(m.review_count) AS review_count FROM movie_genre g JOIN dim_movie m ON m.work_id=g.work_id
@@ -72,8 +72,8 @@ add('组合筛选','电影','片名、年份、类型、导演与演员条件取
  AND (:actor='%%' OR m.work_id IN (SELECT c.work_id FROM work_credit c JOIN dim_person p ON p.identity_key=c.identity_key WHERE c.credit_role='actor' AND lower(p.canonical_name) LIKE lower(:actor) ESCAPE '!'))
  AND (:director='%%' OR m.work_id IN (SELECT c.work_id FROM work_credit c JOIN dim_person p ON p.identity_key=c.identity_key WHERE c.credit_role='director' AND lower(p.canonical_name) LIKE lower(:director) ESCAPE '!'))
  ORDER BY m.review_count DESC,m.work_id LIMIT :limit""")
-add('筛选与排除审计','溯源','覆盖全部 ASIN。待确认包含采集失败和匹配证据不足的商品。',[],
- 'category|最终分类|text product_count|商品数|int raw_reviews|原始评论|int valid_reviews|有效评论|int dedup_reviews|去重有效|int quarantine_reviews|隔离评论|int',
+add('筛选与排除审计','溯源','按 ASIN 审计商品，评论仅在同一商品内去重。待确认含采集失败或匹配证据不足的商品。',[],
+ 'category|最终分类|text product_count|商品数|int raw_reviews|原始评论|int valid_reviews|有效评论|int dedup_reviews|商品内去重|int quarantine_reviews|隔离评论|int',
 """SELECT CASE category WHEN 'movie' THEN '电影' WHEN 'tv' THEN '电视作品' WHEN 'collection' THEN '合集'
  WHEN 'non_movie' THEN '明确非电影' WHEN 'other' THEN '其他' ELSE '待确认' END AS category,
  product_count,raw_reviews,valid_reviews,dedup_reviews,quarantine_reviews FROM scope_audit ORDER BY product_count DESC, scope_audit.category ASC""")

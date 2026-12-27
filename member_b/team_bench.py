@@ -159,7 +159,7 @@ def execute(base, edition, config, cases, custom=False):
 
 if __name__=='__main__':
     p = argparse.ArgumentParser()
-    p.add_argument('edition',choices=['sample','v1'])
+    p.add_argument('edition',choices=['sample','v1','v2'])
     p.add_argument('--base',default='http://127.0.0.1:8781')
     action = p.add_mutually_exclusive_group(required=True)
     action.add_argument('--config',type=Path)

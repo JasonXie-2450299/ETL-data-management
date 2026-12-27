@@ -2,6 +2,8 @@
 
 组员 A　谢智行　　2026-12-27　　`movies-v1`　　Git 基线 `646b281`
 
+> 本文记录旧版测试。修订版已改用逐人判空，并更新演员身份。见[修订版说明](../../../../docs/修订版说明.md)。
+
 **建议保留 v1 的上映年份与主演空值。** 下一版可以先做分地区上映事件和带出处的主演关系。两类候选数据都需要审核。本次只在独立文件和内存数据库中测试，未向三库写入数据。
 
 | 测试任务 | 结果 | 本次决定 |
@@ -11,7 +13,7 @@
 
 本机的 `review_queue.csv` 列出 483 部作品。它们通过美国日期筛选，且至少有一位演员通过片内及跨片唯一性检查。建议优先抽查这些作品，逐条核实日期类型和片方对演员的表述。两项审核状态均设为待核实。
 
-[完整统计及输入指纹](../results/supplement_feasibility.json)　[评估脚本](../tools/assess_supplements.py)　[离线边界测试](../tests/test_supplements.py)
+[完整统计及输入指纹](supplement_feasibility.json)　[评估脚本](../../../tools/assess_supplements.py)　[离线边界测试](test_supplements.py)
 
 ## 一　完整上映日期
 
@@ -83,17 +85,17 @@
 
 用最新代码对样本库和正式库执行 Q01、Q02、Q05、Q14。SQLite 只读查询共 8 组，逐行匹配仓库归档的 openGauss 结果。另查 Daniel Radcliffe，样本版 5 个身份行、正式版 7 个身份行的主演数均为空。未重跑三库线上基准。
 
-**部分补录会让 Q05 误报零。** 隔离的 SQLite 内存库中，甲乙各参演一部，初始主演数均为空。仅给甲加一条 starring 后，甲返回 1，乙返回 0。乙没有被审核。现有[关系库 SQL](../sql/queries.sql)、[Spark SQL](../../member_b/sql/queries.sql) 和 [Cypher](../../member_c/graph/queries.py) 都按全库是否存在主演记录来判空。本次只动态复现了关系库 SQL 的这一逻辑。
+**部分补录会让 Q05 误报零。** 隔离的 SQLite 内存库中，甲乙各参演一部，初始主演数均为空。仅给甲加一条 starring 后，甲返回 1，乙返回 0。乙没有被审核。现有[关系库 SQL](../../../sql/queries.sql)、[Spark SQL](../../../../member_b/sql/queries.sql) 和 [Cypher](../../../../member_c/graph/queries.py) 都按全库是否存在主演记录来判空。本次只动态复现了关系库 SQL 的这一逻辑。
 
 另用独立核验表测试了按人计算覆盖率的方案。每部参演作品记录「已确认主演」「已确认非主演」或缺少核验。只核验甲时得到甲 1、乙为空。明确乙为非主演后才得到乙 0。给甲新增一部未经审核的参演作品，甲的准确总数恢复为空。此方案仅在内存中验证。
 
 1. 日期按作品、地区、事件类型、日期精度保留多条证据，注明出处、采集时间和复核状态。未指定地区、事件或无法消解冲突时继续留空。保留 Q01 上映年与 Q02 评论日的定义。
 2. 主演单独记录证据和核验状态。每位演员返回已证实主演数、已核验作品数和参演作品数。只有覆盖完整时才给出确切主演总数，未审作品保留未知。
-3. v1 的 [导出校验](../tools/release.py)固定为年份精度。下一版须更新数据契约、导出验证、三库模型和页面。按同版复核 Q01、Q02、Q05、Q14、日期分组和跨片归并，确认作品数与评论数守恒。
+3. v1 的 [导出校验](../../../tools/release.py)固定为年份精度。下一版须更新数据契约、导出验证、三库模型和页面。按同版复核 Q01、Q02、Q05、Q14、日期分组和跨片归并，确认作品数与评论数守恒。
 
 ## 四　复现
 
-本次在带有真实样本包的隔离副本执行组员 A 的 29 项 Python 测试，含新增的 10 项离线用例，全部通过。仓库内页面历史计时与 Q15 图表测试也通过。Q15 正式三库联测仍按[提交前收尾清单](../../docs/提交前收尾清单.md)另行验收。
+本次在带有真实样本包的隔离副本执行组员 A 的 29 项 Python 测试，含新增的 10 项离线用例，全部通过。仓库内页面历史计时与 Q15 图表测试也通过。Q15 正式三库联测仍按[提交前收尾清单](../../../../docs/提交前收尾清单.md)另行验收。
 
 从仓库根目录使用 Python 3.11 或更高版本。在仓库外建立 work 目录，并将正式数据、上游商品文件、已装载的两版 SQLite 和 IMDb 文件放到下列相应路径，或替换为本机实际位置。使用项目同批次的 name.basics 和 [IMDb 非商业公开数据](https://datasets.imdbws.com/)中的 title.principals。脚本仅用标准库。
 
@@ -101,7 +103,7 @@
 python member_a/tools/fetch_release_evidence.py ../work/v1/movies.csv ../work/wikidata
 python member_a/tools/select_principals.py ../work/v1/movies.csv ../work/title.principals.tsv.gz ../work/name.basics.tsv.gz ../work/imdb
 python member_a/tools/assess_supplements.py ../work/v1 ../work/wikidata ../work/imdb ../work/out --db ../work/v1.sqlite --sample-db ../work/sample.sqlite --raw-products ../work/products_with_candidates.jsonl.gz
-python -B -m unittest discover -s member_a/tests -p "test_supplements.py"
+python -B member_a/deliverables/a_submission/pentaho_supplement/test_supplements.py
 ```
 
 采集器只发送公开电影编号。中断后以同一批次大小复用缓存。独立复跑应使用新缓存目录，外部数据可能变化。统计时间与输入指纹见 JSON。完整流程会校验正式清单和所用表的 SHA-256，拒绝缺批或重复的查询缓存。省略可选的数据库和原始商品参数时，相关复核不会执行。

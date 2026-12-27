@@ -4,10 +4,11 @@ from release_base import *
 OUT=ROOT/'member_a'/'deliverables'
 def package(src):
     manifest=json_data(src/'manifest.json')
-    name=VERSION+('-sample' if src==SAMPLE else '')+'.zip'
+    version={'sample':VERSION,'v1':VERSION,'v2':'movies-v2'}[src.name]
+    name=version+('-sample' if src.name=='sample' else '')+'.zip'
     dest=OUT/name
     temporary=OUT/(name+'.pending')
-    require(manifest['dataset']==src.name and manifest['version']==VERSION,name)
+    require(manifest['dataset']==src.name and manifest['version']==version,name)
     checks={}
     for line in (src/'SHA256SUMS').read_text(encoding='utf8').splitlines():
         h,k=line.split('  ',1)
@@ -70,6 +71,11 @@ def package(src):
     return result
 def run():
     OUT.mkdir(exist_ok=True)
+    receipt=OUT/'release_verification.json'
     results=[package(SAMPLE),package(V1)]
-    write_json(OUT/'release_verification.json',dict(version=VERSION,checked_at=now(),packages=results))
+    if (HOME/'v2').is_dir():
+        results.append(dict(package(HOME/'v2'),version='movies-v2',checked_at=now()))
+    elif receipt.exists():
+        results.extend(r for r in json_data(receipt)['packages'] if r['edition']=='v2')
+    write_json(receipt,dict(version=VERSION,checked_at=now(),packages=results))
 if __name__=='__main__':run()

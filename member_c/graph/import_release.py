@@ -1,4 +1,4 @@
-"""Idempotent batch importer for a validated Movies v1 release directory."""
+"""Idempotent batch importer for a validated Movies release directory."""
 from __future__ import annotations
 
 import argparse
@@ -38,6 +38,13 @@ def batched(rows: Iterable[dict], size: int):
 
 
 MEMBER_A = Path(__file__).resolve().parents[2] / "member_a"
+VERSIONS = {"sample": "movies-v1-sample", "v1": "movies-v1", "v2": "movies-v2"}
+EDITIONS = {version: edition for edition, version in VERSIONS.items()}
+
+
+def manifest_version(edition: str) -> str:
+    # The original sample is a subset of the v1 release, with a distinct API version.
+    return "movies-v1" if edition == "sample" else VERSIONS[edition]
 
 
 def content_fingerprint(manifest: dict) -> str:
@@ -47,10 +54,11 @@ def content_fingerprint(manifest: dict) -> str:
 
 def frozen_manifest_hash(edition: str) -> str:
     pins = json.loads((MEMBER_A / "deliverables/release_verification.json").read_bytes())
-    matches = [p["manifest_sha256"] for p in pins["packages"] if p["edition"] == edition]
-    if pins["version"] != "movies-v1" or len(matches) != 1 or not matches[0]:
-        raise ValueError("缺少唯一的冻结清单校验值。")
-    return matches[0]
+    matches = [p for p in pins["packages"] if p["edition"] == edition]
+    if (len(matches) != 1 or not matches[0].get("manifest_sha256")
+            or matches[0].get("version", pins["version"]) != manifest_version(edition)):
+        raise ValueError("缺少唯一的同版本冻结清单校验值。")
+    return matches[0]["manifest_sha256"]
 
 
 def review_parts(manifest: dict) -> list[str]:
@@ -65,8 +73,8 @@ def check_release(release: Path) -> dict:
         raise FileNotFoundError(f"找不到发布清单：{manifest_path}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     edition = manifest.get("dataset")
-    if edition not in ("sample", "v1"):
-        raise ValueError("发布清单 dataset 只支持 sample 或 v1。")
+    if edition not in VERSIONS or manifest.get("version") != manifest_version(edition):
+        raise ValueError("发布清单 dataset 或 version 不正确。")
     # Use exactly the same inventory, column order and frozen hash as openGauss,
     # before opening the database (especially before --reset).
     tools_dir = str(MEMBER_A / "tools")
@@ -147,7 +155,7 @@ def load_release(release: Path, reset: bool = False, batch_size: int = 2000, opt
     manifest = check_release(release)
     dataset = manifest["dataset"]
     release_version = manifest["version"]
-    expected_version = "movies-v1-sample" if dataset == "sample" else "movies-v1"
+    expected_version = VERSIONS[dataset]
     fingerprint = content_fingerprint(manifest)
     uri = os.environ.get("NEO4J_URI", "bolt://127.0.0.1:7687")
     user = os.environ.get("NEO4J_USER", "neo4j")
@@ -162,6 +170,10 @@ def load_release(release: Path, reset: bool = False, batch_size: int = 2000, opt
         driver.verify_connectivity()
         if reset:
             with driver.session(database=database) as session:
+                if session.run("MATCH (d:DataRelease) WHERE d.version <> $version "
+                               "AND (d.dataset='v2' OR $dataset='v2') RETURN d LIMIT 1",
+                               version=expected_version, dataset=dataset).single():
+                    raise ValueError("v2 必须使用独立图数据库，不能通过 --reset 覆盖其他版本。")
                 session.run("MATCH (r:DataRelease) SET r.stage='resetting'").consume()
                 session.run("MATCH (n) CALL { WITH n DETACH DELETE n } IN TRANSACTIONS OF 5000 ROWS").consume()
         schema = Path(__file__).with_name("schema.cypher").read_text(encoding="utf-8")
@@ -203,7 +215,7 @@ def load_release(release: Path, reset: bool = False, batch_size: int = 2000, opt
             ).consume()
 
         # Dimension nodes and relationships use source keys. MERGE makes an interrupted
-        # import safely repeatable, while the release guard prevents mixing sample/v1.
+        # import safely repeatable, while the release guard prevents mixing editions.
         _load_csv(driver, database, release, "movies.csv", """
         UNWIND $rows AS x MERGE (m:Movie {work_id:x.work_id})
         SET m += x, m.release_year=toInteger(x.release_year),

@@ -157,7 +157,7 @@ def team_results(edition, probes=False, full=False):
 
 if __name__=='__main__':
     p = argparse.ArgumentParser()
-    p.add_argument('scope',choices=['sample','v1','cluster/sample','cluster/v1','team/sample','team/v1'])
+    p.add_argument('scope',choices=['sample','v1','v2','cluster/sample','cluster/v1','cluster/v2','team/sample','team/v1','team/v2'])
     p.add_argument('--probes',action='store_true',help='Also check the online and outage Q01 responses')
     p.add_argument('--full',action='store_true',help='Check team probes, warehouse counts, graph indexes and web results')
     args = p.parse_args()

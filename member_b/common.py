@@ -18,7 +18,7 @@ sys.path.insert(0, str(A/'app'))
 import catalog
 from fastapi_adapter import compare, _same
 
-VERSIONS = {'demo':'local-hp14', 'sample':'movies-v1-sample', 'v1':'movies-v1'}
+VERSIONS = {'demo':'local-hp14', 'sample':'movies-v1-sample', 'v1':'movies-v1', 'v2':'movies-v2'}
 TIMER = 'spark.sql submission through collect() return, excluding Row.asDict and catalog.normalize'
 
 
@@ -40,6 +40,15 @@ def save(path, obj):
 def check(condition, msg):
     if not condition:
         raise ValueError(msg)
+
+
+def release_pin(edition):
+    pins = read(A/'deliverables/release_verification.json')
+    packages = [p for p in pins['packages'] if p['edition']==edition]
+    expected = 'movies-v1' if edition=='sample' else VERSIONS[edition]
+    check(len(packages)==1 and packages[0].get('version',pins['version'])==expected,
+          'Missing or ambiguous release pin')
+    return packages[0]
 
 
 def elapsed(start):

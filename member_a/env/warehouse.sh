@@ -10,7 +10,7 @@ if [[ "${1:-}" == "ping" ]]; then
 fi
 case "${1:-}" in
   pair) exec python3 -B app/pair_experiment.py ;;
-  load|qa|bench|serve) job="$1"; shift; exec python3 -B "app/$job.py" --engine opengauss "$@" ;;
-  *) echo 'Use ping, load, qa, bench, pair, or serve' >&2; exit 2;;
+  load|qa|bench|serve|sentiment) job="$1"; shift; exec python3 -B "app/$job.py" --engine opengauss "$@" ;;
+  *) echo 'Use ping, load, qa, bench, pair, sentiment, or serve' >&2; exit 2;;
 esac
 

@@ -23,7 +23,7 @@ GROUP BY p.identity_key,p.canonical_name ORDER BY movie_count DESC,p.identity_ke
 -- Q05 演员参演作品
 -- args = ["%Tom Hanks%", 20]
 SELECT p.canonical_name,COUNT(DISTINCT c.work_id) AS movie_count,
- CASE WHEN (SELECT COUNT(*) FROM work_credit WHERE credit_role='starring')=0 THEN CAST(NULL AS INTEGER) ELSE COUNT(DISTINCT CASE WHEN c.credit_role='starring' THEN c.work_id END) END AS starring_count,p.identity_key
+ NULLIF(COUNT(DISTINCT CASE WHEN c.credit_role='starring' THEN c.work_id END),0) AS starring_count,p.identity_key
  FROM dim_person p JOIN work_credit c ON p.identity_key=c.identity_key
  WHERE c.credit_role IN ('actor','starring') AND lower(p.canonical_name) LIKE lower(?) ESCAPE '!'
  GROUP BY p.identity_key,p.canonical_name ORDER BY movie_count DESC,p.identity_key LIMIT ?;

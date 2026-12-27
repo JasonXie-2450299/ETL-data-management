@@ -45,6 +45,12 @@ class QueryContractTests(unittest.TestCase):
         _, p = parameters("Q06", {"genre": "", "start_year": 2000, "end_year": 2012})
         self.assertEqual(p["genre"], "*")
 
+    def test_q05_only_counts_confirmed_roles_for_each_individual(self):
+        statement, _ = parameters("Q05", {"actor": "Tom", "limit": 20})
+        self.assertNotIn("EXISTS", statement)
+        self.assertIn("count(DISTINCT CASE WHEN c.role='starring' THEN m.work_id END)", statement)
+        self.assertIn("CASE WHEN actual_starring_count > 0 THEN actual_starring_count ELSE null END", statement)
+
     def test_native_types_preserve_null(self):
         self.assertIsNone(Neo4jReader._native(None, "int"))
         self.assertEqual(Neo4jReader._native(4, "int"), 4)
@@ -52,6 +58,30 @@ class QueryContractTests(unittest.TestCase):
 
 
 class ReleaseManifestTests(unittest.TestCase):
+    def test_v2_requires_matching_manifest_version(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_release(Path(tmp), "v2", "movies-v1")
+            with pin_fixture(root), self.assertRaisesRegex(ValueError, "version"):
+                check_release(root)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_release(Path(tmp), "v2", "movies-v2")
+            with pin_fixture(root):
+                self.assertEqual(check_release(root)["dataset"], "v2")
+
+    def test_v2_reset_preserves_v1_database(self):
+        fake = unittest.mock.MagicMock()
+        driver = fake.GraphDatabase.driver.return_value
+        session = driver.session.return_value.__enter__.return_value
+        session.run.return_value.single.return_value = {"version": "movies-v1"}
+        with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.dict(sys.modules, neo4j=fake), \
+                unittest.mock.patch.dict(os.environ, NEO4J_PASSWORD="test"):
+            root = make_release(Path(tmp), "v2", "movies-v2")
+            with pin_fixture(root), self.assertRaisesRegex(ValueError, "独立图数据库"):
+                load_release(root, reset=True)
+        session.run.assert_called_once()
+        self.assertNotIn("DELETE", session.run.call_args.args[0])
+        driver.close.assert_called_once()
+
     def test_manifest_hash_is_checked_before_load(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = make_release(Path(tmp))
@@ -66,6 +96,19 @@ class ReleaseManifestTests(unittest.TestCase):
 
 
 class Neo4jReaderTests(unittest.TestCase):
+    def test_q15_digest_must_belong_to_the_same_release(self):
+        from member_c.graph.reader import sentiment_sources
+        from member_c.graph.load_sentiment import install
+        v1 = sentiment_sources("movies-v1")
+        v2 = sentiment_sources("movies-v2")
+        self.assertFalse(set(v1) & set(v2))
+        self.assertTrue(any("Python" in source for source in v2.values()))
+        reader = unittest.mock.Mock()
+        reader.check_version.return_value = "movies-v2"
+        with self.assertRaisesRegex(ValueError, "摘要"):
+            install(reader, None, dict(version="movies-v2",sha256=next(iter(v1))))
+        reader.driver.session.assert_not_called()
+
     def test_reader_response_matches_shared_contract(self):
         app_path = Path(__file__).resolve().parents[2] / "member_a" / "app"
         sys.path.insert(0, str(app_path))
@@ -134,7 +177,7 @@ def pin_fixture(root):
     return unittest.mock.patch("member_c.graph.import_release.frozen_manifest_hash", return_value=digest)
 
 
-def make_release(root: Path) -> Path:
+def make_release(root: Path, edition="sample", version="movies-v1") -> Path:
     """One film, one edition, one director, two genres, three reviews."""
     text = {
         "movies.csv": "work_id\nimdb:tt0241527\n",
@@ -164,10 +207,10 @@ def make_release(root: Path) -> Path:
     files["reviews/part-000.jsonl.gz"] = dict(rows=len(reviews), bytes=len(packed), columns=["user_id"],
                                               sha256=hashlib.sha256(packed).hexdigest())
     (root / "manifest.json").write_text(json.dumps({
-        "version": "movies-v1", "dataset": "sample", "exported_at": "test", "files": files}), encoding="utf-8")
+        "version": version, "dataset": edition, "exported_at": "test", "files": files}), encoding="utf-8")
     (root / "manifest.csv").write_text(
         "version,dataset,exported_at,path,rows,bytes,sha256\n" +
-        "".join(f"movies-v1,sample,test,{name},{f['rows']},{f['bytes']},{f['sha256']}\n"
+        "".join(f"{version},{edition},test,{name},{f['rows']},{f['bytes']},{f['sha256']}\n"
                 for name, f in files.items()), encoding="utf-8")
     (root / "SHA256SUMS").write_text(
         "".join(f"{hashlib.sha256((root / name).read_bytes()).hexdigest()}  {name}\n"
@@ -246,6 +289,14 @@ class GraphVerificationTests(unittest.TestCase):
         self.assertFalse({"CREDITED_ON", "IN_GENRE"} & set(report["nodes"]))
         self.assertEqual(report["relationships"]["CreditMovieLinks"]["type"], "CREDITED_ON")
 
+    def test_v2_requires_its_own_graph_record(self):
+        session = self.graph()
+        manifest = dict(self.manifest, dataset="v2", version="movies-v2")
+        session.record.update(dataset="v2",version="movies-v1")
+        self.assertFalse(run_checks(session, self.expected, manifest)["passed"])
+        session.record["version"] = "movies-v2"
+        self.assertTrue(run_checks(session, self.expected, manifest)["passed"])
+
     def test_missing_relationship_is_reported_with_its_difference(self):
         report = run_checks(self.graph(links={"CREDITED_ON": 0}), self.expected, self.manifest)
         self.assertFalse(report["passed"])
@@ -313,6 +364,13 @@ class BenchExportTests(unittest.TestCase):
                          [("spark", "Q01", 5), ("neo4j", "Q01", 4), ("neo4j", "Q02", 6)])
         self.assertFalse(self.shared.with_suffix(".tmp").exists())
 
+    def test_v2_refuses_to_replace_existing_v1_benchmarks(self):
+        graph_bench.merge_shared(self.shared, "movies-v1", [self.record("Q01")])
+        original = self.shared.read_bytes()
+        with self.assertRaisesRegex(ValueError, "单独"):
+            graph_bench.merge_shared(self.shared, "movies-v2", [self.record("Q03")])
+        self.assertEqual(original, self.shared.read_bytes())
+
     def test_other_version_file_is_replaced_not_mixed(self):
         self.shared.parent.mkdir()
         self.shared.write_text(json.dumps({"version": "movies-v1", "records": [self.record("Q01")]}),
@@ -364,7 +422,7 @@ class BenchExportTests(unittest.TestCase):
         self.assertEqual([r["run_id"] for r in output["records"]], ["team-1"] * 3 + ["neo4j-2"])
         self.assertTrue(all(r["phase"] == "optimized" for r in output["records"]))
 
-    def test_both_frozen_editions_and_all_default_parameters(self):
+    def test_frozen_editions_and_all_default_parameters(self):
         for version, edition in api.EDITIONS.items():
             answers = graph_bench.reference_results(version, edition)
             reader = unittest.mock.Mock()
@@ -407,6 +465,9 @@ class SparkWiringTests(unittest.TestCase):
 
     def test_spark_edition_follows_the_service_dataset(self):
         self.assertEqual(api.spark_edition("movies-v1-sample", {}), "sample")
+        self.assertEqual(api.spark_edition("movies-v2", {}), "v2")
+        with self.assertRaises(ValueError):
+            api.spark_edition("movies-v2", {"EDITION": "v1"})
         self.assertEqual(api.spark_edition("movies-v1", {"EDITION": "v1"}), "v1")
         with self.assertRaisesRegex(ValueError, "不一致"):
             api.spark_edition("movies-v1-sample", {"MOVIES_B_EDITION": "v1"})

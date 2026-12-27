@@ -79,6 +79,6 @@ def run(tmp, edition):
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('edition',choices=['sample','v1'],nargs='?',default='sample')
+    parser.add_argument('edition',choices=['sample','v1','v2'],nargs='?',default='sample')
     with tempfile.TemporaryDirectory(prefix='movies-b-') as folder:
         run(Path(folder),parser.parse_args().edition)

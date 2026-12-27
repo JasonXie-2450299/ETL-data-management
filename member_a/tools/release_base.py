@@ -4,7 +4,7 @@ from collections import Counter,defaultdict
 from datetime import datetime,timezone
 import csv,gzip,hashlib,json,sqlite3,shutil,os
 ROOT=Path(__file__).resolve().parents[2]
-GROUP=ROOT/'数据仓库小组数据包'
+GROUP=Path(os.environ.get('MOVIESDW_GROUP', ROOT/'数据仓库小组数据包')).resolve()
 FULL=GROUP/'MoviesDW_Full'
 OLD=GROUP/'MoviesDW_HW1'
 SRC=OLD/'warehouse_ready'

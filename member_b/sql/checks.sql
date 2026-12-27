@@ -35,7 +35,7 @@ SELECT count(*) bad_pages FROM dim_edition e FULL JOIN product_page p ON e.asin=
 
 SELECT count(*) bad_credits FROM work_credit c LEFT JOIN dim_person p USING(identity_key)
  LEFT JOIN dim_movie m ON c.work_id=m.work_id
- WHERE p.identity_key IS NULL OR m.work_id IS NULL OR c.credit_role NOT IN ('actor','director');
+ WHERE p.identity_key IS NULL OR m.work_id IS NULL OR c.credit_role NOT IN ('actor','director','starring');
 
 SELECT count(*) bad_genres FROM movie_genre g LEFT ANTI JOIN dim_movie m USING(work_id);
 

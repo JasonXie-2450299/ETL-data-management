@@ -1,0 +1,24 @@
+Limit  (cost=695.56..695.57 rows=3 width=68) (actual time=4.725..4.725 rows=1 loops=1)
+  InitPlan 1 (returns $0)
+    ->  Aggregate  (cost=8.27..8.28 rows=1 width=8) (actual time=0.004..0.004 rows=1 loops=1)
+          ->  Index Only Scan using idx_credit_role on work_credit  (cost=0.00..8.27 rows=1 width=0) (actual time=0.004..0.004 rows=0 loops=1)
+                Index Cond: (credit_role = 'starring'::text)
+                Heap Fetches: 0
+  ->  Sort  (cost=687.28..687.29 rows=3 width=68) (actual time=4.725..4.725 rows=1 loops=1)
+        Sort Key: (count(DISTINCT c.work_id)) DESC, p.identity_key
+        Sort Method: quicksort  Memory: 25kB
+        ->  GroupAggregate  (cost=687.13..687.26 rows=3 width=68) (actual time=4.719..4.719 rows=1 loops=1)
+              Group By Key: p.identity_key, p.canonical_name
+              ->  Sort  (cost=687.13..687.15 rows=6 width=52) (actual time=4.688..4.689 rows=32 loops=1)
+                    Sort Key: p.identity_key, p.canonical_name
+                    Sort Method: quicksort  Memory: 28kB
+                    ->  Nested Loop  (cost=8.52..687.06 rows=6 width=52) (actual time=0.217..4.668 rows=32 loops=1)
+                          ->  Seq Scan on dim_person p  (cost=0.00..638.50 rows=3 width=31) (actual time=0.028..4.428 rows=2 loops=1)
+                                Filter: (lower(canonical_name) ~~ '%tom hanks%'::text)
+                                Rows Removed by Filter: 26298
+                          ->  Bitmap Heap Scan on work_credit c  (cost=8.52..16.16 rows=3 width=37) (actual time=0.207..0.228 rows=32 loops=2)
+                                Recheck Cond: (((identity_key)::text = (p.identity_key)::text) AND ((credit_role)::text = ANY ('{actor,starring}'::text[])))
+                                Heap Blocks: exact=31
+                                ->  Bitmap Index Scan on idx_person_credit  (cost=0.00..8.52 rows=2 width=0) (actual time=0.165..0.165 rows=32 loops=2)
+                                      Index Cond: (((identity_key)::text = (p.identity_key)::text) AND ((credit_role)::text = ANY ('{actor,starring}'::text[])))
+Total runtime: 4.853 ms

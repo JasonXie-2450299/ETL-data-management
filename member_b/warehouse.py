@@ -5,7 +5,7 @@ import sys
 import time
 from uuid import uuid4
 
-from common import A, B, WORK, RESULTS, VERSIONS, read, save, check, start_spark, elapsed, public_path
+from common import A, B, WORK, RESULTS, VERSIONS, read, save, check, release_pin, start_spark, elapsed, public_path
 from source_check import sha
 
 TABLES = {
@@ -30,11 +30,10 @@ def verify(edition):
     if edition!='demo':
         sys.path.insert(0,str(A/'tools'))
         from release import verify as verify_files
-        locked = read(A/'deliverables/release_verification.json')['packages']
-        check(any(p['edition']==edition and p['manifest_sha256']==checksum for p in locked),'Unfrozen manifest')
-        verify_files(folder)
+        check(release_pin(edition)['manifest_sha256']==checksum,'Unfrozen manifest')
+        verify_files(folder, edition=edition, manifest_sha256=checksum)
     m = read(manifest)
-    check(m['dataset']==edition and m['version']==('local-hp14' if edition=='demo' else 'movies-v1'),'Wrong dataset')
+    check(m['dataset']==edition and m['version']==('movies-v1' if edition=='sample' else VERSIONS[edition]),'Wrong dataset')
     if edition=='demo':
         check(all(sha(folder/k)==v['sha256'] for k,v in m['files'].items()),'Changed demo')
     return folder,checksum,m

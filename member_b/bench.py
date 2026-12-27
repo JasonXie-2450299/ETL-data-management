@@ -1,6 +1,6 @@
 """Measure a single Spark deployment and verify the query contract before publishing."""
 import argparse
-from common import (RESULTS,A,VERSIONS, catalog, save, check, read, stages, public_path,
+from common import (RESULTS,A,B,VERSIONS, catalog, save, check, read, stages, public_path,
                     digest, equal, summarize)
 from fastapi_adapter import _checked
 from spark_reader import Reader, query
@@ -82,7 +82,10 @@ def bench(edition):
         tests = dict(defaults=len(results),opengauss_reference='matched' if reference else 'not_applicable',
                      **exercise(reader,edition))
         positive = reader.spark.sql('SELECT * FROM ads_positive ORDER BY positive_reviews DESC,work_id LIMIT 20')
-        save(out/'positive.json',[r.asDict() for r in positive.collect()])
+        ranking = [r.asDict() for r in positive.collect()]
+        if edition == 'v2':
+            check(ranking == read(B/'results'/edition/'positive.json'), 'Spark Q15 ranking mismatch')
+        save(out/'positive.json',ranking)
     finally:
         reader.spark.stop()
     events = stages(reader.info['app_id'])

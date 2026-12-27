@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
 from assess_supplements import assess_dates, day, match_state, norm, q05_probe, regional_case
 from select_principals import extract
 
@@ -65,7 +65,8 @@ class Actors(unittest.TestCase):
         result = q05_probe()
         self.assertEqual(result["empty"], {"a": None, "b": None})
         self.assertEqual(result["partial"]["a"], 1)
-        self.assertEqual(result["uncovered_reported_zero"], result["partial"]["b"] == 0)
+        self.assertIsNone(result["partial"]["b"])
+        self.assertFalse(result["uncovered_reported_zero"])
 
     def test_proposed_gate_distinguishes_unknown_from_reviewed_negative(self):
         gate = q05_probe()["proposed_gate"]

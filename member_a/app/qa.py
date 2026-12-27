@@ -1,6 +1,6 @@
 """Read-back assertions, negative constraint tests inside rollback, and all catalog queries."""
 import argparse,hashlib,json
-from db import ROOT,VERSION,database,value,split_sql
+from db import ROOT,VERSION,VERSIONS,database,value,split_sql
 from catalog import bind,normalize,validate,BASE_IDS
 from bench import optimized,write
 
@@ -12,7 +12,7 @@ def check_scope(db,edition):
     if [p['manifest_sha256'] for p in pins['packages'] if p['edition']==edition]!=[digest]:
         raise ValueError('Unverified audit manifest for '+edition)
     source=json.loads(manifest)
-    if source['version']!=VERSION or source['dataset']!=edition:
+    if source['version']!=(VERSION if edition=='sample' else VERSIONS[edition]) or source['dataset']!=edition:
         raise ValueError('Wrong audit manifest for '+edition)
     fields=('product_count','raw_reviews','valid_reviews','dedup_reviews','quarantine_reviews')
     def totals(rows):
@@ -22,15 +22,51 @@ def check_scope(db,edition):
     if actual!=expected:
         raise AssertionError(('scope_audit', 'expected', expected, 'observed', actual))
 
+    if edition == 'v2':
+        reviews = source['quality']['reviews']
+        observed = int(value(db, "SELECT dedup_reviews FROM scope_audit WHERE category='movie'"))
+        kept = int(value(db, 'SELECT COUNT(*) FROM fact_review'))
+        if (observed != reviews['source_rows'] or kept != reviews['review_rows'] or
+                observed - kept != reviews['removed_observations'] or
+                observed != source['files']['review_lineage.csv.gz']['rows']):
+            raise AssertionError('Unreconciled ASIN and work-level review counts')
+
+
+def check_v2(db, fetch, defaults):
+    from catalog import BY_ID
+    hanks, = defaults['Q05']
+    assert (hanks['identity_key'], hanks['movie_count']) == ('imdb:nm0000158', 32)
+    matches = fetch('Q10', {'actor':'Tom Hanks', 'director':'Steven Spielberg'})
+    # Filter the whole Q13 aggregation, not just its first page.
+    query = BY_ID['Q13']['sql'].split(' ORDER BY ')[0]
+    sql, args = bind('Q13', {}, query)
+    pairs = db.sql('SELECT movie_count FROM (' + sql + ') t WHERE actor_id=? AND director_id=?',
+                   [*args, hanks['identity_key'], 'imdb:nm0000229'])
+    assert len(pairs) == 1 and int(pairs[0]['movie_count']) == len(matches) == 3
+    for combo in (defaults['Q09'], defaults['Q14'], fetch('Q14', {'size':'3'})):
+        for item in combo:
+            keys = [item[k] for k in ('id_a','id_b','id_c') if item.get(k)]
+            assert len(keys) == len(set(keys))
+            labels = [item[k].casefold() for k in ('actor_a','actor_b','actor_c') if item.get(k)]
+            assert len(labels) == len(set(labels)), item
+    assert sum(r['review_count'] for r in defaults['Q12']) == 3325
+    assert next(r for r in defaults['Q12'] if r['work_id']=='imdb:tt0241527')['review_count'] == 2
+    return dict(hanks_works=32, director_actor_films=len(matches), default_pairs_and_trios='passed',
+                potter_reviews=3325, first_film_reviews=2)
+
+
 def audit(db,edition):
     dest=ROOT/'results'/db.engine/edition
     run=db.sql('select * from dw_release')[0]
     assert run['stage'] in ('baseline','optimized')
+    assert run['version_id']==VERSIONS[edition]
     sample=(edition=='sample')
+    review_count={'sample':8285,'v1':1291792,'v2':645264}[edition]
     report={'engine':db.engine,'release':run,'tests':{},'counts':{},'negative':{},'queries':{}}
-    expected={'dim_movie':8 if sample else 15578,'dim_edition':20 if sample else 21918,'fact_review':8285 if sample else 1291792,
-              'review_text':8285 if sample else 1291792,'hp_work':8,'hp_evidence':106,'scope_audit':6,'load_progress':1 if sample else 10}
+    expected={'dim_movie':8 if sample else 15578,'dim_edition':20 if sample else 21918,'fact_review':review_count,
+              'review_text':review_count,'hp_work':8,'hp_evidence':106,'scope_audit':6,'load_progress':1 if sample else 10}
     if not sample:expected.update(dim_person=43863,work_credit=52570,movie_genre=38168)
+    if edition=='v2':expected.update(dim_person=26300,work_credit=51568)
     for table in ['dim_movie','dim_edition','dim_genre','dim_person','work_credit','movie_genre','fact_review','review_text','hp_work','hp_evidence','product_page','scope_audit','load_progress']:
         n=int(value(db,'select count(*) from '+table))
         report['counts'][table]=n
@@ -84,6 +120,15 @@ def audit(db,edition):
         rows=fetch('Q02',{'grain':g,'year':2011})
         assert sum(r['review_count'] for r in rows)==sum(r['review_count'] for r in defaults['Q07'])
     report['three_actor_combos']=len(fetch('Q14',{'size':'3','genre':'Adventure'}))
+    if edition=='v2':
+        report['work_grain']=check_v2(db,fetch,defaults)
+        from sentiment import loaded, B
+        if loaded(db,edition):
+            actual=fetch('Q15',{})
+            expected=json.loads((B/'results'/edition/'positive.json').read_bytes())
+            if actual!=expected:raise AssertionError('Q15 positive ranking differs from the label handoff')
+            write(dest/'positive.json',actual)
+            report['q15']={'row_count':len(actual),'matched':True,'first':actual[0]}
     report['status']='passed'
     write(dest/'qa.json',report)
     write(dest/'reference_results.json',defaults)
@@ -91,7 +136,7 @@ def audit(db,edition):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--engine',choices=['sqlite','opengauss'],default='opengauss')
-    p.add_argument('--edition',choices=['sample','v1'],default='v1')
+    p.add_argument('--edition',choices=VERSIONS,default='v1')
     a=p.parse_args()
     db=database(a.engine,a.edition,True)
     try:audit(db,a.edition)

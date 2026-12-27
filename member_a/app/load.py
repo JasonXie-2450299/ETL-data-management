@@ -1,7 +1,7 @@
 """Transactional import with per-shard checksums. Repeating the same input skips committed chunks."""
 import sys,csv,gzip,hashlib,json,time,datetime as dt,itertools,argparse
 from pathlib import Path
-from db import ROOT,VERSION,database,value,statements
+from db import ROOT,VERSION,VERSIONS,database,value,statements
 sys.path.insert(0,str(ROOT/'tools'))
 from release import verify
 MAP={'movies':'dim_movie','product_edition':'dim_edition','identity':'dim_person','movie_genre':'movie_genre',
@@ -46,20 +46,22 @@ def exists(db,name):
     return int(value(db,"select count(*) from information_schema.tables where table_schema=? and table_name=?",(db.schema,name)))>0
 def preflight(edition):
     """Fail before opening a writable database. Pin the manifest outside the input package."""
-    if edition not in ('sample','v1'):
+    if edition not in VERSIONS:
         raise ValueError('Unknown edition')
     release=ROOT/'release'/edition
     pins=json.loads((ROOT/'deliverables/release_verification.json').read_bytes())
     matches=[p for p in pins['packages'] if p['edition']==edition]
-    if pins['version']!=VERSION or len(matches)!=1 or not matches[0].get('manifest_sha256'):
+    expected=VERSION if edition=='sample' else VERSIONS[edition]
+    if (len(matches)!=1 or matches[0].get('version',pins['version'])!=expected
+            or not matches[0].get('manifest_sha256')):
         raise ValueError('Missing or invalid frozen release record for '+edition)
     manifest=verify(release,edition=edition,manifest_sha256=matches[0]['manifest_sha256'])
-    if manifest['version']!=VERSION:
+    if manifest['version']!=expected:
         raise ValueError('Unsupported warehouse version')
     declared=manifest['files']
     parts=sorted(name for name in declared if name.startswith('reviews/part-') and name.endswith('.jsonl.gz'))
     names=[k+'.csv' for k in MAP]+parts
-    if len(parts)!=(10 if edition=='v1' else 1) or not set(names)<=declared.keys():
+    if len(parts)!=(1 if edition=='sample' else 10) or not set(names)<=declared.keys():
         raise ValueError('Incomplete warehouse inputs')
     # Preserve the original fingerprint format so existing checkpoints are reusable.
     hashes={Path(name).name:declared[name]['sha256'] for name in names}
@@ -71,7 +73,7 @@ def load(db,edition,stop_after=None):
 
 def _load_verified(db,edition,stop_after,inputs):
     release,parts,hashes=inputs
-    version=VERSION if edition=='v1' else VERSION+'-sample'
+    version=VERSIONS[edition]
     log=ROOT/'results'/db.engine/edition/'load.jsonl'
     log.parent.mkdir(parents=True,exist_ok=True)
     def event(**data):
@@ -125,7 +127,7 @@ def _load_verified(db,edition,stop_after,inputs):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--engine',choices=['sqlite','opengauss'],default='opengauss')
-    p.add_argument('--edition',choices=['sample','v1'],default='v1')
+    p.add_argument('--edition',choices=VERSIONS,default='v1')
     p.add_argument('--pause-after',type=int)
     args=p.parse_args()
     inputs=preflight(args.edition)

@@ -10,7 +10,7 @@ import json
 import os
 from pathlib import Path
 
-from .import_release import check_release, content_fingerprint, read_csv, read_jsonl_gz, review_parts
+from .import_release import VERSIONS, check_release, content_fingerprint, read_csv, read_jsonl_gz, review_parts
 
 NODE_SOURCES = (
     ("movies.csv", "Movie"),
@@ -76,7 +76,7 @@ def run_checks(session, expected: dict, manifest: dict) -> dict:
         "MATCH (r:DataRelease) RETURN r.dataset AS dataset, r.version AS version, r.stage AS stage, "
         "r.content_fingerprint AS fingerprint LIMIT 2"
     ).data()
-    expected_version = "movies-v1-sample" if manifest.get("dataset") == "sample" else "movies-v1"
+    expected_version = VERSIONS[manifest["dataset"]]
     wanted = {"dataset": manifest["dataset"], "version": expected_version, "stage": "complete",
               "fingerprint": content_fingerprint(manifest)}
     observed = releases[0] if len(releases) == 1 else releases

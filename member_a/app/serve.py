@@ -2,7 +2,7 @@
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit,parse_qs
 import json,time,argparse,re,traceback
-from db import database,ROOT,value,VERSION
+from db import database,ROOT,value,VERSIONS
 from catalog import public,bind,normalize,validate
 from benchmark_history import read_benchmarks
 WEB=ROOT/'web'
@@ -10,7 +10,8 @@ def execute_one(db,qid,params):
     sql,args=bind(qid,params)
     if qid=='Q15':
         from sentiment import loaded
-        edition='sample' if value(db,'select version_id from dw_release')==VERSION+'-sample' else 'v1'
+        version=value(db,'select version_id from dw_release')
+        edition={v:k for k,v in VERSIONS.items()}[version]
         if not loaded(db,edition):
             return dict(engine=db.engine,status='unavailable',elapsed_ms=None,row_count=None,rows=[],
                         error='请先加载对应版本的评论情感标签。')
@@ -24,7 +25,7 @@ def execute_one(db,qid,params):
 class Service:
     def __init__(self,engine='opengauss',edition='v1'):
         self.engine=engine;self.edition=edition
-        self.version=VERSION if edition=='v1' else VERSION+'-sample'
+        self.version=VERSIONS[edition]
         d=self.open()
         try:
             self.stats={k:int(value(d,'select count(*) from '+t)) for k,t in
@@ -97,7 +98,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--engine',choices=['sqlite','opengauss'],default='opengauss')
-    p.add_argument('--edition',choices=['sample','v1'],default='v1')
+    p.add_argument('--edition',choices=VERSIONS,default='v1')
     p.add_argument('--port',type=int,default=8765)
     a=p.parse_args()
     s=Service(a.engine,a.edition)

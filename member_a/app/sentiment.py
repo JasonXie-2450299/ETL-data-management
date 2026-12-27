@@ -7,10 +7,9 @@ import os
 from collections import Counter
 from pathlib import Path
 
-from db import ROOT, database, value
+from db import ROOT, VERSIONS, database, value
 
 METHOD = "en-body-count-v1"
-VERSIONS = {"sample": "movies-v1-sample", "v1": "movies-v1"}
 B = ROOT.parent / "member_b"
 
 

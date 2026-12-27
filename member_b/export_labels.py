@@ -5,7 +5,8 @@ import gzip
 import json
 from collections import Counter
 
-from common import A, RESULTS, WORK, VERSIONS, read, save, check
+from common import A, B, RESULTS, WORK, VERSIONS, read, save, check, release_pin
+from rebuild_labels import METHOD, classify
 from source_check import sha
 
 
@@ -19,12 +20,21 @@ def export(edition):
     parts = list((WORK/'labels'/pointer['database']).glob('part-*.csv'))
     check(len(parts)==1, 'Expected one exported CSV in work/labels/<database>')
     manifest = read(release/'manifest.json')
-    ids = set()
+    if edition == 'v2':
+        pin = release_pin(edition)
+        check(qa['version']==VERSIONS[edition] and qa['method_version']==METHOD
+              and qa['manifest_sha256']==pin['manifest_sha256']
+              and qa['counts']['fact_review']==pin['reviews'], 'Wrong v2 label input')
+    ids = {}
     for name,meta in manifest['files'].items():
         if name.startswith('reviews/'):
             check(sha(release/name)==meta['sha256'], name)
             with gzip.open(release/name) as stream:
-                ids.update(json.loads(line)['logical_review_id'] for line in stream)
+                for line in stream:
+                    row = json.loads(line)
+                    key = row['logical_review_id']
+                    check(key and key not in ids, 'Empty or duplicate review ID')
+                    ids[key] = classify(row['text']) if edition == 'v2' else None
     check(len(ids)==qa['counts']['fact_review'], 'Review IDs are not unique')
     dest = WORK/'exchange'/VERSIONS[edition]
     dest.mkdir(parents=True,exist_ok=True)
@@ -39,7 +49,8 @@ def export(edition):
         writer.writerow(header)
         for key,label,version in reader:
             check(key in ids and version==qa['method_version'],'Unexpected, repeated ID or wrong method')
-            ids.remove(key)
+            expected = ids.pop(key)
+            check(expected is None or label == expected, 'Spark and rebuilt labels differ for this ID')
             labels[label]+=1
             writer.writerow((key,label,version))
     check(not ids and labels==qa['labels'],'Missing ID or inconsistent label totals')
@@ -47,6 +58,11 @@ def export(edition):
                    file=target.name,bytes=pending.stat().st_size,sha256=sha(pending),
                    method_version=qa['method_version'],unique_ids=sum(labels.values()),
                    labels=labels,coverage=qa['stats']['coverage'],id_set_match=True)
+    if edition == 'v2':
+        receipt['source'] = 'Spark SQL review_sentiment checked against Python by logical_review_id'
+        ref = read(B/'results'/edition/'labels.json')
+        check(all(ref[k]==receipt[k] for k in ('method_version','version','manifest_sha256','unique_ids','labels')),
+              'Spark labels differ from the published v2 reference')
     pending.replace(target)
     save(dest/'manifest.json',receipt)
     save(report/'labels.json',receipt)
@@ -55,5 +71,5 @@ def export(edition):
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('edition',choices=['sample','v1'])
+    parser.add_argument('edition',choices=['sample','v1','v2'])
     export(parser.parse_args().edition)

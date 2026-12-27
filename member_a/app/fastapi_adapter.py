@@ -210,7 +210,7 @@ if __name__ == '__main__':
     import uvicorn
     p = argparse.ArgumentParser()
     p.add_argument('--engine', choices=['opengauss', 'sqlite'], default='opengauss')
-    p.add_argument('--edition', choices=['v1', 'sample'], default='v1')
+    p.add_argument('--edition', choices=['v1', 'sample', 'v2'], default='v1')
     p.add_argument('--port', type=int, default=8781)
     p.add_argument('--api-only', action='store_true')
     args = p.parse_args()

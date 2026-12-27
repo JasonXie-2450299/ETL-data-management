@@ -1,0 +1,14 @@
+# Track code, templates and the pinned input inventory only.
+*
+!*/
+!*.py
+!*.sql
+!*.md
+!/.gitignore
+!/batch.json
+/数据仓库小组数据包/
+/hw1_fix/imdb/
+/hw1_fix/runs/
+/task*/output/
+/task1/
+__pycache__/

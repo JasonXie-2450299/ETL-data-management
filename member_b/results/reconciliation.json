@@ -41,6 +41,27 @@
       "review_shards": 10,
       "q02_2010": 114985,
       "q07_2011": 126722
+    },
+    {
+      "edition": "v2",
+      "manifest_sha256": "f4d9f01e38b5d2531358c4e77361b8d2a1faf6c267a9446cc8fb8f943adf9c6d",
+      "scope": {
+        "product_count": 253059,
+        "raw_reviews": 7911684,
+        "valid_reviews": 7849510,
+        "dedup_reviews": 7844476,
+        "quarantine_reviews": 62174
+      },
+      "movie_valid": 1292551,
+      "movie_duplicate_excess": 759,
+      "cross_asin_removed": 646528,
+      "logical_reviews": 645264,
+      "movies": 15578,
+      "unreviewed": 31,
+      "unreviewed_products": 5843,
+      "review_shards": 10,
+      "q02_2010": 61768,
+      "q07_2011": 72161
     }
   ]
 }

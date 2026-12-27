@@ -3,6 +3,7 @@ from pathlib import Path
 import sqlite3,os,ctypes as ct,ctypes.util,re,io,csv,json
 ROOT=Path(__file__).resolve().parents[1]
 VERSION='movies-v1'
+VERSIONS={'sample':VERSION+'-sample','v1':VERSION,'v2':'movies-v2'}
 def split_sql(s):
     return [q.strip() for q in re.sub(r'(?m)^\s*--.*$','',s).split(';') if q.strip()]
 class SQLite:
@@ -100,7 +101,7 @@ class Gauss:
     def close(self):
         if self.conn:self.p.PQfinish(self.conn);self.conn=None
 def database(engine,edition,write=False):
-    if edition not in ('sample','v1'):raise ValueError(edition)
+    if edition not in VERSIONS:raise ValueError(edition)
     if engine=='sqlite':return SQLite(ROOT/'var'/(edition+'.sqlite'),write)
     return Gauss(os.environ.get('MOVIES_SCHEMA','movies_a_'+edition),write)
 def value(db,q,args=()):return next(iter(db.sql(q,args)[0].values()))

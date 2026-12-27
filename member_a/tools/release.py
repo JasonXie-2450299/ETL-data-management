@@ -136,8 +136,8 @@ def verify(path, *, edition=None, manifest_sha256=None):
     """Verify the exact file inventory and column order, optionally pinned by the loader."""
     raw=(path/'manifest.json').read_bytes()
     m=json.loads(raw)
-    require(m['version']==VERSION,'Incorrect version')
-    require(m['dataset'] in ('sample','v1') and (edition is None or m['dataset']==edition),
+    require(m['version']==('movies-v2' if m['dataset']=='v2' else VERSION),'Incorrect version')
+    require(m['dataset'] in ('sample','v1','v2') and (edition is None or m['dataset']==edition),
             'Incorrect release dataset')
     if manifest_sha256 is not None:
         require(hashlib.sha256(raw).hexdigest()==manifest_sha256,'Not the frozen manifest for '+m['dataset'])
@@ -204,7 +204,7 @@ def publish(stage):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description='Export, audit or verify movies-v1.')
     x=p.add_mutually_exclusive_group()
-    x.add_argument('--verify',type=Path,help='Read-only checksum check of v1 or sample')
+    x.add_argument('--verify',type=Path,help='Read-only checksum check of v2, v1 or sample')
     x.add_argument('--seal',action='store_true',help='Use only after running the three generator modules separately.')
     args=p.parse_args()
     if args.verify: verify(args.verify)

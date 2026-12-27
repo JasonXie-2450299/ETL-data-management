@@ -1,0 +1,71 @@
+{
+  "version": "movies-v1",
+  "snap": "4b6ee09ea4880f3fb197b1407d45dfb08a892fbb48a9e7a2d74aa0572cdcc715",
+  "full": {
+    "bytes": 19620,
+    "sha256": "87b79ba74c5dfa422cc57585deda8ef94fbadc6a49e0fa9c075be2f1cc21f2a4"
+  },
+  "imdb": {
+    "name.basics": {
+      "source_url": "https://datasets.imdbws.com/name.basics.tsv.gz",
+      "last_modified": "Sat, 19 Dec 2026 12:48:13 GMT",
+      "etag": "\"7a66a5cb6f5ea49b08ab69af8740e3f5-38\"",
+      "sha256": "83bfc624f966a20047937aff648fac78af38e770cd7b04276ade630414c7c921",
+      "bytes": 314821496,
+      "header": "nconst\tprimaryName\tbirthYear\tdeathYear\tprimaryProfession\tknownForTitles",
+      "fetched_at": "2026-12-20T06:05:27.778757+00:00"
+    },
+    "title.basics": {
+      "source_url": "https://datasets.imdbws.com/title.basics.tsv.gz",
+      "last_modified": "Sat, 19 Dec 2026 12:47:12 GMT",
+      "etag": "\"23b4ab9838df56246cdf128725fa9a37-28\"",
+      "sha256": "9e8fd249f5ffd163f52420e86c10a7892dc492881f431a84033131aaec726f86",
+      "bytes": 232500407,
+      "header": "tconst\ttitleType\tprimaryTitle\toriginalTitle\tisAdult\tstartYear\tendYear\truntimeMinutes\tgenres",
+      "fetched_at": "2026-12-20T06:04:19.100121+00:00"
+    },
+    "title.crew": {
+      "source_url": "https://datasets.imdbws.com/title.crew.tsv.gz",
+      "last_modified": "Sat, 19 Dec 2026 12:47:52 GMT",
+      "etag": "\"f01275d9bcd3d7e501a0f65e9f4a7f87-11\"",
+      "sha256": "1cd2c0ceda5f0a8c40e0f4922833039cc47336b24da6dbf710eec476511273dd",
+      "bytes": 84713203,
+      "header": "tconst\tdirectors\twriters",
+      "fetched_at": "2026-12-20T06:03:31.092159+00:00"
+    }
+  },
+  "legacy": {
+    "task1/manifest.json": {
+      "bytes": 5503,
+      "sha256": "207537c2ef97c83b621047d3a7e2ee9de9dbcb60b7139783899b018af1dd5bf5"
+    },
+    "task1/products.jsonl.gz": {
+      "bytes": 4211012,
+      "sha256": "d6f47b99726709abc49d7651c2c111659c0abfdff852b551ee33940a31483173"
+    },
+    "task1/index.sqlite": {
+      "bytes": 28581888,
+      "sha256": "9b1736cf21b1eb5e84ba034f13b3b7dc6188c40b7ea88d7e1eae54df248d7dd9"
+    },
+    "task6/output/scan_09b99bcf8a339644348250f6c95c92ce/review_times.sqlite": {
+      "bytes": 129568768,
+      "sha256": "566e214256346686bd03ac9b1654c0014705d30d69e4209841449a60e74c5896"
+    },
+    "task6/output/scan_09b99bcf8a339644348250f6c95c92ce/scan_report.json": {
+      "bytes": 573,
+      "sha256": "4d98c5f7bf93a73a46194f685220c535ea2e0012358b7d2a5e11697fdc207ef8"
+    },
+    "task8/output/run_8ebe229ce84c3f75e98a42be57b4f3a8/reviews.sqlite": {
+      "bytes": 3029352448,
+      "sha256": "01b3cbc142108864397fe2038c005d4e87bda397936169db3aab5f363037e70b"
+    },
+    "task8/output/run_8ebe229ce84c3f75e98a42be57b4f3a8/inputs.json": {
+      "bytes": 649,
+      "sha256": "454f5a69448d0da0dc0f4f894eef7d63e951ae98cc0ee10829b26cbe050972db"
+    },
+    "task8/output/run_8ebe229ce84c3f75e98a42be57b4f3a8/report.json": {
+      "bytes": 4446,
+      "sha256": "2151c07b00c4480a024b6d4480844d7d4f8bfd86e4d7600664cbded5a0c21b5e"
+    }
+  }
+}
