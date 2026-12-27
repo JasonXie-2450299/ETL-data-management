@@ -1,0 +1,206 @@
+{
+  "actors": {
+    "actors": 35934,
+    "after_cross_film_check": {
+      "ambiguous": 1939,
+      "cross_film_ambiguity": 19899,
+      "id_agrees": 174,
+      "missing": 5204,
+      "name_review_only": 8718
+    },
+    "ambiguous_local_name_groups": 975,
+    "different_first_name": 856,
+    "film_person_pairs": 28791,
+    "films_with_ambiguous_name": 905,
+    "local_key_to_multiple_nm": 0,
+    "local_match": {
+      "ambiguous": 1939,
+      "id_agrees": 410,
+      "missing": 5204,
+      "name_review_only": 28381
+    },
+    "missing_primary_names": 0,
+    "multi_byline": 3847,
+    "nm_to_multiple_local_keys": 3956,
+    "q14_name_pairs": [
+      {
+        "local_keys": 2,
+        "name": "Jake Gyllenhaal",
+        "possible_nconst_count": 1,
+        "work": "imdb:tt0319262"
+      },
+      {
+        "local_keys": 2,
+        "name": "Bruce Willis",
+        "possible_nconst_count": 1,
+        "work": "imdb:tt0119116"
+      }
+    ],
+    "sensitivity_only": {
+      "1": {
+        "films": 11674,
+        "links": 11674
+      },
+      "3": {
+        "films": 13591,
+        "links": 24796
+      }
+    },
+    "source": {
+      "actors": "381102a7340e21af76723a385179630da8005f7d40035750cf13705dcece4636",
+      "movies": "aa69f78f3c67a52e1e91ae1467c98cde60ef4301b593e7f3d9aef75e58e43872",
+      "named": 70576,
+      "names": "83bfc624f966a20047937aff648fac78af38e770cd7b04276ade630414c7c921",
+      "people": 70576,
+      "principals": "2b4c2cdb3405eb61b0ba25d53ebc20615604dbe5599e5511e6775a16c3c9a42a",
+      "rows": 150998
+    },
+    "starring": 0,
+    "with_actor": 15198,
+    "with_principal_actor": 15159,
+    "works_after_cross_film_check": 6118,
+    "works_also_us_review_only": 483,
+    "works_with_candidate": 14213
+  },
+  "baseline": {
+    "edition_dates": 1580,
+    "edition_wrong_year": 1329,
+    "editions": 21918,
+    "films": 15578,
+    "films_with_edition_dates": 1404,
+    "films_with_multiple_edition_dates": 43,
+    "first_review_wrong_year": 13101,
+    "full_film_dates": 0,
+    "missing_review": 31,
+    "products_original_release_label": 0,
+    "products_starring_label": 0,
+    "products_with_actor": 21912,
+    "raw_products": 253059,
+    "verified_products": 21918,
+    "year_only": 15578
+  },
+  "controls": {
+    "cross_film_ambiguity": 6,
+    "date_cases": {
+      "imdb:tt0113862": [
+        "no_us_day",
+        ""
+      ],
+      "imdb:tt0120591": [
+        "us_review_only",
+        "1998-07-01"
+      ],
+      "imdb:tt0362227": [
+        "us_multiple_days",
+        "2004-06-15|2004-06-18"
+      ]
+    },
+    "in_principals": 8,
+    "positive_names": 8,
+    "work_scoped_candidates": 6
+  },
+  "dates": {
+    "batches": 65,
+    "first_utc": "2026-12-27T12:36:58.460304+00:00",
+    "last_utc": "2026-12-27T12:40:16.402843+00:00",
+    "status": {
+      "multiple_items": 5,
+      "no_day": 7210,
+      "no_item": 1172,
+      "no_us_day": 4098,
+      "us_multiple_days": 145,
+      "us_no_reference": 448,
+      "us_other_year": 402,
+      "us_review_only": 2098
+    },
+    "submitted": 15578,
+    "unique_item_stats": {
+      "day": 7191,
+      "many_days": 3969,
+      "matching_year_day": 6008,
+      "region_day": 6383,
+      "region_day_same_year_ref": 4589,
+      "unique_item": 14401,
+      "us_day": 3093,
+      "us_review_with_format": 73
+    },
+    "us_review_iso_weekdays": {
+      "1": 39,
+      "2": 64,
+      "3": 401,
+      "4": 140,
+      "5": 1332,
+      "6": 79,
+      "7": 43
+    },
+    "us_review_months": {
+      "01": 63,
+      "02": 126,
+      "03": 157,
+      "04": 138,
+      "05": 170,
+      "06": 251,
+      "07": 201,
+      "08": 167,
+      "09": 157,
+      "10": 204,
+      "11": 191,
+      "12": 273
+    },
+    "us_review_quarters": {
+      "1": 346,
+      "2": 559,
+      "3": 525,
+      "4": 668
+    }
+  },
+  "manifest_sha256": "353cc71984a53be296503f3585fd10b81c15572e584bd858840f8634e4c2646b",
+  "q05_sqlite_probe": {
+    "empty": {
+      "a": null,
+      "b": null
+    },
+    "partial": {
+      "a": 1,
+      "b": 0
+    },
+    "proposed_gate": {
+      "extra_unreviewed_work": {
+        "a": null,
+        "b": 0
+      },
+      "reviewed_both": {
+        "a": 1,
+        "b": 0
+      },
+      "reviewed_one": {
+        "a": 1,
+        "b": null
+      }
+    },
+    "uncovered_reported_zero": true
+  },
+  "replays": [
+    {
+      "matched_default_rows": {
+        "Q01": 8,
+        "Q02": 12,
+        "Q05": 0,
+        "Q14": 1
+      },
+      "q05_radcliffe_null_rows": 5,
+      "version": "movies-v1-sample"
+    },
+    {
+      "matched_default_rows": {
+        "Q01": 13,
+        "Q02": 12,
+        "Q05": 20,
+        "Q14": 20
+      },
+      "q05_radcliffe_null_rows": 7,
+      "version": "movies-v1"
+    }
+  ],
+  "version": "movies-v1"
+}

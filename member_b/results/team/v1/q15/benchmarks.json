@@ -1,0 +1,79 @@
+{
+  "version": "movies-v1",
+  "run_id": "team-v1-3d84dfe18f4f4d919da409bb60cb554e",
+  "phase": "optimized",
+  "started_utc": "2026-12-27T11:44:13.469024+00:00",
+  "records": [
+    {
+      "engine": "opengauss",
+      "version": "movies-v1",
+      "query_id": "Q15",
+      "params": {
+        "min_positive": 1,
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 2369.025,
+      "runs": 5,
+      "times_ms": [
+        1327.839,
+        1281.335,
+        1259.799,
+        1191.659,
+        1244.247
+      ],
+      "median_ms": 1259.799,
+      "mean_ms": 1260.9758,
+      "min_ms": 1191.659,
+      "max_ms": 1327.839
+    },
+    {
+      "engine": "spark",
+      "version": "movies-v1",
+      "query_id": "Q15",
+      "params": {
+        "min_positive": 1,
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 5387.1208,
+      "runs": 5,
+      "times_ms": [
+        3171.0305,
+        3594.9848,
+        4091.0156,
+        3367.9288,
+        2952.2669
+      ],
+      "median_ms": 3367.9288,
+      "mean_ms": 3435.44532,
+      "min_ms": 2952.2669,
+      "max_ms": 4091.0156
+    },
+    {
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q15",
+      "params": {
+        "min_positive": 1,
+        "limit": 20
+      },
+      "rows": 20,
+      "warmup_ms": 104.59,
+      "runs": 5,
+      "times_ms": [
+        11.379,
+        11.708,
+        8.508,
+        8.358,
+        7.736
+      ],
+      "median_ms": 8.508,
+      "mean_ms": 9.5378,
+      "min_ms": 7.736,
+      "max_ms": 11.708
+    }
+  ],
+  "failures": [],
+  "all_defaults_matched": false
+}

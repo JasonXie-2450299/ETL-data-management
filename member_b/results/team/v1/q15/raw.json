@@ -1,0 +1,207 @@
+[
+  {
+    "version": "movies-v1",
+    "query_id": "Q15",
+    "params": {
+      "min_positive": 1,
+      "limit": 20
+    },
+    "run_id": "team-v1-3d84dfe18f4f4d919da409bb60cb554e",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T11:44:13.469024+00:00",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "warmup",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 2369.025,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 5387.1208,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 104.59,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          }
+        },
+        "http_ms": 10021.2349,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 1,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 1327.839,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 3171.0305,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 11.379,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          }
+        },
+        "http_ms": 5231.3714,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 2,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 1281.335,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 3594.9848,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 11.708,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          }
+        },
+        "http_ms": 5621.7124,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 3,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 1259.799,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 4091.0156,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 8.508,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          }
+        },
+        "http_ms": 6045.5168,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 4,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 1191.659,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 3367.9288,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 8.358,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          }
+        },
+        "http_ms": 5225.0706,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 5,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 1244.247,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 2952.2669,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 20,
+            "elapsed_ms": 7.736,
+            "error": null,
+            "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51"
+          }
+        },
+        "http_ms": 4814.4667,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      }
+    ]
+  }
+]

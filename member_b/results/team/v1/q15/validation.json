@@ -1,0 +1,69 @@
+{
+  "run_id": "team-v1-3d84dfe18f4f4d919da409bb60cb554e",
+  "version": "movies-v1",
+  "phase": "optimized",
+  "checks": {
+    "version": true,
+    "same_run_id": true,
+    "one_query": true,
+    "six_attempts": true,
+    "warmup_then_five": true,
+    "all_matched": true,
+    "all_engine_ok": true,
+    "same_result_hash": true,
+    "three_records": true,
+    "no_failures": true,
+    "five_times_each": true,
+    "medians_match_raw": true,
+    "warmup_matches_raw": true,
+    "custom_expected_flags": true,
+    "api_counts": true,
+    "config_complete": true
+  },
+  "all_passed": true,
+  "q15": {
+    "rows": 20,
+    "top3": [
+      {
+        "title": "The Departed",
+        "positive_reviews": 3423
+      },
+      {
+        "title": "The Big Lebowski",
+        "positive_reviews": 3190
+      },
+      {
+        "title": "Eternal Sunshine of the Spotless Mind",
+        "positive_reviews": 3097
+      }
+    ],
+    "medians_ms": {
+      "opengauss": 1259.799,
+      "spark": 3367.9288,
+      "neo4j": 8.508
+    },
+    "times_ms": {
+      "opengauss": [
+        1327.839,
+        1281.335,
+        1259.799,
+        1191.659,
+        1244.247
+      ],
+      "spark": [
+        3171.0305,
+        3594.9848,
+        4091.0156,
+        3367.9288,
+        2952.2669
+      ],
+      "neo4j": [
+        11.379,
+        11.708,
+        8.508,
+        8.358,
+        7.736
+      ]
+    }
+  }
+}
