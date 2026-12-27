@@ -1,5 +1,7 @@
 {
-  "started_utc": "2026-12-27T08:32:12.875573+00:00",
+  "run_id": "team-v1-24d1c111b5b74a23ae6a786ea8b2a5fa",
+  "phase": "optimized",
+  "started_utc": "2026-12-27T09:05:04.000883+00:00",
   "api_counts": {
     "movies": 15578,
     "products": 21918,

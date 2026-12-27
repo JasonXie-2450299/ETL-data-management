@@ -6,7 +6,9 @@
       "start_year": 2000,
       "end_year": 2012
     },
-    "started_utc": "2026-12-27T08:32:12.875573+00:00",
+    "run_id": "team-v1-24d1c111b5b74a23ae6a786ea8b2a5fa",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:05:04.000883+00:00",
     "attempts": [
       {
         "iteration": 0,
@@ -15,26 +17,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 0.459,
+            "elapsed_ms": 0.486,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           },
           "spark": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 396.1278,
+            "elapsed_ms": 550.0804,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 41.332,
+            "elapsed_ms": 21.692,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           }
         },
-        "http_ms": 448.45,
+        "http_ms": 583.1799,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -47,26 +49,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 0.543,
+            "elapsed_ms": 0.559,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           },
           "spark": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 418.2724,
+            "elapsed_ms": 502.8722,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 16.206,
+            "elapsed_ms": 17.683,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           }
         },
-        "http_ms": 443.4605,
+        "http_ms": 530.7923,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -79,26 +81,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 0.478,
+            "elapsed_ms": 0.583,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           },
           "spark": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 318.9624,
+            "elapsed_ms": 653.872,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 12.455,
+            "elapsed_ms": 12.962,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           }
         },
-        "http_ms": 341.6572,
+        "http_ms": 676.98,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -111,26 +113,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 0.663,
+            "elapsed_ms": 0.598,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           },
           "spark": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 368.9764,
+            "elapsed_ms": 645.2137,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 10.904,
+            "elapsed_ms": 12.776,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           }
         },
-        "http_ms": 391.3665,
+        "http_ms": 669.0107,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -143,26 +145,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 0.436,
+            "elapsed_ms": 0.62,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           },
           "spark": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 319.8496,
+            "elapsed_ms": 514.789,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 12.032,
+            "elapsed_ms": 11.586,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           }
         },
-        "http_ms": 341.4686,
+        "http_ms": 535.2314,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -175,26 +177,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 0.569,
+            "elapsed_ms": 0.576,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           },
           "spark": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 307.1338,
+            "elapsed_ms": 732.7771,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 13,
-            "elapsed_ms": 11.873,
+            "elapsed_ms": 14.461,
             "error": null,
             "result_sha256": "e1421db50b794324cee1551af2df92ee54c8cba7e81f01169b42d16c110ee257"
           }
         },
-        "http_ms": 330.2857,
+        "http_ms": 758.9919,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -209,7 +211,9 @@
       "year": 2010,
       "grain": "month"
     },
-    "started_utc": "2026-12-27T08:32:12.875573+00:00",
+    "run_id": "team-v1-24d1c111b5b74a23ae6a786ea8b2a5fa",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:05:04.000883+00:00",
     "attempts": [
       {
         "iteration": 0,
@@ -218,26 +222,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 10.847,
+            "elapsed_ms": 16.85,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           },
           "spark": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 638.7465,
+            "elapsed_ms": 1261.2515,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 400.855,
+            "elapsed_ms": 447.341,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           }
         },
-        "http_ms": 1060.4122,
+        "http_ms": 1736.0759,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -250,26 +254,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 8.357,
+            "elapsed_ms": 4.721,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           },
           "spark": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 272.555,
+            "elapsed_ms": 368.5167,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 143.404,
+            "elapsed_ms": 114.423,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           }
         },
-        "http_ms": 434.7718,
+        "http_ms": 497.6094,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -282,26 +286,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 4.368,
+            "elapsed_ms": 4.101,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           },
           "spark": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 258.6656,
+            "elapsed_ms": 305.8402,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 69.036,
+            "elapsed_ms": 76.374,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           }
         },
-        "http_ms": 342.8883,
+        "http_ms": 399.5026,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -314,26 +318,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 3.987,
+            "elapsed_ms": 4.329,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           },
           "spark": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 274.6269,
+            "elapsed_ms": 313.9704,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 70.212,
+            "elapsed_ms": 81.475,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           }
         },
-        "http_ms": 365.3505,
+        "http_ms": 410.094,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -346,26 +350,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 3.709,
+            "elapsed_ms": 3.963,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           },
           "spark": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 298.4327,
+            "elapsed_ms": 404.9035,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 63.384,
+            "elapsed_ms": 71.068,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           }
         },
-        "http_ms": 374.9639,
+        "http_ms": 490.4053,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -378,26 +382,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 4.032,
+            "elapsed_ms": 4.002,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           },
           "spark": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 279.9305,
+            "elapsed_ms": 475.6555,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 12,
-            "elapsed_ms": 65.377,
+            "elapsed_ms": 69.31,
             "error": null,
             "result_sha256": "9bdcebae08c8074e1f5b5741b532d62fb1698132ca46f0769d4b98152fb4566a"
           }
         },
-        "http_ms": 359.1086,
+        "http_ms": 558.0996,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -412,7 +416,9 @@
       "title": "Harry Potter",
       "limit": 20
     },
-    "started_utc": "2026-12-27T08:32:12.875573+00:00",
+    "run_id": "team-v1-24d1c111b5b74a23ae6a786ea8b2a5fa",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:05:04.000883+00:00",
     "attempts": [
       {
         "iteration": 0,
@@ -421,26 +427,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 12.356,
+            "elapsed_ms": 14.988,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           },
           "spark": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 1118.1381,
+            "elapsed_ms": 1508.6473,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 168.383,
+            "elapsed_ms": 129.427,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           }
         },
-        "http_ms": 1308.9406,
+        "http_ms": 1663.5664,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -453,26 +459,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 12.829,
+            "elapsed_ms": 11.334,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           },
           "spark": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 373.4482,
+            "elapsed_ms": 672.256,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 11.978,
+            "elapsed_ms": 14.233,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           }
         },
-        "http_ms": 410.2191,
+        "http_ms": 707.3528,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -485,26 +491,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 12.89,
+            "elapsed_ms": 11.458,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           },
           "spark": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 329.3627,
+            "elapsed_ms": 1150.003,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 12.023,
+            "elapsed_ms": 11.096,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           }
         },
-        "http_ms": 365.0374,
+        "http_ms": 1181.4932,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -517,26 +523,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 10.734,
+            "elapsed_ms": 11.678,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           },
           "spark": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 502.696,
+            "elapsed_ms": 944.6126,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 10.417,
+            "elapsed_ms": 11.732,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           }
         },
-        "http_ms": 533.2317,
+        "http_ms": 977.8709,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -549,26 +555,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 11.651,
+            "elapsed_ms": 10.867,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           },
           "spark": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 319.0589,
+            "elapsed_ms": 902.9443,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 9.297,
+            "elapsed_ms": 12.717,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           }
         },
-        "http_ms": 354.4814,
+        "http_ms": 943.9817,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -581,26 +587,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 12.475,
+            "elapsed_ms": 11.619,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           },
           "spark": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 328.7072,
+            "elapsed_ms": 1001.4456,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 8.886,
+            "elapsed_ms": 11.13,
             "error": null,
             "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
           }
         },
-        "http_ms": 359.4721,
+        "http_ms": 1035.9351,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -615,7 +621,9 @@
       "director": "Steven Spielberg",
       "limit": 20
     },
-    "started_utc": "2026-12-27T08:32:12.875573+00:00",
+    "run_id": "team-v1-24d1c111b5b74a23ae6a786ea8b2a5fa",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:05:04.000883+00:00",
     "attempts": [
       {
         "iteration": 0,
@@ -624,26 +632,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 44.534,
+            "elapsed_ms": 36.452,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           },
           "spark": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 1079.328,
+            "elapsed_ms": 879.1311,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 168.392,
+            "elapsed_ms": 120.214,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           }
         },
-        "http_ms": 1310.9518,
+        "http_ms": 1046.5926,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -656,26 +664,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 22.44,
+            "elapsed_ms": 21.696,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           },
           "spark": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 408.0597,
+            "elapsed_ms": 621.8982,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 6.265,
+            "elapsed_ms": 9.958,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           }
         },
-        "http_ms": 447.084,
+        "http_ms": 664.3374,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -688,26 +696,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 35.626,
+            "elapsed_ms": 21.162,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           },
           "spark": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 443.704,
+            "elapsed_ms": 856.6811,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 6.383,
+            "elapsed_ms": 11.197,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           }
         },
-        "http_ms": 494.0997,
+        "http_ms": 900.1163,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -720,26 +728,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 24.008,
+            "elapsed_ms": 21.124,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           },
           "spark": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 541.6253,
+            "elapsed_ms": 633.0868,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 6.101,
+            "elapsed_ms": 8.1,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           }
         },
-        "http_ms": 581.8317,
+        "http_ms": 673.5269,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -752,26 +760,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 22.609,
+            "elapsed_ms": 21.083,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           },
           "spark": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 319.2532,
+            "elapsed_ms": 849.0779,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 6.495,
+            "elapsed_ms": 7.685,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           }
         },
-        "http_ms": 356.9478,
+        "http_ms": 887.7843,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -784,26 +792,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 21.565,
+            "elapsed_ms": 21.533,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           },
           "spark": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 409.7375,
+            "elapsed_ms": 602.6057,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 1,
-            "elapsed_ms": 7.788,
+            "elapsed_ms": 8.177,
             "error": null,
             "result_sha256": "413dead2482c153877b1687932d8fec1ab416214cd549640cdeee91ca4c4519f"
           }
         },
-        "http_ms": 450.9427,
+        "http_ms": 642.3314,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -818,7 +826,9 @@
       "actor": "Tom Hanks",
       "limit": 20
     },
-    "started_utc": "2026-12-27T08:32:12.875573+00:00",
+    "run_id": "team-v1-24d1c111b5b74a23ae6a786ea8b2a5fa",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:05:04.000883+00:00",
     "attempts": [
       {
         "iteration": 0,
@@ -827,26 +837,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 24.572,
+            "elapsed_ms": 20.917,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 1214.5976,
+            "elapsed_ms": 1441.4015,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 248.402,
+            "elapsed_ms": 229.701,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           }
         },
-        "http_ms": 1498.575,
+        "http_ms": 1709.7908,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -859,26 +869,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 23.934,
+            "elapsed_ms": 20.273,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 856.5017,
+            "elapsed_ms": 401.3837,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 20.865,
+            "elapsed_ms": 20.522,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           }
         },
-        "http_ms": 912.3007,
+        "http_ms": 452.2103,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -891,26 +901,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 21.314,
+            "elapsed_ms": 21.137,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 644.9491,
+            "elapsed_ms": 413.8812,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 19.841,
+            "elapsed_ms": 20.224,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           }
         },
-        "http_ms": 695.6378,
+        "http_ms": 464.1649,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -923,26 +933,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 28.902,
+            "elapsed_ms": 20.538,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 619.3217,
+            "elapsed_ms": 422.7032,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 23.411,
+            "elapsed_ms": 20.828,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           }
         },
-        "http_ms": 688.2537,
+        "http_ms": 476.8738,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -955,26 +965,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 36.713,
+            "elapsed_ms": 20.359,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 445.7173,
+            "elapsed_ms": 453.0654,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 22.208,
+            "elapsed_ms": 27.153,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           }
         },
-        "http_ms": 517.9888,
+        "http_ms": 509.2277,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -987,26 +997,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 27.055,
+            "elapsed_ms": 21.718,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 456.4693,
+            "elapsed_ms": 617.5407,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 18.023,
+            "elapsed_ms": 21.98,
             "error": null,
             "result_sha256": "994f6ff0868e1889e1b344c555fa8430e7a4a985f40b1d0de073df83e147fe34"
           }
         },
-        "http_ms": 518.8703,
+        "http_ms": 672.0843,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1022,7 +1032,9 @@
       "start_year": 1914,
       "end_year": 2012
     },
-    "started_utc": "2026-12-27T08:32:12.875573+00:00",
+    "run_id": "team-v1-24d1c111b5b74a23ae6a786ea8b2a5fa",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:05:04.000883+00:00",
     "attempts": [
       {
         "iteration": 0,
@@ -1031,26 +1043,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 61.879,
+            "elapsed_ms": 58.437,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           },
           "spark": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 624.9938,
+            "elapsed_ms": 957.9785,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 96.794,
+            "elapsed_ms": 89.189,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           }
         },
-        "http_ms": 792.4471,
+        "http_ms": 1115.0743,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1063,26 +1075,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 36.782,
+            "elapsed_ms": 34.339,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           },
           "spark": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 415.3599,
+            "elapsed_ms": 432.4362,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 31.767,
+            "elapsed_ms": 30.502,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           }
         },
-        "http_ms": 494.6233,
+        "http_ms": 506.2504,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1095,26 +1107,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 45.637,
+            "elapsed_ms": 40.168,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           },
           "spark": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 427.8764,
+            "elapsed_ms": 244.5128,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 30.988,
+            "elapsed_ms": 31.134,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           }
         },
-        "http_ms": 525.1819,
+        "http_ms": 324.4884,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1127,26 +1139,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 35.756,
+            "elapsed_ms": 36.798,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           },
           "spark": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 301.9634,
+            "elapsed_ms": 541.1848,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 42.265,
+            "elapsed_ms": 44.253,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           }
         },
-        "http_ms": 395.005,
+        "http_ms": 632.2037,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1159,26 +1171,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 35.65,
+            "elapsed_ms": 34.437,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           },
           "spark": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 480.1768,
+            "elapsed_ms": 437.7198,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 30.661,
+            "elapsed_ms": 31.041,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           }
         },
-        "http_ms": 555.3065,
+        "http_ms": 512.5466,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1191,26 +1203,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 36.821,
+            "elapsed_ms": 34.923,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           },
           "spark": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 454.3854,
+            "elapsed_ms": 904.6486,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 22,
-            "elapsed_ms": 31.458,
+            "elapsed_ms": 34.786,
             "error": null,
             "result_sha256": "19a1476a7d9a4917e9e04d21e56fdeef73e1931df52df6b7cc3b9510cbd8a280"
           }
         },
-        "http_ms": 535.0405,
+        "http_ms": 983.6015,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1224,7 +1236,9 @@
     "params": {
       "year": 2011
     },
-    "started_utc": "2026-12-27T08:32:12.875573+00:00",
+    "run_id": "team-v1-24d1c111b5b74a23ae6a786ea8b2a5fa",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:05:04.000883+00:00",
     "attempts": [
       {
         "iteration": 0,
@@ -1233,26 +1247,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 1.776,
+            "elapsed_ms": 9.572,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           },
           "spark": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 235.9638,
+            "elapsed_ms": 209.2768,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 119.215,
+            "elapsed_ms": 107.126,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           }
         },
-        "http_ms": 366.0599,
+        "http_ms": 336.0754,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1265,26 +1279,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 1.143,
+            "elapsed_ms": 1.356,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           },
           "spark": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 211.1599,
+            "elapsed_ms": 157.5498,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 37.559,
+            "elapsed_ms": 36.139,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           }
         },
-        "http_ms": 258.1545,
+        "http_ms": 203.9422,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1297,26 +1311,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 1.221,
+            "elapsed_ms": 2.276,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           },
           "spark": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 199.5112,
+            "elapsed_ms": 146.1141,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 36.386,
+            "elapsed_ms": 35.545,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           }
         },
-        "http_ms": 250.576,
+        "http_ms": 192.8773,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1329,26 +1343,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 1.466,
+            "elapsed_ms": 1.263,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           },
           "spark": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 476.9394,
+            "elapsed_ms": 182.052,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 36.298,
+            "elapsed_ms": 35.15,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           }
         },
-        "http_ms": 524.0183,
+        "http_ms": 229.0437,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1361,26 +1375,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 1.408,
+            "elapsed_ms": 1.265,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           },
           "spark": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 403.4913,
+            "elapsed_ms": 128.8453,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 37.292,
+            "elapsed_ms": 35.546,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           }
         },
-        "http_ms": 466.7264,
+        "http_ms": 173.562,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1393,26 +1407,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 2.436,
+            "elapsed_ms": 1.198,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           },
           "spark": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 338.8196,
+            "elapsed_ms": 164.8041,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 5,
-            "elapsed_ms": 37.492,
+            "elapsed_ms": 35.704,
             "error": null,
             "result_sha256": "40c92cbdc3a646a95eb0a87cbcf3ff205e411937bc9d53a7e502dc9187621aa4"
           }
         },
-        "http_ms": 389.553,
+        "http_ms": 213.1414,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1428,7 +1442,9 @@
       "min_reviews": 100,
       "limit": 20
     },
-    "started_utc": "2026-12-27T08:32:12.875573+00:00",
+    "run_id": "team-v1-24d1c111b5b74a23ae6a786ea8b2a5fa",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:05:04.000883+00:00",
     "attempts": [
       {
         "iteration": 0,
@@ -1437,26 +1453,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 1.074,
+            "elapsed_ms": 2.955,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 282.3017,
+            "elapsed_ms": 128.5965,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 72.539,
+            "elapsed_ms": 64.327,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           }
         },
-        "http_ms": 365.8426,
+        "http_ms": 205.4615,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1469,26 +1485,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 0.788,
+            "elapsed_ms": 1.019,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 223.4073,
+            "elapsed_ms": 146.758,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 9.244,
+            "elapsed_ms": 9.082,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           }
         },
-        "http_ms": 242.5302,
+        "http_ms": 169.7635,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1501,26 +1517,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 0.77,
+            "elapsed_ms": 0.845,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 119.2943,
+            "elapsed_ms": 288.3503,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 7.517,
+            "elapsed_ms": 11.934,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           }
         },
-        "http_ms": 135.7488,
+        "http_ms": 312.2398,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1533,26 +1549,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 0.95,
+            "elapsed_ms": 0.774,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 110.5021,
+            "elapsed_ms": 121.7798,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 6.835,
+            "elapsed_ms": 6.666,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           }
         },
-        "http_ms": 129.7792,
+        "http_ms": 137.1123,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1565,26 +1581,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 0.774,
+            "elapsed_ms": 0.698,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 236.689,
+            "elapsed_ms": 108.2074,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 7.069,
+            "elapsed_ms": 6.54,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           }
         },
-        "http_ms": 252.8904,
+        "http_ms": 124.8926,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1597,26 +1613,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 1.176,
+            "elapsed_ms": 0.863,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 183.7307,
+            "elapsed_ms": 359.1008,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 7.958,
+            "elapsed_ms": 8.949,
             "error": null,
             "result_sha256": "e2d7f7cdf9374ca972d7c44c2a9055644d90b396708de383ab7cc64a9a421f86"
           }
         },
-        "http_ms": 201.5268,
+        "http_ms": 378.3936,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1631,7 +1647,9 @@
       "min_films": 2,
       "limit": 20
     },
-    "started_utc": "2026-12-27T08:32:12.875573+00:00",
+    "run_id": "team-v1-24d1c111b5b74a23ae6a786ea8b2a5fa",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:05:04.000883+00:00",
     "attempts": [
       {
         "iteration": 0,
@@ -1640,26 +1658,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 52.603,
+            "elapsed_ms": 76.648,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 726.8996,
+            "elapsed_ms": 547.1422,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 292.792,
+            "elapsed_ms": 297.644,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           }
         },
-        "http_ms": 1081.5087,
+        "http_ms": 933.3602,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1672,26 +1690,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 50.14,
+            "elapsed_ms": 55.602,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 541.7119,
+            "elapsed_ms": 387.5534,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 126.006,
+            "elapsed_ms": 112.511,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           }
         },
-        "http_ms": 729.514,
+        "http_ms": 565.3863,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1704,26 +1722,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 52.055,
+            "elapsed_ms": 57.679,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 501.3976,
+            "elapsed_ms": 420.2091,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 119.249,
+            "elapsed_ms": 112.195,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           }
         },
-        "http_ms": 681.0265,
+        "http_ms": 605.1483,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1736,26 +1754,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 55.308,
+            "elapsed_ms": 59.44,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 560.9914,
+            "elapsed_ms": 305.7428,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 138.82,
+            "elapsed_ms": 112.877,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           }
         },
-        "http_ms": 764.7564,
+        "http_ms": 490.4939,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1768,26 +1786,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 64.362,
+            "elapsed_ms": 51.253,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 526.2266,
+            "elapsed_ms": 334.4734,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 122.215,
+            "elapsed_ms": 117.306,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           }
         },
-        "http_ms": 723.4426,
+        "http_ms": 510.8929,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1800,26 +1818,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 54.613,
+            "elapsed_ms": 52.473,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 660.6874,
+            "elapsed_ms": 436.5877,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 124.115,
+            "elapsed_ms": 126.942,
             "error": null,
             "result_sha256": "13aee045b605e92ae331c2c8e4515d783b8152490648ddbf64cef9f6efa84cd8"
           }
         },
-        "http_ms": 848.3121,
+        "http_ms": 623.9052,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1839,7 +1857,9 @@
       "director": "",
       "limit": 20
     },
-    "started_utc": "2026-12-27T08:32:12.875573+00:00",
+    "run_id": "team-v1-24d1c111b5b74a23ae6a786ea8b2a5fa",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:05:04.000883+00:00",
     "attempts": [
       {
         "iteration": 0,
@@ -1848,26 +1868,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 26.219,
+            "elapsed_ms": 33.226,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 462.1373,
+            "elapsed_ms": 449.5115,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 233.534,
+            "elapsed_ms": 193.737,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           }
         },
-        "http_ms": 733.4382,
+        "http_ms": 686.2649,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1880,26 +1900,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 24.114,
+            "elapsed_ms": 22.856,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 354.0936,
+            "elapsed_ms": 283.3533,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 41.422,
+            "elapsed_ms": 35.556,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           }
         },
-        "http_ms": 429.0839,
+        "http_ms": 349.9195,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1912,26 +1932,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 24.074,
+            "elapsed_ms": 22.829,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 329.4893,
+            "elapsed_ms": 245.1778,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 35.096,
+            "elapsed_ms": 32.129,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           }
         },
-        "http_ms": 398.9593,
+        "http_ms": 315.8767,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1944,26 +1964,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 21.528,
+            "elapsed_ms": 27.997,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 350.1284,
+            "elapsed_ms": 227.3408,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 35.229,
+            "elapsed_ms": 34.935,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           }
         },
-        "http_ms": 415.9015,
+        "http_ms": 299.4883,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -1976,26 +1996,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 22.699,
+            "elapsed_ms": 22.906,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 329.363,
+            "elapsed_ms": 241.2494,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 27.814,
+            "elapsed_ms": 29.059,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           }
         },
-        "http_ms": 390.5715,
+        "http_ms": 304.2549,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2008,26 +2028,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 25.278,
+            "elapsed_ms": 22.937,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 331.4756,
+            "elapsed_ms": 233.302,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 31.089,
+            "elapsed_ms": 33.431,
             "error": null,
             "result_sha256": "e7a6dabc2c1170eadad241c44c9f602503eb52ca01cdda3ebeb933a9ffbdf8cb"
           }
         },
-        "http_ms": 399.4211,
+        "http_ms": 297.7337,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2039,7 +2059,9 @@
     "version": "movies-v1",
     "query_id": "Q11",
     "params": {},
-    "started_utc": "2026-12-27T08:32:12.875573+00:00",
+    "run_id": "team-v1-24d1c111b5b74a23ae6a786ea8b2a5fa",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:05:04.000883+00:00",
     "attempts": [
       {
         "iteration": 0,
@@ -2048,26 +2070,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 0.896,
+            "elapsed_ms": 3.714,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           },
           "spark": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 463.631,
+            "elapsed_ms": 294.476,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 40.966,
+            "elapsed_ms": 42.364,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           }
         },
-        "http_ms": 513.456,
+        "http_ms": 348.5926,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2080,26 +2102,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 0.562,
+            "elapsed_ms": 0.7,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           },
           "spark": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 218.8069,
+            "elapsed_ms": 240.7597,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 1.499,
+            "elapsed_ms": 1.78,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           }
         },
-        "http_ms": 229.5361,
+        "http_ms": 252.4875,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2112,26 +2134,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 1.867,
+            "elapsed_ms": 0.736,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           },
           "spark": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 307.5767,
+            "elapsed_ms": 429.3468,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 1.502,
+            "elapsed_ms": 1.414,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           }
         },
-        "http_ms": 318.136,
+        "http_ms": 441.6611,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2144,26 +2166,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 0.994,
+            "elapsed_ms": 0.678,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           },
           "spark": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 329.8412,
+            "elapsed_ms": 199.9823,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 1.347,
+            "elapsed_ms": 1.624,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           }
         },
-        "http_ms": 341.4297,
+        "http_ms": 210.17,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2176,26 +2198,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 0.675,
+            "elapsed_ms": 0.667,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           },
           "spark": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 381.7027,
+            "elapsed_ms": 257.4773,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 1.676,
+            "elapsed_ms": 1.564,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           }
         },
-        "http_ms": 395.6736,
+        "http_ms": 267.5499,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2208,26 +2230,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 0.703,
+            "elapsed_ms": 0.591,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           },
           "spark": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 295.0078,
+            "elapsed_ms": 221.9244,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 6,
-            "elapsed_ms": 1.531,
+            "elapsed_ms": 2.376,
             "error": null,
             "result_sha256": "d58079f8a2d5a659dbaee1e33485d2f87e48449dc80416cdf7cff3c553812363"
           }
         },
-        "http_ms": 305.3926,
+        "http_ms": 232.6786,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2239,7 +2261,9 @@
     "version": "movies-v1",
     "query_id": "Q12",
     "params": {},
-    "started_utc": "2026-12-27T08:32:12.875573+00:00",
+    "run_id": "team-v1-24d1c111b5b74a23ae6a786ea8b2a5fa",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:05:04.000883+00:00",
     "attempts": [
       {
         "iteration": 0,
@@ -2248,26 +2272,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 0.9,
+            "elapsed_ms": 3.772,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           },
           "spark": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 513.9297,
+            "elapsed_ms": 305.8307,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 36.765,
+            "elapsed_ms": 27.815,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           }
         },
-        "http_ms": 562.04,
+        "http_ms": 346.8393,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2280,26 +2304,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 0.613,
+            "elapsed_ms": 0.482,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           },
           "spark": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 658.3175,
+            "elapsed_ms": 192.3056,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 3.839,
+            "elapsed_ms": 1.932,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           }
         },
-        "http_ms": 672.4355,
+        "http_ms": 203.4092,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2312,26 +2336,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 0.714,
+            "elapsed_ms": 0.843,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           },
           "spark": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 547.0,
+            "elapsed_ms": 185.4387,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 1.863,
+            "elapsed_ms": 1.545,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           }
         },
-        "http_ms": 560.5662,
+        "http_ms": 200.1721,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2344,26 +2368,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 0.65,
+            "elapsed_ms": 0.54,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           },
           "spark": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 348.6246,
+            "elapsed_ms": 166.292,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 1.674,
+            "elapsed_ms": 1.671,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           }
         },
-        "http_ms": 361.0335,
+        "http_ms": 176.5873,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2376,26 +2400,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 0.737,
+            "elapsed_ms": 0.518,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           },
           "spark": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 198.8332,
+            "elapsed_ms": 210.9395,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 1.627,
+            "elapsed_ms": 1.522,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           }
         },
-        "http_ms": 209.6837,
+        "http_ms": 223.1826,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2408,26 +2432,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 0.612,
+            "elapsed_ms": 0.546,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           },
           "spark": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 353.1074,
+            "elapsed_ms": 331.7729,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 8,
-            "elapsed_ms": 1.651,
+            "elapsed_ms": 3.407,
             "error": null,
             "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
           }
         },
-        "http_ms": 364.3368,
+        "http_ms": 344.7508,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2442,7 +2466,9 @@
       "min_films": 2,
       "limit": 20
     },
-    "started_utc": "2026-12-27T08:32:12.875573+00:00",
+    "run_id": "team-v1-24d1c111b5b74a23ae6a786ea8b2a5fa",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:05:04.000883+00:00",
     "attempts": [
       {
         "iteration": 0,
@@ -2451,26 +2477,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 50.298,
+            "elapsed_ms": 50.981,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 573.0426,
+            "elapsed_ms": 431.0084,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 224.146,
+            "elapsed_ms": 192.383,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           }
         },
-        "http_ms": 858.9671,
+        "http_ms": 684.0284,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2483,26 +2509,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 49.24,
+            "elapsed_ms": 53.651,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 411.1159,
+            "elapsed_ms": 547.0824,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 118.019,
+            "elapsed_ms": 108.075,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           }
         },
-        "http_ms": 587.9848,
+        "http_ms": 717.2674,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2515,26 +2541,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 48.732,
+            "elapsed_ms": 53.457,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 338.5744,
+            "elapsed_ms": 352.5785,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 111.539,
+            "elapsed_ms": 105.408,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           }
         },
-        "http_ms": 507.1981,
+        "http_ms": 521.1784,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2547,26 +2573,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 49.421,
+            "elapsed_ms": 44.379,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 498.3918,
+            "elapsed_ms": 397.7962,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 112.864,
+            "elapsed_ms": 103.31,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           }
         },
-        "http_ms": 669.8656,
+        "http_ms": 553.7933,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2579,26 +2605,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 44.481,
+            "elapsed_ms": 41.39,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 419.1464,
+            "elapsed_ms": 319.6188,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 108.391,
+            "elapsed_ms": 106.652,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           }
         },
-        "http_ms": 581.382,
+        "http_ms": 477.8518,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2611,26 +2637,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 46.111,
+            "elapsed_ms": 44.255,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 405.1418,
+            "elapsed_ms": 303.1285,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 110.982,
+            "elapsed_ms": 115.897,
             "error": null,
             "result_sha256": "b346ab486fd07c664afa52177c094e5c71e6265bca61b8e2947c7ef386570ca4"
           }
         },
-        "http_ms": 573.7981,
+        "http_ms": 471.9457,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2646,7 +2672,9 @@
       "size": "2",
       "limit": 20
     },
-    "started_utc": "2026-12-27T08:32:12.875573+00:00",
+    "run_id": "team-v1-24d1c111b5b74a23ae6a786ea8b2a5fa",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:05:04.000883+00:00",
     "attempts": [
       {
         "iteration": 0,
@@ -2655,26 +2683,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 79.591,
+            "elapsed_ms": 76.414,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 374.3819,
+            "elapsed_ms": 434.9251,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 133.356,
+            "elapsed_ms": 119.464,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           }
         },
-        "http_ms": 595.8969,
+        "http_ms": 640.1551,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2687,26 +2715,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 76.279,
+            "elapsed_ms": 66.122,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 424.1252,
+            "elapsed_ms": 563.6984,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 72.613,
+            "elapsed_ms": 34.203,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           }
         },
-        "http_ms": 583.3549,
+        "http_ms": 671.911,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2719,26 +2747,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 75.168,
+            "elapsed_ms": 70.892,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 343.6264,
+            "elapsed_ms": 678.0853,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 35.939,
+            "elapsed_ms": 31.824,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           }
         },
-        "http_ms": 464.2132,
+        "http_ms": 789.8484,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2751,26 +2779,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 72.642,
+            "elapsed_ms": 69.591,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 314.3875,
+            "elapsed_ms": 347.6578,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 35.374,
+            "elapsed_ms": 32.89,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           }
         },
-        "http_ms": 433.3372,
+        "http_ms": 459.6591,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2783,26 +2811,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 75.104,
+            "elapsed_ms": 73.666,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 469.3424,
+            "elapsed_ms": 406.7802,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 33.687,
+            "elapsed_ms": 33.09,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           }
         },
-        "http_ms": 586.5662,
+        "http_ms": 525.08,
         "comparison": "matched",
         "consistent": true,
         "difference": null,
@@ -2815,26 +2843,26 @@
           "opengauss": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 70.125,
+            "elapsed_ms": 69.251,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           },
           "spark": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 383.5096,
+            "elapsed_ms": 338.7273,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           },
           "neo4j": {
             "status": "ok",
             "row_count": 20,
-            "elapsed_ms": 34.352,
+            "elapsed_ms": 32.623,
             "error": null,
             "result_sha256": "77871583c0bf03df8abbadc90f1a5afe9faf53b2abedcb0804f94770dbafd1f1"
           }
         },
-        "http_ms": 496.6139,
+        "http_ms": 449.9035,
         "comparison": "matched",
         "consistent": true,
         "difference": null,

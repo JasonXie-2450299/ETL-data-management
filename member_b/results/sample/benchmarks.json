@@ -17,19 +17,19 @@
       ],
       "rows": 8,
       "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c",
-      "warmup_ms": 1612.586,
+      "warmup_ms": 897.3467,
       "runs": 5,
       "times_ms": [
-        341.659,
-        444.1046,
-        371.556,
-        353.5233,
-        494.7531
+        526.7011,
+        479.8559,
+        466.2205,
+        393.789,
+        417.6237
       ],
-      "median_ms": 371.556,
-      "mean_ms": 401.1192,
-      "min_ms": 341.659,
-      "max_ms": 494.7531
+      "median_ms": 466.2205,
+      "mean_ms": 456.83804,
+      "min_ms": 393.789,
+      "max_ms": 526.7011
     },
     {
       "engine": "spark",
@@ -46,19 +46,19 @@
       ],
       "rows": 12,
       "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e",
-      "warmup_ms": 847.3004,
+      "warmup_ms": 525.2111,
       "runs": 5,
       "times_ms": [
-        469.9507,
-        389.3755,
-        242.451,
-        228.3295,
-        264.0684
+        228.0921,
+        284.3144,
+        260.2614,
+        257.1074,
+        256.7901
       ],
-      "median_ms": 264.0684,
-      "mean_ms": 318.83502,
-      "min_ms": 228.3295,
-      "max_ms": 469.9507
+      "median_ms": 257.1074,
+      "mean_ms": 257.31308,
+      "min_ms": 228.0921,
+      "max_ms": 284.3144
     },
     {
       "engine": "spark",
@@ -77,19 +77,19 @@
       ],
       "rows": 8,
       "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69",
-      "warmup_ms": 705.3291,
+      "warmup_ms": 760.2243,
       "runs": 5,
       "times_ms": [
-        353.9344,
-        1012.3481,
-        724.9959,
-        337.6694,
-        344.4732
+        477.7233,
+        648.9321,
+        552.6302,
+        829.3069,
+        836.603
       ],
-      "median_ms": 353.9344,
-      "mean_ms": 554.6842,
-      "min_ms": 337.6694,
-      "max_ms": 1012.3481
+      "median_ms": 648.9321,
+      "mean_ms": 669.0391,
+      "min_ms": 477.7233,
+      "max_ms": 836.603
     },
     {
       "engine": "spark",
@@ -107,19 +107,19 @@
       ],
       "rows": 0,
       "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "warmup_ms": 435.7131,
+      "warmup_ms": 591.5808,
       "runs": 5,
       "times_ms": [
-        246.7101,
-        209.9801,
-        312.4641,
-        277.1825,
-        292.229
+        243.4541,
+        261.7765,
+        277.2135,
+        202.0122,
+        233.6523
       ],
-      "median_ms": 277.1825,
-      "mean_ms": 267.71316,
-      "min_ms": 209.9801,
-      "max_ms": 312.4641
+      "median_ms": 243.4541,
+      "mean_ms": 243.62172,
+      "min_ms": 202.0122,
+      "max_ms": 277.2135
     },
     {
       "engine": "spark",
@@ -137,19 +137,19 @@
       ],
       "rows": 0,
       "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "warmup_ms": 473.5843,
+      "warmup_ms": 350.4621,
       "runs": 5,
       "times_ms": [
-        423.1937,
-        211.329,
-        169.1936,
-        252.6078,
-        370.7349
+        273.7512,
+        317.5395,
+        242.1467,
+        329.6034,
+        233.4311
       ],
-      "median_ms": 252.6078,
-      "mean_ms": 285.4118,
-      "min_ms": 169.1936,
-      "max_ms": 423.1937
+      "median_ms": 273.7512,
+      "mean_ms": 279.29438,
+      "min_ms": 233.4311,
+      "max_ms": 329.6034
     },
     {
       "engine": "spark",
@@ -170,19 +170,19 @@
       ],
       "rows": 6,
       "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f",
-      "warmup_ms": 784.6088,
+      "warmup_ms": 643.8463,
       "runs": 5,
       "times_ms": [
-        391.6162,
-        375.5732,
-        994.5109,
-        784.2805,
-        997.6974
+        344.2352,
+        435.6515,
+        421.0577,
+        412.1522,
+        577.9028
       ],
-      "median_ms": 784.2805,
-      "mean_ms": 708.73564,
-      "min_ms": 375.5732,
-      "max_ms": 997.6974
+      "median_ms": 421.0577,
+      "mean_ms": 438.19988,
+      "min_ms": 344.2352,
+      "max_ms": 577.9028
     },
     {
       "engine": "spark",
@@ -198,19 +198,19 @@
       ],
       "rows": 5,
       "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f",
-      "warmup_ms": 526.7804,
+      "warmup_ms": 270.6823,
       "runs": 5,
       "times_ms": [
-        984.9122,
-        545.1419,
-        389.6696,
-        254.7149,
-        235.2138
+        258.9157,
+        226.322,
+        345.8452,
+        219.3142,
+        219.8359
       ],
-      "median_ms": 389.6696,
-      "mean_ms": 481.93048,
-      "min_ms": 235.2138,
-      "max_ms": 984.9122
+      "median_ms": 226.322,
+      "mean_ms": 254.0466,
+      "min_ms": 219.3142,
+      "max_ms": 345.8452
     },
     {
       "engine": "spark",
@@ -230,19 +230,19 @@
       ],
       "rows": 1,
       "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36",
-      "warmup_ms": 325.8004,
+      "warmup_ms": 215.2764,
       "runs": 5,
       "times_ms": [
-        165.4197,
-        173.8978,
-        120.7338,
-        127.0001,
-        119.7261
+        214.0672,
+        279.6425,
+        376.6781,
+        265.8345,
+        158.246
       ],
-      "median_ms": 127.0001,
-      "mean_ms": 141.3555,
-      "min_ms": 119.7261,
-      "max_ms": 173.8978
+      "median_ms": 265.8345,
+      "mean_ms": 258.89366,
+      "min_ms": 158.246,
+      "max_ms": 376.6781
     },
     {
       "engine": "spark",
@@ -260,19 +260,19 @@
       ],
       "rows": 2,
       "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9",
-      "warmup_ms": 567.3323,
+      "warmup_ms": 562.0182,
       "runs": 5,
       "times_ms": [
-        344.609,
-        493.5337,
-        655.6571,
-        582.6089,
-        600.2083
+        443.0116,
+        415.362,
+        436.5262,
+        386.0593,
+        357.8695
       ],
-      "median_ms": 582.6089,
-      "mean_ms": 535.3234,
-      "min_ms": 344.609,
-      "max_ms": 655.6571
+      "median_ms": 415.362,
+      "mean_ms": 407.76572,
+      "min_ms": 357.8695,
+      "max_ms": 443.0116
     },
     {
       "engine": "spark",
@@ -299,19 +299,19 @@
       ],
       "rows": 2,
       "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a",
-      "warmup_ms": 753.6845,
+      "warmup_ms": 324.9425,
       "runs": 5,
       "times_ms": [
-        522.7859,
-        672.8008,
-        294.112,
-        834.642,
-        278.1972
+        302.9064,
+        227.4239,
+        349.6049,
+        480.4734,
+        352.2629
       ],
-      "median_ms": 522.7859,
-      "mean_ms": 520.50758,
-      "min_ms": 278.1972,
-      "max_ms": 834.642
+      "median_ms": 349.6049,
+      "mean_ms": 342.5343,
+      "min_ms": 227.4239,
+      "max_ms": 480.4734
     },
     {
       "engine": "spark",
@@ -319,23 +319,23 @@
       "query_id": "Q11",
       "params": {},
       "mode": "serving",
-      "sql": "SELECT CASE category WHEN 'movie' THEN '电影' WHEN 'tv' THEN '电视作品' WHEN 'collection' THEN '合集'\n WHEN 'non_movie' THEN '明确非电影' WHEN 'other' THEN '其他' ELSE '待确认' END AS category,\n product_count,raw_reviews,valid_reviews,dedup_reviews,quarantine_reviews FROM scope_audit ORDER BY product_count DESC,scope_audit.category ASC",
+      "sql": "SELECT CASE category WHEN 'movie' THEN '电影' WHEN 'tv' THEN '电视作品' WHEN 'collection' THEN '合集'\n WHEN 'non_movie' THEN '明确非电影' WHEN 'other' THEN '其他' ELSE '待确认' END AS category,\n product_count,raw_reviews,valid_reviews,dedup_reviews,quarantine_reviews FROM scope_audit ORDER BY product_count DESC, scope_audit.category ASC",
       "args": [],
       "rows": 6,
       "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8",
-      "warmup_ms": 494.1468,
+      "warmup_ms": 459.8619,
       "runs": 5,
       "times_ms": [
-        523.285,
-        208.2383,
-        200.0063,
-        176.6956,
-        205.6008
+        275.3763,
+        366.8643,
+        293.9303,
+        399.6681,
+        325.5082
       ],
-      "median_ms": 205.6008,
-      "mean_ms": 262.7652,
-      "min_ms": 176.6956,
-      "max_ms": 523.285
+      "median_ms": 325.5082,
+      "mean_ms": 332.26944,
+      "min_ms": 275.3763,
+      "max_ms": 399.6681
     },
     {
       "engine": "spark",
@@ -347,19 +347,19 @@
       "args": [],
       "rows": 8,
       "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95",
-      "warmup_ms": 924.7724,
+      "warmup_ms": 527.0161,
       "runs": 5,
       "times_ms": [
-        372.5017,
-        217.3543,
-        1546.4021,
-        630.0697,
-        582.4214
+        427.7145,
+        558.7113,
+        498.6298,
+        373.739,
+        417.8358
       ],
-      "median_ms": 582.4214,
-      "mean_ms": 669.74984,
-      "min_ms": 217.3543,
-      "max_ms": 1546.4021
+      "median_ms": 427.7145,
+      "mean_ms": 455.32608,
+      "min_ms": 373.739,
+      "max_ms": 558.7113
     },
     {
       "engine": "spark",
@@ -377,19 +377,19 @@
       ],
       "rows": 4,
       "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a",
-      "warmup_ms": 742.058,
+      "warmup_ms": 493.1434,
       "runs": 5,
       "times_ms": [
-        410.569,
-        350.2305,
-        478.0251,
-        358.646,
-        285.8978
+        450.7311,
+        478.3908,
+        400.7155,
+        461.4544,
+        512.4804
       ],
-      "median_ms": 358.646,
-      "mean_ms": 376.67368,
-      "min_ms": 285.8978,
-      "max_ms": 478.0251
+      "median_ms": 461.4544,
+      "mean_ms": 460.75444,
+      "min_ms": 400.7155,
+      "max_ms": 512.4804
     },
     {
       "engine": "spark",
@@ -410,19 +410,19 @@
       ],
       "rows": 1,
       "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7",
-      "warmup_ms": 762.1703,
+      "warmup_ms": 542.6376,
       "runs": 5,
       "times_ms": [
-        609.4942,
-        486.7548,
-        441.7891,
-        539.4148,
-        405.8478
+        491.1763,
+        501.1835,
+        668.1673,
+        673.3555,
+        581.3425
       ],
-      "median_ms": 486.7548,
-      "mean_ms": 496.66014,
-      "min_ms": 405.8478,
-      "max_ms": 609.4942
+      "median_ms": 581.3425,
+      "mean_ms": 583.04502,
+      "min_ms": 491.1763,
+      "max_ms": 673.3555
     }
   ],
   "failures": []

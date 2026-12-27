@@ -90,7 +90,7 @@
         }
       ],
       "row_count": 13,
-      "elapsed_ms": 2.995,
+      "elapsed_ms": 4.851,
       "error": null,
       "version": "movies-v1",
       "query_id": "Q01",
@@ -183,7 +183,7 @@
         }
       ],
       "row_count": 13,
-      "elapsed_ms": 870.1693,
+      "elapsed_ms": 1127.8657,
       "error": null,
       "version": "movies-v1",
       "query_id": "Q01",
@@ -276,7 +276,7 @@
         }
       ],
       "row_count": 13,
-      "elapsed_ms": 346.62,
+      "elapsed_ms": 310.819,
       "error": null,
       "version": "movies-v1",
       "query_id": "Q01",

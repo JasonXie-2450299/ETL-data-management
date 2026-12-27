@@ -1,0 +1,154 @@
+{
+  "nodes": {
+    "Movie": {
+      "expected": 15578,
+      "observed": 15578,
+      "difference": 0,
+      "pass": true
+    },
+    "Edition": {
+      "expected": 21918,
+      "observed": 21918,
+      "difference": 0,
+      "pass": true
+    },
+    "Product": {
+      "expected": 21918,
+      "observed": 21918,
+      "difference": 0,
+      "pass": true
+    },
+    "Person": {
+      "expected": 43863,
+      "observed": 43863,
+      "difference": 0,
+      "pass": true
+    },
+    "AuditCategory": {
+      "expected": 6,
+      "observed": 6,
+      "difference": 0,
+      "pass": true
+    },
+    "PotterWork": {
+      "expected": 8,
+      "observed": 8,
+      "difference": 0,
+      "pass": true
+    },
+    "Genre": {
+      "expected": 22,
+      "observed": 22,
+      "difference": 0,
+      "pass": true
+    },
+    "Review": {
+      "expected": 1291792,
+      "observed": 1291792,
+      "difference": 0,
+      "pass": true
+    },
+    "User": {
+      "expected": 295264,
+      "observed": 295264,
+      "difference": 0,
+      "pass": true
+    },
+    "SourcePage": {
+      "expected": 22004,
+      "observed": 22004,
+      "difference": 0,
+      "pass": true
+    }
+  },
+  "relationships": {
+    "ReviewProductLinks": {
+      "type": "REVIEWS_PRODUCT",
+      "expected": 1291792,
+      "observed": 1291792,
+      "difference": 0,
+      "pass": true
+    },
+    "CreditMovieLinks": {
+      "type": "CREDITED_ON",
+      "expected": 52570,
+      "observed": 52570,
+      "difference": 0,
+      "pass": true
+    },
+    "GenreMovieLinks": {
+      "type": "IN_GENRE",
+      "expected": 38168,
+      "observed": 38168,
+      "difference": 0,
+      "pass": true
+    },
+    "MovieEditionLinks": {
+      "type": "HAS_EDITION",
+      "expected": 21918,
+      "observed": 21918,
+      "difference": 0,
+      "pass": true
+    },
+    "EditionProductLinks": {
+      "type": "LISTED_AS",
+      "expected": 21918,
+      "observed": 21918,
+      "difference": 0,
+      "pass": true
+    },
+    "ProductPageLinks": {
+      "type": "HAS_SOURCE_PAGE",
+      "expected": 21918,
+      "observed": 21918,
+      "difference": 0,
+      "pass": true
+    },
+    "PotterMovieLinks": {
+      "type": "DESCRIBES",
+      "expected": 8,
+      "observed": 8,
+      "difference": 0,
+      "pass": true
+    },
+    "UserReviewLinks": {
+      "type": "WROTE",
+      "expected": 1291792,
+      "observed": 1291792,
+      "difference": 0,
+      "pass": true
+    },
+    "EvidenceLinks": {
+      "type": "EVIDENCE_FOR",
+      "expected": 20,
+      "observed": 20,
+      "difference": 0,
+      "pass": true
+    }
+  },
+  "release_record": {
+    "expected": {
+      "dataset": "v1",
+      "version": "movies-v1",
+      "stage": "complete",
+      "fingerprint": "376055827680d1c313cb9ea91c5e12553a31ab300822b25a7067880760044ff4"
+    },
+    "observed": {
+      "dataset": "v1",
+      "version": "movies-v1",
+      "stage": "complete",
+      "fingerprint": "376055827680d1c313cb9ea91c5e12553a31ab300822b25a7067880760044ff4"
+    },
+    "pass": true
+  },
+  "failures": [],
+  "passed": true,
+  "indexes": {
+    "movie_release_year": "ONLINE",
+    "movie_title_lc": "ONLINE",
+    "person_name_lc": "ONLINE",
+    "review_score": "ONLINE",
+    "review_time": "ONLINE",
+    "review_year": "ONLINE"
+  }
+}

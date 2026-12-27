@@ -2,7 +2,7 @@
 
 [正式版三库图表](results/team/v1/chart.html) · [审核意见与验收证据](审核整改与验收.md) · [报告章节](报告章节.md) · [正式版 Spark 图表](results/v1/chart.html) · [正式版 HDFS 图表](results/cluster/v1/chart.html) · [三库样本图表](results/team/sample/chart.html)
 
-本目录与 `member_a` 同级。Spark 仓库复用 A 的发行清单、参数绑定与结果契约。单库、脱机复核只需要 A 和 B。三库在线运行还需要 C 的代码和三个同版数据库。Git 包含源码、统计结果和可离线打开的 HTML，发行数据、完整评论、逐条标签、数据库及依赖都留在工作目录。
+本目录与 `member_a` 同级。Spark 仓库复用 A 的发行清单、参数绑定与结果契约。单库与离线结果复核需要 A 和 B。完整单元测试和在线三库服务还使用 C 的接口，运行时请保留仓库中的三个成员目录。Git 包含源码、统计结果和可离线打开的 HTML，发行数据、完整评论、逐条标签、数据库及依赖都留在工作目录。
 
 | 数据范围 | 作品 | 商品 | 去重评论 | 用途 |
 |---|---:|---:|---:|---|
@@ -21,11 +21,11 @@ python3 -B verify_results.py sample
 python3 -B verify_results.py v1
 python3 -B verify_results.py cluster/sample
 python3 -B verify_results.py cluster/v1
-python3 -B verify_results.py team/sample --probes
-python3 -B verify_results.py team/v1 --probes
+python3 -B verify_results.py team/sample --full
+python3 -B verify_results.py team/v1 --full
 ```
 
-[复核程序](verify_results.py)根据 A 的同版参考结果、清单和每轮原值检查行数、字段、顺序、结果摘要、计时统计、事件记录和三库状态。`--probes` 另外检查在线与断库的真实 Q01 响应。重新做普通计时不产生断库探针，可以省略该参数。
+[复核程序](verify_results.py)根据 A 的同版参考结果、清单和每轮原值检查行数、字段、顺序、结果摘要、计时统计、事件记录和三库状态。`--probes` 另外检查在线与断库的真实 Q01 响应。`--full` 同时检查本轮归档的 openGauss 约束、Neo4j 节点与关系、索引状态、三库行数和网页返回记录。普通计时只生成计时文件，完成后用不带参数的 `verify_results.py team/v1` 核验。重新测量后需要重新采集同一轮的网页证据，不能混入旧的 `page_qa.json`。
 
 ## 装载并复跑 Spark
 
@@ -61,13 +61,13 @@ python3 verify_results.py cluster/v1
 python3 charts.py cluster/v1
 ```
 
-本实验把 `fs.defaultFS` 设为 HDFS，ODS 和 15 张物理表都使用 HDFS。Spark 事件日志显式使用驱动端的 `file://` 绝对 URI，应用停止后按应用 ID 定位已关闭的日志，校验内部 ID 并统计每个阶段和执行器。服务、HDFS 数据和临时 Derby 随实验结束释放，留存[正式版 HDFS 文件和块位置](results/cluster/v1/storage.json)、[环境](results/cluster/v1/environment.json)、[阶段](results/cluster/v1/stages.json)及[样本图表](results/cluster/sample/chart.html)。集群实验中的标签导出只用于验证。不同执行器的 CSV 输出行序可能不同，对外交接使用本地导出目录和随附清单。临时 URI 仅供回溯。此实验验证单机多进程运行，跨物理主机及外部 Hive metastore 仍需另测。
+本实验把 `fs.defaultFS` 设为 HDFS，ODS 和 15 张物理表都使用 HDFS。Spark 事件日志显式使用驱动端的 `file://` 绝对 URI，应用停止后按应用 ID 定位已关闭的日志，校验内部 ID 并统计每个阶段和执行器。服务、HDFS 数据和临时 Derby 随实验结束释放，留存[正式版 HDFS 文件和块位置](results/cluster/v1/storage.json)、[环境](results/cluster/v1/environment.json)、[阶段](results/cluster/v1/stages.json)及[样本图表](results/cluster/sample/chart.html)。集群实验中的标签导出只用于验证。该独立实验保留合并前的测量，三库联测用的是新建的本地 Hive 仓库。不同执行器的 CSV 输出行序可能不同，对外交接使用本地导出目录和随附清单。临时 URI 仅供回溯。此实验验证单机多进程运行，跨物理主机及外部 Hive metastore 仍需另测。
 
 接入课程集群时，在可读取发行包的客户端配置 `HADOOP_CONF_DIR`、`SPARK_CONF_DIR` 和 `hive-site.xml`。按实际值设置 `MOVIES_MASTER`、`MOVIES_EXTERNAL_HIVE=1`、`MOVIES_HDFS_ROOT=hdfs://<主机:端口>/<可写目录>` 和 `MOVIES_SHUFFLE`。仓库使用根目录下的 `hive/`，ODS 放在独立库目录。用相同的配置执行 `bash run.sh sample`，再执行 `bash run.sh v1`。驱动端必须可读写本地 `work/` 和 `results/`。统计程序与驱动共享本地路径，未实现从远端历史服务器读取日志。
 
 ## 三库联合运行
 
-以下命令适用于主分支 `0346f24`。A 和 C 已经统一 Q11，并更新了基准页面和 Spark 接入方式。不要再应用 `team-contract.patch` 或设置 `MOVIES_TEAM_BENCHMARKS`。旧补丁只用于追溯此前 A `e8c80a1`、C `6bbed54` 的隔离联测。原报告和已有计时均来自该历史环境。新版 C 的计时包含 Neo4j 会话上下文进出，正式重测前应由小组确认计时边界。
+以下命令适用于主分支 `0346f24`。A 和 C 已经统一 Q11，并更新了基准页面和 Spark 接入方式。不要再应用 `team-contract.patch` 或设置 `MOVIES_TEAM_BENCHMARKS`。旧补丁只用于追溯此前 A `e8c80a1`、C `6bbed54` 的隔离联测。本轮已将 Neo4j 会话进出和 openGauss 预热的字段归一化移出计时区间。每版三库按同一组参数预热一次、正式五次。
 
 在仓库根目录安装 C 的依赖。
 
@@ -90,6 +90,8 @@ python3 team_bench.py sample --probe Q01
 python3 team_bench.py sample --config work/team-env.json --base http://127.0.0.1:8781
 python3 verify_results.py team/sample
 python3 charts.py team/sample
+# 将本轮完整汇总交给 A 的页面后，单独检查页面实际读取的轮次
+python3 team_bench.py sample --probe history
 ```
 
 切换到正式版时，先停止样本服务，再将数据库、环境配置、路径及命令中的 `sample` 全部换为 `v1`。在隔离测试库中停用一个引擎、保留 API 和另两个引擎后执行 `python3 team_bench.py sample --probe outage`，再执行 `python3 verify_results.py team/sample --probes`。探针只发送请求，不会操作数据库进程。正常使用时保持三个服务在线。

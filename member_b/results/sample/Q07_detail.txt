@@ -3,20 +3,20 @@ AdaptiveSparkPlan isFinalPlan=true
    *(3) Sort [score#393 ASC NULLS FIRST], true, 0
    +- AQEShuffleRead coalesced
       +- ShuffleQueryStage 1
-         +- Exchange rangepartitioning(score#393 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=7080]
-            +- *(2) HashAggregate(keys=[score#393], functions=[count(1)], output=[score#393, review_count#1058L])
+         +- Exchange rangepartitioning(score#393 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=6996]
+            +- *(2) HashAggregate(keys=[score#393], functions=[count(1)], output=[score#393, review_count#1054L])
                +- AQEShuffleRead coalesced
                   +- ShuffleQueryStage 0
-                     +- Exchange hashpartitioning(score#393, 8), ENSURE_REQUIREMENTS, [plan_id=7050]
-                        +- *(1) HashAggregate(keys=[score#393], functions=[partial_count(1)], output=[score#393, count#1063L])
+                     +- Exchange hashpartitioning(score#393, 8), ENSURE_REQUIREMENTS, [plan_id=6966]
+                        +- *(1) HashAggregate(keys=[score#393], functions=[partial_count(1)], output=[score#393, count#1059L])
                            +- *(1) Project [score#393]
                               +- *(1) ColumnarToRow
-                                 +- FileScan parquet spark_catalog.movies_b_sample_7aaba539b0.fact_review[score#393,review_year#407] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:<repo>/member_b/work/hive/m..., PartitionFilters: [isnotnull(review_year#407), (review_year#407 = 2011)], PushedFilters: [], ReadSchema: struct<score:decimal(3,1)>
+                                 +- FileScan parquet spark_catalog.movies_b_sample_0648f69d34.fact_review[score#393,review_year#407] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:<repo>/member_b/work/hive/m..., PartitionFilters: [isnotnull(review_year#407), (review_year#407 = 2011)], PushedFilters: [], ReadSchema: struct<score:decimal(3,1)>
 +- == Initial Plan ==
    Sort [score#393 ASC NULLS FIRST], true, 0
-   +- Exchange rangepartitioning(score#393 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=7028]
-      +- HashAggregate(keys=[score#393], functions=[count(1)], output=[score#393, review_count#1058L])
-         +- Exchange hashpartitioning(score#393, 8), ENSURE_REQUIREMENTS, [plan_id=7025]
-            +- HashAggregate(keys=[score#393], functions=[partial_count(1)], output=[score#393, count#1063L])
+   +- Exchange rangepartitioning(score#393 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=6944]
+      +- HashAggregate(keys=[score#393], functions=[count(1)], output=[score#393, review_count#1054L])
+         +- Exchange hashpartitioning(score#393, 8), ENSURE_REQUIREMENTS, [plan_id=6941]
+            +- HashAggregate(keys=[score#393], functions=[partial_count(1)], output=[score#393, count#1059L])
                +- Project [score#393]
-                  +- FileScan parquet spark_catalog.movies_b_sample_7aaba539b0.fact_review[score#393,review_year#407] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:<repo>/member_b/work/hive/m..., PartitionFilters: [isnotnull(review_year#407), (review_year#407 = 2011)], PushedFilters: [], ReadSchema: struct<score:decimal(3,1)>
+                  +- FileScan parquet spark_catalog.movies_b_sample_0648f69d34.fact_review[score#393,review_year#407] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:<repo>/member_b/work/hive/m..., PartitionFilters: [isnotnull(review_year#407), (review_year#407 = 2011)], PushedFilters: [], ReadSchema: struct<score:decimal(3,1)>

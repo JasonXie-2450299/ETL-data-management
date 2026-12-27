@@ -1,6 +1,6 @@
 {
-  "started_utc": "2026-12-27T02:43:51.887802+00:00",
-  "startup_ms": 21133.2523,
+  "started_utc": "2026-12-27T09:02:34.099111+00:00",
+  "startup_ms": 28091.7086,
   "spark": "3.5.6",
   "java": "17.0.21.1",
   "timer": "spark.sql submission through collect() return, excluding Row.asDict and catalog.normalize",
@@ -10,7 +10,7 @@
   "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
   "cpus": 24,
   "master": "local[4]",
-  "app_id": "local-1798339413287",
+  "app_id": "local-1798362128567",
   "driver_memory": "3g",
   "cache": "No persist/cache. OS page cache retained.",
   "warmup": 1,
@@ -22,6 +22,6 @@
     "adaptive.enabled": "true",
     "parquet.compression.codec": "snappy"
   },
-  "database": "movies_b_v1_638743b544",
+  "database": "movies_b_v1_c755ed0307",
   "manifest_sha256": "353cc71984a53be296503f3585fd10b81c15572e584bd858840f8634e4c2646b"
 }

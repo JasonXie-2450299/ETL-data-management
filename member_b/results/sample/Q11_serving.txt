@@ -1,16 +1,16 @@
 AdaptiveSparkPlan isFinalPlan=true
 +- == Final Plan ==
-   *(2) Project [category#1310, product_count#1270L, raw_reviews#1271L, valid_reviews#1272L, dedup_reviews#1273L, quarantine_reviews#1274L]
-   +- *(2) Sort [product_count#1270L DESC NULLS LAST, category#1269 ASC NULLS FIRST], true, 0
+   *(2) Project [category#1306, product_count#1266L, raw_reviews#1267L, valid_reviews#1268L, dedup_reviews#1269L, quarantine_reviews#1270L]
+   +- *(2) Sort [product_count#1266L DESC NULLS LAST, category#1265 ASC NULLS FIRST], true, 0
       +- AQEShuffleRead coalesced
          +- ShuffleQueryStage 0
-            +- Exchange rangepartitioning(product_count#1270L DESC NULLS LAST, category#1269 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=10222]
-               +- *(1) Project [CASE WHEN (category#1269 = movie) THEN 电影 WHEN (category#1269 = tv) THEN 电视作品 WHEN (category#1269 = collection) THEN 合集 WHEN (category#1269 = non_movie) THEN 明确非电影 WHEN (category#1269 = other) THEN 其他 ELSE 待确认 END AS category#1310, product_count#1270L, raw_reviews#1271L, valid_reviews#1272L, dedup_reviews#1273L, quarantine_reviews#1274L, category#1269]
+            +- Exchange rangepartitioning(product_count#1266L DESC NULLS LAST, category#1265 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=10068]
+               +- *(1) Project [CASE WHEN (category#1265 = movie) THEN 电影 WHEN (category#1265 = tv) THEN 电视作品 WHEN (category#1265 = collection) THEN 合集 WHEN (category#1265 = non_movie) THEN 明确非电影 WHEN (category#1265 = other) THEN 其他 ELSE 待确认 END AS category#1306, product_count#1266L, raw_reviews#1267L, valid_reviews#1268L, dedup_reviews#1269L, quarantine_reviews#1270L, category#1265]
                   +- *(1) ColumnarToRow
-                     +- FileScan parquet spark_catalog.movies_b_sample_7aaba539b0.scope_audit[category#1269,product_count#1270L,raw_reviews#1271L,valid_reviews#1272L,dedup_reviews#1273L,quarantine_reviews#1274L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:<repo>/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<category:string,product_count:bigint,raw_reviews:bigint,valid_reviews:bigint,dedup_reviews...
+                     +- FileScan parquet spark_catalog.movies_b_sample_0648f69d34.scope_audit[category#1265,product_count#1266L,raw_reviews#1267L,valid_reviews#1268L,dedup_reviews#1269L,quarantine_reviews#1270L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:<repo>/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<category:string,product_count:bigint,raw_reviews:bigint,valid_reviews:bigint,dedup_reviews...
 +- == Initial Plan ==
-   Project [category#1310, product_count#1270L, raw_reviews#1271L, valid_reviews#1272L, dedup_reviews#1273L, quarantine_reviews#1274L]
-   +- Sort [product_count#1270L DESC NULLS LAST, category#1269 ASC NULLS FIRST], true, 0
-      +- Exchange rangepartitioning(product_count#1270L DESC NULLS LAST, category#1269 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=10207]
-         +- Project [CASE WHEN (category#1269 = movie) THEN 电影 WHEN (category#1269 = tv) THEN 电视作品 WHEN (category#1269 = collection) THEN 合集 WHEN (category#1269 = non_movie) THEN 明确非电影 WHEN (category#1269 = other) THEN 其他 ELSE 待确认 END AS category#1310, product_count#1270L, raw_reviews#1271L, valid_reviews#1272L, dedup_reviews#1273L, quarantine_reviews#1274L, category#1269]
-            +- FileScan parquet spark_catalog.movies_b_sample_7aaba539b0.scope_audit[category#1269,product_count#1270L,raw_reviews#1271L,valid_reviews#1272L,dedup_reviews#1273L,quarantine_reviews#1274L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:<repo>/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<category:string,product_count:bigint,raw_reviews:bigint,valid_reviews:bigint,dedup_reviews...
+   Project [category#1306, product_count#1266L, raw_reviews#1267L, valid_reviews#1268L, dedup_reviews#1269L, quarantine_reviews#1270L]
+   +- Sort [product_count#1266L DESC NULLS LAST, category#1265 ASC NULLS FIRST], true, 0
+      +- Exchange rangepartitioning(product_count#1266L DESC NULLS LAST, category#1265 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=10053]
+         +- Project [CASE WHEN (category#1265 = movie) THEN 电影 WHEN (category#1265 = tv) THEN 电视作品 WHEN (category#1265 = collection) THEN 合集 WHEN (category#1265 = non_movie) THEN 明确非电影 WHEN (category#1265 = other) THEN 其他 ELSE 待确认 END AS category#1306, product_count#1266L, raw_reviews#1267L, valid_reviews#1268L, dedup_reviews#1269L, quarantine_reviews#1270L, category#1265]
+            +- FileScan parquet spark_catalog.movies_b_sample_0648f69d34.scope_audit[category#1265,product_count#1266L,raw_reviews#1267L,valid_reviews#1268L,dedup_reviews#1269L,quarantine_reviews#1270L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:<repo>/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<category:string,product_count:bigint,raw_reviews:bigint,valid_reviews:bigint,dedup_reviews...

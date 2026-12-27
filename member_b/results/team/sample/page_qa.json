@@ -1,0 +1,10 @@
+{
+  "version": "movies-v1-sample",
+  "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+  "phase": "optimized",
+  "exchange_matches": 42,
+  "local_history": 14,
+  "rejected": 0,
+  "file_errors": 0,
+  "homepage_status": 200
+}

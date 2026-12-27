@@ -12,7 +12,7 @@ AdaptiveSparkPlan isFinalPlan=true
                            +- *(1) Project [score#212, n#213L, month(review_date#211) AS _groupingexpression#361]
                               +- *(1) Filter (isnotnull(review_year#210) AND (review_year#210 = 2010))
                                  +- *(1) ColumnarToRow
-                                    +- FileScan parquet spark_catalog.movies_b_sample_7aaba539b0.dws_score_day[review_year#210,review_date#211,score#212,n#213L] Batched: true, DataFilters: [isnotnull(review_year#210), (review_year#210 = 2010)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:<repo>/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(review_year), EqualTo(review_year,2010)], ReadSchema: struct<review_year:int,review_date:date,score:decimal(3,1),n:bigint>
+                                    +- FileScan parquet spark_catalog.movies_b_sample_0648f69d34.dws_score_day[review_year#210,review_date#211,score#212,n#213L] Batched: true, DataFilters: [isnotnull(review_year#210), (review_year#210 = 2010)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:<repo>/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(review_year), EqualTo(review_year,2010)], ReadSchema: struct<review_year:int,review_date:date,score:decimal(3,1),n:bigint>
 +- == Initial Plan ==
    Sort [period_no#352 ASC NULLS FIRST], true, 0
    +- Exchange rangepartitioning(period_no#352 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=1382]
@@ -21,4 +21,4 @@ AdaptiveSparkPlan isFinalPlan=true
             +- HashAggregate(keys=[_groupingexpression#361], functions=[partial_sum(n#213L), partial_sum((score#212 * cast(n#213L as decimal(20,0))))], output=[_groupingexpression#361, sum#365L, sum#366, isEmpty#367])
                +- Project [score#212, n#213L, month(review_date#211) AS _groupingexpression#361]
                   +- Filter (isnotnull(review_year#210) AND (review_year#210 = 2010))
-                     +- FileScan parquet spark_catalog.movies_b_sample_7aaba539b0.dws_score_day[review_year#210,review_date#211,score#212,n#213L] Batched: true, DataFilters: [isnotnull(review_year#210), (review_year#210 = 2010)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:<repo>/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(review_year), EqualTo(review_year,2010)], ReadSchema: struct<review_year:int,review_date:date,score:decimal(3,1),n:bigint>
+                     +- FileScan parquet spark_catalog.movies_b_sample_0648f69d34.dws_score_day[review_year#210,review_date#211,score#212,n#213L] Batched: true, DataFilters: [isnotnull(review_year#210), (review_year#210 = 2010)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:<repo>/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(review_year), EqualTo(review_year,2010)], ReadSchema: struct<review_year:int,review_date:date,score:decimal(3,1),n:bigint>
