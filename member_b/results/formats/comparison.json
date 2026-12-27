@@ -1,0 +1,217 @@
+{
+  "environment": {
+    "started_utc": "2026-12-23T11:09:30.121349+00:00",
+    "startup_ms": 14317.423,
+    "spark": "3.5.6",
+    "java": "17.0.21.1",
+    "python": "3.12.3",
+    "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpus": 24,
+    "master": "local[4]",
+    "app_id": "local-1798024168798",
+    "driver_memory": "3g",
+    "cache": "No persist/cache. OS page cache retained.",
+    "warmup": 1,
+    "repeats": 5,
+    "settings": {
+      "session.timeZone": "UTC",
+      "shuffle.partitions": "8",
+      "catalogImplementation": "in-memory",
+      "adaptive.enabled": "true",
+      "parquet.compression.codec": "snappy"
+    },
+    "scope": "upstream-all-categories",
+    "manifest_sha256": "87b79ba74c5dfa422cc57585deda8ef94fbadc6a49e0fa9c075be2f1cc21f2a4",
+    "rows": 7844476
+  },
+  "records": [
+    {
+      "query_id": "Q02",
+      "params": {
+        "year": 2010,
+        "grain": "month"
+      },
+      "layout": "source_csv",
+      "sql": "SELECT month(timestamp_seconds(time_unix)) AS period_no, count(*) AS review_count, round(avg(score),3) AS avg_score FROM source_csv WHERE year(timestamp_seconds(time_unix)) = 2010 GROUP BY 1 ORDER BY 1",
+      "rows": 12,
+      "result_sha256": "32d233a806ee1800a322d482606fe8adebc32435a438af68887cafc2383d2398",
+      "warmup_ms": 3751.6243,
+      "runs": 5,
+      "times_ms": [
+        2914.2336,
+        3276.6078,
+        2844.2039,
+        2721.3486,
+        2864.1894
+      ],
+      "median_ms": 2864.1894,
+      "mean_ms": 2924.11666,
+      "min_ms": 2721.3486,
+      "max_ms": 3276.6078
+    },
+    {
+      "query_id": "Q02",
+      "params": {
+        "year": 2010,
+        "grain": "month"
+      },
+      "layout": "flat",
+      "sql": "SELECT month(timestamp_seconds(time_unix)) AS period_no, count(*) AS review_count, round(avg(score),3) AS avg_score FROM flat WHERE review_year = 2010 GROUP BY 1 ORDER BY 1",
+      "rows": 12,
+      "result_sha256": "32d233a806ee1800a322d482606fe8adebc32435a438af68887cafc2383d2398",
+      "warmup_ms": 743.1274,
+      "runs": 5,
+      "times_ms": [
+        495.7306,
+        500.1381,
+        403.2614,
+        543.1175,
+        381.0184
+      ],
+      "median_ms": 495.7306,
+      "mean_ms": 464.6532,
+      "min_ms": 381.0184,
+      "max_ms": 543.1175
+    },
+    {
+      "query_id": "Q02",
+      "params": {
+        "year": 2010,
+        "grain": "month"
+      },
+      "layout": "partitioned",
+      "sql": "SELECT month(timestamp_seconds(time_unix)) AS period_no, count(*) AS review_count, round(avg(score),3) AS avg_score FROM partitioned WHERE review_year = 2010 GROUP BY 1 ORDER BY 1",
+      "rows": 12,
+      "result_sha256": "32d233a806ee1800a322d482606fe8adebc32435a438af68887cafc2383d2398",
+      "warmup_ms": 429.0726,
+      "runs": 5,
+      "times_ms": [
+        498.9744,
+        279.0622,
+        478.3245,
+        293.4765,
+        265.6944
+      ],
+      "median_ms": 293.4765,
+      "mean_ms": 363.1064,
+      "min_ms": 265.6944,
+      "max_ms": 498.9744
+    },
+    {
+      "query_id": "Q02",
+      "params": {
+        "year": 2010,
+        "grain": "month"
+      },
+      "layout": "dws",
+      "sql": "SELECT period_no, sum(n) AS review_count, round(sum(n*score)/sum(n),3) AS avg_score FROM dws WHERE review_year = 2010 GROUP BY 1 ORDER BY 1",
+      "rows": 12,
+      "result_sha256": "32d233a806ee1800a322d482606fe8adebc32435a438af68887cafc2383d2398",
+      "warmup_ms": 329.7509,
+      "runs": 5,
+      "times_ms": [
+        354.2037,
+        203.0448,
+        380.2295,
+        215.1936,
+        190.6981
+      ],
+      "median_ms": 215.1936,
+      "mean_ms": 268.67394,
+      "min_ms": 190.6981,
+      "max_ms": 380.2295
+    },
+    {
+      "query_id": "Q07",
+      "params": {
+        "year": 2011
+      },
+      "layout": "source_csv",
+      "sql": "SELECT score, count(*) AS review_count FROM source_csv WHERE year(timestamp_seconds(time_unix)) = 2011 GROUP BY 1 ORDER BY 1",
+      "rows": 5,
+      "result_sha256": "2f9de3a5974a3dd84d1631219aec2e83685c85baefafb812759fd7705881c8ef",
+      "warmup_ms": 2804.2874,
+      "runs": 5,
+      "times_ms": [
+        3093.6352,
+        2682.3435,
+        3158.3463,
+        2965.7337,
+        3184.5291
+      ],
+      "median_ms": 3093.6352,
+      "mean_ms": 3016.91756,
+      "min_ms": 2682.3435,
+      "max_ms": 3184.5291
+    },
+    {
+      "query_id": "Q07",
+      "params": {
+        "year": 2011
+      },
+      "layout": "flat",
+      "sql": "SELECT score, count(*) AS review_count FROM flat WHERE review_year = 2011 GROUP BY 1 ORDER BY 1",
+      "rows": 5,
+      "result_sha256": "2f9de3a5974a3dd84d1631219aec2e83685c85baefafb812759fd7705881c8ef",
+      "warmup_ms": 510.9731,
+      "runs": 5,
+      "times_ms": [
+        338.4883,
+        350.2565,
+        625.8498,
+        211.8967,
+        193.1385
+      ],
+      "median_ms": 338.4883,
+      "mean_ms": 343.92596,
+      "min_ms": 193.1385,
+      "max_ms": 625.8498
+    },
+    {
+      "query_id": "Q07",
+      "params": {
+        "year": 2011
+      },
+      "layout": "partitioned",
+      "sql": "SELECT score, count(*) AS review_count FROM partitioned WHERE review_year = 2011 GROUP BY 1 ORDER BY 1",
+      "rows": 5,
+      "result_sha256": "2f9de3a5974a3dd84d1631219aec2e83685c85baefafb812759fd7705881c8ef",
+      "warmup_ms": 391.9374,
+      "runs": 5,
+      "times_ms": [
+        271.3057,
+        545.1826,
+        310.928,
+        161.3305,
+        158.8877
+      ],
+      "median_ms": 271.3057,
+      "mean_ms": 289.5269,
+      "min_ms": 158.8877,
+      "max_ms": 545.1826
+    },
+    {
+      "query_id": "Q07",
+      "params": {
+        "year": 2011
+      },
+      "layout": "dws",
+      "sql": "SELECT score, sum(n) AS review_count FROM dws WHERE review_year = 2011 GROUP BY 1 ORDER BY 1",
+      "rows": 5,
+      "result_sha256": "2f9de3a5974a3dd84d1631219aec2e83685c85baefafb812759fd7705881c8ef",
+      "warmup_ms": 349.2737,
+      "runs": 5,
+      "times_ms": [
+        344.5098,
+        623.7142,
+        278.6299,
+        129.8784,
+        206.7117
+      ],
+      "median_ms": 278.6299,
+      "mean_ms": 316.6888,
+      "min_ms": 129.8784,
+      "max_ms": 623.7142
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) Sort [score#393 ASC NULLS FIRST], true, 0
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 1
+         +- Exchange rangepartitioning(score#393 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=7038]
+            +- *(2) HashAggregate(keys=[score#393], functions=[count(1)], output=[score#393, review_count#1056L])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 0
+                     +- Exchange hashpartitioning(score#393, 8), ENSURE_REQUIREMENTS, [plan_id=7008]
+                        +- *(1) HashAggregate(keys=[score#393], functions=[partial_count(1)], output=[score#393, count#1061L])
+                           +- *(1) Project [score#393]
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.fact_review[score#393,review_year#407] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [isnotnull(review_year#407), (review_year#407 = 2011)], PushedFilters: [], ReadSchema: struct<score:decimal(3,1)>
++- == Initial Plan ==
+   Sort [score#393 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(score#393 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=6986]
+      +- HashAggregate(keys=[score#393], functions=[count(1)], output=[score#393, review_count#1056L])
+         +- Exchange hashpartitioning(score#393, 8), ENSURE_REQUIREMENTS, [plan_id=6983]
+            +- HashAggregate(keys=[score#393], functions=[partial_count(1)], output=[score#393, count#1061L])
+               +- Project [score#393]
+                  +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.fact_review[score#393,review_year#407] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [isnotnull(review_year#407), (review_year#407 = 2011)], PushedFilters: [], ReadSchema: struct<score:decimal(3,1)>

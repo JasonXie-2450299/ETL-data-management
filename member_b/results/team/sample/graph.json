@@ -1,0 +1,10 @@
+{
+  "dataset": "sample",
+  "version": "movies-v1-sample",
+  "status": "complete",
+  "content_fingerprint": "58daf0875bb086385240830b469bba032375aa671dff16bf698b30b4470ed881",
+  "reviews_read": 8285,
+  "reviews_in_graph": 8285,
+  "neo4j_database": "neo4j",
+  "engine": "5.26.0"
+}

@@ -1,0 +1,22 @@
+{
+  "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+  "phase": "optimized",
+  "started_utc": "2026-12-27T09:07:22.443636+00:00",
+  "api_counts": {
+    "movies": 8,
+    "products": 20,
+    "reviews": 8285
+  },
+  "manifest_sha256": "21dd8812fc3e3465ca211354c036539fdf9713442a9f63840e45cdcffee8a9c2",
+  "timer": "Per-engine query submission until last result fetched. Exclude setup, normalization and HTTP.",
+  "configuration": {
+    "opengauss": "6.0.1 single node / 256 MB shared buffers / optimized",
+    "spark": "3.5.6 local[4] / 1700m driver / Hive Derby / Snappy Parquet",
+    "neo4j": "5.26.0 test harness / Bolt / 1500m heap / optimized / 512 MiB page cache",
+    "hardware": "WSL2 Ubuntu 24.04 / x86_64 / 7.6 GiB / loopback",
+    "cache": "One warmup per group. No cache flush."
+  },
+  "warmup": 1,
+  "repeats": 5,
+  "version": "movies-v1-sample"
+}

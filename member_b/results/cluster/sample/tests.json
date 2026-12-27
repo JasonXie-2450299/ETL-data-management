@@ -1,0 +1,17 @@
+{
+  "defaults": 14,
+  "opengauss_reference": "matched",
+  "status": "passed",
+  "quarter_weekday": true,
+  "escaping": true,
+  "starring_null": true,
+  "combined_filters": true,
+  "triples": 20,
+  "fact_totals": true,
+  "q11_tied_categories": [
+    "明确非电影",
+    "其他"
+  ],
+  "app_id": "app-20261227104052-0000",
+  "stage_count": 388
+}

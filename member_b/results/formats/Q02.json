@@ -1,0 +1,62 @@
+[
+  {
+    "period_no": 1,
+    "review_count": 74787,
+    "avg_score": 4.146
+  },
+  {
+    "period_no": 2,
+    "review_count": 72922,
+    "avg_score": 4.185
+  },
+  {
+    "period_no": 3,
+    "review_count": 66696,
+    "avg_score": 4.061
+  },
+  {
+    "period_no": 4,
+    "review_count": 58199,
+    "avg_score": 4.086
+  },
+  {
+    "period_no": 5,
+    "review_count": 52666,
+    "avg_score": 4.101
+  },
+  {
+    "period_no": 6,
+    "review_count": 51521,
+    "avg_score": 4.079
+  },
+  {
+    "period_no": 7,
+    "review_count": 60213,
+    "avg_score": 4.086
+  },
+  {
+    "period_no": 8,
+    "review_count": 55262,
+    "avg_score": 4.071
+  },
+  {
+    "period_no": 9,
+    "review_count": 58138,
+    "avg_score": 4.102
+  },
+  {
+    "period_no": 10,
+    "review_count": 59856,
+    "avg_score": 4.07
+  },
+  {
+    "period_no": 11,
+    "review_count": 59675,
+    "avg_score": 4.087
+  },
+  {
+    "period_no": 12,
+    "review_count": 69520,
+    "avg_score": 4.128
+  }
+]

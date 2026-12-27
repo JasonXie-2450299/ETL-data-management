@@ -1,0 +1,26 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   TakeOrderedAndProject(limit=20, orderBy=[review_count#64L DESC NULLS LAST,work_id#53 ASC NULLS FIRST], output=[title#55,release_year#57,avg_score#65,review_count#64L,work_id#53])
+   +- *(2) Project [title#55, release_year#57, avg_score#65, review_count#64L, work_id#53]
+      +- *(2) BroadcastHashJoin [work_id#53], [work_id#870], LeftSemi, BuildRight, false
+         :- *(2) Project [work_id#53, title#55, release_year#57, review_count#64L, avg_score#65]
+         :  +- *(2) Filter (((isnotnull(release_year#57) AND (release_year#57 >= 1990)) AND (release_year#57 <= 2012)) AND (lower(title#55) LIKE %% ESCAPE '!' OR lower(original_title#56) LIKE %% ESCAPE '!'))
+         :     +- *(2) ColumnarToRow
+         :        +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.dim_movie[work_id#53,title#55,original_title#56,release_year#57,review_count#64L,avg_score#65] Batched: true, DataFilters: [isnotnull(release_year#57), (release_year#57 >= 1990), (release_year#57 <= 2012), (lower(title#5..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(release_year), GreaterThanOrEqual(release_year,1990), LessThanOrEqual(release_year,2012)], ReadSchema: struct<work_id:string,title:string,original_title:string,release_year:int,review_count:bigint,avg...
+         +- BroadcastQueryStage 0
+            +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=9839]
+               +- *(1) Project [work_id#870]
+                  +- *(1) Filter (isnotnull(genre#871) AND (genre#871 = Drama))
+                     +- *(1) ColumnarToRow
+                        +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.movie_genre[work_id#870,genre#871] Batched: true, DataFilters: [isnotnull(genre#871), (genre#871 = Drama)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(genre), EqualTo(genre,Drama)], ReadSchema: struct<work_id:string,genre:string>
++- == Initial Plan ==
+   TakeOrderedAndProject(limit=20, orderBy=[review_count#64L DESC NULLS LAST,work_id#53 ASC NULLS FIRST], output=[title#55,release_year#57,avg_score#65,review_count#64L,work_id#53])
+   +- Project [title#55, release_year#57, avg_score#65, review_count#64L, work_id#53]
+      +- BroadcastHashJoin [work_id#53], [work_id#870], LeftSemi, BuildRight, false
+         :- Project [work_id#53, title#55, release_year#57, review_count#64L, avg_score#65]
+         :  +- Filter (((isnotnull(release_year#57) AND (release_year#57 >= 1990)) AND (release_year#57 <= 2012)) AND (lower(title#55) LIKE %% ESCAPE '!' OR lower(original_title#56) LIKE %% ESCAPE '!'))
+         :     +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.dim_movie[work_id#53,title#55,original_title#56,release_year#57,review_count#64L,avg_score#65] Batched: true, DataFilters: [isnotnull(release_year#57), (release_year#57 >= 1990), (release_year#57 <= 2012), (lower(title#5..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(release_year), GreaterThanOrEqual(release_year,1990), LessThanOrEqual(release_year,2012)], ReadSchema: struct<work_id:string,title:string,original_title:string,release_year:int,review_count:bigint,avg...
+         +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=9820]
+            +- Project [work_id#870]
+               +- Filter (isnotnull(genre#871) AND (genre#871 = Drama))
+                  +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.movie_genre[work_id#870,genre#871] Batched: true, DataFilters: [isnotnull(genre#871), (genre#871 = Drama)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(genre), EqualTo(genre,Drama)], ReadSchema: struct<work_id:string,genre:string>

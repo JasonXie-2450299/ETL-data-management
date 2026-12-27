@@ -65,10 +65,10 @@ class Neo4jReader:
         if request.get("version") != self.version:
             raise ValueError("请求与 Neo4j 数据版本不一致。")
         version = self.check_version()
-        start = time.perf_counter_ns()
         with self.driver.session(database=self.database) as session:
+            start = time.perf_counter_ns()
             raw_rows = session.run(statement, **bound).data()
-        elapsed_ms = round((time.perf_counter_ns() - start) / 1_000_000, 3)
+            elapsed_ms = round((time.perf_counter_ns() - start) / 1_000_000, 3)
         from catalog import BY_ID
         columns = BY_ID[query_id]["columns"]
         rows = [

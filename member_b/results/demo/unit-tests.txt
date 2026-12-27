@@ -1,0 +1,10 @@
+test_benchmark (test_member_b.ContractTests.test_benchmark) ... ok
+test_invalid_params (test_member_b.ContractTests.test_invalid_params) ... ok
+test_local_sql_oracle (test_member_b.ContractTests.test_local_sql_oracle) ... ok
+test_published_reference_shape (test_member_b.ContractTests.test_published_reference_shape) ... ok
+test_query_catalog (test_member_b.ContractTests.test_query_catalog) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.133s
+
+OK

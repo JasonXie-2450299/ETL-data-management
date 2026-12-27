@@ -1,0 +1,11 @@
+work/
+__pycache__/
+*.log
+metastore_db/
+spark-warehouse/
+.venv/
+.env
+.env.*
+*.zip
+*.pending
+review_sentiment.csv

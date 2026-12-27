@@ -1,0 +1,5 @@
+TakeOrderedAndProject(limit=20, orderBy=[avg_score#65 DESC NULLS LAST,review_count#64L DESC NULLS LAST,work_id#53 ASC NULLS FIRST], output=[title#55,release_year#57,avg_score#65,review_count#64L,work_id#53])
++- *(1) Project [title#55, release_year#57, avg_score#65, review_count#64L, work_id#53]
+   +- *(1) Filter (((isnotnull(avg_score#65) AND isnotnull(review_count#64L)) AND (cast(avg_score#65 as double) >= 4.0)) AND (review_count#64L >= 100))
+      +- *(1) ColumnarToRow
+         +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.dim_movie[work_id#53,title#55,release_year#57,review_count#64L,avg_score#65] Batched: true, DataFilters: [isnotnull(avg_score#65), isnotnull(review_count#64L), (cast(avg_score#65 as double) >= 4.0), (re..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(avg_score), IsNotNull(review_count), GreaterThanOrEqual(review_count,100)], ReadSchema: struct<work_id:string,title:string,release_year:int,review_count:bigint,avg_score:decimal(9,6)>

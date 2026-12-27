@@ -1,0 +1,27 @@
+{
+  "started_utc": "2026-12-27T08:57:08.486137+00:00",
+  "startup_ms": 17521.8605,
+  "spark": "3.5.6",
+  "java": "17.0.21.1",
+  "timer": "spark.sql submission through collect() return, excluding Row.asDict and catalog.normalize",
+  "event_log": "file://<driver>/work/events",
+  "fs_default": "file:///",
+  "python": "3.12.3",
+  "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpus": 24,
+  "master": "local[4]",
+  "app_id": "local-1798361812522",
+  "driver_memory": "3g",
+  "cache": "No persist/cache. OS page cache retained.",
+  "warmup": 1,
+  "repeats": 5,
+  "settings": {
+    "session.timeZone": "UTC",
+    "shuffle.partitions": "8",
+    "catalogImplementation": "hive",
+    "adaptive.enabled": "true",
+    "parquet.compression.codec": "snappy"
+  },
+  "database": "movies_b_sample_0648f69d34",
+  "manifest_sha256": "21dd8812fc3e3465ca211354c036539fdf9713442a9f63840e45cdcffee8a9c2"
+}

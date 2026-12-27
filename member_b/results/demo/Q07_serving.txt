@@ -1,0 +1,24 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) Sort [score#212 ASC NULLS FIRST], true, 0
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 1
+         +- Exchange rangepartitioning(score#212 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=6492]
+            +- *(2) HashAggregate(keys=[score#212], functions=[sum(n#213L)], output=[score#212, review_count#1016L])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 0
+                     +- Exchange hashpartitioning(score#212, 8), ENSURE_REQUIREMENTS, [plan_id=6460]
+                        +- *(1) HashAggregate(keys=[score#212], functions=[partial_sum(n#213L)], output=[score#212, sum#1021L])
+                           +- *(1) Project [score#212, n#213L]
+                              +- *(1) Filter (isnotnull(review_year#210) AND (review_year#210 = 2011))
+                                 +- *(1) ColumnarToRow
+                                    +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.dws_score_day[review_year#210,score#212,n#213L] Batched: true, DataFilters: [isnotnull(review_year#210), (review_year#210 = 2011)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(review_year), EqualTo(review_year,2011)], ReadSchema: struct<review_year:int,score:decimal(3,1),n:bigint>
++- == Initial Plan ==
+   Sort [score#212 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(score#212 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=6434]
+      +- HashAggregate(keys=[score#212], functions=[sum(n#213L)], output=[score#212, review_count#1016L])
+         +- Exchange hashpartitioning(score#212, 8), ENSURE_REQUIREMENTS, [plan_id=6431]
+            +- HashAggregate(keys=[score#212], functions=[partial_sum(n#213L)], output=[score#212, sum#1021L])
+               +- Project [score#212, n#213L]
+                  +- Filter (isnotnull(review_year#210) AND (review_year#210 = 2011))
+                     +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.dws_score_day[review_year#210,score#212,n#213L] Batched: true, DataFilters: [isnotnull(review_year#210), (review_year#210 = 2011)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(review_year), EqualTo(review_year,2011)], ReadSchema: struct<review_year:int,score:decimal(3,1),n:bigint>

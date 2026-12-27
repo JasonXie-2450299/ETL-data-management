@@ -1,0 +1,76 @@
+{
+  "version": "local-hp14",
+  "dataset": "demo",
+  "manifest_sha256": "2c544e23fd98c66b799ff17c1e35f9dded05f16cabad03c0c7799c3cb2b34e97",
+  "database": "movies_b_demo_65ec34f8f3",
+  "load_ms": 63918.9583,
+  "environment": {
+    "started_utc": "2026-12-23T11:11:34.673188+00:00",
+    "startup_ms": 34852.0271,
+    "spark": "3.5.6",
+    "java": "17.0.21.1",
+    "python": "3.12.3",
+    "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpus": 24,
+    "master": "local[4]",
+    "app_id": "local-1798024280061",
+    "driver_memory": "3g",
+    "cache": "No persist/cache. OS page cache retained.",
+    "warmup": 1,
+    "repeats": 5,
+    "settings": {
+      "session.timeZone": "UTC",
+      "shuffle.partitions": "8",
+      "catalogImplementation": "hive",
+      "adaptive.enabled": "true",
+      "parquet.compression.codec": "snappy"
+    }
+  },
+  "counts": {
+    "dim_movie": 8,
+    "dim_edition": 14,
+    "product_page": 14,
+    "dim_person": 9,
+    "work_credit": 28,
+    "movie_genre": 29,
+    "scope_audit": 6,
+    "product_audit": 106,
+    "hp_work": 8,
+    "hp_evidence": 14,
+    "fact_review": 5810
+  },
+  "violations": {
+    "bad_review": 0,
+    "duplicate_logical": 0,
+    "duplicate_source": 0,
+    "duplicate_record": 0,
+    "orphan_review": 0,
+    "bad_movie_rollup": 0,
+    "bad_edition_rollup": 0,
+    "bad_products": 0,
+    "bad_pages": 0,
+    "bad_credits": 0,
+    "bad_genres": 0,
+    "bad_audit": 0,
+    "bad_hp": 0,
+    "bad_dws": 0
+  },
+  "stats": {
+    "first_year": 2002,
+    "last_year": 2012,
+    "zero_votes": 2286,
+    "blank_body": 0,
+    "reviewed_asins": 14,
+    "reviewed_works": 8,
+    "unreviewed_works": 0,
+    "leading_zero_asin": 0,
+    "coverage": 0.700172
+  },
+  "labels": {
+    "positive": 3013,
+    "unknown": 1742,
+    "negative": 749,
+    "neutral": 306
+  },
+  "method_version": "en-body-count-v1"
+}

@@ -1,0 +1,62 @@
+--- a/member_a/app/catalog.py
++++ b/member_a/app/catalog.py
+@@ -78,3 +78,3 @@
+  WHEN 'non_movie' THEN '明确非电影' WHEN 'other' THEN '其他' ELSE '待确认' END AS category,
+- product_count,raw_reviews,valid_reviews,dedup_reviews,quarantine_reviews FROM scope_audit ORDER BY product_count DESC""")
++ product_count,raw_reviews,valid_reviews,dedup_reviews,quarantine_reviews FROM scope_audit ORDER BY product_count DESC,scope_audit.category ASC""")
+ add('哈利波特溯源','溯源','按 8 部正传的作品编号核对。快照引用和本次已核验 HTML 分开统计。',[],
+--- a/member_a/sql/queries.sql
++++ b/member_a/sql/queries.sql
+@@ -58,3 +58,3 @@
+  WHEN 'non_movie' THEN '明确非电影' WHEN 'other' THEN '其他' ELSE '待确认' END AS category,
+- product_count,raw_reviews,valid_reviews,dedup_reviews,quarantine_reviews FROM scope_audit ORDER BY product_count DESC;
++ product_count,raw_reviews,valid_reviews,dedup_reviews,quarantine_reviews FROM scope_audit ORDER BY product_count DESC,scope_audit.category ASC;
+
+--- a/member_a/app/bench.py
++++ b/member_a/app/bench.py
+@@ -47,4 +47,5 @@
+             start=time.perf_counter_ns()
+-            initial=normalize(qid,db.sql(sql,args))
++            raw=db.sql(sql,args)
+             warmup=round((time.perf_counter_ns()-start)/1e6,4)
++            initial=normalize(qid,raw)
+             times=[]
+--- a/member_a/app/serve.py
++++ b/member_a/app/serve.py
+@@ -62,3 +62,5 @@
+         records=[]
+-        for path in [ROOT/'results'/self.engine/self.edition/'benchmarks.json',ROOT/'exchange'/'benchmarks.json']:
++        team=os.environ.get('MOVIES_TEAM_BENCHMARKS')
++        paths=[Path(team)] if team else [ROOT/'results'/self.engine/self.edition/'benchmarks.json',ROOT/'exchange'/'benchmarks.json']
++        for path in paths:
+             if not path.is_file():continue
+@@ -66,2 +68,3 @@
+             if d.get('version')!=self.version:continue
++            if team and (not d.get('all_defaults_matched') or d.get('failures')):continue
+             for row in d['records']:
+@@ -71,2 +74,7 @@
+                 records.append(row)
++        if team:
++            expected={(q,e) for q in BY_ID for e in ('opengauss','spark','neo4j')}
++            if len(records)!=len(expected) or {(r['query_id'],r['engine']) for r in records}!=expected or any(
++                r.get('version')!=self.version or r['params']!=validate(r['query_id'],{}) or r['runs']!=5 for r in records):
++                records=[]
+         return dict(version=self.version,records=records)
+--- a/member_c/graph/queries.py
++++ b/member_c/graph/queries.py
+@@ -106,3 +106,3 @@
+            a.quarantine_reviews AS quarantine_reviews
+-    ORDER BY product_count DESC
++    ORDER BY product_count DESC, a.name ASC
+     """,
+--- a/member_c/graph/reader.py
++++ b/member_c/graph/reader.py
+@@ -51,6 +51,6 @@
+         version = self._actual_version()
+-        start = time.perf_counter_ns()
+         with self.driver.session(database=self.database) as session:
++            start = time.perf_counter_ns()
+             raw_rows = session.run(statement, **bound).data()
+-        elapsed_ms = round((time.perf_counter_ns() - start) / 1_000_000, 3)
++            elapsed_ms = round((time.perf_counter_ns() - start) / 1_000_000, 3)
+         from catalog import BY_ID

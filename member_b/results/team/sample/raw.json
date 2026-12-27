@@ -1,0 +1,2873 @@
+[
+  {
+    "version": "movies-v1-sample",
+    "query_id": "Q01",
+    "params": {
+      "start_year": 2000,
+      "end_year": 2012
+    },
+    "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:07:22.443636+00:00",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "warmup",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 0.443,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 333.1412,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 5.355,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          }
+        },
+        "http_ms": 350.3131,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 1,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 0.552,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 299.0317,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 3.355,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          }
+        },
+        "http_ms": 315.0174,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 2,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 0.482,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 394.5386,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 3.392,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          }
+        },
+        "http_ms": 409.5633,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 3,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 0.665,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 580.8852,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 3.205,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          }
+        },
+        "http_ms": 596.3779,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 4,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 0.666,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 1135.2912,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 3.124,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          }
+        },
+        "http_ms": 1149.4173,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 5,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 0.584,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 347.0711,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 3.345,
+            "error": null,
+            "result_sha256": "71ff349c7705250c19a809cdbef56dc0dbe1304288d0575c4d2895df7df9ec0c"
+          }
+        },
+        "http_ms": 364.4712,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      }
+    ]
+  },
+  {
+    "version": "movies-v1-sample",
+    "query_id": "Q02",
+    "params": {
+      "year": 2010,
+      "grain": "month"
+    },
+    "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:07:22.443636+00:00",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "warmup",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 14.65,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 641.3499,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 73.246,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          }
+        },
+        "http_ms": 740.063,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 1,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 1.979,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 295.1147,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 5.295,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          }
+        },
+        "http_ms": 313.2172,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 2,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 2.074,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 214.4576,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 4.494,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          }
+        },
+        "http_ms": 234.2146,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 3,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 1.998,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 206.1981,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 3.858,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          }
+        },
+        "http_ms": 223.0749,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 4,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 1.988,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 210.359,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 3.471,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          }
+        },
+        "http_ms": 229.463,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 5,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 4.827,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 201.4402,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 12,
+            "elapsed_ms": 4.577,
+            "error": null,
+            "result_sha256": "c8b8bde2c60b1afaa836580f4323838e68f18c6306a1b6e619ebdb901246226e"
+          }
+        },
+        "http_ms": 219.5479,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      }
+    ]
+  },
+  {
+    "version": "movies-v1-sample",
+    "query_id": "Q03",
+    "params": {
+      "title": "Harry Potter",
+      "limit": 20
+    },
+    "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:07:22.443636+00:00",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "warmup",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 6.31,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 585.2022,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 127.508,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          }
+        },
+        "http_ms": 729.9805,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 1,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 1.494,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 658.7435,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 3.119,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          }
+        },
+        "http_ms": 673.068,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 2,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 1.204,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 377.1098,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 3.354,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          }
+        },
+        "http_ms": 392.0458,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 3,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 1.429,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 504.2177,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 2.773,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          }
+        },
+        "http_ms": 518.3208,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 4,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 1.466,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 267.3163,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 2.577,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          }
+        },
+        "http_ms": 281.0869,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 5,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 1.402,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 275.6359,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 3.111,
+            "error": null,
+            "result_sha256": "c8eee8c81f7fe8d6d70c061d9a983cd5dd673a917d0f79352a878699060ebe69"
+          }
+        },
+        "http_ms": 290.1964,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      }
+    ]
+  },
+  {
+    "version": "movies-v1-sample",
+    "query_id": "Q04",
+    "params": {
+      "director": "Steven Spielberg",
+      "limit": 20
+    },
+    "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:07:22.443636+00:00",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "warmup",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 4.721,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 391.9942,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 72.058,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "http_ms": 479.2489,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 1,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 1.829,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 291.5996,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 2.304,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "http_ms": 304.3965,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 2,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 1.806,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 294.0196,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 1.878,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "http_ms": 306.7638,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 3,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 2.072,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 342.2297,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 2.136,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "http_ms": 356.4263,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 4,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 1.861,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 272.0007,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 2.485,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "http_ms": 286.7579,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 5,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 1.878,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 304.9657,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 2.797,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "http_ms": 322.6825,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      }
+    ]
+  },
+  {
+    "version": "movies-v1-sample",
+    "query_id": "Q05",
+    "params": {
+      "actor": "Tom Hanks",
+      "limit": 20
+    },
+    "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:07:22.443636+00:00",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "warmup",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 1.602,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 264.667,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 104.819,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "http_ms": 381.796,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 1,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 1.614,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 177.1708,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 4.109,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "http_ms": 192.1464,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 2,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 1.369,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 152.3893,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 2.54,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "http_ms": 166.8409,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 3,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 1.33,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 127.7459,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 2.499,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "http_ms": 140.7756,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 4,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 1.511,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 180.7173,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 2.432,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "http_ms": 193.6596,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 5,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 1.339,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 189.9518,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 0,
+            "elapsed_ms": 3.156,
+            "error": null,
+            "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "http_ms": 203.2363,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      }
+    ]
+  },
+  {
+    "version": "movies-v1-sample",
+    "query_id": "Q06",
+    "params": {
+      "genre": "",
+      "start_year": 1914,
+      "end_year": 2012
+    },
+    "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:07:22.443636+00:00",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "warmup",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 2.004,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 973.3645,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 55.13,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          }
+        },
+        "http_ms": 1045.3225,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 1,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 1.085,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 693.2413,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 3.987,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          }
+        },
+        "http_ms": 709.006,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 2,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 1.049,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 426.0478,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 2.714,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          }
+        },
+        "http_ms": 439.801,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 3,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 1.254,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 389.917,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 2.293,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          }
+        },
+        "http_ms": 403.3655,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 4,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 1.089,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 286.8852,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 3.001,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          }
+        },
+        "http_ms": 299.4949,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 5,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 1.143,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 336.8603,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 2.478,
+            "error": null,
+            "result_sha256": "ba8c7b1b927b486985bdb01c9c588dcea1be850612f647055bc5e64bda2ffd0f"
+          }
+        },
+        "http_ms": 350.5799,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      }
+    ]
+  },
+  {
+    "version": "movies-v1-sample",
+    "query_id": "Q07",
+    "params": {
+      "year": 2011
+    },
+    "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:07:22.443636+00:00",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "warmup",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 0.999,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 231.9622,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 24.159,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          }
+        },
+        "http_ms": 266.601,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 1,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 0.718,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 160.0317,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 3.269,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          }
+        },
+        "http_ms": 173.0706,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 2,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 0.721,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 158.6831,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 2.963,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          }
+        },
+        "http_ms": 171.6561,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 3,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 0.719,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 216.7599,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 2.958,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          }
+        },
+        "http_ms": 230.1848,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 4,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 0.95,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 248.2733,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 3.13,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          }
+        },
+        "http_ms": 261.4343,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 5,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 0.739,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 184.6212,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 5,
+            "elapsed_ms": 2.786,
+            "error": null,
+            "result_sha256": "fe38d155c21a69ceca156ca82997c8acdaa6f2bd491a20cbaa4417d12dcf6f2f"
+          }
+        },
+        "http_ms": 196.8715,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      }
+    ]
+  },
+  {
+    "version": "movies-v1-sample",
+    "query_id": "Q08",
+    "params": {
+      "min_score": 4.0,
+      "min_reviews": 100,
+      "limit": 20
+    },
+    "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:07:22.443636+00:00",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "warmup",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 2.151,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 122.5597,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 41.626,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          }
+        },
+        "http_ms": 175.0806,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 1,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 0.642,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 400.2049,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 2.092,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          }
+        },
+        "http_ms": 411.9629,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 2,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 0.735,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 133.497,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 2.029,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          }
+        },
+        "http_ms": 144.529,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 3,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 0.759,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 175.0233,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 2.371,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          }
+        },
+        "http_ms": 190.4721,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 4,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 0.606,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 120.2503,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 2.357,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          }
+        },
+        "http_ms": 132.4951,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 5,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 0.778,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 102.3473,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 1.999,
+            "error": null,
+            "result_sha256": "550e2cca8e13185c453ef12f29427bb6963efac4de9caa8994d5301d59ed5c36"
+          }
+        },
+        "http_ms": 114.0244,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      }
+    ]
+  },
+  {
+    "version": "movies-v1-sample",
+    "query_id": "Q09",
+    "params": {
+      "min_films": 2,
+      "limit": 20
+    },
+    "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:07:22.443636+00:00",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "warmup",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 2.099,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 384.9086,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 84.407,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          }
+        },
+        "http_ms": 482.4401,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 1,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 1.886,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 353.9274,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 4.032,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          }
+        },
+        "http_ms": 371.3318,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 2,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 2.049,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 348.8216,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 3.913,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          }
+        },
+        "http_ms": 643.2655,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 3,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 2.41,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 278.3608,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 3.28,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          }
+        },
+        "http_ms": 294.4716,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 4,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 1.967,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 289.4708,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 4.085,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          }
+        },
+        "http_ms": 305.8962,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 5,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 1.981,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 311.2046,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 2.746,
+            "error": null,
+            "result_sha256": "eca0ba9661837524256049182c5f52b34ef2f9103102561ae61f90e6b02d7fe9"
+          }
+        },
+        "http_ms": 327.5156,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      }
+    ]
+  },
+  {
+    "version": "movies-v1-sample",
+    "query_id": "Q10",
+    "params": {
+      "title": "",
+      "start_year": 1990,
+      "end_year": 2012,
+      "genre": "Drama",
+      "actor": "",
+      "director": "",
+      "limit": 20
+    },
+    "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:07:22.443636+00:00",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "warmup",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 1.298,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 527.9052,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 152.913,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          }
+        },
+        "http_ms": 692.479,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 1,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 1.055,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 324.4165,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 2.485,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          }
+        },
+        "http_ms": 336.0344,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 2,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 1.148,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 285.4166,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 2.764,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          }
+        },
+        "http_ms": 298.8289,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 3,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 1.132,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 263.3768,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 2.694,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          }
+        },
+        "http_ms": 279.3904,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 4,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 1.215,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 344.6952,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 2.812,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          }
+        },
+        "http_ms": 357.6029,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 5,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 1.296,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 496.0044,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 2,
+            "elapsed_ms": 2.243,
+            "error": null,
+            "result_sha256": "c4fe6ce021a02c8c1c111e212256015ded95ae6c1afd5f33ae09b2896e13f03a"
+          }
+        },
+        "http_ms": 509.7052,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      }
+    ]
+  },
+  {
+    "version": "movies-v1-sample",
+    "query_id": "Q11",
+    "params": {},
+    "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:07:22.443636+00:00",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "warmup",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 500.51,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 655.4664,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 41.767,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          }
+        },
+        "http_ms": 1211.7138,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 1,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 0.626,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 634.6663,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 2.208,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          }
+        },
+        "http_ms": 646.9751,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 2,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 0.713,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 444.5281,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 2.384,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          }
+        },
+        "http_ms": 458.8969,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 3,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 0.665,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 298.3315,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 2.048,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          }
+        },
+        "http_ms": 312.8082,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 4,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 0.587,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 353.3582,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 2.385,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          }
+        },
+        "http_ms": 366.0531,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 5,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 0.866,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 651.9307,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 6,
+            "elapsed_ms": 2.229,
+            "error": null,
+            "result_sha256": "5cbd4ce22b0a70f06699e59781179850c5fe8a0130ad8d6d9df4c1eccbcd64f8"
+          }
+        },
+        "http_ms": 665.4947,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      }
+    ]
+  },
+  {
+    "version": "movies-v1-sample",
+    "query_id": "Q12",
+    "params": {},
+    "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:07:22.443636+00:00",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "warmup",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 3.968,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 1076.2083,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 29.009,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          }
+        },
+        "http_ms": 1119.6293,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 1,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 0.579,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 557.713,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 2.437,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          }
+        },
+        "http_ms": 571.7426,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 2,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 1.132,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 327.1802,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 2.291,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          }
+        },
+        "http_ms": 350.3135,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 3,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 0.523,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 315.449,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 2.407,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          }
+        },
+        "http_ms": 328.2035,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 4,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 0.495,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 318.8299,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 1.987,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          }
+        },
+        "http_ms": 330.1618,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 5,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 0.588,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 407.166,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 8,
+            "elapsed_ms": 2.141,
+            "error": null,
+            "result_sha256": "834925665e6dc46f26e8a10310b7918fd54afcdb28f80a6ee8655154970e9c95"
+          }
+        },
+        "http_ms": 425.3578,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      }
+    ]
+  },
+  {
+    "version": "movies-v1-sample",
+    "query_id": "Q13",
+    "params": {
+      "min_films": 2,
+      "limit": 20
+    },
+    "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:07:22.443636+00:00",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "warmup",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 2.254,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 646.2365,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 78.157,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          }
+        },
+        "http_ms": 740.9125,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 1,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 1.617,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 402.0267,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 2.779,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          }
+        },
+        "http_ms": 415.8862,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 2,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 1.66,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 986.7529,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 2.452,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          }
+        },
+        "http_ms": 999.8299,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 3,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 2.107,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 526.2182,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 5.674,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          }
+        },
+        "http_ms": 545.5018,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 4,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 1.895,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 500.4293,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 10.78,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          }
+        },
+        "http_ms": 523.5212,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 5,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 1.949,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 445.736,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 4,
+            "elapsed_ms": 2.27,
+            "error": null,
+            "result_sha256": "bb1fb08b9dd85bad499dd82b31a3767c2ba5fcf8deb2307c2bfcee7b5c78269a"
+          }
+        },
+        "http_ms": 459.469,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      }
+    ]
+  },
+  {
+    "version": "movies-v1-sample",
+    "query_id": "Q14",
+    "params": {
+      "genre": "Action",
+      "size": "2",
+      "limit": 20
+    },
+    "run_id": "team-sample-b635699e1e554231b59dad5d1cc25733",
+    "phase": "optimized",
+    "started_utc": "2026-12-27T09:07:22.443636+00:00",
+    "attempts": [
+      {
+        "iteration": 0,
+        "phase": "warmup",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 4.547,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 568.4288,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 116.821,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          }
+        },
+        "http_ms": 700.0868,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 1,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 4.474,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 729.7682,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 5.596,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          }
+        },
+        "http_ms": 752.8791,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 2,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 4.902,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 488.8928,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 2.174,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          }
+        },
+        "http_ms": 509.4615,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 3,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 4.451,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 631.6976,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 2.403,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          }
+        },
+        "http_ms": 651.0904,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 4,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 12.253,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 799.5585,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 1.914,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          }
+        },
+        "http_ms": 832.4957,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      },
+      {
+        "iteration": 5,
+        "phase": "measured",
+        "engines": {
+          "opengauss": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 4.45,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          },
+          "spark": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 663.7079,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          },
+          "neo4j": {
+            "status": "ok",
+            "row_count": 1,
+            "elapsed_ms": 2.008,
+            "error": null,
+            "result_sha256": "8e2f50e0eccda72995570712e9d8097aa28e9309376fafb5cb007a70e254cfa7"
+          }
+        },
+        "http_ms": 680.2975,
+        "comparison": "matched",
+        "consistent": true,
+        "difference": null,
+        "status": "matched"
+      }
+    ]
+  }
+]

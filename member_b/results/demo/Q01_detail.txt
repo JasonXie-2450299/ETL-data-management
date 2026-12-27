@@ -1,0 +1,22 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) Sort [release_year#57 ASC NULLS FIRST], true, 0
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 1
+         +- Exchange rangepartitioning(release_year#57 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=846]
+            +- *(2) HashAggregate(keys=[release_year#57], functions=[count(1), sum(product_count#63L), sum(review_count#64L)], output=[release_year#57, movie_count#183L, product_count#184L, review_count#185L])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 0
+                     +- Exchange hashpartitioning(release_year#57, 8), ENSURE_REQUIREMENTS, [plan_id=816]
+                        +- *(1) HashAggregate(keys=[release_year#57], functions=[partial_count(1), partial_sum(product_count#63L), partial_sum(review_count#64L)], output=[release_year#57, count#196L, sum#197L, sum#198L])
+                           +- *(1) Filter ((isnotnull(release_year#57) AND (release_year#57 >= 2000)) AND (release_year#57 <= 2012))
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.dim_movie[release_year#57,product_count#63L,review_count#64L] Batched: true, DataFilters: [isnotnull(release_year#57), (release_year#57 >= 2000), (release_year#57 <= 2012)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(release_year), GreaterThanOrEqual(release_year,2000), LessThanOrEqual(release_year,2012)], ReadSchema: struct<release_year:int,product_count:bigint,review_count:bigint>
++- == Initial Plan ==
+   Sort [release_year#57 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(release_year#57 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=794]
+      +- HashAggregate(keys=[release_year#57], functions=[count(1), sum(product_count#63L), sum(review_count#64L)], output=[release_year#57, movie_count#183L, product_count#184L, review_count#185L])
+         +- Exchange hashpartitioning(release_year#57, 8), ENSURE_REQUIREMENTS, [plan_id=791]
+            +- HashAggregate(keys=[release_year#57], functions=[partial_count(1), partial_sum(product_count#63L), partial_sum(review_count#64L)], output=[release_year#57, count#196L, sum#197L, sum#198L])
+               +- Filter ((isnotnull(release_year#57) AND (release_year#57 >= 2000)) AND (release_year#57 <= 2012))
+                  +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.dim_movie[release_year#57,product_count#63L,review_count#64L] Batched: true, DataFilters: [isnotnull(release_year#57), (release_year#57 >= 2000), (release_year#57 <= 2012)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(release_year), GreaterThanOrEqual(release_year,2000), LessThanOrEqual(release_year,2012)], ReadSchema: struct<release_year:int,product_count:bigint,review_count:bigint>

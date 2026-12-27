@@ -1,0 +1,24 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) Sort [period_no#50 ASC NULLS FIRST], true, 0
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 1
+         +- Exchange rangepartitioning(period_no#50 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=671]
+            +- *(2) HashAggregate(keys=[period_no#50], functions=[sum(n#52L), sum((cast(n#52L as decimal(20,0)) * score#51))], output=[period_no#50, review_count#145L, avg_score#146])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 0
+                     +- Exchange hashpartitioning(period_no#50, 8), ENSURE_REQUIREMENTS, [plan_id=639]
+                        +- *(1) HashAggregate(keys=[period_no#50], functions=[partial_sum(n#52L), partial_sum((cast(n#52L as decimal(20,0)) * score#51))], output=[period_no#50, sum#156L, sum#157, isEmpty#158])
+                           +- *(1) Project [period_no#50, score#51, n#52L]
+                              +- *(1) Filter (isnotnull(review_year#49) AND (review_year#49 = 2010))
+                                 +- *(1) ColumnarToRow
+                                    +- FileScan parquet [review_year#49,period_no#50,score#51,n#52L] Batched: true, DataFilters: [isnotnull(review_year#49), (review_year#49 = 2010)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/layout..., PartitionFilters: [], PushedFilters: [IsNotNull(review_year), EqualTo(review_year,2010)], ReadSchema: struct<review_year:int,period_no:int,score:decimal(3,1),n:bigint>
++- == Initial Plan ==
+   Sort [period_no#50 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(period_no#50 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=613]
+      +- HashAggregate(keys=[period_no#50], functions=[sum(n#52L), sum((cast(n#52L as decimal(20,0)) * score#51))], output=[period_no#50, review_count#145L, avg_score#146])
+         +- Exchange hashpartitioning(period_no#50, 8), ENSURE_REQUIREMENTS, [plan_id=610]
+            +- HashAggregate(keys=[period_no#50], functions=[partial_sum(n#52L), partial_sum((cast(n#52L as decimal(20,0)) * score#51))], output=[period_no#50, sum#156L, sum#157, isEmpty#158])
+               +- Project [period_no#50, score#51, n#52L]
+                  +- Filter (isnotnull(review_year#49) AND (review_year#49 = 2010))
+                     +- FileScan parquet [review_year#49,period_no#50,score#51,n#52L] Batched: true, DataFilters: [isnotnull(review_year#49), (review_year#49 = 2010)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/layout..., PartitionFilters: [], PushedFilters: [IsNotNull(review_year), EqualTo(review_year,2010)], ReadSchema: struct<review_year:int,period_no:int,score:decimal(3,1),n:bigint>

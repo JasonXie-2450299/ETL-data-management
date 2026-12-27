@@ -1,0 +1,32 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   TakeOrderedAndProject(limit=20, orderBy=[release_year#57 ASC NULLS FIRST,work_id#53 ASC NULLS FIRST], output=[title#55,release_year#57,version_count#577L,review_count#64L,work_id#53])
+   +- *(3) HashAggregate(keys=[work_id#53, title#55, release_year#57, review_count#64L], functions=[count(1)], output=[title#55, release_year#57, version_count#577L, review_count#64L, work_id#53])
+      +- AQEShuffleRead coalesced
+         +- ShuffleQueryStage 1
+            +- Exchange hashpartitioning(work_id#53, title#55, release_year#57, review_count#64L, 8), ENSURE_REQUIREMENTS, [plan_id=2956]
+               +- *(2) HashAggregate(keys=[work_id#53, title#55, release_year#57, review_count#64L], functions=[partial_count(1)], output=[work_id#53, title#55, release_year#57, review_count#64L, count#585L])
+                  +- *(2) Project [work_id#53, title#55, release_year#57, review_count#64L]
+                     +- *(2) BroadcastHashJoin [work_id#53], [work_id#514], Inner, BuildRight, false
+                        :- *(2) Project [work_id#53, title#55, release_year#57, review_count#64L]
+                        :  +- *(2) Filter ((Contains(lower(title#55), harry potter) OR Contains(lower(original_title#56), harry potter)) AND isnotnull(work_id#53))
+                        :     +- *(2) ColumnarToRow
+                        :        +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.dim_movie[work_id#53,title#55,original_title#56,release_year#57,review_count#64L] Batched: true, DataFilters: [(Contains(lower(title#55), harry potter) OR Contains(lower(original_title#56), harry potter)), i..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(work_id)], ReadSchema: struct<work_id:string,title:string,original_title:string,release_year:int,review_count:bigint>
+                        +- BroadcastQueryStage 0
+                           +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=2896]
+                              +- *(1) Filter isnotnull(work_id#514)
+                                 +- *(1) ColumnarToRow
+                                    +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.dim_edition[work_id#514] Batched: true, DataFilters: [isnotnull(work_id#514)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(work_id)], ReadSchema: struct<work_id:string>
++- == Initial Plan ==
+   TakeOrderedAndProject(limit=20, orderBy=[release_year#57 ASC NULLS FIRST,work_id#53 ASC NULLS FIRST], output=[title#55,release_year#57,version_count#577L,review_count#64L,work_id#53])
+   +- HashAggregate(keys=[work_id#53, title#55, release_year#57, review_count#64L], functions=[count(1)], output=[title#55, release_year#57, version_count#577L, review_count#64L, work_id#53])
+      +- Exchange hashpartitioning(work_id#53, title#55, release_year#57, review_count#64L, 8), ENSURE_REQUIREMENTS, [plan_id=2869]
+         +- HashAggregate(keys=[work_id#53, title#55, release_year#57, review_count#64L], functions=[partial_count(1)], output=[work_id#53, title#55, release_year#57, review_count#64L, count#585L])
+            +- Project [work_id#53, title#55, release_year#57, review_count#64L]
+               +- BroadcastHashJoin [work_id#53], [work_id#514], Inner, BuildRight, false
+                  :- Project [work_id#53, title#55, release_year#57, review_count#64L]
+                  :  +- Filter ((Contains(lower(title#55), harry potter) OR Contains(lower(original_title#56), harry potter)) AND isnotnull(work_id#53))
+                  :     +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.dim_movie[work_id#53,title#55,original_title#56,release_year#57,review_count#64L] Batched: true, DataFilters: [(Contains(lower(title#55), harry potter) OR Contains(lower(original_title#56), harry potter)), i..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(work_id)], ReadSchema: struct<work_id:string,title:string,original_title:string,release_year:int,review_count:bigint>
+                  +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=2864]
+                     +- Filter isnotnull(work_id#514)
+                        +- FileScan parquet spark_catalog.movies_b_demo_65ec34f8f3.dim_edition[work_id#514] Batched: true, DataFilters: [isnotnull(work_id#514)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/mnt/d/课/大三/数据存储与管理/期末项目/ETL-data-management/member_b/work/hive/m..., PartitionFilters: [], PushedFilters: [IsNotNull(work_id)], ReadSchema: struct<work_id:string>

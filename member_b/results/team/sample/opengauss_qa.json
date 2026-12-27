@@ -1,0 +1,36 @@
+{
+  "engine": "opengauss",
+  "tests": {
+    "invalid_release": 0,
+    "orphaned_edition": 0,
+    "missing_page": 0,
+    "bad_credit": 0,
+    "invalid_fact": 0,
+    "missing_body": 0,
+    "wrong_movie_rating": 0,
+    "wrong_product_count": 0,
+    "wrong_edition_rating": 0,
+    "hp_conflict": 0,
+    "audit_count_error": 0,
+    "invalid_review_utc": 0
+  },
+  "counts": {
+    "dim_movie": 8,
+    "dim_edition": 20,
+    "dim_genre": 6,
+    "dim_person": 25,
+    "work_credit": 37,
+    "movie_genre": 28,
+    "fact_review": 8285,
+    "review_text": 8285,
+    "hp_work": 8,
+    "hp_evidence": 106,
+    "product_page": 20,
+    "scope_audit": 6,
+    "load_progress": 1
+  },
+  "status": "passed",
+  "scope_totals": "matched",
+  "version": "movies-v1-sample",
+  "phase": "optimized"
+}

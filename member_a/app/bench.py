@@ -81,8 +81,9 @@ def run(db,edition,runs=5):
             template=(optimized(qid) if mode=='optimized' else BY_ID[qid]['sql'])
             sql,args=bind(qid,params,template)
             start=time.perf_counter_ns()
-            initial=normalize(qid,db.sql(sql,args))
+            raw=db.sql(sql,args)
             warmup=round((time.perf_counter_ns()-start)/1e6,4)
+            initial=normalize(qid,raw)
             times=[]
             for i in range(runs):
                 start=time.perf_counter_ns()

@@ -1,0 +1,560 @@
+{
+  "Q01": [
+    {
+      "release_year": 2001,
+      "movie_count": 1,
+      "product_count": 2,
+      "review_count": 4
+    },
+    {
+      "release_year": 2002,
+      "movie_count": 1,
+      "product_count": 2,
+      "review_count": 704
+    },
+    {
+      "release_year": 2004,
+      "movie_count": 1,
+      "product_count": 1,
+      "review_count": 10
+    },
+    {
+      "release_year": 2005,
+      "movie_count": 1,
+      "product_count": 2,
+      "review_count": 1114
+    },
+    {
+      "release_year": 2007,
+      "movie_count": 1,
+      "product_count": 2,
+      "review_count": 1648
+    },
+    {
+      "release_year": 2009,
+      "movie_count": 1,
+      "product_count": 2,
+      "review_count": 1480
+    },
+    {
+      "release_year": 2010,
+      "movie_count": 1,
+      "product_count": 1,
+      "review_count": 830
+    },
+    {
+      "release_year": 2011,
+      "movie_count": 1,
+      "product_count": 2,
+      "review_count": 20
+    }
+  ],
+  "Q02": [
+    {
+      "period_no": 1,
+      "review_count": 316,
+      "avg_score": 3.994
+    },
+    {
+      "period_no": 2,
+      "review_count": 244,
+      "avg_score": 4.238
+    },
+    {
+      "period_no": 3,
+      "review_count": 46,
+      "avg_score": 3.783
+    },
+    {
+      "period_no": 4,
+      "review_count": 30,
+      "avg_score": 4.067
+    },
+    {
+      "period_no": 5,
+      "review_count": 22,
+      "avg_score": 3.727
+    },
+    {
+      "period_no": 6,
+      "review_count": 20,
+      "avg_score": 4.2
+    },
+    {
+      "period_no": 7,
+      "review_count": 29,
+      "avg_score": 3.724
+    },
+    {
+      "period_no": 8,
+      "review_count": 18,
+      "avg_score": 4.444
+    },
+    {
+      "period_no": 9,
+      "review_count": 47,
+      "avg_score": 3.638
+    },
+    {
+      "period_no": 10,
+      "review_count": 55,
+      "avg_score": 2.309
+    },
+    {
+      "period_no": 11,
+      "review_count": 97,
+      "avg_score": 3.845
+    },
+    {
+      "period_no": 12,
+      "review_count": 73,
+      "avg_score": 3.959
+    }
+  ],
+  "Q03": [
+    {
+      "title": "Harry Potter and the Sorcerer's Stone",
+      "release_year": 2001,
+      "version_count": 2,
+      "review_count": 4,
+      "work_id": "imdb:tt0241527"
+    },
+    {
+      "title": "Harry Potter and the Chamber of Secrets",
+      "release_year": 2002,
+      "version_count": 2,
+      "review_count": 704,
+      "work_id": "imdb:tt0295297"
+    },
+    {
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "release_year": 2004,
+      "version_count": 1,
+      "review_count": 10,
+      "work_id": "imdb:tt0304141"
+    },
+    {
+      "title": "Harry Potter and the Goblet of Fire",
+      "release_year": 2005,
+      "version_count": 2,
+      "review_count": 1114,
+      "work_id": "imdb:tt0330373"
+    },
+    {
+      "title": "Harry Potter and the Order of the Phoenix",
+      "release_year": 2007,
+      "version_count": 2,
+      "review_count": 1648,
+      "work_id": "imdb:tt0373889"
+    },
+    {
+      "title": "Harry Potter and the Half-Blood Prince",
+      "release_year": 2009,
+      "version_count": 2,
+      "review_count": 1480,
+      "work_id": "imdb:tt0417741"
+    },
+    {
+      "title": "Harry Potter and the Deathly Hallows, Part 1",
+      "release_year": 2010,
+      "version_count": 1,
+      "review_count": 830,
+      "work_id": "imdb:tt0926084"
+    },
+    {
+      "title": "Harry Potter and the Deathly Hallows, Part 2",
+      "release_year": 2011,
+      "version_count": 2,
+      "review_count": 20,
+      "work_id": "imdb:tt1201607"
+    }
+  ],
+  "Q04": [],
+  "Q05": [],
+  "Q06": [
+    {
+      "genre": "Action",
+      "movie_count": 6,
+      "review_count": 4970
+    },
+    {
+      "genre": "Adventure",
+      "movie_count": 6,
+      "review_count": 4970
+    },
+    {
+      "genre": "Fantasy",
+      "movie_count": 5,
+      "review_count": 5092
+    },
+    {
+      "genre": "Mystery",
+      "movie_count": 5,
+      "review_count": 5092
+    },
+    {
+      "genre": "Drama",
+      "movie_count": 3,
+      "review_count": 2330
+    },
+    {
+      "genre": "Family",
+      "movie_count": 3,
+      "review_count": 4242
+    },
+    {
+      "genre": "Romance",
+      "movie_count": 1,
+      "review_count": 1480
+    }
+  ],
+  "Q07": [
+    {
+      "score": 1.0,
+      "review_count": 170
+    },
+    {
+      "score": 2.0,
+      "review_count": 96
+    },
+    {
+      "score": 3.0,
+      "review_count": 135
+    },
+    {
+      "score": 4.0,
+      "review_count": 226
+    },
+    {
+      "score": 5.0,
+      "review_count": 608
+    }
+  ],
+  "Q08": [
+    {
+      "title": "Harry Potter and the Chamber of Secrets",
+      "release_year": 2002,
+      "avg_score": 4.434659,
+      "review_count": 704,
+      "work_id": "imdb:tt0295297"
+    }
+  ],
+  "Q09": [
+    {
+      "actor_a": "Daniel Radcliffe",
+      "actor_b": "Rupert Grint",
+      "movie_count": 8,
+      "id_a": "demo:daniel radcliffe",
+      "id_b": "demo:rupert grint"
+    },
+    {
+      "actor_a": "Daniel Radcliffe",
+      "actor_b": "Emma Watson",
+      "movie_count": 2,
+      "id_a": "demo:daniel radcliffe",
+      "id_b": "demo:emma watson"
+    },
+    {
+      "actor_a": "Emma Watson",
+      "actor_b": "Rupert Grint",
+      "movie_count": 2,
+      "id_a": "demo:emma watson",
+      "id_b": "demo:rupert grint"
+    }
+  ],
+  "Q10": [
+    {
+      "title": "Harry Potter and the Half-Blood Prince",
+      "release_year": 2009,
+      "avg_score": 3.737162,
+      "review_count": 1480,
+      "work_id": "imdb:tt0417741"
+    },
+    {
+      "title": "Harry Potter and the Deathly Hallows, Part 1",
+      "release_year": 2010,
+      "avg_score": 3.883133,
+      "review_count": 830,
+      "work_id": "imdb:tt0926084"
+    },
+    {
+      "title": "Harry Potter and the Deathly Hallows, Part 2",
+      "release_year": 2011,
+      "avg_score": 2.3,
+      "review_count": 20,
+      "work_id": "imdb:tt1201607"
+    }
+  ],
+  "Q11": [
+    {
+      "category": "待确认",
+      "product_count": 92,
+      "raw_reviews": 28159,
+      "valid_reviews": 28087,
+      "dedup_reviews": 28057,
+      "quarantine_reviews": 72
+    },
+    {
+      "category": "电影",
+      "product_count": 14,
+      "raw_reviews": 5828,
+      "valid_reviews": 5814,
+      "dedup_reviews": 5810,
+      "quarantine_reviews": 14
+    },
+    {
+      "category": "合集",
+      "product_count": 0,
+      "raw_reviews": 0,
+      "valid_reviews": 0,
+      "dedup_reviews": 0,
+      "quarantine_reviews": 0
+    },
+    {
+      "category": "明确非电影",
+      "product_count": 0,
+      "raw_reviews": 0,
+      "valid_reviews": 0,
+      "dedup_reviews": 0,
+      "quarantine_reviews": 0
+    },
+    {
+      "category": "其他",
+      "product_count": 0,
+      "raw_reviews": 0,
+      "valid_reviews": 0,
+      "dedup_reviews": 0,
+      "quarantine_reviews": 0
+    },
+    {
+      "category": "电视作品",
+      "product_count": 0,
+      "raw_reviews": 0,
+      "valid_reviews": 0,
+      "dedup_reviews": 0,
+      "quarantine_reviews": 0
+    }
+  ],
+  "Q12": [
+    {
+      "work_id": "imdb:tt0241527",
+      "title": "Harry Potter and the Sorcerer's Stone",
+      "release_year": 2001,
+      "version_count": 2,
+      "page_count": 2,
+      "success_count": 2,
+      "snapshot_refs": 0,
+      "verified_snapshots": 0,
+      "review_count": 4
+    },
+    {
+      "work_id": "imdb:tt0295297",
+      "title": "Harry Potter and the Chamber of Secrets",
+      "release_year": 2002,
+      "version_count": 2,
+      "page_count": 2,
+      "success_count": 2,
+      "snapshot_refs": 0,
+      "verified_snapshots": 0,
+      "review_count": 704
+    },
+    {
+      "work_id": "imdb:tt0304141",
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "release_year": 2004,
+      "version_count": 1,
+      "page_count": 1,
+      "success_count": 1,
+      "snapshot_refs": 0,
+      "verified_snapshots": 0,
+      "review_count": 10
+    },
+    {
+      "work_id": "imdb:tt0330373",
+      "title": "Harry Potter and the Goblet of Fire",
+      "release_year": 2005,
+      "version_count": 2,
+      "page_count": 2,
+      "success_count": 2,
+      "snapshot_refs": 0,
+      "verified_snapshots": 0,
+      "review_count": 1114
+    },
+    {
+      "work_id": "imdb:tt0373889",
+      "title": "Harry Potter and the Order of the Phoenix",
+      "release_year": 2007,
+      "version_count": 2,
+      "page_count": 2,
+      "success_count": 2,
+      "snapshot_refs": 0,
+      "verified_snapshots": 0,
+      "review_count": 1648
+    },
+    {
+      "work_id": "imdb:tt0417741",
+      "title": "Harry Potter and the Half-Blood Prince",
+      "release_year": 2009,
+      "version_count": 2,
+      "page_count": 2,
+      "success_count": 2,
+      "snapshot_refs": 0,
+      "verified_snapshots": 0,
+      "review_count": 1480
+    },
+    {
+      "work_id": "imdb:tt0926084",
+      "title": "Harry Potter and the Deathly Hallows, Part 1",
+      "release_year": 2010,
+      "version_count": 1,
+      "page_count": 1,
+      "success_count": 1,
+      "snapshot_refs": 0,
+      "verified_snapshots": 0,
+      "review_count": 830
+    },
+    {
+      "work_id": "imdb:tt1201607",
+      "title": "Harry Potter and the Deathly Hallows, Part 2",
+      "release_year": 2011,
+      "version_count": 2,
+      "page_count": 2,
+      "success_count": 2,
+      "snapshot_refs": 0,
+      "verified_snapshots": 0,
+      "review_count": 20
+    }
+  ],
+  "Q13": [
+    {
+      "director": "David Yates",
+      "actor": "Daniel Radcliffe",
+      "movie_count": 4,
+      "director_id": "demo:david yates",
+      "actor_id": "demo:daniel radcliffe"
+    },
+    {
+      "director": "David Yates",
+      "actor": "Rupert Grint",
+      "movie_count": 4,
+      "director_id": "demo:david yates",
+      "actor_id": "demo:rupert grint"
+    },
+    {
+      "director": "Chris Columbus",
+      "actor": "Daniel Radcliffe",
+      "movie_count": 2,
+      "director_id": "demo:chris columbus",
+      "actor_id": "demo:daniel radcliffe"
+    },
+    {
+      "director": "Chris Columbus",
+      "actor": "Rupert Grint",
+      "movie_count": 2,
+      "director_id": "demo:chris columbus",
+      "actor_id": "demo:rupert grint"
+    }
+  ],
+  "Q14": [
+    {
+      "actor_a": "Daniel Radcliffe",
+      "actor_b": "Rupert Grint",
+      "actor_c": null,
+      "movie_count": 6,
+      "attention": 4970,
+      "id_a": "demo:daniel radcliffe",
+      "id_b": "demo:rupert grint",
+      "id_c": null
+    },
+    {
+      "actor_a": "Daniel Radcliffe",
+      "actor_b": "Emma Watson",
+      "actor_c": null,
+      "movie_count": 2,
+      "attention": 1118,
+      "id_a": "demo:daniel radcliffe",
+      "id_b": "demo:emma watson",
+      "id_c": null
+    },
+    {
+      "actor_a": "Emma Watson",
+      "actor_b": "Rupert Grint",
+      "actor_c": null,
+      "movie_count": 2,
+      "attention": 1118,
+      "id_a": "demo:emma watson",
+      "id_b": "demo:rupert grint",
+      "id_c": null
+    },
+    {
+      "actor_a": "Daniel Radcliffe",
+      "actor_b": "Richard Harris",
+      "actor_c": null,
+      "movie_count": 1,
+      "attention": 4,
+      "id_a": "demo:daniel radcliffe",
+      "id_b": "demo:richard harris",
+      "id_c": null
+    },
+    {
+      "actor_a": "Daniel Radcliffe",
+      "actor_b": "Robbie Coltrane",
+      "actor_c": null,
+      "movie_count": 1,
+      "attention": 4,
+      "id_a": "demo:daniel radcliffe",
+      "id_b": "demo:robbie coltrane",
+      "id_c": null
+    },
+    {
+      "actor_a": "Emma Watson",
+      "actor_b": "Richard Harris",
+      "actor_c": null,
+      "movie_count": 1,
+      "attention": 4,
+      "id_a": "demo:emma watson",
+      "id_b": "demo:richard harris",
+      "id_c": null
+    },
+    {
+      "actor_a": "Emma Watson",
+      "actor_b": "Robbie Coltrane",
+      "actor_c": null,
+      "movie_count": 1,
+      "attention": 4,
+      "id_a": "demo:emma watson",
+      "id_b": "demo:robbie coltrane",
+      "id_c": null
+    },
+    {
+      "actor_a": "Richard Harris",
+      "actor_b": "Robbie Coltrane",
+      "actor_c": null,
+      "movie_count": 1,
+      "attention": 4,
+      "id_a": "demo:richard harris",
+      "id_b": "demo:robbie coltrane",
+      "id_c": null
+    },
+    {
+      "actor_a": "Richard Harris",
+      "actor_b": "Rupert Grint",
+      "actor_c": null,
+      "movie_count": 1,
+      "attention": 4,
+      "id_a": "demo:richard harris",
+      "id_b": "demo:rupert grint",
+      "id_c": null
+    },
+    {
+      "actor_a": "Robbie Coltrane",
+      "actor_b": "Rupert Grint",
+      "actor_c": null,
+      "movie_count": 1,
+      "attention": 4,
+      "id_a": "demo:robbie coltrane",
+      "id_b": "demo:rupert grint",
+      "id_c": null
+    }
+  ]
+}
