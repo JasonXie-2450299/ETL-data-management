@@ -7,6 +7,8 @@ import gzip
 import hashlib
 import json
 import os
+import sys
+from contextlib import redirect_stdout
 from pathlib import Path
 from typing import Iterable
 
@@ -35,8 +37,20 @@ def batched(rows: Iterable[dict], size: int):
         yield batch
 
 
-# Files that accompany a release directory without being listed under "files".
-RELEASE_SIDE_FILES = ("manifest.csv", "manifest.json", "SHA256SUMS")
+MEMBER_A = Path(__file__).resolve().parents[2] / "member_a"
+
+
+def content_fingerprint(manifest: dict) -> str:
+    hashes = {name: info["sha256"] for name, info in manifest["files"].items()}
+    return hashlib.sha256(json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def frozen_manifest_hash(edition: str) -> str:
+    pins = json.loads((MEMBER_A / "deliverables/release_verification.json").read_bytes())
+    matches = [p["manifest_sha256"] for p in pins["packages"] if p["edition"] == edition]
+    if pins["version"] != "movies-v1" or len(matches) != 1 or not matches[0]:
+        raise ValueError("缺少唯一的冻结清单校验值。")
+    return matches[0]
 
 
 def review_parts(manifest: dict) -> list[str]:
@@ -50,27 +64,20 @@ def check_release(release: Path) -> dict:
     if not manifest_path.is_file():
         raise FileNotFoundError(f"找不到发布清单：{manifest_path}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    expected_files = manifest.get("files")
-    if not isinstance(expected_files, dict):
-        raise ValueError("manifest.json 缺少 files 文件清单")
-    declared = set(expected_files) | set(RELEASE_SIDE_FILES)
-    present = {p.relative_to(release).as_posix() for p in release.rglob("*") if p.is_file()}
-    if present - declared:
-        raise ValueError("发布目录含清单外文件，请清理后重试：" + "、".join(sorted(present - declared)))
-    for rel, entry in expected_files.items():
-        p = release / rel
-        if not p.is_file():
-            raise FileNotFoundError(f"发布文件缺失：{rel}")
-        if entry.get("bytes") is not None and p.stat().st_size != int(entry["bytes"]):
-            raise ValueError(f"文件大小不匹配：{rel}")
-        if entry.get("sha256"):
-            h = hashlib.sha256()
-            with p.open("rb") as f:
-                for chunk in iter(lambda: f.read(1024 * 1024), b""):
-                    h.update(chunk)
-            if h.hexdigest() != entry["sha256"]:
-                raise ValueError(f"SHA-256 不匹配：{rel}")
-    return manifest
+    edition = manifest.get("dataset")
+    if edition not in ("sample", "v1"):
+        raise ValueError("发布清单 dataset 只支持 sample 或 v1。")
+    # Use exactly the same inventory, column order and frozen hash as openGauss,
+    # before opening the database (especially before --reset).
+    tools_dir = str(MEMBER_A / "tools")
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    from release import verify
+    try:
+        with redirect_stdout(sys.stderr):
+            return verify(release, edition=edition, manifest_sha256=frozen_manifest_hash(edition))
+    except RuntimeError as exc:
+        raise ValueError(f"发布包校验失败（请检查冻结版本、缺失或清单外文件）：{exc}") from exc
 
 
 def _batch(session, cypher: str, rows: list[dict]) -> int:
@@ -138,17 +145,10 @@ def _load_reviews(driver, database: str, release: Path, parts: list[str], batch_
 def load_release(release: Path, reset: bool = False, batch_size: int = 2000, optimize: bool = False) -> dict:
     release = release.resolve()
     manifest = check_release(release)
-    dataset = str(manifest.get("dataset") or release.name)
-    release_version = str(manifest.get("version") or "movies-v1")
-    if dataset not in {"sample", "v1"}:
-        raise ValueError("发布清单 dataset 只支持 sample 或 v1。")
-    if release_version != "movies-v1":
-        raise ValueError("只支持 movies-v1 发布清单。")
+    dataset = manifest["dataset"]
+    release_version = manifest["version"]
     expected_version = "movies-v1-sample" if dataset == "sample" else "movies-v1"
-    fingerprint = hashlib.sha256(json.dumps(
-        {name: info.get("sha256") for name, info in sorted(manifest["files"].items())},
-        sort_keys=True, separators=(",", ":"),
-    ).encode("utf-8")).hexdigest()
+    fingerprint = content_fingerprint(manifest)
     uri = os.environ.get("NEO4J_URI", "bolt://127.0.0.1:7687")
     user = os.environ.get("NEO4J_USER", "neo4j")
     password = os.environ.get("NEO4J_PASSWORD")
@@ -158,29 +158,38 @@ def load_release(release: Path, reset: bool = False, batch_size: int = 2000, opt
     from neo4j import GraphDatabase
 
     driver = GraphDatabase.driver(uri, auth=(user, password))
-    driver.verify_connectivity()
     try:
+        driver.verify_connectivity()
         if reset:
             with driver.session(database=database) as session:
-                session.run("MATCH (n) DETACH DELETE n").consume()
+                session.run("MATCH (r:DataRelease) SET r.stage='resetting'").consume()
+                session.run("MATCH (n) CALL { WITH n DETACH DELETE n } IN TRANSACTIONS OF 5000 ROWS").consume()
         schema = Path(__file__).with_name("schema.cypher").read_text(encoding="utf-8")
         with driver.session(database=database) as session:
             for statement in schema.split(";"):
                 if statement.strip():
                     session.run(statement).consume()
+            releases = session.run(
+                "MATCH (r:DataRelease) RETURN r.dataset AS dataset, r.version AS version, "
+                "r.content_fingerprint AS fingerprint, r.stage AS stage LIMIT 2"
+            ).data()
+            if len(releases) > 1:
+                raise ValueError("Neo4j 中存在多个发布版本，请先检查目标库。")
+            existing = releases[0] if releases else None
+            if not existing and session.run("MATCH (n) RETURN 1 LIMIT 1").single():
+                raise ValueError("目标库已有数据且缺少发布记录，请改用空库。")
+            if existing and (existing["dataset"] != dataset or existing["version"] != expected_version):
+                raise ValueError("Neo4j 中已存在另一数据版本。请使用专用数据库，或显式清理后重导。")
+            if existing and existing["fingerprint"] != fingerprint:
+                raise ValueError("同一版本对应不同发布文件。请创建新数据版本或显式清理后重导。")
+            if existing and existing["stage"] not in ("loading", "complete"):
+                raise ValueError("上次清理未完成，请确认目标库后重新清理。")
             if optimize:
                 optimize_schema = Path(__file__).with_name("optimize.cypher").read_text(encoding="utf-8")
                 for statement in optimize_schema.split(";"):
                     if statement.strip():
                         session.run(statement).consume()
-            existing = session.run(
-                "MATCH (r:DataRelease) RETURN r.dataset AS dataset, r.version AS version, "
-                "r.content_fingerprint AS fingerprint, r.stage AS stage LIMIT 1"
-            ).single()
-            if existing and (existing["dataset"] != dataset or existing["version"] != expected_version):
-                raise ValueError("Neo4j 中已存在另一数据版本。请使用专用数据库，或显式清理后重导。")
-            if existing and existing["fingerprint"] not in (None, fingerprint):
-                raise ValueError("同一版本对应不同发布文件。请创建新数据版本或显式清理后重导。")
+                session.run("CALL db.awaitIndexes(600)").consume()
             if existing and existing["stage"] == "complete" and existing["fingerprint"] == fingerprint:
                 return {"dataset": dataset, "version": expected_version,
                         "status": "already_loaded", "content_fingerprint": fingerprint,
@@ -264,8 +273,10 @@ def load_release(release: Path, reset: bool = False, batch_size: int = 2000, opt
         review_count = _load_reviews(driver, database, release, review_parts(manifest), batch_size)
         with driver.session(database=database) as session:
             observed = session.run("MATCH (r:Review) RETURN count(r) AS n").single()["n"]
-        if observed != review_count:
-            raise RuntimeError(f"评论导入后数量不符，本次读取 {review_count}，库内 {observed}")
+            linked = session.run("MATCH (:Review)-[r:REVIEWS_PRODUCT]->(:Product) RETURN count(r) AS n").single()["n"]
+        expected = sum(manifest["files"][name]["rows"] for name in review_parts(manifest))
+        if not expected == review_count == observed == linked:
+            raise RuntimeError(f"评论导入异常，清单 {expected}，读取 {review_count}，库内 {observed}，关联商品 {linked}")
         with driver.session(database=database) as session:
             session.run(
                 "MATCH (r:DataRelease {dataset:$dataset}) "

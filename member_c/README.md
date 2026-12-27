@@ -25,13 +25,14 @@ $env:NEO4J_PASSWORD = '本机密码'
 
 ## 导入
 
-先把组内数据包解压到 `member_a/release`，得到 `sample` 或 `v1` 目录。首次先导样本。
+先把组内数据包解压到 `member_a/release`，得到 `sample` 或 `v1` 目录。首次使用空的项目专用库，先导样本。导入与验收调用 A 的 `tools/release.py`，按 `member_a/deliverables/release_verification.json` 中的冻结值核对清单、列顺序和文件哈希。需要完整保留包内的 manifest.csv、manifest.json 和 SHA256SUMS。
 
 ```powershell
-# Sample and v1 must be loaded in separate clean databases. Switching release requires --reset.
-python -m member_c.graph.import_release --release member_a/release/sample --reset
+python -m member_c.graph.import_release --release member_a/release/sample
 python -m member_c.graph.verify_graph --release member_a/release/sample
-python -m member_c.graph.import_release --release member_a/release/v1 --reset
+# 切换到另一空库后再导入正式版
+python -m member_c.graph.import_release --release member_a/release/v1
+python -m member_c.graph.verify_graph --release member_a/release/v1
 ```
 
 `--reset` 会清空当前 Neo4j 数据库，只能在明确用于项目的数据库中使用。导入过程可重复运行，使用业务键 MERGE 并写入版本节点。切换数据版本时应清空并重新导入，不能混装 sample 和 v1。
@@ -48,13 +49,15 @@ python -m member_c.graph.import_release --release member_a/release/v1 --optimize
 python -m member_c.graph.bench --dataset movies-v1 --phase optimized --runs 5
 ```
 
-样本验证时将数据集设为 `movies-v1-sample`。结果写入 `member_c/results/neo4j/<dataset>/`，分别保留 baseline 和 optimized JSON。optimized 结果也会合并到 A 的 `member_a/exchange/benchmarks.json`，让统一页面读取。文件只合并相同版本数据，替换同参数的 Neo4j 记录，并保留同版的其他引擎结果。为避免 B 同时写入覆盖，运行性能测试时应约定一人依次更新此共享文件。
+样本验证时将数据集设为 `movies-v1-sample`。结果写入 `member_c/results/neo4j/<dataset>/`，分别保留 baseline 和 optimized JSON。报告含实际项目索引状态、每条查询的 EXPLAIN 计划及独立的 run_id。指定 `--query Q01` 等局部测试会另存为 `*-partial.json`。清空数据不会移除索引，已有项目二级索引的库不能用于 baseline。optimized 要求全部项目索引已上线。
+
+optimized 结果会写入 A 的 `member_a/exchange/benchmarks.json`。同版联合计时的 run_id、phase 及三库记录均保留，C 的独立计时使用单独的轮次。切换数据版本会替换交换文件，请先归档历史文件。与 B 约定按顺序写入，答辩横向比较应使用 B 导出的同一轮完整三库数据。
 
 每次计时（含预热）的查询结果都先与 A 的同版参考结果 `member_a/results/opengauss/<edition>/reference_results.json` 逐行核对。结果不一致、行数不同或缺少参考文件时直接报错，不写入计时记录。
 
 ## 启动联合 API
 
-一条命令启动 openGauss、Neo4j 和 B 的 Spark 三个引擎。前提是 A 的 openGauss 可连接，`member_b` 与 `member_a`、`member_c` 同级，并且当前 Python 环境能启动 B 的 Spark 会话（PySpark 和 Java）。默认版本为正式版：
+在项目根目录启动联合服务前，先启动已导入同一版数据的 openGauss 和 Neo4j。将 B 分支的 `member_b` 与 `member_a`、`member_c` 放在同一目录，按 B 的说明配置 PySpark、Java 并建好对应的 Hive 仓库与 `work/<edition>.json`。以下命令启动 API 和 Spark 会话，默认使用正式版。
 
 ```powershell
 $env:MOVIES_DATASET = 'movies-v1'
@@ -74,10 +77,11 @@ python -m member_c.api --dataset movies-v1-sample --no-spark
 ## 测试
 
 ```powershell
+python -m pip install httpx
 python -m unittest discover -s member_c/tests -v
 ```
 
-单元测试不需要 Neo4j 服务，覆盖导入范围检查、节点与关系分开验收、计时导出和 Spark 版本绑定。数据库导入和实测性能需要可运行的 Neo4j 实例及相同版本数据包。
+使用 Python 3.11 或更新版本。单元测试不需要 Neo4j 服务，覆盖冻结清单、节点与关系、计时导出和 Spark 版本绑定。HTTP 测试使用模拟引擎，缺少 FastAPI 或 httpx 时跳过。数据库导入和实测性能需要可运行的 Neo4j 实例及相同版本数据包。
 
 ## 已知限制
 

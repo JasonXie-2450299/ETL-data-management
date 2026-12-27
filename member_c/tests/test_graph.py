@@ -14,11 +14,11 @@ import types
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from graph import bench as graph_bench
-from graph.import_release import check_release, review_parts
-from graph.queries import Q, parameters
-from graph.reader import Neo4jReader
-from graph.verify_graph import RELATIONSHIPS, expected_counts, run_checks, verify
+from member_c.graph import bench as graph_bench
+from member_c.graph.import_release import check_release, review_parts, content_fingerprint, load_release
+from member_c.graph.queries import Q, parameters
+from member_c.graph.reader import Neo4jReader
+from member_c.graph.verify_graph import RELATIONSHIPS, expected_counts, run_checks, verify
 from member_c import api
 
 
@@ -54,19 +54,15 @@ class QueryContractTests(unittest.TestCase):
 class ReleaseManifestTests(unittest.TestCase):
     def test_manifest_hash_is_checked_before_load(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
+            root = make_release(Path(tmp))
             file = root / "movies.csv"
-            file.write_text("work_id\n", encoding="utf-8")
-            digest = hashlib.sha256(file.read_bytes()).hexdigest()
-            (root / "manifest.json").write_text(json.dumps({
-                "version": "movies-v1", "dataset": "sample",
-                "files": {"movies.csv": {"bytes": file.stat().st_size, "sha256": digest}},
-            }), encoding="utf-8")
-            manifest = check_release(root)
-            self.assertEqual(manifest["dataset"], "sample")
-            file.write_text("damaged\n", encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "SHA-256"):
+            with self.assertRaisesRegex(ValueError, "frozen manifest"):
+                load_release(root, reset=True)
+            with pin_fixture(root):
                 check_release(root)
+                file.write_bytes(file.read_bytes().replace(b"0241527", b"9999999"))
+                with self.assertRaisesRegex(ValueError, "SHA-256"):
+                    check_release(root)
 
 
 class Neo4jReaderTests(unittest.TestCase):
@@ -99,8 +95,8 @@ class Neo4jReaderTests(unittest.TestCase):
             def __exit__(self, *args):
                 return False
             def run(self, statement, **params):
-                if "DISTINCT r.version" in statement:
-                    return Result([{"version": "movies-v1-sample", "stage": "complete"}])
+                if "DataRelease" in statement:
+                    return Result([{"version": "movies-v1-sample", "stage": "complete", "fingerprint": "test"}])
                 return Result([{"release_year": 2001, "movie_count": 1,
                                 "product_count": 2, "review_count": 4}])
 
@@ -113,7 +109,7 @@ class Neo4jReaderTests(unittest.TestCase):
             reader.driver = Driver()
             reader.database = "neo4j"
             reader.version = "movies-v1-sample"
-            reader._has_starring = lambda: False
+            reader.fingerprint = "test"
             result = reader.execute({
                 "query_id": "Q01", "version": "movies-v1-sample",
                 "params": {"start_year": 2000, "end_year": 2012},
@@ -123,6 +119,9 @@ class Neo4jReaderTests(unittest.TestCase):
             self.assertEqual(result["rows"][0]["release_year"], 2001)
             self.assertEqual(result["params"]["start_year"], 2000)
             self.assertGreaterEqual(result["elapsed_ms"], 0)
+            reader.fingerprint = "wrong"
+            with self.assertRaisesRegex(ValueError, "指纹"):
+                reader.check_version()
         finally:
             if old is None:
                 sys.modules.pop("catalog", None)
@@ -130,11 +129,18 @@ class Neo4jReaderTests(unittest.TestCase):
                 sys.modules["catalog"] = old
 
 
+def pin_fixture(root):
+    digest = hashlib.sha256((root / "manifest.json").read_bytes()).hexdigest()
+    return unittest.mock.patch("member_c.graph.import_release.frozen_manifest_hash", return_value=digest)
+
+
 def make_release(root: Path) -> Path:
-    """A tiny consistent release: one film, one edition, one director, two genres, two reviews."""
+    """One film, one edition, one director, two genres, three reviews."""
     text = {
         "movies.csv": "work_id\nimdb:tt0241527\n",
         "product_edition.csv": "work_id,asin,edition_id\nimdb:tt0241527,B000000001,e1\n",
+        "product_page.csv": "asin,work_id\nB000000001,imdb:tt0241527\n",
+        "harry_potter_evidence.csv": "asin,work_id\nB000000001,imdb:tt0241527\nB000000002,\n",
         "identity.csv": "identity_key,canonical_name,status\np1,Chris Columbus,imdb_director\n",
         "movie_genre.csv": "work_id,genre\nimdb:tt0241527,Adventure\nimdb:tt0241527,Family\n",
         "work_credit.csv": "work_id,identity_key,role,local_person_count\nimdb:tt0241527,p1,director,1\n",
@@ -149,15 +155,23 @@ def make_release(root: Path) -> Path:
         data = body.encode("utf-8")
         (root / name).write_bytes(data)
         files[name] = dict(rows=body.count("\n") - 1, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+        files[name]["columns"] = body.splitlines()[0].split(",")
     (root / "reviews").mkdir()
     reviews = [{"user_id": "u1"}, {"user_id": "u1"}, {"user_id": ""}]
     raw = "\n".join(json.dumps(r) for r in reviews) + "\n"
     packed = gzip.compress(raw.encode("utf-8"), mtime=0)
     (root / "reviews" / "part-000.jsonl.gz").write_bytes(packed)
-    files["reviews/part-000.jsonl.gz"] = dict(rows=len(reviews), bytes=len(packed),
+    files["reviews/part-000.jsonl.gz"] = dict(rows=len(reviews), bytes=len(packed), columns=["user_id"],
                                               sha256=hashlib.sha256(packed).hexdigest())
     (root / "manifest.json").write_text(json.dumps({
-        "version": "movies-v1", "dataset": "sample", "files": files}), encoding="utf-8")
+        "version": "movies-v1", "dataset": "sample", "exported_at": "test", "files": files}), encoding="utf-8")
+    (root / "manifest.csv").write_text(
+        "version,dataset,exported_at,path,rows,bytes,sha256\n" +
+        "".join(f"movies-v1,sample,test,{name},{f['rows']},{f['bytes']},{f['sha256']}\n"
+                for name, f in files.items()), encoding="utf-8")
+    (root / "SHA256SUMS").write_text(
+        "".join(f"{hashlib.sha256((root / name).read_bytes()).hexdigest()}  {name}\n"
+                for name in [*files, "manifest.json", "manifest.csv"]), encoding="utf-8")
     return root
 
 
@@ -167,6 +181,9 @@ class Result:
 
     def single(self):
         return self.rows[0]
+
+    def data(self):
+        return self.rows
 
 
 class GraphSession:
@@ -202,6 +219,7 @@ class GraphVerificationTests(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.release = make_release(Path(self._tmp.name))
+        self.enterContext(pin_fixture(self.release))
         self.manifest = check_release(self.release)
         self.expected = expected_counts(self.release, self.manifest)
 
@@ -214,11 +232,15 @@ class GraphVerificationTests(unittest.TestCase):
         return GraphSession(dict(self.expected["nodes"], **(nodes or {})),
                             {types[name]: count for name, count in self.expected["relationships"].items()}
                             | (links or {}),
-                            {"dataset": "sample", "version": "movies-v1-sample", "stage": "complete"})
+                            {"dataset": "sample", "version": "movies-v1-sample", "stage": "complete",
+                             "fingerprint": content_fingerprint(self.manifest)})
 
     def test_nodes_and_relationships_are_counted_separately(self):
         self.assertEqual(self.expected["relationships"],
-                         {"ReviewProductLinks": 3, "CreditMovieLinks": 1, "GenreMovieLinks": 2})
+                         {"ReviewProductLinks": 3, "CreditMovieLinks": 1, "GenreMovieLinks": 2,
+                          "MovieEditionLinks": 1, "EditionProductLinks": 1, "ProductPageLinks": 1,
+                          "PotterMovieLinks": 1, "UserReviewLinks": 2, "EvidenceLinks": 1})
+        self.assertEqual(self.expected["nodes"]["SourcePage"], 2)
         report = run_checks(self.graph(), self.expected, self.manifest)
         self.assertTrue(report["passed"], report["failures"])
         self.assertFalse({"CREDITED_ON", "IN_GENRE"} & set(report["nodes"]))
@@ -238,6 +260,13 @@ class GraphVerificationTests(unittest.TestCase):
         report = run_checks(session, self.expected, self.manifest)
         self.assertFalse(report["release_record"]["pass"])
         self.assertEqual(len(report["failures"]), 1)
+
+    def test_same_version_wrong_fingerprint_and_missing_page_link(self):
+        session = self.graph(links={"HAS_SOURCE_PAGE": 0})
+        session.record["fingerprint"] = "different"
+        report = run_checks(session, self.expected, self.manifest)
+        self.assertEqual(len(report["failures"]), 2)
+        self.assertFalse(report["release_record"]["pass"])
 
     def test_verify_leaves_a_supplied_driver_open(self):
         session = self.graph()
@@ -302,8 +331,8 @@ class BenchExportTests(unittest.TestCase):
                 self.answers = answers
 
             def execute(self, request):
-                return {"status": "ok", "rows": copy.deepcopy(self.answers[request["query_id"]]),
-                        "elapsed_ms": 1.0}
+                rows = copy.deepcopy(self.answers[request["query_id"]])
+                return dict(request, engine="neo4j", status="ok", rows=rows, row_count=len(rows), elapsed_ms=1.0)
 
         report = graph_bench.benchmark("movies-v1-sample", 2, ["Q01", "Q04"], Reader(reference))
         self.assertEqual([r["query_id"] for r in report["records"]], ["Q01", "Q04"])  # Q04's reference is empty
@@ -319,6 +348,50 @@ class BenchExportTests(unittest.TestCase):
     def test_q11_breaks_ties_by_the_original_category_code(self):
         self.assertIn("ORDER BY product_count DESC, category_code ASC", Q["Q11"])
 
+    def test_single_run_does_not_replace_team_results_or_lose_top_level_labels(self):
+        from benchmark_history import read_benchmarks
+        self.shared.parent.mkdir()
+        version = "movies-v1"
+        row = dict(query_id="Q01", params={}, runs=5, median_ms=2, mean_ms=2)
+        team = [dict(row, engine=e) for e in ("spark", "opengauss", "neo4j")]
+        self.shared.write_text(json.dumps(dict(version=version, records=team, run_id="team-1",
+                                               phase="optimized")), encoding="utf-8")
+        for number in (1, 2):
+            graph_bench.merge_shared(self.shared, version, [
+                dict(row, engine="neo4j", run_id=f"neo4j-{number}", phase="optimized")])
+        output = read_benchmarks(self.shared.parent.parent, "opengauss", "v1", version)
+        self.assertEqual(output["rejected"], 0)
+        self.assertEqual([r["run_id"] for r in output["records"]], ["team-1"] * 3 + ["neo4j-2"])
+        self.assertTrue(all(r["phase"] == "optimized" for r in output["records"]))
+
+    def test_both_frozen_editions_and_all_default_parameters(self):
+        for version, edition in api.EDITIONS.items():
+            answers = graph_bench.reference_results(version, edition)
+            reader = unittest.mock.Mock()
+            def execute(req):
+                rows = answers[req["query_id"]]
+                return dict(req, engine="neo4j", rows=rows, row_count=len(rows), status="ok", elapsed_ms=1)
+            reader.execute.side_effect = execute
+            reader.explain.return_value = {"operatorType": "ProduceResults"}
+            session = unittest.mock.MagicMock()
+            reader.driver.session.return_value = session
+            session.__enter__.return_value.run.return_value.data.return_value = []
+            report = graph_bench.benchmark(version, 1, reader=reader, phase="baseline")
+            self.assertEqual(len(report["records"]), 14)
+            self.assertEqual(len(report["explain"]), 14)
+            self.assertEqual(reader.execute.call_count, 28)
+            graph_bench.write_report(self.shared, report)
+            with self.assertRaisesRegex(ValueError, "尚未上线"):
+                graph_bench.check_phase(reader, "optimized")
+            session.__enter__.return_value.run.return_value.data.return_value = [
+                {"name": "review_year", "state": "ONLINE"}]
+            with self.assertRaisesRegex(ValueError, "baseline"):
+                graph_bench.check_phase(reader, "baseline")
+            for overrides in ({"elapsed_ms": float("nan")}, {"version": "wrong"}, {"row_count": -1}):
+                reader.execute.side_effect = lambda req: {**execute(req), **overrides}
+                with self.assertRaisesRegex(RuntimeError, "Q01"):
+                    graph_bench.benchmark(version, 1, ["Q01"], reader)
+
 
 class SparkWiringTests(unittest.TestCase):
     def fake_module(self, calls):
@@ -326,6 +399,7 @@ class SparkWiringTests(unittest.TestCase):
 
         def initialize():
             calls.append(os.environ.get("MOVIES_B_EDITION"))
+            return types.SimpleNamespace(version="movies-v1-sample")
 
         module.initialize = initialize
         module.spark_reader = lambda req: req
@@ -337,6 +411,7 @@ class SparkWiringTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "不一致"):
             api.spark_edition("movies-v1-sample", {"MOVIES_B_EDITION": "v1"})
 
+    @unittest.mock.patch.dict(os.environ, {}, clear=True)
     def test_b_reader_starts_once_for_the_same_edition(self):
         calls = []
         previous = sys.modules.get("spark_reader")
@@ -351,6 +426,23 @@ class SparkWiringTests(unittest.TestCase):
                 sys.modules["spark_reader"] = previous
         self.assertEqual(calls, ["sample"])
         self.assertNotIn("MOVIES_B_EDITION", os.environ)
+
+    def test_wrong_cached_edition_rejected_and_environment_restored(self):
+        with unittest.mock.patch.dict(sys.modules, {"spark_reader": self.fake_module([])}), \
+                unittest.mock.patch.dict(os.environ, {"EDITION": "v1"}, clear=True):
+            with self.assertRaisesRegex(ValueError, "Spark 已加载"):
+                api.load_spark_reader("movies-v1")
+            self.assertNotIn("MOVIES_B_EDITION", os.environ)
+
+    def test_a_module_search_path_is_restored_after_b_import(self):
+        def load(name):
+            sys.path.insert(0, "other/member_a/app")
+            return self.fake_module([])
+        with unittest.mock.patch.object(sys, "path", list(sys.path)), \
+                unittest.mock.patch.dict(os.environ, {}, clear=True), \
+                unittest.mock.patch.object(api.importlib, "import_module", side_effect=load):
+            api.load_spark_reader("movies-v1-sample")
+            self.assertEqual(sys.path[0], str(api.MEMBER_A_APP))
 
     def test_conflicting_spark_edition_stops_before_starting(self):
         calls = []

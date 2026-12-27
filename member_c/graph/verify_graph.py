@@ -10,7 +10,7 @@ import json
 import os
 from pathlib import Path
 
-from .import_release import check_release, read_csv, read_jsonl_gz, review_parts
+from .import_release import check_release, content_fingerprint, read_csv, read_jsonl_gz, review_parts
 
 NODE_SOURCES = (
     ("movies.csv", "Movie"),
@@ -25,6 +25,12 @@ RELATIONSHIPS = (
     ("ReviewProductLinks", "Review", "REVIEWS_PRODUCT", "Product", "Review"),
     ("CreditMovieLinks", "Person", "CREDITED_ON", "Movie", "work_credit.csv"),
     ("GenreMovieLinks", "Movie", "IN_GENRE", "Genre", "movie_genre.csv"),
+    ("MovieEditionLinks", "Movie", "HAS_EDITION", "Edition", "product_edition.csv"),
+    ("EditionProductLinks", "Edition", "LISTED_AS", "Product", "product_edition.csv"),
+    ("ProductPageLinks", "Product", "HAS_SOURCE_PAGE", "SourcePage", "product_page.csv"),
+    ("PotterMovieLinks", "PotterWork", "DESCRIBES", "Movie", "harry_potter.csv"),
+    ("UserReviewLinks", "User", "WROTE", "Review", "identified_reviews"),
+    ("EvidenceLinks", "SourcePage", "EVIDENCE_FOR", "Movie", "evidence"),
 )
 
 
@@ -37,10 +43,25 @@ def expected_counts(release: Path, manifest=None) -> dict:
     names = review_parts(manifest)
     parts = [release / name for name in names]
     nodes["Review"] = sum(int(files[name]["rows"]) for name in names)
-    nodes["User"] = len({row["user_id"] for part in parts for row in read_jsonl_gz(part)
-                         if row.get("user_id")})
-    relationships = {name: nodes["Review"] if source == "Review" else int(files[source]["rows"])
-                      for name, _, _, _, source in RELATIONSHIPS}
+    users = set()
+    identified = 0
+    for part in parts:
+        for row in read_jsonl_gz(part):
+            if row.get("user_id"):
+                users.add(row["user_id"])
+                identified += 1
+    nodes["User"] = len(users)
+    pages = {r["asin"] for r in read_csv(release / "product_page.csv")}
+    works = {r["work_id"] for r in read_csv(release / "movies.csv")}
+    evidence = set()
+    for row in read_csv(release / "harry_potter_evidence.csv"):
+        pages.add(row["asin"])
+        if row["work_id"] in works:
+            evidence.add((row["asin"], row["work_id"]))
+    nodes["SourcePage"] = len(pages)
+    counts = {key: int(info["rows"]) for key, info in files.items()}
+    counts.update(Review=nodes["Review"], identified_reviews=identified, evidence=len(evidence))
+    relationships = {name: counts[source] for name, _, _, _, source in RELATIONSHIPS}
     return {"nodes": nodes, "relationships": relationships}
 
 
@@ -51,12 +72,14 @@ def _count(session, statement: str) -> int:
 def run_checks(session, expected: dict, manifest: dict) -> dict:
     """Count nodes and relationships in one session and report every shortfall."""
     report = {"nodes": {}, "relationships": {}, "release_record": {}}
-    release_row = session.run(
-        "MATCH (r:DataRelease) RETURN r.dataset AS dataset, r.version AS version, r.stage AS stage"
-    ).single()
+    releases = session.run(
+        "MATCH (r:DataRelease) RETURN r.dataset AS dataset, r.version AS version, r.stage AS stage, "
+        "r.content_fingerprint AS fingerprint LIMIT 2"
+    ).data()
     expected_version = "movies-v1-sample" if manifest.get("dataset") == "sample" else "movies-v1"
-    wanted = {"dataset": manifest.get("dataset"), "version": expected_version, "stage": "complete"}
-    observed = None if release_row is None else dict(release_row)
+    wanted = {"dataset": manifest["dataset"], "version": expected_version, "stage": "complete",
+              "fingerprint": content_fingerprint(manifest)}
+    observed = releases[0] if len(releases) == 1 else releases
     report["release_record"] = {"expected": wanted, "observed": observed, "pass": observed == wanted}
     for label, count in expected["nodes"].items():
         seen = _count(session, f"MATCH (n:{label}) RETURN count(n) AS n")

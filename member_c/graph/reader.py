@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import time
+import json
 
+from .import_release import MEMBER_A, content_fingerprint
 from .queries import parameters
 
 
@@ -14,22 +16,34 @@ class Neo4jReader:
         self.password = password or os.environ.get("NEO4J_PASSWORD")
         self.database = database or os.environ.get("NEO4J_DATABASE", "neo4j")
         self.version = version
+        edition = {"movies-v1": "v1", "movies-v1-sample": "sample"}[version]
+        manifest = MEMBER_A / "results" / "manifests" / edition / "manifest.json"
+        self.fingerprint = content_fingerprint(json.loads(manifest.read_bytes()))
         if not self.password:
             raise RuntimeError("请设置 NEO4J_PASSWORD。")
         from neo4j import GraphDatabase
         self.driver = GraphDatabase.driver(self.uri, auth=(self.user, self.password))
-        self.driver.verify_connectivity()
+        try:
+            self.driver.verify_connectivity()
+        except Exception:
+            self.close()
+            raise
 
     def close(self):
         self.driver.close()
 
-    def _actual_version(self):
+    def check_version(self):
         with self.driver.session(database=self.database) as session:
-            rows = session.run("MATCH (r:DataRelease) RETURN DISTINCT r.version AS version, r.stage AS stage").data()
-        versions = {(r["version"], r["stage"]) for r in rows}
-        if versions != {(self.version, "complete")}:
-            raise ValueError("Neo4j 发布版本与本次请求不一致。")
-        return next(iter(versions))[0]
+            rows = session.run("MATCH (r:DataRelease) RETURN r.version AS version, r.stage AS stage, "
+                               "r.content_fingerprint AS fingerprint LIMIT 2").data()
+        if rows != [{"version": self.version, "stage": "complete", "fingerprint": self.fingerprint}]:
+            raise ValueError("Neo4j 发布版本、完成状态或数据指纹与本次请求不一致。")
+        return self.version
+
+    def explain(self, query_id, params):
+        statement, bound = parameters(query_id, params)
+        with self.driver.session(database=self.database) as session:
+            return session.run("EXPLAIN " + statement, **bound).consume().plan
 
     @staticmethod
     def _native(value, typ):
@@ -48,7 +62,9 @@ class Neo4jReader:
         query_id = request["query_id"]
         params = dict(request["params"])
         statement, bound = parameters(query_id, params)
-        version = self._actual_version()
+        if request.get("version") != self.version:
+            raise ValueError("请求与 Neo4j 数据版本不一致。")
+        version = self.check_version()
         start = time.perf_counter_ns()
         with self.driver.session(database=self.database) as session:
             raw_rows = session.run(statement, **bound).data()
@@ -56,7 +72,7 @@ class Neo4jReader:
         from catalog import BY_ID
         columns = BY_ID[query_id]["columns"]
         rows = [
-            {col["key"]: self._native(raw.get(col["key"]), col["type"]) for col in columns}
+            {col["key"]: self._native(raw[col["key"]], col["type"]) for col in columns}
             for raw in raw_rows
         ]
         return {

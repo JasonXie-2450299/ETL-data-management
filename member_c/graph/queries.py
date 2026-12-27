@@ -42,7 +42,7 @@ Q = {
     MATCH (p:Person)-[c:CREDITED_ON]->(m:Movie)
     WHERE p.name_lc CONTAINS $actor_lc
       AND c.role IN ['actor','starring']
-    WITH p, count(DISTINCT CASE WHEN c.role='actor' THEN m.work_id END) AS movie_count,
+    WITH p, count(DISTINCT m.work_id) AS movie_count,
          count(DISTINCT CASE WHEN c.role='starring' THEN m.work_id END) AS actual_starring_count,
          has_starring
     RETURN p.canonical_name AS canonical_name, movie_count,
