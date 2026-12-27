@@ -4,7 +4,7 @@ from release_base import *
 OUT=ROOT/'member_a'/'deliverables'
 def package(src):
     manifest=json_data(src/'manifest.json')
-    version={'sample':VERSION,'v1':VERSION,'v2':'movies-v2'}[src.name]
+    version={'sample':VERSION,'v1':VERSION,'v2':'movies-v2','v3':'movies-v3'}[src.name]
     name=version+('-sample' if src.name=='sample' else '')+'.zip'
     dest=OUT/name
     temporary=OUT/(name+'.pending')
@@ -77,5 +77,9 @@ def run():
         results.append(dict(package(HOME/'v2'),version='movies-v2',checked_at=now()))
     elif receipt.exists():
         results.extend(r for r in json_data(receipt)['packages'] if r['edition']=='v2')
+    if (HOME/'v3').is_dir():
+        results.append(dict(package(HOME/'v3'),version='movies-v3',checked_at=now()))
+    elif receipt.exists():
+        results.extend(r for r in json_data(receipt)['packages'] if r['edition']=='v3')
     write_json(receipt,dict(version=VERSION,checked_at=now(),packages=results))
 if __name__=='__main__':run()

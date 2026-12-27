@@ -1,0 +1,13 @@
+Sort  (cost=2160.86..2160.91 rows=22 width=27) (actual time=16.439..16.439 rows=22 loops=1)
+  Sort Key: (count(*)) DESC, g.genre
+  Sort Method: quicksort  Memory: 27kB
+  ->  HashAggregate  (cost=2160.14..2160.36 rows=22 width=27) (actual time=16.420..16.423 rows=22 loops=1)
+        Group By Key: g.genre
+        ->  Hash Join  (cost=719.39..1873.88 rows=38168 width=11) (actual time=5.052..12.067 rows=38168 loops=1)
+              Hash Cond: ((g.work_id)::text = (m.work_id)::text)
+              ->  Seq Scan on movie_genre g  (cost=0.00..629.68 rows=38168 width=22) (actual time=0.003..1.616 rows=38168 loops=1)
+              ->  Hash  (cost=524.67..524.67 rows=15578 width=19) (actual time=4.876..4.876 rows=15578 loops=1)
+                     Buckets: 32768  Batches: 1  Memory Usage: 1032kB
+                    ->  Seq Scan on dim_movie m  (cost=0.00..524.67 rows=15578 width=19) (actual time=0.005..3.287 rows=15578 loops=1)
+                          Filter: ((release_year >= 1914) AND (release_year <= 2012))
+Total runtime: 16.499 ms

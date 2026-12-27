@@ -1,0 +1,42 @@
+{
+  "version": "movies-v3",
+  "manifest_sha256": "226679bb5fadcce5c4f9795f3e33f611ca9336e2a10943104837523a6afc3b93",
+  "checked_at": "2026-12-27T15:40:45.714046+00:00",
+  "scope": "Offline B/C regression. No Spark SQL or Neo4j production timing was performed.",
+  "tests": [
+    {
+      "cwd": "member_b",
+      "command": "python -B -m unittest test_member_b test_q15",
+      "passed": 24,
+      "skipped": 0
+    },
+    {
+      "cwd": ".",
+      "command": "python -B -m unittest discover -s member_c/tests",
+      "passed": 39,
+      "skipped": 0
+    }
+  ],
+  "checked_inputs": {
+    "spark_loader": "verified",
+    "neo4j_loader": "verified",
+    "files": 34
+  },
+  "sqlite_check": {
+    "matched_opengauss": [
+      "Q04",
+      "Q05",
+      "Q09",
+      "Q10",
+      "Q13",
+      "Q14"
+    ],
+    "q16": "SQL with Python calendar functions, 2001 month, quarter, weekday matched openGauss",
+    "starring_without_actor": 0
+  },
+  "python_q15_rebuild": {
+    "unique_ids": 645456,
+    "sha256": "db28ca8150799ac4fea7f1db4eaca1e1a0608f1ac3c2e8b77e191ed4538f6994",
+    "positive_top20": "matched"
+  }
+}

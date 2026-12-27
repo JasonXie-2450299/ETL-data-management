@@ -1,0 +1,17 @@
+Limit  (cost=946.57..946.58 rows=4 width=50) (actual time=6.380..6.380 rows=1 loops=1)
+  ->  Sort  (cost=946.57..946.58 rows=4 width=50) (actual time=6.379..6.379 rows=1 loops=1)
+        Sort Key: (count(*)) DESC, p.identity_key
+        Sort Method: quicksort  Memory: 25kB
+        ->  HashAggregate  (cost=946.49..946.53 rows=4 width=50) (actual time=6.366..6.367 rows=1 loops=1)
+              Group By Key: p.identity_key, p.canonical_name
+              ->  Nested Loop  (cost=0.00..946.41 rows=6 width=34) (actual time=0.056..6.348 rows=25 loops=1)
+                    ->  Nested Loop  (cost=0.00..944.22 rows=6 width=45) (actual time=0.052..6.283 rows=25 loops=1)
+                          ->  Seq Scan on dim_person p  (cost=0.00..910.68 rows=4 width=30) (actual time=0.042..6.250 rows=1 loops=1)
+                                Filter: (lower(canonical_name) ~~ '%steven spielberg%'::text)
+                                Rows Removed by Filter: 37778
+                          ->  Index Only Scan using idx_person_credit on work_credit c  (cost=0.00..8.27 rows=11 width=30) (actual time=0.007..0.026 rows=25 loops=1)
+                                Index Cond: ((identity_key = (p.identity_key)::text) AND (credit_role = 'director'::text))
+                                Heap Fetches: 25
+                    ->  Index Scan using dim_movie_pkey on dim_movie m  (cost=0.00..0.36 rows=1 width=19) (actual time=0.058..0.060 rows=25 loops=25)
+                          Index Cond: ((work_id)::text = (c.work_id)::text)
+Total runtime: 6.448 ms

@@ -36,6 +36,10 @@ def spark_results(scope):
     check(qa['counts']['dim_movie']==manifest['works'] and qa['counts']['dim_edition']==manifest['products']
           and qa['counts']['fact_review']==pkg['reviews'] and len(qa['violations'])==14
           and all(n==0 for n in qa['violations'].values()),'quality')
+    if edition=='v3':
+        check(qa['stats']['dated_works']==manifest['films_with_release_date'] and
+              qa['stats']['starring_links']==manifest['role_rows']['starring'],'Date and starring coverage')
+        check(tests['release_dates']==read(A/'results/opengauss'/edition/'release_dates.json'),'Q16')
     labels = read(dr/'labels.json')
     check(labels['manifest_sha256']==pkg['manifest_sha256'] and labels['id_set_match'] and
           labels['version']==qa['version'] and labels['method_version']==qa['method_version']=='en-body-count-v1' and
@@ -77,7 +81,7 @@ def verify_acceptance(dr, env, pkg, manifest):
     gauss = read(dr/'opengauss_qa.json')
     check(gauss['version']==env['version'] and gauss['phase']==env['phase']
           and gauss['status']=='passed' and gauss['scope_totals']=='matched'
-          and len(gauss['tests'])==12 and all(n==0 for n in gauss['tests'].values()),'openGauss checks')
+          and len(gauss['tests'])>=12 and all(n==0 for n in gauss['tests'].values()),'openGauss checks')
     graph = read(dr/'graph_qa.json')
     record = graph['release_record']
     check(graph['passed'] and not graph['failures'] and record['observed']==record['expected']
@@ -86,6 +90,12 @@ def verify_acceptance(dr, env, pkg, manifest):
     check(len(graph['nodes'])==10 and len(graph['relationships'])==9 and
           all(item['pass'] and item['expected']==item['observed'] and item['difference']==0
               for key in ('nodes','relationships') for item in graph[key].values()),'Neo4j counts')
+    if manifest['dataset']=='v3':
+        coverage = graph['enrichment']
+        check(coverage['dated_works']['observed']==manifest['quality']['films_with_release_date'] and
+              coverage['starring_links']['observed']==manifest['quality']['role_rows']['starring'] and
+              coverage['starring_without_actor']['observed']==coverage['inconsistent_dates']['observed']==0 and
+              all(item['pass'] for item in coverage.values()), 'Neo4j date and starring coverage')
     if env['phase']=='optimized':
         check(len(graph['indexes'])==6 and all(v=='ONLINE' for v in graph['indexes'].values()),'Neo4j indexes')
     spark = read(ROOT/dr.name/'quality.json')
@@ -157,7 +167,7 @@ def team_results(edition, probes=False, full=False):
 
 if __name__=='__main__':
     p = argparse.ArgumentParser()
-    p.add_argument('scope',choices=['sample','v1','v2','cluster/sample','cluster/v1','cluster/v2','team/sample','team/v1','team/v2'])
+    p.add_argument('scope',choices=['sample','v1','v2','v3','cluster/sample','cluster/v1','cluster/v2','cluster/v3','team/sample','team/v1','team/v2','team/v3'])
     p.add_argument('--probes',action='store_true',help='Also check the online and outage Q01 responses')
     p.add_argument('--full',action='store_true',help='Check team probes, warehouse counts, graph indexes and web results')
     args = p.parse_args()

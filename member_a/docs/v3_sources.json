@@ -1,0 +1,118 @@
+{
+  "tmdb": {
+    "source_url": "https://huggingface.co/datasets/ada-datadruids/full_tmdb_movies_dataset/resolve/13ba9f3a87c60eaa07b235e1cfd2e16cc1c9105c/TMDB_movie_dataset_v11.csv",
+    "source_sha256": "a9c84f718dd5c02bc2e971656ee706f28aa0257b78d552a50cc9e91fdca1ef46",
+    "source_records": 1142342,
+    "source_record": "1-based CSV data record, excluding header and counting embedded newlines within fields once",
+    "movies_sha256": "588e24476302bc09cc0ca59d4d080033123fada4d23f0a689cedc665159c4d67",
+    "works": 15578,
+    "matched_works": 15454,
+    "matched_rows": 15454,
+    "flags": {
+      "cross_year": 946,
+      "jan1": 573,
+      "missing": 24,
+      "same_year": 13911,
+      "unmatched": 124
+    },
+    "output_sha256": "1f611a44996195244715099eca15af6dcf85307cf096d5efd29bcee00bbd4d08"
+  },
+  "imdb": {
+    "source_url": "https://raw.githubusercontent.com/wesleybeckner/technology_explorers/main/assets/imdb_movies.csv",
+    "source_sha256": "66032d99cae8414dd8695bc5265a46cfa18e1ff092d130f243d93179dee07db4",
+    "source_records": 85855,
+    "source_field": "date_published",
+    "source_record": "1-based CSV data record, excluding header",
+    "movies_sha256": "588e24476302bc09cc0ca59d4d080033123fada4d23f0a689cedc665159c4d67",
+    "works": 15578,
+    "matched_works": 13759,
+    "matched_rows": 13759,
+    "flags": {
+      "cross_year": 4243,
+      "jan1": 49,
+      "no_day": 425,
+      "same_year": 9042,
+      "unmatched": 1819
+    },
+    "output_sha256": "fa724935b77016f054c110c335e77cbc2a3e276f75160650e24f5d46e221e015"
+  },
+  "stars": {
+    "source": "https://www.kaggle.com/datasets/rajugc/imdb-movies-dataset-based-on-genre",
+    "url": "https://api.kaggle.com/v1/datasets/download/rajugc/imdb-movies-dataset-based-on-genre",
+    "archive_sha256": "446ed063c0ca77201ac9a69a900e55b00e8916b8bd213300caf259c9d04ac5fc",
+    "movies_sha256": "588e24476302bc09cc0ca59d4d080033123fada4d23f0a689cedc665159c4d67",
+    "actors_sha256": "381102a7340e21af76723a385179630da8005f7d40035750cf13705dcece4636",
+    "stars_sha256": "9b99c5fe5156a5d1b9b2ad648071c2452174b3a1b50e2fb5b3d8510c1132763f",
+    "stats": {
+      "source_rows": 368300,
+      "matched_rows": 23424,
+      "rows_resolved_by_exact_cast": 1705,
+      "malformed_or_missing": 11,
+      "ambiguous_titles": 7,
+      "accepted_titles": 11818,
+      "stars": 47167
+    },
+    "conflict_ids": [
+      "tt0331851",
+      "tt0420332",
+      "tt0845439",
+      "tt1542852",
+      "tt1568921",
+      "tt1584131",
+      "tt1667691"
+    ]
+  },
+  "movielens": {
+    "dataset": "https://huggingface.co/datasets/krishnakamath/movielens-32m-movies-enriched",
+    "links": "https://files.grouplens.org/datasets/movielens/ml-32m.zip",
+    "files": {
+      "links.csv": "ef17da7710be76f7d510d5768d1b61826e3af4bf57812b9ca377e4c912123b22",
+      "ml_stars.parquet": "ec81fbb5459ab8d431ab31db19099681bab7a7e4b66ca09abb1ffb8e1bbc2379",
+      "actors.csv": "381102a7340e21af76723a385179630da8005f7d40035750cf13705dcece4636",
+      "stars.csv": "9b99c5fe5156a5d1b9b2ad648071c2452174b3a1b50e2fb5b3d8510c1132763f",
+      "ml_extra.csv": "48e9611b9c57f01fe17a6b15c561a8be8a4ec4a86627c4f4ecb67a9325b4a32b"
+    },
+    "works": 2053,
+    "stars": 5576
+  },
+  "principals": {
+    "movies": "aa69f78f3c67a52e1e91ae1467c98cde60ef4301b593e7f3d9aef75e58e43872",
+    "principals": "2b4c2cdb3405eb61b0ba25d53ebc20615604dbe5599e5511e6775a16c3c9a42a",
+    "names": "83bfc624f966a20047937aff648fac78af38e770cd7b04276ade630414c7c921",
+    "actors": "381102a7340e21af76723a385179630da8005f7d40035750cf13705dcece4636",
+    "rows": 150998,
+    "people": 70576,
+    "named": 70576
+  },
+  "rematch": {
+    "version": "title_director_cast_runtime_v1",
+    "input_manifest_sha256": "f4d9f01e38b5d2531358c4e77361b8d2a1faf6c267a9446cc8fb8f943adf9c6d",
+    "actor_sha256": "381102a7340e21af76723a385179630da8005f7d40035750cf13705dcece4636",
+    "pending": 206195,
+    "examined": 121765,
+    "skipped": 84430,
+    "decisions": {
+      "confirmed": 295,
+      "director_conflict_or_missing": 22620,
+      "insufficient_cast": 272,
+      "no_unique_work": 94259,
+      "non_single_title": 13,
+      "predates_movie": 643,
+      "prior_conflict": 820,
+      "runtime_conflict_or_missing": 2704,
+      "title_year_conflict": 139
+    },
+    "works": 254,
+    "source_review_count": 20130,
+    "reasons": {
+      "missing_no_supported_film_candidate": 182,
+      "pending_no_supported_film_candidate": 79,
+      "insufficient_subject_evidence": 34
+    },
+    "output_sha256": "73e3efdd280b9ffc03734ffefec21b11ad0fc2ea98d620bf1f3afdf438b4e43e"
+  },
+  "wikidata": {
+    "endpoint": "https://query.wikidata.org/sparql",
+    "batch_ids": "member_a/results/manifests/v3/manifest.json#extra_inputs.wikidata"
+  }
+}

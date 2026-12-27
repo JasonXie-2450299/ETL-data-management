@@ -19,7 +19,9 @@ SELECT count(*) orphan_review FROM fact_review LEFT ANTI JOIN dim_edition
 SELECT count(*) bad_movie_rollup FROM dim_movie m FULL JOIN
  (SELECT work_id,count(*) n,avg(cast(score AS decimal(16,10))) a FROM fact_review GROUP BY work_id) r ON r.work_id=m.work_id
 WHERE m.work_id IS NULL OR m.review_count<>coalesce(r.n,0) OR (m.avg_score IS NULL)<>(r.a IS NULL)
- OR abs(m.avg_score-r.a)>0.00000051 OR m.release_year IS NULL OR m.precision<>'year';
+ OR abs(m.avg_score-r.a)>0.00000051 OR m.release_year IS NULL
+ OR m.precision IS NULL OR m.precision NOT IN ('year','day')
+ OR (m.precision='day')<>(m.release_date IS NOT NULL);
 
 SELECT count(*) bad_edition_rollup FROM dim_edition e LEFT JOIN
  (SELECT asin,count(*) n,avg(cast(score AS decimal(16,10))) a FROM fact_review GROUP BY asin) r USING(asin)
@@ -35,7 +37,11 @@ SELECT count(*) bad_pages FROM dim_edition e FULL JOIN product_page p ON e.asin=
 
 SELECT count(*) bad_credits FROM work_credit c LEFT JOIN dim_person p USING(identity_key)
  LEFT JOIN dim_movie m ON c.work_id=m.work_id
- WHERE p.identity_key IS NULL OR m.work_id IS NULL OR c.credit_role NOT IN ('actor','director','starring');
+ LEFT JOIN work_credit a ON c.credit_role='starring' AND a.credit_role='actor'
+                         AND c.work_id=a.work_id AND c.identity_key=a.identity_key
+ WHERE p.identity_key IS NULL OR m.work_id IS NULL OR c.credit_role IS NULL
+    OR c.credit_role NOT IN ('actor','director','starring')
+    OR (c.credit_role='starring' AND a.identity_key IS NULL);
 
 SELECT count(*) bad_genres FROM movie_genre g LEFT ANTI JOIN dim_movie m USING(work_id);
 

@@ -2,7 +2,7 @@
 -- ods_* views read the verified release. Reviews use the explicit JSON schema in warehouse.py.
 CREATE TABLE dim_movie USING PARQUET AS
 SELECT work_id, imdb_id, title, original_title, int(release_year) release_year,
-       release_date, precision, region, release_type, int(cluster_count) cluster_count,
+       to_date(nullif(release_date,'')) release_date, precision, region, release_type, int(cluster_count) cluster_count,
        bigint(product_count) product_count, bigint(review_count) review_count,
        cast(avg_score AS decimal(9,6)) avg_score
 FROM ods_movies;

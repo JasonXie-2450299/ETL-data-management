@@ -1,6 +1,6 @@
 """Run the shared Q01–Q14 catalog and export benchmark records.
 
-Use A's reference for the original catalog and B's verified label reference for optional Q15.
+Use A's reference for the original catalog and Q16, and B's label reference for Q15.
 """
 from __future__ import annotations
 
@@ -77,15 +77,22 @@ def check_phase(reader, phase):
 
 def benchmark(dataset: str, runs: int, query_ids: list[str] | None = None, reader=None, *, phase=None) -> dict:
     edition = EDITIONS[dataset]
-    catalog_path = ROOT / "member_a" / "docs" / "query_catalog.json"
-    queries = json.loads(catalog_path.read_text(encoding="utf-8"))
+    queries = [q for q in BY_ID.values() if edition == "v3" or q["id"] != "Q16"]
     reference = reference_results(dataset, edition)
     chosen = set(query_ids or BASE_IDS)
-    source = f"member_a/results/opengauss/{edition}/reference_results.json"
+    sources = {}
+    if chosen.intersection(BASE_IDS):
+        sources["base"] = f"member_a/results/opengauss/{edition}/reference_results.json"
     if "Q15" in chosen:
         q15 = f"member_b/results/{edition}/positive.json"
         reference["Q15"] = json.loads((ROOT / q15).read_bytes())
-        source = q15 if chosen == {"Q15"} else {"base": source, "Q15": q15}
+        sources["Q15"] = q15
+    if "Q16" in chosen:
+        if edition != "v3":
+            raise ValueError("Q16 仅支持 movies-v3。")
+        q16 = f"member_a/results/opengauss/{edition}/release_dates.json"
+        reference["Q16"] = json.loads((ROOT / q16).read_bytes())["month"]
+        sources["Q16"] = q16
     known = {q["id"] for q in queries}
     if not chosen or chosen - known:
         raise ValueError(f"未知查询编号：{sorted(chosen - known)}")
@@ -131,7 +138,7 @@ def benchmark(dataset: str, runs: int, query_ids: list[str] | None = None, reade
         "run_id": run_id, "phase": phase or "unspecified", "indexes": indexes, "explain": plans,
         "engine": "neo4j", "version": dataset, "measured_at": datetime.now(timezone.utc).isoformat(),
         "warmup_runs": 1, "runs_per_query": runs, "timer": "driver query through full result materialization",
-        "reference": source,
+        "reference": next(iter(sources.values())) if len(sources) == 1 else sources,
         "records": records,
     }
 
@@ -154,8 +161,10 @@ def merge_shared(shared: Path, dataset: str, records: list[dict]) -> Path:
         candidate = json.loads(shared.read_text(encoding="utf-8-sig"))
         if not isinstance(candidate, dict) or not isinstance(candidate.get("records"), list):
             raise ValueError("共享计时文件格式错误，已保留原文件。")
-        if candidate.get("version") != dataset and "movies-v2" in (dataset, candidate.get("version")):
-            raise ValueError("v2 必须使用单独的计时文件，已保留原文件。")
+        isolated_versions = ("movies-v2", "movies-v3")
+        if (candidate.get("version") != dataset and
+                (dataset in isolated_versions or candidate.get("version") in isolated_versions)):
+            raise ValueError("v2 和 v3 必须使用单独的计时文件，已保留原文件。")
         if candidate.get("version") == dataset:
             replaced = {record_key(r) for r in records}
             defaults = {k: candidate[k] for k in ("run_id", "phase", "mode") if k in candidate}
@@ -186,8 +195,8 @@ def main():
     write_report(out, report)
     if args.phase == "optimized":
         exchange = ROOT / "member_a" / "exchange"
-        if EDITIONS[args.dataset] == "v2":
-            exchange = exchange / "v2"
+        if EDITIONS[args.dataset] in ("v2", "v3"):
+            exchange = exchange / EDITIONS[args.dataset]
         print(merge_shared(exchange / "benchmarks.json", args.dataset, report["records"]))
     print(out)
     print(json.dumps({"records": len(report["records"]), "phase": args.phase}, ensure_ascii=False))

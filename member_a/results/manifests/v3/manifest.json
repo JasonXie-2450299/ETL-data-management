@@ -1,0 +1,1010 @@
+{
+  "version": "movies-v3",
+  "dataset": "v3",
+  "exported_at": "2026-12-27T15:37:13.193442+00:00",
+  "encoding": "UTF-8",
+  "timezone": "UTC",
+  "potter_work_ids": [
+    "imdb:tt0241527",
+    "imdb:tt0295297",
+    "imdb:tt0304141",
+    "imdb:tt0330373",
+    "imdb:tt0373889",
+    "imdb:tt0417741",
+    "imdb:tt0926084",
+    "imdb:tt1201607"
+  ],
+  "quality": {
+    "works": 15578,
+    "products": 22213,
+    "editions": 22213,
+    "pages": 22213,
+    "people": 69741,
+    "identity_keys": 37779,
+    "work_credits": 129993,
+    "role_rows": {
+      "actor": 61653,
+      "starring": 51704,
+      "director": 16636
+    },
+    "genre_links": 38168,
+    "films_with_director": 15506,
+    "films_with_actor": 15489,
+    "films_with_genre": 15568,
+    "films_with_year": 15578,
+    "films_with_release_date": 14959,
+    "snapshot_refs": 22213,
+    "verified_snapshots": 0,
+    "editions_with_field": {
+      "format": 22134,
+      "language": 19127,
+      "subtitles": 7555,
+      "region_code": 158,
+      "cut": 1025,
+      "publisher": 0,
+      "product_release_date": 1593
+    },
+    "audit": [
+      {
+        "category": "movie",
+        "product_count": "22213",
+        "raw_reviews": "1324057",
+        "valid_reviews": "1312707",
+        "dedup_reviews": "1311922",
+        "quarantine_reviews": "11350"
+      },
+      {
+        "category": "tv",
+        "product_count": "10275",
+        "raw_reviews": "336439",
+        "valid_reviews": "334950",
+        "dedup_reviews": "334836",
+        "quarantine_reviews": "1489"
+      },
+      {
+        "category": "non_movie",
+        "product_count": "6",
+        "raw_reviews": "36",
+        "valid_reviews": "36",
+        "dedup_reviews": "36",
+        "quarantine_reviews": "0"
+      },
+      {
+        "category": "collection",
+        "product_count": "2150",
+        "raw_reviews": "47986",
+        "valid_reviews": "47604",
+        "dedup_reviews": "47588",
+        "quarantine_reviews": "382"
+      },
+      {
+        "category": "other",
+        "product_count": "12515",
+        "raw_reviews": "272309",
+        "valid_reviews": "270842",
+        "dedup_reviews": "270771",
+        "quarantine_reviews": "1467"
+      },
+      {
+        "category": "pending",
+        "product_count": "205900",
+        "raw_reviews": "5930857",
+        "valid_reviews": "5883371",
+        "dedup_reviews": "5879323",
+        "quarantine_reviews": "47486"
+      }
+    ],
+    "potter_candidates": 106,
+    "potter_pages": 21,
+    "reviews": {
+      "review_rows": 645456,
+      "unique_source_ids": 645456,
+      "unique_logical_ids": 645456,
+      "by_part": {
+        "part-000.jsonl.gz": 119208,
+        "part-001.jsonl.gz": 103142,
+        "part-002.jsonl.gz": 76104,
+        "part-003.jsonl.gz": 69847,
+        "part-004.jsonl.gz": 60766,
+        "part-005.jsonl.gz": 50985,
+        "part-006.jsonl.gz": 54141,
+        "part-007.jsonl.gz": 43262,
+        "part-008.jsonl.gz": 34920,
+        "part-009.jsonl.gz": 33081
+      },
+      "works_with_reviews": 15547,
+      "products_with_reviews": 16099,
+      "utc": "passed",
+      "helpfulness": "passed",
+      "score": "passed",
+      "aggregates": "passed",
+      "exact_keys": "passed",
+      "source_rows": 1311922,
+      "removed_observations": 666466,
+      "affected_works": 4115,
+      "potter_reviews": 3325,
+      "grain": [
+        "work_id",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "score",
+        "time_unix",
+        "summary",
+        "text"
+      ],
+      "representative": "retain v2 representative, then first new source part and line"
+    },
+    "foreign_key_checks": "passed",
+    "enrichment": {
+      "dates": {
+        "counts": {
+          "IMDb date_published": 404,
+          "IMDb startYear": 619,
+          "TMDB release_date": 14499,
+          "Wikidata P577": 56
+        },
+        "adjacent_year": 629,
+        "missing": 619,
+        "day": 14959
+      },
+      "people": {
+        "rule": "title-actor-id-name-and-stars-v3",
+        "actors_sha256": "381102a7340e21af76723a385179630da8005f7d40035750cf13705dcece4636",
+        "stars_sha256": "9b99c5fe5156a5d1b9b2ad648071c2452174b3a1b50e2fb5b3d8510c1132763f",
+        "extra_sha256": "48e9611b9c57f01fe17a6b15c561a8be8a4ec4a86627c4f4ecb67a9325b4a32b",
+        "starring_links": 51704,
+        "films_with_starring": 13860,
+        "added_actor_links": 26721,
+        "added_people": 16697,
+        "added_identities": 11479,
+        "identity_keys_after": 37779,
+        "work_credits_after": 129993,
+        "actor_links_after": 61653,
+        "covered_by_source": {
+          "imdb_genre_stars": 46163,
+          "movielens_enriched_stars": 5541
+        },
+        "excluded": {
+          "ambiguous_principal_name": 1,
+          "possible_local_duplicate": 288,
+          "unconfirmed_title_actor_or_name": 750
+        },
+        "decisions": {
+          "external_actor_on_title": 26721,
+          "same_imdb_actor": 24966,
+          "unique_local_actor_on_title": 17
+        }
+      },
+      "pages": {
+        "restored_products": 295,
+        "affected_movies": 254,
+        "recovered_observations": 20130,
+        "additional_unique_reviews": 192,
+        "additional_hp_pages": 1
+      }
+    },
+    "cast_resolution": {
+      "rule": "title-role-name-v2",
+      "actors_sha256": "381102a7340e21af76723a385179630da8005f7d40035750cf13705dcece4636",
+      "local_actor_people": 35651,
+      "decisions": {
+        "ambiguous_in_film": 1,
+        "existing_id_confirmed": 418,
+        "no_match": 5187,
+        "partial_evidence": 9,
+        "title_role_name_unique": 30020,
+        "unresolved_director": 16
+      },
+      "identity_keys_before": 43863,
+      "identity_keys_after": 26300,
+      "work_credits_after": 51568,
+      "actor_links_after": 34932,
+      "actors_rekeyed": 30020,
+      "remaining_same_name": {
+        "works": 42,
+        "groups": 43
+      }
+    }
+  },
+  "files": {
+    "audit.csv": {
+      "rows": 6,
+      "bytes": 310,
+      "sha256": "e3fbd3c3a28d3e6f924e620a5675dc8d55fbc40ea164e8b735fd9cee232460dc",
+      "columns": [
+        "category",
+        "product_count",
+        "raw_reviews",
+        "valid_reviews",
+        "dedup_reviews",
+        "quarantine_reviews"
+      ]
+    },
+    "credit_evidence.csv": {
+      "rows": 73543,
+      "bytes": 13902548,
+      "sha256": "63c91a06ec65c5627854a730b001945d442b8be07ebeed6d2dc9be3177bc1d2d",
+      "columns": [
+        "work_id",
+        "movie_id",
+        "person_id",
+        "role",
+        "asin",
+        "credit_order",
+        "raw_name",
+        "mention_id",
+        "assertion_id",
+        "field_path",
+        "source_kind",
+        "order_basis"
+      ]
+    },
+    "director_evidence.csv": {
+      "rows": 23682,
+      "bytes": 2882222,
+      "sha256": "f09ee25926b71debe6ada1d1287a9ddf7cf6c9b720adf722b7c5fb18575c7012",
+      "columns": [
+        "person_id",
+        "nconst",
+        "name",
+        "name_line",
+        "movie_id",
+        "imdb_id",
+        "source_asin",
+        "mention_id"
+      ]
+    },
+    "harry_potter.csv": {
+      "rows": 8,
+      "bytes": 715,
+      "sha256": "bef427cd62a9f605dc8ee8d67b6f5a15796ae438a2283a9d23d3cc346eab37ee",
+      "columns": [
+        "work_id",
+        "title",
+        "release_year",
+        "version_count",
+        "page_count",
+        "success_count",
+        "snapshot_refs",
+        "verified_snapshots",
+        "review_count"
+      ]
+    },
+    "harry_potter_evidence.csv": {
+      "rows": 106,
+      "bytes": 115004,
+      "sha256": "8be42074df176548fcbab2b5cb8e5ccecfbb788395f1373f028e4261a00a4b95",
+      "columns": [
+        "asin",
+        "title",
+        "category",
+        "work_id",
+        "movie_id",
+        "edition_id",
+        "status",
+        "http_status",
+        "original_url",
+        "final_url",
+        "fetched_at",
+        "content_sha256",
+        "source_snapshot",
+        "source_line",
+        "snapshot_verified",
+        "match_reason",
+        "match_evidence"
+      ]
+    },
+    "identity.csv": {
+      "rows": 37779,
+      "bytes": 1641005,
+      "sha256": "409312aa630b93da64502cbe10e5e2009af691a8341b8f49fa7dff486f885c08",
+      "columns": [
+        "identity_key",
+        "canonical_name",
+        "status"
+      ]
+    },
+    "identity_map.csv": {
+      "rows": 69741,
+      "bytes": 4453495,
+      "sha256": "6aaa9f6e8d03368817002d3008bdea339cb2da559a8567f2823a83b272c3430b",
+      "columns": [
+        "person_id",
+        "identity_key",
+        "rule"
+      ]
+    },
+    "identity_resolution.csv": {
+      "rows": 35948,
+      "bytes": 4836940,
+      "sha256": "66903fc9625fe80dbaad1b3cd168fbec908b23c57b9717dddf65e7f39d113245",
+      "columns": [
+        "work_id",
+        "person_id",
+        "original_identity_key",
+        "identity_key",
+        "decision",
+        "candidates",
+        "source_asins"
+      ]
+    },
+    "imdb_manifest.json": {
+      "rows": 1,
+      "bytes": 1364,
+      "sha256": "f14782800c2c111e3a53761632a6f93329be5ffca6f6ca1f5d216e64fdfdbb92",
+      "columns": null
+    },
+    "movie_genre.csv": {
+      "rows": 38168,
+      "bytes": 886644,
+      "sha256": "e1ae6dde18796b0d2dc23b7f281d97e97cb539a77b851f2a73aa2f46aa704d30",
+      "columns": [
+        "work_id",
+        "genre"
+      ]
+    },
+    "movie_person.csv": {
+      "rows": 132444,
+      "bytes": 6269342,
+      "sha256": "276d776827e586649417be1511983795a6f5be6d426e494a3dd09fcd57bb05d8",
+      "columns": [
+        "work_id",
+        "person_id",
+        "role",
+        "source_clusters"
+      ]
+    },
+    "movies.csv": {
+      "rows": 15578,
+      "bytes": 1718645,
+      "sha256": "761ea2f5e25bc6b6f5077af26d7892edc9bc19e1dd522cab686ef834b7ec9d17",
+      "columns": [
+        "work_id",
+        "imdb_id",
+        "title",
+        "original_title",
+        "release_year",
+        "release_date",
+        "precision",
+        "region",
+        "release_type",
+        "cluster_count",
+        "product_count",
+        "review_count",
+        "avg_score"
+      ]
+    },
+    "person.csv": {
+      "rows": 69741,
+      "bytes": 5191464,
+      "sha256": "11608115af58a02e76d7bed53d4e36eded7ed39aba5c0bae30d66ebe94e9bf0c",
+      "columns": [
+        "person_id",
+        "canonical_name",
+        "status",
+        "external_director_id",
+        "link_status"
+      ]
+    },
+    "person_alias.csv": {
+      "rows": 73543,
+      "bytes": 9787007,
+      "sha256": "3cca69c8b475b7960c1ce85296d58c76f69947cdddd43127b9cc5c89f89080e9",
+      "columns": [
+        "work_id",
+        "person_id",
+        "raw_name",
+        "normalized_name",
+        "asin",
+        "mention_id",
+        "field_path",
+        "parse_rule"
+      ]
+    },
+    "product_audit.csv.gz": {
+      "rows": 253059,
+      "bytes": 3033373,
+      "sha256": "ed6a5f82177f73efbd4434c4a21d29794c53f52004d877ac53132e2fbc059b7f",
+      "columns": [
+        "asin",
+        "initial_category",
+        "category",
+        "reason",
+        "status",
+        "local_movie_id",
+        "work_id",
+        "raw_reviews",
+        "valid_reviews",
+        "dedup_reviews",
+        "quarantine_reviews"
+      ]
+    },
+    "product_edition.csv": {
+      "rows": 22213,
+      "bytes": 7211415,
+      "sha256": "d34ffa7292d1a4d7c1c8901b3be2a01ab9ef60c9f867894db1cd0a08e8dc3e20",
+      "columns": [
+        "work_id",
+        "movie_id",
+        "asin",
+        "edition_id",
+        "title",
+        "medium",
+        "format",
+        "language",
+        "subtitles",
+        "region_code",
+        "cut",
+        "publisher",
+        "product_release_date",
+        "source_line",
+        "url",
+        "fetched_at",
+        "source_sha256",
+        "dedup_valid_count",
+        "dedup_avg_score"
+      ]
+    },
+    "product_page.csv": {
+      "rows": 22213,
+      "bytes": 7876015,
+      "sha256": "1f059d9c37699260c856e13743f2f8e69ade945ee174c6e4d34943ed2a9812f1",
+      "columns": [
+        "asin",
+        "work_id",
+        "original_url",
+        "final_url",
+        "status",
+        "http_status",
+        "attempts",
+        "fetched_at",
+        "content_sha256",
+        "source_snapshot",
+        "source_line",
+        "snapshot_verified"
+      ]
+    },
+    "release_evidence.csv": {
+      "rows": 15578,
+      "bytes": 1535708,
+      "sha256": "287b2ce8d7e14a51ac20f32d0a0bb516e14d7d8c3b846f7f4ec71f70822347ff",
+      "columns": [
+        "work_id",
+        "release_year",
+        "selected_date",
+        "source",
+        "region",
+        "decision",
+        "tmdb_id",
+        "tmdb_date",
+        "tmdb_record",
+        "imdb_date",
+        "imdb_record"
+      ]
+    },
+    "rematch_evidence.csv": {
+      "rows": 295,
+      "bytes": 119407,
+      "sha256": "73e3efdd280b9ffc03734ffefec21b11ad0fc2ea98d620bf1f3afdf438b4e43e",
+      "columns": [
+        "asin",
+        "work_id",
+        "local_movie_id",
+        "anchor_movie_id",
+        "edition_id",
+        "title",
+        "target_title",
+        "release_year",
+        "title_year_hints",
+        "first_review_year",
+        "runtime_minutes",
+        "imdb_minutes",
+        "director_names",
+        "actor_names",
+        "actor_nconst",
+        "anchor_asin",
+        "old_reason",
+        "dedup_reviews",
+        "source_line",
+        "source_sha256",
+        "source_url",
+        "imdb_title_row",
+        "rule"
+      ]
+    },
+    "review_checks.json": {
+      "rows": 1,
+      "bytes": 995,
+      "sha256": "d3477f4234cc643df7ea4d5ce755f15a6d27cf4056a626f9d676abe364573cc6",
+      "columns": null
+    },
+    "review_lineage.csv.gz": {
+      "rows": 1311922,
+      "bytes": 7654651,
+      "sha256": "9183fac2b9ae73aa7beecfbdd90d243063d312b8b5c5e76d557f8cc22fbc7bfa",
+      "columns": [
+        "record_number",
+        "asin",
+        "work_id",
+        "canonical_record_number",
+        "canonical_asin"
+      ]
+    },
+    "reviews/part-000.jsonl.gz": {
+      "rows": 119208,
+      "bytes": 65997260,
+      "sha256": "9dc3d3c8f8c55bab2403715866073cf837988f2615138656aec8c6c07e843b8b",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-001.jsonl.gz": {
+      "rows": 103142,
+      "bytes": 56438989,
+      "sha256": "40cf93a65498abaa7955e47dc02a208b142c5e155e590db1f0392951f1384336",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-002.jsonl.gz": {
+      "rows": 76104,
+      "bytes": 41685878,
+      "sha256": "1e57eec75182c6b0d03d2b1306728f16f7867b9a2c4e9715817934017cf24ed8",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-003.jsonl.gz": {
+      "rows": 69847,
+      "bytes": 38281698,
+      "sha256": "15ca244d92eb53465b83c1b6812e9b789ccd140f3e98aafc2116e905647e2390",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-004.jsonl.gz": {
+      "rows": 60766,
+      "bytes": 33562922,
+      "sha256": "dc5a14231707c1736485e2ef5095a01fc12ad4d5805883e203d25ad897dfe4e5",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-005.jsonl.gz": {
+      "rows": 50985,
+      "bytes": 27966915,
+      "sha256": "d680133b709bd1e2aa056ce7c750e608162a503e8c271a6aa862956133738b06",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-006.jsonl.gz": {
+      "rows": 54141,
+      "bytes": 29852427,
+      "sha256": "9c937dd51ac6c3d41a4c0a8810796fd608df7ff17e86e9dd0a5cfe15ae613f89",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-007.jsonl.gz": {
+      "rows": 43262,
+      "bytes": 23917718,
+      "sha256": "e4ba1c4419efc75dae79fa6a6065864def3fc0c60a59031736ffb23fbd1614bf",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-008.jsonl.gz": {
+      "rows": 34920,
+      "bytes": 18653250,
+      "sha256": "992eb0551df8dd4658fc0bef8d89defa2427814293d3cbdc52ff321fdaace725",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "reviews/part-009.jsonl.gz": {
+      "rows": 33081,
+      "bytes": 18173897,
+      "sha256": "2d7efac041f02ef5bbd17631f6940c7bddf3b3e391054a2aa9a73e9c393dc2bc",
+      "columns": [
+        "work_id",
+        "record_number",
+        "asin",
+        "user_id",
+        "profile_name",
+        "helpfulness",
+        "helpful_votes",
+        "total_votes",
+        "score",
+        "time_unix",
+        "summary",
+        "text",
+        "movie_id",
+        "edition_id",
+        "source_review_id",
+        "logical_review_id",
+        "review_time_utc",
+        "helpfulness_ratio",
+        "source_part",
+        "source_line"
+      ]
+    },
+    "starring_evidence.csv": {
+      "rows": 51704,
+      "bytes": 7267469,
+      "sha256": "4e30859dcf7d9f7054ff50f771f7caf0e2cf302ce9ce42cc7d8d70c43e847554",
+      "columns": [
+        "work_id",
+        "person_id",
+        "identity_key",
+        "imdb_id",
+        "nconst",
+        "star_name",
+        "source",
+        "source_file",
+        "source_record",
+        "decision"
+      ]
+    },
+    "work_credit.csv": {
+      "rows": 129993,
+      "bytes": 5346709,
+      "sha256": "e7c312ab3aae44ba34b592ed1c719a7bc5f1c91e6613ee1e090ee5ed30bd5fab",
+      "columns": [
+        "work_id",
+        "identity_key",
+        "role",
+        "local_person_count"
+      ]
+    },
+    "work_mapping.csv": {
+      "rows": 17493,
+      "bytes": 2321030,
+      "sha256": "d1d7fe3a18796fd06fd9765ba33cb748912e33b4a599c3cfa4ad1cec547529d4",
+      "columns": [
+        "work_id",
+        "movie_id",
+        "imdb_id",
+        "match_reason",
+        "earliest_review_time",
+        "earliest_record_number",
+        "release_status"
+      ]
+    }
+  },
+  "sources": {
+    "MoviesDW_HW1/integration/warehouse.sqlite": {
+      "bytes": 217821184,
+      "sha256": "439951ea5b533d551c4bf5a9b22efb7f0bfbc2e67109f320d087625c8253beee"
+    },
+    "MoviesDW_HW1/film_layer/films.sqlite": {
+      "bytes": 220106752,
+      "sha256": "7b6200345943f2f4bb3aa9155ef5f20feefd57368d7bb18220736a8618470101"
+    },
+    "MoviesDW_HW1/people_layer/people.sqlite": {
+      "bytes": 393023488,
+      "sha256": "21ae2598fa2e4bc493ffe88ebccf9f07e5e4f0bc8b8322819a280e88e7cdbea7"
+    },
+    "MoviesDW_HW1/review_layer/reviews.sqlite": {
+      "bytes": 1299881984,
+      "sha256": "b0a2a4191e0a7d345b9026b1c08eff83a38b2951a5cda9f38e4981fc518ce105"
+    },
+    "MoviesDW_HW1/warehouse_ready/SHA256SUMS.json": {
+      "bytes": 2449,
+      "sha256": "b9aef1f8143090dcc388b98377f6915be8461ed0068d62b3465f29222331f522"
+    },
+    "MoviesDW_Full/manifest.json": {
+      "bytes": 19620,
+      "sha256": "87b79ba74c5dfa422cc57585deda8ef94fbadc6a49e0fa9c075be2f1cc21f2a4"
+    }
+  },
+  "source_checks": {
+    "sqlite_integrity": {
+      "main": "ok",
+      "f": "ok",
+      "p": "ok",
+      "r": "ok"
+    },
+    "review_base": 7911696,
+    "product_count": 253059,
+    "person_count": 238399,
+    "warehouse_works": 32722,
+    "states": {
+      "access_restricted": 54,
+      "http_error": 76,
+      "not_found": 24078,
+      "parse_failed": 16178,
+      "success": 212673
+    },
+    "postscreens": {
+      "conflict": 13,
+      "matched": 17270,
+      "missing": 6847,
+      "pending": 6017,
+      "type_conflict": 2575
+    },
+    "episode_counts": {
+      "supported_tvMiniSeries": 61,
+      "supported_tvMovie": 1562,
+      "supported_tvSeries": 15,
+      "supported_tvSpecial": 14,
+      "supported_video": 1166
+    },
+    "initial_categories": {
+      "collection": 2150,
+      "concert_other": 11349,
+      "movie": 38179,
+      "non_movie": 6,
+      "pending": 192752,
+      "series": 8623
+    },
+    "confirmed_local": 17256,
+    "source_reviews_with_asin": 7911684
+  },
+  "rules": {
+    "scope": "Preserve v2 films. Only reattach pending ASINs certified by title, director, runtime, cast and conflict checks.",
+    "date": "Q01 uses original IMDb year. Q16 uses the year of a documented release date; never infer a first screening or day from year.",
+    "identity": "v2 identities plus confirmed external actors. No cross-title name-only matching.",
+    "review": "v2 representatives first, then newly matched ASIN observations at the same work grain. Source pointers retained.",
+    "audit": "All ASINs after reassignment. Dedup counts here are within product only.",
+    "potter": "Eight fixed work ids, joined by ASIN. Snapshot paths indicate historical references only.",
+    "sample": "No v3 sample. The archived sample belongs to movies-v1.",
+    "roles": "Starring is a subset of actors confirmed against named Stars credits and title-specific IMDb principal IDs."
+  },
+  "parent_manifest_sha256": "f4d9f01e38b5d2531358c4e77361b8d2a1faf6c267a9446cc8fb8f943adf9c6d",
+  "imdb_cast_inputs": {
+    "actors": "381102a7340e21af76723a385179630da8005f7d40035750cf13705dcece4636",
+    "names": "83bfc624f966a20047937aff648fac78af38e770cd7b04276ade630414c7c921",
+    "principals": "2b4c2cdb3405eb61b0ba25d53ebc20615604dbe5599e5511e6775a16c3c9a42a"
+  },
+  "extra_inputs": {
+    "tmdb_dates.csv": "1f611a44996195244715099eca15af6dcf85307cf096d5efd29bcee00bbd4d08",
+    "imdb_dates.csv": "fa724935b77016f054c110c335e77cbc2a3e276f75160650e24f5d46e221e015",
+    "actors.csv": "381102a7340e21af76723a385179630da8005f7d40035750cf13705dcece4636",
+    "stars.csv": "9b99c5fe5156a5d1b9b2ad648071c2452174b3a1b50e2fb5b3d8510c1132763f",
+    "ml_extra.csv": "48e9611b9c57f01fe17a6b15c561a8be8a4ec4a86627c4f4ecb67a9325b4a32b",
+    "rematch/confirmed.csv": "73e3efdd280b9ffc03734ffefec21b11ad0fc2ea98d620bf1f3afdf438b4e43e",
+    "rematch/work_mapping.csv": "8793687ce58c5b322a10080e39bf8d678619cd5db033bafcea9e32df6a94228a",
+    "rematch/product_page.csv": "71c039074614d356393bc3974ae85da6e301486c4483f93c737368775a3dc382",
+    "rematch/product_edition.csv": "e2abc726227ef365ec7226a266a342d9a1006b1243f7385efc6d564e68c73805",
+    "wikidata": {
+      "0001adb779cd158c5ff6894b62be3e4775fc76395d7fd4ba62ea3aa124b143bc": "38afce39e3898dd33fcbbea6c2b77e63a1ee582cc92c43cd33324c9f1a48b58a",
+      "00432b74785cc205aad4cf38d9c4067d42c8ed74ae92bea6ad43dfd881d68ca9": "104890f0a87025a7395b84f6e42cc48b5d9aac50c3334c8b30adccb9b234bdcf",
+      "01b392e71d5a1e286a8ffa216f3366d5cb77eee34f85d42db9005cf77bd879f3": "f885a3ca1203363304b4e04172d3e4ffe6cb40e7d1962e48f6939ba043103987",
+      "05591beed3108baae581a146a672e95467abb69f883f5d955b38dcce46aec301": "667a51f6f605977bc7e70ca6b019fbe75be5d31516ab54ab21f362e5fc6bd9d9",
+      "0666392c5750579222126f0933e30e82358894ed5e9def519cab7f6e13be221f": "4297b352188080a884d6c3fa03d605619c6250d1f3885e95193162d87dff69b9",
+      "09fa5f4b6d1b8143181a6e4e249e42cc65774101488f554c3b95813f04f8be6a": "cb2c9e187087d92ab82ab77b64e831574aa235148c6a86f16d394cf87775b02e",
+      "0ad95edc97f2997b6f19c8fe068e12c09d260232f93c9548cd6ced6f3a68e2bf": "296db291112efcc6e1d0034b073f6adf85bd888f08f396b21fa922e402cde43f",
+      "0e584ab6877ef85d63f3bdb49232f87f08a2176870b8df163f20ebb84f9aaf8d": "9e5a3cf1f64ad79ec624ac137de5c0b1eee3cceeaa32e82b036a75d3ef37e0a1",
+      "120c82ae75e0b4f512d9e2cccd233988dc00fecd14e3573506ff12d74de6cc68": "8d3e38993d9322247c50bb70977bdb5e6fc9ba7e5ae40b1ccb03c805dac26349",
+      "128e465b01f479d8b932f17d4573228bda2b718bd84bd5aa05a1e993bb2ca9f6": "4c28067e01142ba004b7898d6492309f50ec6cfa126c615d2654759c7d345869",
+      "15a2e0ebacbce9856d1360a381da651a25f40216b74cf80b09ca985e04972e39": "60268fda01b74ce98c460b22dd64125e13b40f61ded2d06308a8ca5c29c4ba64",
+      "16439db6289a5f829de3102ad7022db50c31708c4bb7eff12e9b255fd71a20bb": "3cce58af53030f97dc3f7a93003d9b03b240da637a02bbab9f6a3f8c7413becd",
+      "1b0257d9708e1dd7484f567023e3e4b0ddff1e52b42fdfa726f119dc4bd14307": "70deaa72cf29d10f2341dc864e4a8d050b7a307907765aa82f1ac5936f40e1a9",
+      "1cf898b992c7c3289001a8385ffab603dad11ccc8b0589ded27688575c801848": "55a59292a7bd73f04abcbc0682a79104952c0f9452e0b4ea2f5bbbfb75426964",
+      "2342c6c75897c8879601d6839d6c220fe34e76d259154534d1d5952b44217533": "352853f7d35d3cde6d5d901754667213947aae5544e8961c6c9a3bb0bd7d8f8c",
+      "24b078104b95e0dcb2c4c4036263e331b4840cc3a8e3c607f8180087e9a7e68d": "360ca3abc51c5f9e92ef3705bcc67b844477022198dadf2d795bcb7114993580",
+      "2b11e88c919d228b9c210af9703402184633563e1d3804ae50c4e3df0d42f48d": "51e46dfac598db52eb780663ae48aaf741021a83de19d9a74029c1b8d9129b4b",
+      "2c095d0531716034d4ba3a28163fafa0d2fcab31ef7007eb0c61cf3244306673": "9937672be06f2ca20c94d1a09432950363e1911b6003915e9260541c3b912ba8",
+      "3253835b013f6f5f1de2c2f894fe5e5b1381b7675ddeabb18c0fee521adf07ce": "7349f94b494b5a387cf7220155dd20cfc3e80fce6d28bd878a306621934451fe",
+      "336d9713c54ada904591c21157e6321f779c4d1e6d42844a0f9320b6b871a11f": "4de5451b2a21eef7f82c7bc6918160c3d38b63ca67307862d5743f5d7cc86e54",
+      "45b37e91a34f568dfd71f489a451dddafd1fe692d87f635bc8b9c351bbff1fca": "41a61e1c94184fcf3bb24b8ed053c9cb0d88ae68f6107b87deb235a081e7daaa",
+      "460e90e2dcc721dbda74e5fcea3350166b9bc58ae84a8cdfc2c88856a8c4cdcd": "f3fc90c2eec9f68756ef85d79ed3b81d04636692869d6840cfcd5d1286cd1b55",
+      "4a561bca7b202cf0708d2cb1ac2ab0b7749633e7fb9a7a9381a9ba305d1f6063": "dfbbe36a67a765061f09138ae9eeb6577756055c187af0ee2cb0557bb5f3f970",
+      "4d5e689b952a6f914c8ec761ede8b5769ccc428eb3279635e1e2542cc14aa838": "1d3898304224bfe8c0bcaeada4a3a10f794ddbf38b841475a627dce299977704",
+      "5a3a9501bcc04540b2bd361028d8246f355ddbc5936cb8103aed95ae589e98c9": "15336ecfe638045a1c9c9f3468e7197357b04a0f0d94750d4cd54fa96b3dfc6b",
+      "5aeceaf6db81557b4a8664e161fb7bae97c39133a55816b0eac8cd18e0e6c091": "f52dfa9b0201649b1d4e7a0d75b299d3d46d489d2a2fbb46b3146e6786d5f7db",
+      "5c16d5aef87efa1ee8b863d8496cdeb106fa13062e454b2f5395a90dee64edc5": "5f0413b286d85dce2447cc2e9df9fd47d3a85d96501f4f122f30657022cd1b0f",
+      "5d7568adff70189615c972454e14adcf695dd845dacedaa3a3ddb643f9993858": "df178fd8aa857dc158cebb506bd3e0280effc611cb39e9815932c9d9788d574e",
+      "6f013fa7af043cb02c2ed3ec63ce915fd3faef7f88637a85b869bffb21132525": "f9eb0ac39ad7f453e94d5d1d3cda5ff28a7e2ebd5976c930930dc3a4f66d8bcd",
+      "736338f2a213784bd74f9d8c88dd15e3bf72c605f81a118681cf3d51afdf38c2": "22c579f330626e6aa08efd86d985567c78f69d3b2f824273af7d1e631e26b451",
+      "7686e9fb04e1dceeee62a97fd279e8591c8ffc3726ca9507970659ed178b508f": "9bd6a16e90fa0d01df3ed568b5bbcc4ca4dfedda281eadb51053a9e849db5352",
+      "78db445f83d682b9bdf366136ccc6b1936508ec1f65e81f80b532304e4172b48": "504075259479710206b33864d4c447eea7352b5b5d39873f9fc24a5719bce897",
+      "7d2e0500983492d70e58c55dd8ee0585c41b956e2a7e21465ca0cca60cdff095": "7a142f869ad4028cfe6300210cf66980199510c2bdf8b7158175feaffff31deb",
+      "7d664d092fddde107facfba7928838eead0ee441fad41919b8097e2014afec26": "265f6f3cfa8bb8445739309b80319153375116ba105cc433fb6d4cbfecb3a4d7",
+      "85fef58bfd08efaabaa758c1ad0549e56ae12b881c4a20b0ef0c404011da1070": "be54096446c3fc45ec1b6df4d61d335655f1e483bf312a1786abf16a9d6a736c",
+      "8900d2ba79ac8f11db2eb5f084e1418aff288aff690141d6ae4fe81f32e6320e": "4cd7584645ff5d8483903b00238c290f917d3a9830953fa0f4d33bc0b965aed6",
+      "8f127b5b0538130c6766d53b3de279b66b7cc2bc5922a2584fe65bed59c6958d": "ced014b9055c7e76629c364c091a9992bb05f24888691af2d85fe113ffe0aa5a",
+      "90647cc3080b713ef6dbf2d26cb36a1eb707a21e7463c20d6de8850b28fe34e2": "2cf4ab2063e6849ec0ebdadefbe03263abbf8546f7ed609d14da37ead3513b9c",
+      "928860dd6e432d872a2d6960f8823200dd6239c3d0a67eed92e1463712144cc4": "b9c26ba637aa98c735d31bed14109ccfdd00fd36757a5cc58eaa96a9af0eba37",
+      "9f6ac6942120407d2975e9a7b4b0aca53d54591faa81d5672739f7363251b3e4": "b246489e8f73b3e68aa79eaf68160af75aabf088b62f437fc7f9e0bfb727943b",
+      "a00cc1b4514d4303d8933122e8498918d9691e7555e6999224b8a811f2e97527": "d50cb679dc1ea5b4210f96f84b8c27ed71b5addecbc4b213b6652c512782cf74",
+      "a2ed78ab5fe680feca8f87a6bcab595866079f3fccadc0a5f3f4b29b906c45ad": "5882f7015eec4f42bb06824a0c76f0080a91c99371b1b0926a0870048a63e879",
+      "a8566930ba9bf480a01d6300aa287544f3ce0f44de59392e5abc79ad11723bb8": "d6279118df3862b8ac8b202731ec44d100a4f10c65ca809bd1a46e11ef383af4",
+      "abfc233f5c21d319ac38ac1009ede0f5aca9f826dd9b7278ffa559bb2428e023": "c93ac6e22b7917f4ba826ded2670cac9089927790f40231bf399a62bc3a23e69",
+      "ba25d8d8bb4884510518bec7ffb2977de72292ec14fc8ce8df7777c6b054dcea": "d4cec3dc8e00b986319ba8236b19989828586550d312c7b659f9b8ee9f7a47d1",
+      "c028cc35da2d436c50b4e4983930e07627037804bd313a6e4a041e79cd1b7164": "e06a3686e8df792c6396741bddca34a4f1c68a5244b9ed005a3c81cf2ef6ca34",
+      "c3b762ab43461d4b5bd7e978d3c13bc430a0eacd7c7b2526c7c88b0925009183": "b0184b8b7bcf8ffa69cb3a1bf98586b93fcca34b266805ec84b3c30090b598eb",
+      "c439ec04f2d55623469f9e6eaa8c322b708b9e0ca396dbd75e721ea0b6bbe2c0": "3254be0b881d246259dc4988c62c1e40da0ee4736d68be1e9cf34bd7083d7ed4",
+      "c7fcdb091c3e8dd036814636364f037ddb9441c3a256d4dd092c0ddc90b1edcb": "805ecd698b5a11395c04360062c826a57cfd26c7f6992dd32b90e2bb7652e298",
+      "cecc0d328f750e5576d2b09ea5b06d82cbd90f58a50d9aea50f2273bed4e0847": "33b2c9f1a332d09500f7d956e5fecf77acbb094b537a2b936b1b145cc4c34b18",
+      "cf4f9bbd21f91d5153644b1ae00cd7b10154a39e2e69efd5d1d65efe286d1c3f": "96d854d901e9a0224f833548bd9ebacf840c124a3f0f757b51f17cbf965b6f37",
+      "d4945cfe872290926ef6bbd7fc837ae046448e66ec1190d3e9cf8b3af51603b4": "ecb942ce96f665d1c25b2e054fc4fb26a3b6dc3b5f1546620d1f9b27656a75c1",
+      "d5923a84689b87d1bcdba192cc29f776bf0a967680354a4ae2d634b0c755ccf9": "ff9c7dc11c5401298775b1c0b614d07a0be0f6a2d4b9ce264bd9028b40bb6c34",
+      "d99aefb332d7ceaede8f07e32e7cedcd0bf83feef778d2519510a11d5896f48d": "109fc49ff1acddf9b183c2c8b458e9928085b43c19c1b9e43ca75319bbd7960e",
+      "dd13f8b035b64e8342c0a31177a7242dd898313554685331d7a125f049e12519": "ed82da017adc65a0251645d1737f21d3261b49191d68bc7268de217e53c5efa4",
+      "e26543a924e14ec13ab4e087b39ef429ed0ca1fd9fbce2c99f347b1c15e88a8e": "bd49fa09a6b6acb85cd5e8202fcaf9131250ae7bfac99336c1439e914119806f",
+      "e28a5a43a9962c4835b0bdef77fd744cf252530e71ccfc6a59c85cbe118b0ca8": "f3decbcffc373464fe4a7f1db9a6b262d54ddb8818b90e010f49f351dec93ee7",
+      "e867a6da6f4bdb4fab9be6dc444c47f37dbc88e9f6b1a8133f6cc7206fe15b4f": "4884e23b5c9b43d983554bccbd39043fe8b27fded8a16b9d739117833d26a1cd",
+      "eb73c1d7743bbe3d1d9c9b1810b00173055c46f79f0c1995341c0ea7334a753c": "0b236fc05d294329b6fe2767aa41c3a5e724a200426239a488c0f26937558f4f",
+      "ecf3613853472d3aaed9a80b904b81612124c4a8b849544abd4888bdfd6a1d53": "4a1ad3bba487cd40b9e48d035c952c687a3d83b0da25f508fa7a47457dd94dfa",
+      "f09b7a8194917ddc0884bbc25df121d183af89bf5036b2c64f6c12aa90246dcf": "a8108deb4df345bd4d057c13e60a5265fe3ee427f7cec0580e62613f2ebc4d43",
+      "f1c124c557ff12e0f0d42559cb6f002d44ceb123bf1b32832badff256c23b793": "21401f38df6a4362a92d99aeec3e63910d7e1493cd6ac674521fbdeb2a56c892",
+      "f27a180ebb46bb3ea3ab1ba7ea51539dfcb011f99346688fec0466754b8a21d9": "1f5383d5a23c13b110cf348500fa8a778de1c4d3d22540f73708441900045439",
+      "f6fa529f60f7ba9fff64a36ba66a27760afb2471fbe06ea13a32c6c5a092490d": "ec847fd6234ea6134fbfdb0878cbf69de95d8b950647763d2d021c3eb54cda44",
+      "f8ee7ea24704d21d55317ef1d31c47e4ede0db42dec4bd846ab845a7e7ba501c": "6fbb00d2a73d3c0e39abdaa1010f6e28392ef937b2f0db4f9e231ce3dcd416b8"
+    }
+  }
+}

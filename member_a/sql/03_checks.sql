@@ -1,5 +1,10 @@
 -- Expected 0 for every statement. These also run in qa.py.
-SELECT COUNT(*) AS invalid_release FROM dim_movie WHERE release_date IS NOT NULL OR date_precision<>'year' OR release_year>2012;
+SELECT COUNT(*) AS invalid_release FROM dim_movie WHERE release_year>2012 OR NOT (
+    (date_precision='year' AND release_date IS NULL) OR
+    ((SELECT version_id FROM dw_release)='movies-v3' AND date_precision='day' AND release_date IS NOT NULL
+     AND length(CAST(release_date AS VARCHAR(32)))=10 AND release_type IS NOT NULL));
+SELECT COUNT(*) AS starring_without_actor FROM work_credit s WHERE s.credit_role='starring'
+ AND NOT EXISTS (SELECT 1 FROM work_credit c WHERE s.work_id=c.work_id AND s.identity_key=c.identity_key AND c.credit_role='actor');
 SELECT COUNT(*) AS orphaned_edition FROM dim_edition e LEFT JOIN dim_movie m ON e.work_id=m.work_id WHERE m.work_id IS NULL;
 SELECT COUNT(*) AS missing_page
 FROM dim_edition e LEFT JOIN product_page p ON e.asin=p.asin AND e.work_id=p.work_id
@@ -37,7 +42,7 @@ SELECT CASE WHEN COUNT(*)=6
     AND COUNT(DISTINCT CASE WHEN category IN ('movie','tv','non_movie','collection','other','pending') THEN category END)=6
     -- Q11 always counts ASIN observations. qa.check_scope reconciles v2's exact delta with its sealed manifest.
     AND (MAX(CASE WHEN category='movie' THEN dedup_reviews END)=(SELECT COUNT(*) FROM fact_review)
-         OR ((SELECT version_id FROM dw_release)='movies-v2'
+         OR ((SELECT version_id FROM dw_release) IN ('movies-v2','movies-v3')
              AND MAX(CASE WHEN category='movie' THEN dedup_reviews END)>(SELECT COUNT(*) FROM fact_review)))
     AND MAX(CASE WHEN category='movie' THEN product_count END)=(SELECT COUNT(*) FROM dim_edition)
     THEN 0 ELSE 1 END AS audit_count_error FROM scope_audit;

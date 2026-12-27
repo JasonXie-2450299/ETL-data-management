@@ -21,7 +21,22 @@ def exercise(reader,edition):
         check(all(1<=r['period_no']<=limit for r in rows) and
               sum(r['review_count'] for r in rows)==sum(r['review_count'] for r in month),grain)
     check(run('Q03',title='%%_!missing')==[],'LIKE escaping')
-    check(run('Q05',actor='Daniel Radcliffe')[0]['starring_count'] is None,'Unknown starring')
+    released = None
+    actors = run('Q05',actor='Daniel Radcliffe')
+    if edition=='v3':
+        released = {}
+        reference = read(A/'results/opengauss'/edition/'release_dates.json')
+        for grain in ('month','quarter','weekday'):
+            released[grain] = run('Q16',grain=grain)
+            check(equal('Q16', released[grain], reference[grain]), 'Q16 '+grain)
+        # Verify by identity rather than display name. A person with no proof must still return NULL.
+        for row in actors:
+            n = reader.spark.sql("""SELECT count(DISTINCT work_id) FROM work_credit
+                WHERE credit_role='starring' AND identity_key=?""", args=[row['identity_key']]).first()[0]
+            check(row['starring_count']==(n or None) and n<=row['movie_count'], 'Q05 starring evidence')
+        check(bool(actors), 'Missing Daniel Radcliffe credits')
+    else:
+        check(actors[0]['starring_count'] is None, 'Unknown starring')
     check(run('Q10',genre='',title='Potter',actor='Daniel',director='Chris Columbus'),'Q10 semi joins')
     if edition=='sample':
         tied = [r['category'] for r in run('Q11') if r['product_count']==1]
@@ -35,7 +50,8 @@ def exercise(reader,edition):
         fact = reader.spark.sql('SELECT count(*) FROM fact_review WHERE review_year=?',
                                 args=[catalog.validate(qid,{})['year']]).first()[0]
         check(sum(x['review_count'] for x in rows)==fact,qid)
-    return dict(status='passed',quarter_weekday=True,escaping=True,starring_null=True,
+    return dict(status='passed',quarter_weekday=True,escaping=True,
+                starring_null=all(r['starring_count'] is None for r in actors), release_dates=released,
                 combined_filters=True,triples=len(triples),fact_totals=True,
                 q11_tied_categories=tied if edition=='sample' else None)
 
@@ -83,7 +99,7 @@ def bench(edition):
                      **exercise(reader,edition))
         positive = reader.spark.sql('SELECT * FROM ads_positive ORDER BY positive_reviews DESC,work_id LIMIT 20')
         ranking = [r.asDict() for r in positive.collect()]
-        if edition == 'v2':
+        if edition in ('v2','v3'):
             check(ranking == read(B/'results'/edition/'positive.json'), 'Spark Q15 ranking mismatch')
         save(out/'positive.json',ranking)
     finally:

@@ -20,7 +20,7 @@ yearcols='release_year|上映年份|int movie_count|电影数|int product_count|
 add('上映年份统计','电影','按 IMDb 上映年份统计电影、商品版本及其有效评论。',years(),yearcols,
 """SELECT release_year,COUNT(*) AS movie_count,SUM(product_count) AS product_count,SUM(review_count) AS review_count
 FROM dim_movie WHERE release_year BETWEEN :start_year AND :end_year GROUP BY release_year ORDER BY release_year""")
-add('评论时间分布','评论','按 UTC 评论时间分组，星期一为 1。上映时间只精确到年。',
+add('评论时间分布','评论','按 UTC 评论时间分组，星期一为 1。电影发行日另行统计。',
  [num('year','评论年份',2010,1997,2012),select('grain','分组', 'month',[('month','月份'),('quarter','季度'),('weekday','星期')])],
  'period_no|时段序号|int review_count|评论数|int avg_score|平均评分|number',
 """SELECT CASE CAST(:grain AS VARCHAR(12)) WHEN 'month' THEN d.month_no WHEN 'quarter' THEN d.quarter_no ELSE d.iso_weekday END AS period_no,
@@ -109,9 +109,27 @@ add('正面评价电影','评论','按正面评论数降序，同数按作品编
  WHERE s.label='positive' AND s.method_version='en-body-count-v1'
  GROUP BY m.work_id,m.title HAVING COUNT(*)>=:min_positive
  ORDER BY positive_reviews DESC,m.work_id ASC LIMIT :limit""")
+add('上映日期分布','电影','仅统计有日级发行日期的电影。按记录日期的年份筛选，周一为 1，不用评论日代替。',
+ [num('year','发行年份',2001,1880,2100), select('grain','分组','month',[('month','月份'),('quarter','季度'),('weekday','星期')])],
+ 'period_no|期间|int movie_count|电影数|int',
+"""WITH parts AS (
+ SELECT CAST(substr(CAST(release_date AS VARCHAR(32)),1,4) AS INTEGER) AS yy,
+        CAST(substr(CAST(release_date AS VARCHAR(32)),6,2) AS INTEGER) AS mm,
+        CAST(substr(CAST(release_date AS VARCHAR(32)),9,2) AS INTEGER) AS dd
+ FROM dim_movie WHERE release_date IS NOT NULL
+), calendar AS (
+ SELECT mm,dd,yy-CASE WHEN mm<3 THEN 1 ELSE 0 END AS y,
+        mm+CASE WHEN mm<3 THEN 12 ELSE 0 END AS m
+ FROM parts WHERE yy=:year
+)
+SELECT CASE CAST(:grain AS VARCHAR(12)) WHEN 'month' THEN mm
+ WHEN 'quarter' THEN CAST(FLOOR((mm-1)/3.0) AS INTEGER)+1
+ ELSE 1+CAST(dd+FLOOR(13*(m+1)/5.0)+y+FLOOR(y/4.0)-FLOOR(y/100.0)+FLOOR(y/400.0)+5 AS INTEGER)%7 END AS period_no,
+ COUNT(*) AS movie_count FROM calendar GROUP BY 1 ORDER BY 1""")
 BY_ID={q['id']:q for q in queries}
-def public():
-    return [{k:v for k,v in q.items() if k!='sql'} for q in queries]
+def public(version=None):
+    return [{k:v for k,v in q.items() if k!='sql'} for q in queries
+            if q['id']!='Q16' or version in (None,'movies-v3')]
 def validate(qid,args):
     if qid not in BY_ID or not isinstance(args,dict):raise ValueError('查询编号或参数格式错误')
     fields=BY_ID[qid]['params']

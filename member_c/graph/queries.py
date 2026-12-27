@@ -1,6 +1,15 @@
 """Fixed, parameterized Cypher statements following the shared query catalog."""
 
 Q = {
+    "Q16": """
+    MATCH (m:Movie)
+    WHERE m.precision='day' AND m.release_date.year=$year
+    WITH CASE $grain WHEN 'month' THEN m.release_date.month
+                     WHEN 'quarter' THEN m.release_date.quarter
+                     ELSE m.release_date.dayOfWeek END AS period_no
+    RETURN period_no, count(*) AS movie_count
+    ORDER BY period_no
+    """,
     "Q15": """
     MATCH (m:Movie)
     WHERE m.positive_reviews >= $min_positive

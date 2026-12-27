@@ -24,7 +24,7 @@ from member_c import api
 
 class QueryContractTests(unittest.TestCase):
     def test_all_catalog_queries_have_statements(self):
-        self.assertEqual({f"Q{i:02}" for i in range(1, 14)} | {"Q15"}, set(Q) - {"Q14_PAIR", "Q14_TRIPLE"})
+        self.assertEqual({f"Q{i:02}" for i in range(1, 14)} | {"Q15", "Q16"}, set(Q) - {"Q14_PAIR", "Q14_TRIPLE"})
         pair, _ = parameters("Q14", {"genre": "Drama", "size": "2", "limit": 10})
         self.assertTrue(pair)
 
@@ -51,6 +51,21 @@ class QueryContractTests(unittest.TestCase):
         self.assertIn("count(DISTINCT CASE WHEN c.role='starring' THEN m.work_id END)", statement)
         self.assertIn("CASE WHEN actual_starring_count > 0 THEN actual_starring_count ELSE null END", statement)
 
+    def test_q16_uses_release_day_and_bound_parameters(self):
+        for grain in ("month","quarter","weekday"):
+            params = {"year": 2001, "grain": grain}
+            stmt, bound = parameters("Q16", params)
+            self.assertEqual(bound, params)
+            self.assertIn("m.precision='day'", stmt)
+            self.assertIn("m.release_date.year=$year", stmt)
+            self.assertIn("m.release_date.dayOfWeek", stmt)
+            self.assertIn("m.release_date.quarter", stmt)
+            self.assertNotIn("review_", stmt)
+        reader = Neo4jReader.__new__(Neo4jReader)
+        reader.version = "movies-v2"
+        with self.assertRaisesRegex(ValueError, "movies-v3"):
+            reader.execute(dict(query_id="Q16",version=reader.version,params=params))
+
     def test_native_types_preserve_null(self):
         self.assertIsNone(Neo4jReader._native(None, "int"))
         self.assertEqual(Neo4jReader._native(4, "int"), 4)
@@ -67,6 +82,16 @@ class ReleaseManifestTests(unittest.TestCase):
             root = make_release(Path(tmp), "v2", "movies-v2")
             with pin_fixture(root):
                 self.assertEqual(check_release(root)["dataset"], "v2")
+
+    def test_v3_requires_matching_manifest_version(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_release(Path(tmp), "v3", "movies-v2")
+            with pin_fixture(root), self.assertRaisesRegex(ValueError, "version"):
+                check_release(root)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_release(Path(tmp), "v3", "movies-v3")
+            with pin_fixture(root):
+                self.assertEqual(check_release(root)["dataset"], "v3")
 
     def test_v2_reset_preserves_v1_database(self):
         fake = unittest.mock.MagicMock()
@@ -289,6 +314,27 @@ class GraphVerificationTests(unittest.TestCase):
         self.assertFalse({"CREDITED_ON", "IN_GENRE"} & set(report["nodes"]))
         self.assertEqual(report["relationships"]["CreditMovieLinks"]["type"], "CREDITED_ON")
 
+    def test_v3_checks_explicit_dates_and_star_links(self):
+        session = self.graph()
+        manifest = dict(self.manifest, dataset="v3", version="movies-v3")
+        session.record.update(dataset="v3",version="movies-v3")
+        enriched = dict(self.expected, enrichment=dict(dated_works=1, starring_links=1,
+                                                       inconsistent_dates=0, starring_without_actor=0))
+        original = session.run
+        def query(statement):
+            if "NOT EXISTS" in statement:
+                return Result([{"n": 1}])
+            if "m.precision" in statement:
+                return Result([{"n": 0}])
+            if "starring" in statement or "m.release_date" in statement:
+                return Result([{"n": 1}])
+            return original(statement)
+        session.run = query
+        report = run_checks(session, enriched, manifest)
+        self.assertFalse(report["passed"])
+        self.assertTrue(report["enrichment"]["dated_works"]["pass"])
+        self.assertIn("starring_without_actor", report["failures"][0])
+
     def test_v2_requires_its_own_graph_record(self):
         session = self.graph()
         manifest = dict(self.manifest, dataset="v2", version="movies-v2")
@@ -364,6 +410,13 @@ class BenchExportTests(unittest.TestCase):
                          [("spark", "Q01", 5), ("neo4j", "Q01", 4), ("neo4j", "Q02", 6)])
         self.assertFalse(self.shared.with_suffix(".tmp").exists())
 
+    def test_v3_and_v2_keep_separate_benchmark_files(self):
+        graph_bench.merge_shared(self.shared, "movies-v2", [self.record("Q01")])
+        original = self.shared.read_bytes()
+        with self.assertRaisesRegex(ValueError, "单独"):
+            graph_bench.merge_shared(self.shared, "movies-v3", [self.record("Q05")])
+        self.assertEqual(original, self.shared.read_bytes())
+
     def test_v2_refuses_to_replace_existing_v1_benchmarks(self):
         graph_bench.merge_shared(self.shared, "movies-v1", [self.record("Q01")])
         original = self.shared.read_bytes()
@@ -422,6 +475,18 @@ class BenchExportTests(unittest.TestCase):
         self.assertEqual([r["run_id"] for r in output["records"]], ["team-1"] * 3 + ["neo4j-2"])
         self.assertTrue(all(r["phase"] == "optimized" for r in output["records"]))
 
+    def test_v3_release_date_reference_for_separate_benchmark(self):
+        version = "movies-v3"
+        default = json.loads((graph_bench.ROOT/"member_a/results/opengauss/v3/release_dates.json").read_bytes())["month"]
+        reader = unittest.mock.Mock()
+        reader.execute.side_effect = lambda req: dict(req, engine="neo4j", status="ok", elapsed_ms=1,
+                                                     rows=default, row_count=len(default))
+        report = graph_bench.benchmark(version, 1, ["Q16"], reader)
+        self.assertEqual(report["records"][0]["params"],dict(year=2001, grain="month"))
+        self.assertTrue(report["reference"].endswith("/v3/release_dates.json"))
+        with self.assertRaisesRegex(ValueError,"movies-v3"):
+            graph_bench.benchmark("movies-v2",1,["Q16"],reader)
+
     def test_frozen_editions_and_all_default_parameters(self):
         for version, edition in api.EDITIONS.items():
             answers = graph_bench.reference_results(version, edition)
@@ -466,6 +531,9 @@ class SparkWiringTests(unittest.TestCase):
     def test_spark_edition_follows_the_service_dataset(self):
         self.assertEqual(api.spark_edition("movies-v1-sample", {}), "sample")
         self.assertEqual(api.spark_edition("movies-v2", {}), "v2")
+        self.assertEqual(api.spark_edition("movies-v3", {}), "v3")
+        with self.assertRaises(ValueError):
+            api.spark_edition("movies-v3", {"EDITION": "v2"})
         with self.assertRaises(ValueError):
             api.spark_edition("movies-v2", {"EDITION": "v1"})
         self.assertEqual(api.spark_edition("movies-v1", {"EDITION": "v1"}), "v1")

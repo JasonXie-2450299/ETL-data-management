@@ -2,7 +2,9 @@
 
 [项目报告 PDF](docs/项目报告.pdf) · [报告源稿](docs/项目报告.md) · [数据存储设计说明与测试](docs/数据存储设计说明.md) · [提交前收尾清单](docs/提交前收尾清单.md)
 
-**优先使用 [movies-v2 修订版](docs/修订版说明.md)**。相同的 15,578 部电影和 21,918 个商品，按作品去重后保留 645,264 条评论。参见[上游 ETL](upstream/README.md)、[发布清单](member_a/results/manifests/v2/manifest.json)和 [openGauss 复测](member_a/results/opengauss/v2/qa.json)。v2 已接入三库代码，Spark 与 Neo4j 的 v2 全量实测待复跑。下文原始样本和三库性能证据属于 v1。
+**当前推荐 [movies-v3](docs/movies-v3.md)**。15,578 部电影中，14,959 部有具体发行日，13,860 部有主演记录。已找回 295 个商品页，合计 22,213 个商品和 645,456 条作品级评论。Q16 可按月、季和星期统计发行数量。已装载的机器可双击 [启动 v3](member_a/start-v3.cmd)。[三脚本独立测试包](member_a/deliverables/a_submission/pentaho_supplement/supplement-tests.zip)在空目录即可测试。
+
+**[movies-v2 历史版](docs/修订版说明.md)**。相同的 15,578 部电影和 21,918 个商品，按作品去重后保留 645,264 条评论。参见[上游 ETL](upstream/README.md)、[发布清单](member_a/results/manifests/v2/manifest.json)和 [openGauss 复测](member_a/results/opengauss/v2/qa.json)。v2 已接入三库代码，Spark 与 Neo4j 的 v2 全量实测待复跑。下文原始样本和三库性能证据属于 v1。
 
 原版 `movies-v1` 已完成 Q01–Q14 的同轮三库核对。Q15 已在独立联测轮次完成 openGauss、Spark SQL 和 Neo4j 三库核对。各成员章节保留各自实验当时的范围，整体验收状态以总报告和清单为准。
 

@@ -1,1 +1,1 @@
-"""Neo4j graph warehouse for the Movies v1 data contract."""
+"""Neo4j graph warehouse for the versioned Movies data contract."""

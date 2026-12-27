@@ -1,0 +1,19 @@
+{
+  "version": "movies-v3",
+  "manifest_sha256": "226679bb5fadcce5c4f9795f3e33f611ca9336e2a10943104837523a6afc3b93",
+  "file": "review_sentiment.csv",
+  "sha256": "db28ca8150799ac4fea7f1db4eaca1e1a0608f1ac3c2e8b77e191ed4538f6994",
+  "bytes": 59809499,
+  "method_version": "en-body-count-v1",
+  "unique_ids": 645456,
+  "labels": {
+    "positive": 342181,
+    "negative": 85327,
+    "unknown": 183295,
+    "neutral": 34653
+  },
+  "coverage": 0.716022,
+  "id_set_match": true,
+  "source": "Python rebuild from frozen shards in manifest order",
+  "positive_works": 13904
+}

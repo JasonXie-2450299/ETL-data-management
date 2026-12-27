@@ -22,7 +22,7 @@ def _payload(version, data):
     if set(data) - {'version', 'query_id', 'params'}:
         raise ValueError('请求只接受 version、query_id 和 params。')
     qid = data.get('query_id')
-    if not isinstance(qid, str) or qid not in BY_ID:
+    if not isinstance(qid, str) or qid not in BY_ID or (qid=='Q16' and version!='movies-v3'):
         raise ValueError('查询编号无效。')
     return dict(version=version, query_id=qid, params=validate(qid, data.get('params', {})))
 
@@ -210,7 +210,7 @@ if __name__ == '__main__':
     import uvicorn
     p = argparse.ArgumentParser()
     p.add_argument('--engine', choices=['opengauss', 'sqlite'], default='opengauss')
-    p.add_argument('--edition', choices=['v1', 'sample', 'v2'], default='v1')
+    p.add_argument('--edition', choices=['v1', 'sample', 'v2', 'v3'], default='v1')
     p.add_argument('--port', type=int, default=8781)
     p.add_argument('--api-only', action='store_true')
     args = p.parse_args()

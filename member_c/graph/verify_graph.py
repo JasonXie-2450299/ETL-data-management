@@ -62,7 +62,15 @@ def expected_counts(release: Path, manifest=None) -> dict:
     counts = {key: int(info["rows"]) for key, info in files.items()}
     counts.update(Review=nodes["Review"], identified_reviews=identified, evidence=len(evidence))
     relationships = {name: counts[source] for name, _, _, _, source in RELATIONSHIPS}
-    return {"nodes": nodes, "relationships": relationships}
+    expected = {"nodes": nodes, "relationships": relationships}
+    if manifest["dataset"] == "v3":
+        expected["enrichment"] = {
+            "dated_works": int(manifest["quality"]["films_with_release_date"]),
+            "starring_links": int(manifest["quality"]["role_rows"]["starring"]),
+            "inconsistent_dates": 0,
+            "starring_without_actor": 0,
+        }
+    return expected
 
 
 def _count(session, statement: str) -> int:
@@ -91,6 +99,25 @@ def run_checks(session, expected: dict, manifest: dict) -> dict:
         report["relationships"][name] = {"type": kind, "expected": count, "observed": seen,
                                          "difference": seen - count, "pass": seen == count}
     failures = []
+    if "enrichment" in expected:
+        queries = {
+            "dated_works": "MATCH (m:Movie) WHERE m.release_date IS NOT NULL RETURN count(m) AS n",
+            "starring_links": "MATCH (:Person)-[c:CREDITED_ON {role:'starring'}]->(:Movie) RETURN count(c) AS n",
+            "inconsistent_dates": """MATCH (m:Movie)
+                WHERE m.precision IS NULL OR NOT (m.precision IN ['day','year'])
+                   OR (m.precision='day') <> (m.release_date IS NOT NULL)
+                RETURN count(m) AS n""",
+            "starring_without_actor": """MATCH (p:Person)-[c:CREDITED_ON {role:'starring'}]->(m:Movie)
+                WHERE NOT EXISTS { MATCH (p)-[:CREDITED_ON {role:'actor'}]->(m) }
+                RETURN count(c) AS n""",
+        }
+        report["enrichment"] = {}
+        for key, stmt in queries.items():
+            count = expected["enrichment"][key]
+            seen = _count(session, stmt)
+            report["enrichment"][key] = {"expected": count, "observed": seen, "pass": seen == count}
+            if seen != count:
+                failures.append(f"{key}: 期望 {count}，实际 {seen}")
     record = report["release_record"]
     if not record["pass"]:
         failures.append(f"DataRelease: 期望 {wanted}，实际 {observed}")

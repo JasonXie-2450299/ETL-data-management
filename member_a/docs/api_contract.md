@@ -1,5 +1,7 @@
 # 查询接口与三库结果核对
 
+**movies-v3** 增加 Q16，参数为 `{"year":2001,"grain":"month"}`，分组可用 `month`、`quarter`、`weekday`。返回 `period_no`、`movie_count`，星期一为 1。查询按所选电影发行日期的年份统计，忽略日级日期未知的作品。v1 和 v2 不提供 Q16。Q05 的主演数来自片内核实的 Stars 标记，未获证实时保留空值。见[复跑说明](../../docs/movies-v3.md)。
+
 组员 A 提供只读的关系库查询和静态页面。组员 C 可把关系库函数接入已有 FastAPI，或在此处提供的 FastAPI 上注册另外两个引擎。两条路径共用 app/serve.py 的 Service 和 app/catalog.py 的参数及列定义。浏览器只发送查询编号、业务参数和版本号，不传 SQL、数据库地址或账号。
 
 ## Q15 正面评价电影
@@ -72,7 +74,7 @@ def attach_to_existing_api(app, a, spark_reader, neo4j_reader):
 | GET /api/benchmarks | 返回当前版本可用的基准记录。空数组表示尚无数据 |
 | GET /api/lineage?work_id=imdb%3Att0241527 | 返回 version 和 rows。按 ASIN 展示正传商品的状态、原始和最终 URL、证据路径、抓取时间、网页哈希、匹配理由及本地核验标记 |
 
-修订版为 movies-v2，历史版为 movies-v1，样本为 movies-v1-sample。三者的参数、排序和响应结构相同。v2 的评论按作品去重，Q11 保留原始商品内去重统计。切换数据集后须重新读目录。非本次版本的请求返回 HTTP 400，不能混合两版行数和耗时。请求参数的合法范围、默认值及结果列见 [查询目录](query_catalog.json)，确定排序见 [关系库 SQL](../sql/queries.sql)。完整查询结果只受业务 limit 约束，页面分页不改变结果比较的行数。
+当前版为 movies-v3，历史版为 movies-v2 和 movies-v1，样本为 movies-v1-sample。历史 15 项查询保留相同的参数、排序和响应结构。v2 的评论按作品去重，Q11 保留原始商品内去重统计。切换数据集后须重新读目录。非本次版本的请求返回 HTTP 400，不能混合两版行数和耗时。请求参数的合法范围、默认值及结果列见 [查询目录](query_catalog.json)，确定排序见 [关系库 SQL](../sql/queries.sql)。完整查询结果只受业务 limit 约束，页面分页不改变结果比较的行数。
 
 ~~~json
 {"version":"movies-v1-sample","query_id":"Q01","params":{"start_year":2000,"end_year":2012}}

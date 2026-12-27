@@ -1,0 +1,14 @@
+Limit  (cost=627.50..627.51 rows=3 width=46) (actual time=4.741..4.742 rows=8 loops=1)
+  ->  Sort  (cost=627.50..627.51 rows=3 width=46) (actual time=4.739..4.739 rows=8 loops=1)
+        Sort Key: m.release_year, m.work_id
+        Sort Method: quicksort  Memory: 26kB
+        ->  HashAggregate  (cost=627.45..627.48 rows=3 width=46) (actual time=4.730..4.732 rows=8 loops=1)
+              Group By Key: m.release_year, m.work_id, m.title, m.review_count
+              ->  Nested Loop  (cost=0.00..627.40 rows=4 width=38) (actual time=2.760..4.714 rows=21 loops=1)
+                    ->  Seq Scan on dim_movie m  (cost=0.00..602.56 rows=3 width=38) (actual time=2.752..4.673 rows=8 loops=1)
+                          Filter: ((lower(title) ~~ '%harry potter%'::text) OR (lower(original_title) ~~ '%harry potter%'::text))
+                          Rows Removed by Filter: 15570
+                    ->  Index Only Scan using idx_edition_work on dim_edition e  (cost=0.00..8.27 rows=1 width=15) (actual time=0.021..0.027 rows=21 loops=8)
+                          Index Cond: (work_id = (m.work_id)::text)
+                          Heap Fetches: 21
+Total runtime: 4.791 ms

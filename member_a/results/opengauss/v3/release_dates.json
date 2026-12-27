@@ -1,0 +1,100 @@
+{
+  "month": [
+    {
+      "period_no": 1,
+      "movie_count": 36
+    },
+    {
+      "period_no": 2,
+      "movie_count": 25
+    },
+    {
+      "period_no": 3,
+      "movie_count": 36
+    },
+    {
+      "period_no": 4,
+      "movie_count": 35
+    },
+    {
+      "period_no": 5,
+      "movie_count": 30
+    },
+    {
+      "period_no": 6,
+      "movie_count": 34
+    },
+    {
+      "period_no": 7,
+      "movie_count": 26
+    },
+    {
+      "period_no": 8,
+      "movie_count": 44
+    },
+    {
+      "period_no": 9,
+      "movie_count": 61
+    },
+    {
+      "period_no": 10,
+      "movie_count": 58
+    },
+    {
+      "period_no": 11,
+      "movie_count": 39
+    },
+    {
+      "period_no": 12,
+      "movie_count": 30
+    }
+  ],
+  "quarter": [
+    {
+      "period_no": 1,
+      "movie_count": 97
+    },
+    {
+      "period_no": 2,
+      "movie_count": 99
+    },
+    {
+      "period_no": 3,
+      "movie_count": 131
+    },
+    {
+      "period_no": 4,
+      "movie_count": 127
+    }
+  ],
+  "weekday": [
+    {
+      "period_no": 1,
+      "movie_count": 30
+    },
+    {
+      "period_no": 2,
+      "movie_count": 40
+    },
+    {
+      "period_no": 3,
+      "movie_count": 75
+    },
+    {
+      "period_no": 4,
+      "movie_count": 72
+    },
+    {
+      "period_no": 5,
+      "movie_count": 162
+    },
+    {
+      "period_no": 6,
+      "movie_count": 43
+    },
+    {
+      "period_no": 7,
+      "movie_count": 32
+    }
+  ]
+}

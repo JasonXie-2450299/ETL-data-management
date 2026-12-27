@@ -130,6 +130,9 @@ def execute(base, edition, config, cases, custom=False):
     ref = read(A/'results/opengauss'/edition/'reference_results.json')
     if 'Q15' in cases:
         ref['Q15'] = read(B/'results'/edition/'positive.json')
+    if 'Q16' in cases:
+        check(edition=='v3','Q16 requires a movies-v3 team run')
+        dates = read(A/'results/opengauss'/edition/'release_dates.json')
     raw, records, failures = [], [], []
     started = datetime.now(timezone.utc).isoformat()
     run = dict(run_id=run_id,phase=phase,started_utc=started)
@@ -139,7 +142,11 @@ def execute(base, edition, config, cases, custom=False):
     for qid,p in cases.items():
         params = catalog.validate(qid,p)
         req = dict(version=version,query_id=qid,params=params)
-        expected = ref[qid] if params==catalog.validate(qid,{}) else None
+        defaults = catalog.validate(qid,{})
+        if qid=='Q16':
+            expected = dates[params['grain']] if params['year']==defaults['year'] else None
+        else:
+            expected = ref[qid] if params==defaults else None
         attempts, rows = group(lambda r:request(base+'/api/query',r),req,expected)
         raw.append(dict(**req,**run,attempts=attempts))
         records.extend(rows)
@@ -159,7 +166,7 @@ def execute(base, edition, config, cases, custom=False):
 
 if __name__=='__main__':
     p = argparse.ArgumentParser()
-    p.add_argument('edition',choices=['sample','v1','v2'])
+    p.add_argument('edition',choices=['sample','v1','v2','v3'])
     p.add_argument('--base',default='http://127.0.0.1:8781')
     action = p.add_mutually_exclusive_group(required=True)
     action.add_argument('--config',type=Path)

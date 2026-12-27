@@ -13,7 +13,7 @@ from spark_reader import initialize, spark_reader
 
 def create_app(edition):
     from member_c.api import create_app as create_team, spark_edition
-    check(edition in ('sample','v1','v2'), 'Team service requires a frozen release')
+    check(edition in ('sample','v1','v2','v3'), 'Team service requires a frozen release')
     spark_edition(VERSIONS[edition])
     os.environ['MOVIES_B_EDITION'] = edition
     reader = initialize()
@@ -40,7 +40,7 @@ def create_app(edition):
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('edition',choices=['sample','v1','v2'])
+    parser.add_argument('edition',choices=['sample','v1','v2','v3'])
     parser.add_argument('--port',type=int,default=8781)
     args = parser.parse_args()
     import uvicorn

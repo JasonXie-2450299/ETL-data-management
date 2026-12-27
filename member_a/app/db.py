@@ -3,7 +3,7 @@ from pathlib import Path
 import sqlite3,os,ctypes as ct,ctypes.util,re,io,csv,json
 ROOT=Path(__file__).resolve().parents[1]
 VERSION='movies-v1'
-VERSIONS={'sample':VERSION+'-sample','v1':VERSION,'v2':'movies-v2'}
+VERSIONS={'sample':VERSION+'-sample','v1':VERSION,'v2':'movies-v2','v3':'movies-v3'}
 def split_sql(s):
     return [q.strip() for q in re.sub(r'(?m)^\s*--.*$','',s).split(';') if q.strip()]
 class SQLite:

@@ -1,0 +1,13 @@
+{"time": "2026-12-27T15:38:15.164943+00:00", "status": "start", "version": "movies-v3", "source_hash": "7b05af41e56bebc923089390c6ca3bf2f72edc6d84220725d654aef6a0dd7c5d"}
+{"time": "2026-12-27T15:38:22.943625+00:00", "status": "dimensions_committed"}
+{"time": "2026-12-27T15:38:42.298838+00:00", "status": "committed", "part": "part-000.jsonl.gz", "rows": 119208, "elapsed_s": 27.13}
+{"time": "2026-12-27T15:38:56.501816+00:00", "status": "committed", "part": "part-001.jsonl.gz", "rows": 103142, "elapsed_s": 41.34}
+{"time": "2026-12-27T15:39:06.550147+00:00", "status": "committed", "part": "part-002.jsonl.gz", "rows": 76104, "elapsed_s": 51.39}
+{"time": "2026-12-27T15:39:13.153447+00:00", "status": "committed", "part": "part-003.jsonl.gz", "rows": 69847, "elapsed_s": 57.99}
+{"time": "2026-12-27T15:39:18.218094+00:00", "status": "committed", "part": "part-004.jsonl.gz", "rows": 60766, "elapsed_s": 63.05}
+{"time": "2026-12-27T15:39:22.240394+00:00", "status": "committed", "part": "part-005.jsonl.gz", "rows": 50985, "elapsed_s": 67.08}
+{"time": "2026-12-27T15:39:27.054700+00:00", "status": "committed", "part": "part-006.jsonl.gz", "rows": 54141, "elapsed_s": 71.89}
+{"time": "2026-12-27T15:39:31.058634+00:00", "status": "committed", "part": "part-007.jsonl.gz", "rows": 43262, "elapsed_s": 75.89}
+{"time": "2026-12-27T15:39:34.720765+00:00", "status": "committed", "part": "part-008.jsonl.gz", "rows": 34920, "elapsed_s": 79.56}
+{"time": "2026-12-27T15:39:37.516495+00:00", "status": "committed", "part": "part-009.jsonl.gz", "rows": 33081, "elapsed_s": 82.35}
+{"time": "2026-12-27T15:39:55.723000+00:00", "status": "complete", "reviews": 645456, "elapsed_s": 100.56}

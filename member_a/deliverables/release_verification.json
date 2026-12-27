@@ -42,6 +42,21 @@
       "file_sha256": "passed",
       "checked_at": "2026-12-27T15:16:31.680314+00:00",
       "inner_rows": "passed"
+    },
+    {
+      "name": "movies-v3.zip",
+      "edition": "v3",
+      "version": "movies-v3",
+      "manifest_sha256": "226679bb5fadcce5c4f9795f3e33f611ca9336e2a10943104837523a6afc3b93",
+      "reviews": 645456,
+      "bytes": 384715039,
+      "sha256": "16be2d555c9e0083b481fd9a62231574371cd5742951195c0e763fa62bfc7800",
+      "data_files": 34,
+      "verified_entries": 37,
+      "zip_crc": "passed",
+      "file_sha256": "passed",
+      "inner_rows": "passed",
+      "checked_at": "2026-12-27T15:37:49.969189+00:00"
     }
   ]
 }

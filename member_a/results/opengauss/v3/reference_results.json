@@ -1,0 +1,1263 @@
+{
+  "Q01": [
+    {
+      "release_year": 2000,
+      "movie_count": 452,
+      "product_count": 676,
+      "review_count": 19315
+    },
+    {
+      "release_year": 2001,
+      "movie_count": 480,
+      "product_count": 656,
+      "review_count": 19143
+    },
+    {
+      "release_year": 2002,
+      "movie_count": 480,
+      "product_count": 681,
+      "review_count": 24146
+    },
+    {
+      "release_year": 2003,
+      "movie_count": 437,
+      "product_count": 615,
+      "review_count": 22027
+    },
+    {
+      "release_year": 2004,
+      "movie_count": 487,
+      "product_count": 677,
+      "review_count": 32263
+    },
+    {
+      "release_year": 2005,
+      "movie_count": 557,
+      "product_count": 812,
+      "review_count": 37062
+    },
+    {
+      "release_year": 2006,
+      "movie_count": 638,
+      "product_count": 855,
+      "review_count": 41591
+    },
+    {
+      "release_year": 2007,
+      "movie_count": 631,
+      "product_count": 817,
+      "review_count": 36535
+    },
+    {
+      "release_year": 2008,
+      "movie_count": 633,
+      "product_count": 822,
+      "review_count": 33268
+    },
+    {
+      "release_year": 2009,
+      "movie_count": 604,
+      "product_count": 769,
+      "review_count": 31133
+    },
+    {
+      "release_year": 2010,
+      "movie_count": 504,
+      "product_count": 645,
+      "review_count": 29543
+    },
+    {
+      "release_year": 2011,
+      "movie_count": 451,
+      "product_count": 605,
+      "review_count": 33664
+    },
+    {
+      "release_year": 2012,
+      "movie_count": 167,
+      "product_count": 219,
+      "review_count": 9621
+    }
+  ],
+  "Q02": [
+    {
+      "period_no": 1,
+      "review_count": 6195,
+      "avg_score": 4.02
+    },
+    {
+      "period_no": 2,
+      "review_count": 5856,
+      "avg_score": 4.084
+    },
+    {
+      "period_no": 3,
+      "review_count": 5685,
+      "avg_score": 3.93
+    },
+    {
+      "period_no": 4,
+      "review_count": 5040,
+      "avg_score": 3.96
+    },
+    {
+      "period_no": 5,
+      "review_count": 4589,
+      "avg_score": 3.997
+    },
+    {
+      "period_no": 6,
+      "review_count": 4379,
+      "avg_score": 3.977
+    },
+    {
+      "period_no": 7,
+      "review_count": 5181,
+      "avg_score": 3.961
+    },
+    {
+      "period_no": 8,
+      "review_count": 4795,
+      "avg_score": 3.944
+    },
+    {
+      "period_no": 9,
+      "review_count": 4892,
+      "avg_score": 3.94
+    },
+    {
+      "period_no": 10,
+      "review_count": 5000,
+      "avg_score": 3.923
+    },
+    {
+      "period_no": 11,
+      "review_count": 4841,
+      "avg_score": 3.95
+    },
+    {
+      "period_no": 12,
+      "review_count": 5346,
+      "avg_score": 4.013
+    }
+  ],
+  "Q03": [
+    {
+      "title": "Harry Potter and the Sorcerer's Stone",
+      "release_year": 2001,
+      "version_count": 3,
+      "review_count": 2,
+      "work_id": "imdb:tt0241527"
+    },
+    {
+      "title": "Harry Potter and the Chamber of Secrets",
+      "release_year": 2002,
+      "version_count": 4,
+      "review_count": 352,
+      "work_id": "imdb:tt0295297"
+    },
+    {
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "release_year": 2004,
+      "version_count": 1,
+      "review_count": 10,
+      "work_id": "imdb:tt0304141"
+    },
+    {
+      "title": "Harry Potter and the Goblet of Fire",
+      "release_year": 2005,
+      "version_count": 5,
+      "review_count": 557,
+      "work_id": "imdb:tt0330373"
+    },
+    {
+      "title": "Harry Potter and the Order of the Phoenix",
+      "release_year": 2007,
+      "version_count": 2,
+      "review_count": 824,
+      "work_id": "imdb:tt0373889"
+    },
+    {
+      "title": "Harry Potter and the Half-Blood Prince",
+      "release_year": 2009,
+      "version_count": 1,
+      "review_count": 740,
+      "work_id": "imdb:tt0417741"
+    },
+    {
+      "title": "Harry Potter and the Deathly Hallows: Part 1",
+      "release_year": 2010,
+      "version_count": 2,
+      "review_count": 830,
+      "work_id": "imdb:tt0926084"
+    },
+    {
+      "title": "Harry Potter and the Deathly Hallows: Part 2",
+      "release_year": 2011,
+      "version_count": 3,
+      "review_count": 10,
+      "work_id": "imdb:tt1201607"
+    }
+  ],
+  "Q04": [
+    {
+      "canonical_name": "Steven Spielberg",
+      "movie_count": 25,
+      "first_year": 1974,
+      "last_year": 2011,
+      "identity_key": "imdb:nm0000229"
+    }
+  ],
+  "Q05": [
+    {
+      "canonical_name": "Tom Hanks",
+      "movie_count": 33,
+      "starring_count": 33,
+      "identity_key": "imdb:nm0000158"
+    }
+  ],
+  "Q06": [
+    {
+      "genre": "Drama",
+      "movie_count": 9123,
+      "review_count": 361492
+    },
+    {
+      "genre": "Comedy",
+      "movie_count": 5202,
+      "review_count": 212779
+    },
+    {
+      "genre": "Romance",
+      "movie_count": 3416,
+      "review_count": 128021
+    },
+    {
+      "genre": "Action",
+      "movie_count": 2718,
+      "review_count": 163568
+    },
+    {
+      "genre": "Crime",
+      "movie_count": 2705,
+      "review_count": 104482
+    },
+    {
+      "genre": "Thriller",
+      "movie_count": 2281,
+      "review_count": 106960
+    },
+    {
+      "genre": "Horror",
+      "movie_count": 1985,
+      "review_count": 85740
+    },
+    {
+      "genre": "Adventure",
+      "movie_count": 1776,
+      "review_count": 142182
+    },
+    {
+      "genre": "Mystery",
+      "movie_count": 1230,
+      "review_count": 68448
+    },
+    {
+      "genre": "Family",
+      "movie_count": 1210,
+      "review_count": 71048
+    },
+    {
+      "genre": "Sci-Fi",
+      "movie_count": 926,
+      "review_count": 75942
+    },
+    {
+      "genre": "Fantasy",
+      "movie_count": 909,
+      "review_count": 67966
+    },
+    {
+      "genre": "War",
+      "movie_count": 713,
+      "review_count": 34047
+    },
+    {
+      "genre": "Documentary",
+      "movie_count": 695,
+      "review_count": 18186
+    },
+    {
+      "genre": "Biography",
+      "movie_count": 643,
+      "review_count": 39184
+    },
+    {
+      "genre": "Western",
+      "movie_count": 507,
+      "review_count": 15863
+    },
+    {
+      "genre": "Music",
+      "movie_count": 503,
+      "review_count": 19871
+    },
+    {
+      "genre": "History",
+      "movie_count": 434,
+      "review_count": 22604
+    },
+    {
+      "genre": "Musical",
+      "movie_count": 434,
+      "review_count": 15398
+    },
+    {
+      "genre": "Sport",
+      "movie_count": 319,
+      "review_count": 15323
+    },
+    {
+      "genre": "Animation",
+      "movie_count": 248,
+      "review_count": 29534
+    },
+    {
+      "genre": "Film-Noir",
+      "movie_count": 191,
+      "review_count": 4643
+    }
+  ],
+  "Q07": [
+    {
+      "score": 1.0,
+      "review_count": 7693
+    },
+    {
+      "score": 2.0,
+      "review_count": 4977
+    },
+    {
+      "score": 3.0,
+      "review_count": 7480
+    },
+    {
+      "score": 4.0,
+      "review_count": 15045
+    },
+    {
+      "score": 5.0,
+      "review_count": 36992
+    }
+  ],
+  "Q08": [
+    {
+      "title": "Waking Ned Devine",
+      "release_year": 1998,
+      "avg_score": 4.903448,
+      "review_count": 145,
+      "work_id": "imdb:tt0166396"
+    },
+    {
+      "title": "The Women",
+      "release_year": 1939,
+      "avg_score": 4.875,
+      "review_count": 144,
+      "work_id": "imdb:tt0032143"
+    },
+    {
+      "title": "Shirley Valentine",
+      "release_year": 1989,
+      "avg_score": 4.863309,
+      "review_count": 139,
+      "work_id": "imdb:tt0098319"
+    },
+    {
+      "title": "It Happened One Night",
+      "release_year": 1934,
+      "avg_score": 4.849206,
+      "review_count": 126,
+      "work_id": "imdb:tt0025316"
+    },
+    {
+      "title": "The Elephant Man",
+      "release_year": 1980,
+      "avg_score": 4.841667,
+      "review_count": 120,
+      "work_id": "imdb:tt0080678"
+    },
+    {
+      "title": "The Court Jester",
+      "release_year": 1955,
+      "avg_score": 4.838509,
+      "review_count": 161,
+      "work_id": "imdb:tt0049096"
+    },
+    {
+      "title": "The Ghost and Mrs. Muir",
+      "release_year": 1947,
+      "avg_score": 4.834586,
+      "review_count": 133,
+      "work_id": "imdb:tt0039420"
+    },
+    {
+      "title": "October Sky",
+      "release_year": 1999,
+      "avg_score": 4.827027,
+      "review_count": 185,
+      "work_id": "imdb:tt0132477"
+    },
+    {
+      "title": "The Secrets of Jonathan Sperry",
+      "release_year": 2008,
+      "avg_score": 4.824561,
+      "review_count": 114,
+      "work_id": "imdb:tt1070858"
+    },
+    {
+      "title": "The Sound of Music",
+      "release_year": 1965,
+      "avg_score": 4.8125,
+      "review_count": 640,
+      "work_id": "imdb:tt0059742"
+    },
+    {
+      "title": "Ben-Hur",
+      "release_year": 1959,
+      "avg_score": 4.81137,
+      "review_count": 387,
+      "work_id": "imdb:tt0052618"
+    },
+    {
+      "title": "Harold and Maude",
+      "release_year": 1971,
+      "avg_score": 4.804348,
+      "review_count": 230,
+      "work_id": "imdb:tt0067185"
+    },
+    {
+      "title": "The Bridge on the River Kwai",
+      "release_year": 1957,
+      "avg_score": 4.802198,
+      "review_count": 182,
+      "work_id": "imdb:tt0050212"
+    },
+    {
+      "title": "Ed Wood",
+      "release_year": 1994,
+      "avg_score": 4.796296,
+      "review_count": 162,
+      "work_id": "imdb:tt0109707"
+    },
+    {
+      "title": "The Godfather Part II",
+      "release_year": 1974,
+      "avg_score": 4.792793,
+      "review_count": 111,
+      "work_id": "imdb:tt0071562"
+    },
+    {
+      "title": "One Flew Over the Cuckoo's Nest",
+      "release_year": 1975,
+      "avg_score": 4.792683,
+      "review_count": 246,
+      "work_id": "imdb:tt0073486"
+    },
+    {
+      "title": "Glory",
+      "release_year": 1989,
+      "avg_score": 4.792135,
+      "review_count": 178,
+      "work_id": "imdb:tt0097441"
+    },
+    {
+      "title": "Psycho",
+      "release_year": 1960,
+      "avg_score": 4.791391,
+      "review_count": 302,
+      "work_id": "imdb:tt0054215"
+    },
+    {
+      "title": "Toy Story 2",
+      "release_year": 1999,
+      "avg_score": 4.790441,
+      "review_count": 272,
+      "work_id": "imdb:tt0120363"
+    },
+    {
+      "title": "To Kill a Mockingbird",
+      "release_year": 1962,
+      "avg_score": 4.782609,
+      "review_count": 368,
+      "work_id": "imdb:tt0056592"
+    }
+  ],
+  "Q09": [
+    {
+      "actor_a": "Charles Bronson",
+      "actor_b": "Jill Ireland",
+      "movie_count": 11,
+      "id_a": "imdb:nm0000314",
+      "id_b": "imdb:nm0409866"
+    },
+    {
+      "actor_a": "Groucho Marx",
+      "actor_b": "Chico Marx",
+      "movie_count": 9,
+      "id_a": "imdb:nm0000050",
+      "id_b": "imdb:nm0555597"
+    },
+    {
+      "actor_a": "Groucho Marx",
+      "actor_b": "Harpo Marx",
+      "movie_count": 9,
+      "id_a": "imdb:nm0000050",
+      "id_b": "imdb:nm0555617"
+    },
+    {
+      "actor_a": "Chico Marx",
+      "actor_b": "Harpo Marx",
+      "movie_count": 9,
+      "id_a": "imdb:nm0555597",
+      "id_b": "imdb:nm0555617"
+    },
+    {
+      "actor_a": "Paul Newman",
+      "actor_b": "Joanne Woodward",
+      "movie_count": 8,
+      "id_a": "imdb:nm0000056",
+      "id_b": "imdb:nm0940946"
+    },
+    {
+      "actor_a": "Christopher Lee",
+      "actor_b": "Peter Cushing",
+      "movie_count": 8,
+      "id_a": "imdb:nm0000489",
+      "id_b": "imdb:nm0001088"
+    },
+    {
+      "actor_a": "Rupert Grint",
+      "actor_b": "Daniel Radcliffe",
+      "movie_count": 8,
+      "id_a": "imdb:nm0342488",
+      "id_b": "imdb:nm0705356"
+    },
+    {
+      "actor_a": "Rupert Grint",
+      "actor_b": "Emma Watson",
+      "movie_count": 8,
+      "id_a": "imdb:nm0342488",
+      "id_b": "imdb:nm0914612"
+    },
+    {
+      "actor_a": "Daniel Radcliffe",
+      "actor_b": "Emma Watson",
+      "movie_count": 8,
+      "id_a": "imdb:nm0705356",
+      "id_b": "imdb:nm0914612"
+    },
+    {
+      "actor_a": "Katharine Hepburn",
+      "actor_b": "Spencer Tracy",
+      "movie_count": 6,
+      "id_a": "imdb:nm0000031",
+      "id_b": "imdb:nm0000075"
+    },
+    {
+      "actor_a": "John Wayne",
+      "actor_b": "Ward Bond",
+      "movie_count": 6,
+      "id_a": "imdb:nm0000078",
+      "id_b": "imdb:nm0000955"
+    },
+    {
+      "actor_a": "Bud Abbott",
+      "actor_b": "Lou Costello",
+      "movie_count": 6,
+      "id_a": "imdb:nm0007941",
+      "id_b": "imdb:nm0182579"
+    },
+    {
+      "actor_a": "Fred Astaire",
+      "actor_b": "Ginger Rogers",
+      "movie_count": 5,
+      "id_a": "imdb:nm0000001",
+      "id_b": "imdb:nm0001677"
+    },
+    {
+      "actor_a": "Bette Davis",
+      "actor_b": "George Brent",
+      "movie_count": 5,
+      "id_a": "imdb:nm0000012",
+      "id_b": "imdb:nm0107575"
+    },
+    {
+      "actor_a": "Olivia de Havilland",
+      "actor_b": "Errol Flynn",
+      "movie_count": 5,
+      "id_a": "imdb:nm0000014",
+      "id_b": "imdb:nm0001224"
+    },
+    {
+      "actor_a": "Woody Allen",
+      "actor_b": "Diane Keaton",
+      "movie_count": 5,
+      "id_a": "imdb:nm0000095",
+      "id_b": "imdb:nm0000473"
+    },
+    {
+      "actor_a": "Woody Allen",
+      "actor_b": "Mia Farrow",
+      "movie_count": 5,
+      "id_a": "imdb:nm0000095",
+      "id_b": "imdb:nm0001201"
+    },
+    {
+      "actor_a": "Johnny Depp",
+      "actor_b": "Helena Bonham Carter",
+      "movie_count": 5,
+      "id_a": "imdb:nm0000136",
+      "id_b": "imdb:nm0000307"
+    },
+    {
+      "actor_a": "Clint Eastwood",
+      "actor_b": "Sondra Locke",
+      "movie_count": 5,
+      "id_a": "imdb:nm0000142",
+      "id_b": "imdb:nm0516800"
+    },
+    {
+      "actor_a": "Sylvester Stallone",
+      "actor_b": "Burt Young",
+      "movie_count": 5,
+      "id_a": "imdb:nm0000230",
+      "id_b": "imdb:nm0949350"
+    }
+  ],
+  "Q10": [
+    {
+      "title": "Fireproof",
+      "release_year": 2008,
+      "avg_score": 4.46474,
+      "review_count": 865,
+      "work_id": "imdb:tt1129423"
+    },
+    {
+      "title": "The Departed",
+      "release_year": 2006,
+      "avg_score": 4.079572,
+      "review_count": 842,
+      "work_id": "imdb:tt0407887"
+    },
+    {
+      "title": "Harry Potter and the Deathly Hallows: Part 1",
+      "release_year": 2010,
+      "avg_score": 3.883133,
+      "review_count": 830,
+      "work_id": "imdb:tt0926084"
+    },
+    {
+      "title": "No Country for Old Men",
+      "release_year": 2007,
+      "avg_score": 3.607362,
+      "review_count": 815,
+      "work_id": "imdb:tt0477348"
+    },
+    {
+      "title": "V for Vendetta",
+      "release_year": 2005,
+      "avg_score": 4.283951,
+      "review_count": 810,
+      "work_id": "imdb:tt0434409"
+    },
+    {
+      "title": "I Am Legend",
+      "release_year": 2007,
+      "avg_score": 3.620382,
+      "review_count": 785,
+      "work_id": "imdb:tt0480249"
+    },
+    {
+      "title": "Pan's Labyrinth",
+      "release_year": 2006,
+      "avg_score": 4.25964,
+      "review_count": 778,
+      "work_id": "imdb:tt0457430"
+    },
+    {
+      "title": "Watchmen",
+      "release_year": 2009,
+      "avg_score": 3.783398,
+      "review_count": 771,
+      "work_id": "imdb:tt0409459"
+    },
+    {
+      "title": "The Help",
+      "release_year": 2011,
+      "avg_score": 4.515235,
+      "review_count": 722,
+      "work_id": "imdb:tt1454029"
+    },
+    {
+      "title": "Brokeback Mountain",
+      "release_year": 2005,
+      "avg_score": 4.462304,
+      "review_count": 703,
+      "work_id": "imdb:tt0388795"
+    },
+    {
+      "title": "Facing the Giants",
+      "release_year": 2006,
+      "avg_score": 4.67,
+      "review_count": 700,
+      "work_id": "imdb:tt0805526"
+    },
+    {
+      "title": "Courageous",
+      "release_year": 2011,
+      "avg_score": 4.640876,
+      "review_count": 685,
+      "work_id": "imdb:tt1630036"
+    },
+    {
+      "title": "Alexander",
+      "release_year": 2004,
+      "avg_score": 2.934251,
+      "review_count": 654,
+      "work_id": "imdb:tt0346491"
+    },
+    {
+      "title": "The Blind Side",
+      "release_year": 2009,
+      "avg_score": 4.596273,
+      "review_count": 644,
+      "work_id": "imdb:tt0878804"
+    },
+    {
+      "title": "The Girl with the Dragon Tattoo",
+      "release_year": 2009,
+      "avg_score": 4.22205,
+      "review_count": 644,
+      "work_id": "imdb:tt1132620"
+    },
+    {
+      "title": "Eternal Sunshine of the Spotless Mind",
+      "release_year": 2004,
+      "avg_score": 4.291401,
+      "review_count": 628,
+      "work_id": "imdb:tt0338013"
+    },
+    {
+      "title": "The Twilight Saga: New Moon",
+      "release_year": 2009,
+      "avg_score": 3.807384,
+      "review_count": 623,
+      "work_id": "imdb:tt1259571"
+    },
+    {
+      "title": "Kingdom of Heaven",
+      "release_year": 2005,
+      "avg_score": 4.106036,
+      "review_count": 613,
+      "work_id": "imdb:tt0320661"
+    },
+    {
+      "title": "The Twilight Saga: Eclipse",
+      "release_year": 2010,
+      "avg_score": 3.911814,
+      "review_count": 601,
+      "work_id": "imdb:tt1325004"
+    },
+    {
+      "title": "Across the Universe",
+      "release_year": 2007,
+      "avg_score": 4.166384,
+      "review_count": 589,
+      "work_id": "imdb:tt0445922"
+    }
+  ],
+  "Q11": [
+    {
+      "category": "待确认",
+      "product_count": 205900,
+      "raw_reviews": 5930857,
+      "valid_reviews": 5883371,
+      "dedup_reviews": 5879323,
+      "quarantine_reviews": 47486
+    },
+    {
+      "category": "电影",
+      "product_count": 22213,
+      "raw_reviews": 1324057,
+      "valid_reviews": 1312707,
+      "dedup_reviews": 1311922,
+      "quarantine_reviews": 11350
+    },
+    {
+      "category": "其他",
+      "product_count": 12515,
+      "raw_reviews": 272309,
+      "valid_reviews": 270842,
+      "dedup_reviews": 270771,
+      "quarantine_reviews": 1467
+    },
+    {
+      "category": "电视作品",
+      "product_count": 10275,
+      "raw_reviews": 336439,
+      "valid_reviews": 334950,
+      "dedup_reviews": 334836,
+      "quarantine_reviews": 1489
+    },
+    {
+      "category": "合集",
+      "product_count": 2150,
+      "raw_reviews": 47986,
+      "valid_reviews": 47604,
+      "dedup_reviews": 47588,
+      "quarantine_reviews": 382
+    },
+    {
+      "category": "明确非电影",
+      "product_count": 6,
+      "raw_reviews": 36,
+      "valid_reviews": 36,
+      "dedup_reviews": 36,
+      "quarantine_reviews": 0
+    }
+  ],
+  "Q12": [
+    {
+      "work_id": "imdb:tt0241527",
+      "title": "Harry Potter and the Sorcerer's Stone",
+      "release_year": 2001,
+      "version_count": 3,
+      "page_count": 3,
+      "success_count": 3,
+      "snapshot_refs": 3,
+      "verified_snapshots": 0,
+      "review_count": 2
+    },
+    {
+      "work_id": "imdb:tt0295297",
+      "title": "Harry Potter and the Chamber of Secrets",
+      "release_year": 2002,
+      "version_count": 4,
+      "page_count": 4,
+      "success_count": 4,
+      "snapshot_refs": 4,
+      "verified_snapshots": 0,
+      "review_count": 352
+    },
+    {
+      "work_id": "imdb:tt0304141",
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "release_year": 2004,
+      "version_count": 1,
+      "page_count": 1,
+      "success_count": 1,
+      "snapshot_refs": 1,
+      "verified_snapshots": 0,
+      "review_count": 10
+    },
+    {
+      "work_id": "imdb:tt0330373",
+      "title": "Harry Potter and the Goblet of Fire",
+      "release_year": 2005,
+      "version_count": 5,
+      "page_count": 5,
+      "success_count": 5,
+      "snapshot_refs": 5,
+      "verified_snapshots": 0,
+      "review_count": 557
+    },
+    {
+      "work_id": "imdb:tt0373889",
+      "title": "Harry Potter and the Order of the Phoenix",
+      "release_year": 2007,
+      "version_count": 2,
+      "page_count": 2,
+      "success_count": 2,
+      "snapshot_refs": 2,
+      "verified_snapshots": 0,
+      "review_count": 824
+    },
+    {
+      "work_id": "imdb:tt0417741",
+      "title": "Harry Potter and the Half-Blood Prince",
+      "release_year": 2009,
+      "version_count": 1,
+      "page_count": 1,
+      "success_count": 1,
+      "snapshot_refs": 1,
+      "verified_snapshots": 0,
+      "review_count": 740
+    },
+    {
+      "work_id": "imdb:tt0926084",
+      "title": "Harry Potter and the Deathly Hallows: Part 1",
+      "release_year": 2010,
+      "version_count": 2,
+      "page_count": 2,
+      "success_count": 2,
+      "snapshot_refs": 2,
+      "verified_snapshots": 0,
+      "review_count": 830
+    },
+    {
+      "work_id": "imdb:tt1201607",
+      "title": "Harry Potter and the Deathly Hallows: Part 2",
+      "release_year": 2011,
+      "version_count": 3,
+      "page_count": 3,
+      "success_count": 3,
+      "snapshot_refs": 3,
+      "verified_snapshots": 0,
+      "review_count": 10
+    }
+  ],
+  "Q13": [
+    {
+      "director": "Woody Allen",
+      "actor": "Mia Farrow",
+      "movie_count": 9,
+      "director_id": "imdb:nm0000095",
+      "actor_id": "imdb:nm0001201"
+    },
+    {
+      "director": "John Ford",
+      "actor": "John Wayne",
+      "movie_count": 9,
+      "director_id": "imdb:nm0000406",
+      "actor_id": "imdb:nm0000078"
+    },
+    {
+      "director": "Tim Burton",
+      "actor": "Johnny Depp",
+      "movie_count": 8,
+      "director_id": "imdb:nm0000318",
+      "actor_id": "imdb:nm0000136"
+    },
+    {
+      "director": "Martin Scorsese",
+      "actor": "Robert De Niro",
+      "movie_count": 7,
+      "director_id": "imdb:nm0000217",
+      "actor_id": "imdb:nm0000134"
+    },
+    {
+      "director": "Dennis Dugan",
+      "actor": "Adam Sandler",
+      "movie_count": 7,
+      "director_id": "imdb:nm0240797",
+      "actor_id": "imdb:nm0001191"
+    },
+    {
+      "director": "Terence Fisher",
+      "actor": "Peter Cushing",
+      "movie_count": 7,
+      "director_id": "imdb:nm0279807",
+      "actor_id": "imdb:nm0001088"
+    },
+    {
+      "director": "Henry King",
+      "actor": "Tyrone Power",
+      "movie_count": 7,
+      "director_id": "imdb:nm0454771",
+      "actor_id": "imdb:nm0000061"
+    },
+    {
+      "director": "J. Lee Thompson",
+      "actor": "Charles Bronson",
+      "movie_count": 7,
+      "director_id": "imdb:nm0496746",
+      "actor_id": "imdb:nm0000314"
+    },
+    {
+      "director": "Norman Taurog",
+      "actor": "Elvis Presley",
+      "movie_count": 7,
+      "director_id": "imdb:nm0851537",
+      "actor_id": "imdb:nm0000062"
+    },
+    {
+      "director": "Tim Burton",
+      "actor": "Helena Bonham Carter",
+      "movie_count": 6,
+      "director_id": "imdb:nm0000318",
+      "actor_id": "imdb:nm0000307"
+    },
+    {
+      "director": "Claude Chabrol",
+      "actor": "Isabelle Huppert",
+      "movie_count": 6,
+      "director_id": "imdb:nm0001031",
+      "actor_id": "imdb:nm0001376"
+    },
+    {
+      "director": "Richard Donner",
+      "actor": "Mel Gibson",
+      "movie_count": 6,
+      "director_id": "imdb:nm0001149",
+      "actor_id": "imdb:nm0000154"
+    },
+    {
+      "director": "Blake Edwards",
+      "actor": "Peter Sellers",
+      "movie_count": 6,
+      "director_id": "imdb:nm0001175",
+      "actor_id": "imdb:nm0000634"
+    },
+    {
+      "director": "Blake Edwards",
+      "actor": "Herbert Lom",
+      "movie_count": 6,
+      "director_id": "imdb:nm0001175",
+      "actor_id": "imdb:nm0007042"
+    },
+    {
+      "director": "Jesús Franco",
+      "actor": "Lina Romay",
+      "movie_count": 6,
+      "director_id": "imdb:nm0001238",
+      "actor_id": "imdb:nm0739124"
+    },
+    {
+      "director": "Steven Soderbergh",
+      "actor": "George Clooney",
+      "movie_count": 6,
+      "director_id": "imdb:nm0001752",
+      "actor_id": "imdb:nm0000123"
+    },
+    {
+      "director": "George Cukor",
+      "actor": "Katharine Hepburn",
+      "movie_count": 6,
+      "director_id": "imdb:nm0002030",
+      "actor_id": "imdb:nm0000031"
+    },
+    {
+      "director": "Michael Curtiz",
+      "actor": "Olivia de Havilland",
+      "movie_count": 6,
+      "director_id": "imdb:nm0002031",
+      "actor_id": "imdb:nm0000014"
+    },
+    {
+      "director": "Miguel M. Delgado",
+      "actor": "Cantinflas",
+      "movie_count": 6,
+      "director_id": "imdb:nm0217035",
+      "actor_id": "imdb:nm0134594"
+    },
+    {
+      "director": "Henry Hathaway",
+      "actor": "John Wayne",
+      "movie_count": 6,
+      "director_id": "imdb:nm0368871",
+      "actor_id": "imdb:nm0000078"
+    }
+  ],
+  "Q14": [
+    {
+      "actor_a": "Roddy McDowall",
+      "actor_b": "Natalie Trundy",
+      "actor_c": null,
+      "movie_count": 3,
+      "attention": 1402,
+      "id_a": "imdb:nm0001522",
+      "id_b": "imdb:nm0874353",
+      "id_c": null
+    },
+    {
+      "actor_a": "Robert Downey Jr.",
+      "actor_b": "Gwyneth Paltrow",
+      "actor_c": null,
+      "movie_count": 2,
+      "attention": 1369,
+      "id_a": "imdb:nm0000375",
+      "id_b": "imdb:nm0000569",
+      "id_c": null
+    },
+    {
+      "actor_a": "Josh Duhamel",
+      "actor_b": "Shia LaBeouf",
+      "actor_c": null,
+      "movie_count": 3,
+      "attention": 1207,
+      "id_a": "imdb:nm0241049",
+      "id_b": "imdb:nm0479471",
+      "id_c": null
+    },
+    {
+      "actor_a": "Josh Duhamel",
+      "actor_b": "Tyrese Gibson",
+      "actor_c": null,
+      "movie_count": 3,
+      "attention": 1207,
+      "id_a": "imdb:nm0241049",
+      "id_b": "imdb:nm0879085",
+      "id_c": null
+    },
+    {
+      "actor_a": "Shia LaBeouf",
+      "actor_b": "Tyrese Gibson",
+      "actor_c": null,
+      "movie_count": 3,
+      "attention": 1207,
+      "id_a": "imdb:nm0479471",
+      "id_b": "imdb:nm0879085",
+      "id_c": null
+    },
+    {
+      "actor_a": "Johnny Depp",
+      "actor_b": "Orlando Bloom",
+      "actor_c": null,
+      "movie_count": 3,
+      "attention": 1165,
+      "id_a": "imdb:nm0000136",
+      "id_b": "imdb:nm0089217",
+      "id_c": null
+    },
+    {
+      "actor_a": "Johnny Depp",
+      "actor_b": "Keira Knightley",
+      "actor_c": null,
+      "movie_count": 3,
+      "attention": 1165,
+      "id_a": "imdb:nm0000136",
+      "id_b": "imdb:nm0461136",
+      "id_c": null
+    },
+    {
+      "actor_a": "Orlando Bloom",
+      "actor_b": "Keira Knightley",
+      "actor_c": null,
+      "movie_count": 3,
+      "attention": 1165,
+      "id_a": "imdb:nm0089217",
+      "id_b": "imdb:nm0461136",
+      "id_c": null
+    },
+    {
+      "actor_a": "Johnny Depp",
+      "actor_b": "Bill Nighy",
+      "actor_c": null,
+      "movie_count": 2,
+      "attention": 1161,
+      "id_a": "imdb:nm0000136",
+      "id_b": "imdb:nm0631490",
+      "id_c": null
+    },
+    {
+      "actor_a": "Johnny Depp",
+      "actor_b": "Stellan SkarsgÃ¥rd",
+      "actor_c": null,
+      "movie_count": 2,
+      "attention": 1161,
+      "id_a": "imdb:nm0000136",
+      "id_b": "p_04b1dec773bea2eafdd7b90f",
+      "id_c": null
+    },
+    {
+      "actor_a": "Orlando Bloom",
+      "actor_b": "Bill Nighy",
+      "actor_c": null,
+      "movie_count": 2,
+      "attention": 1161,
+      "id_a": "imdb:nm0089217",
+      "id_b": "imdb:nm0631490",
+      "id_c": null
+    },
+    {
+      "actor_a": "Orlando Bloom",
+      "actor_b": "Stellan SkarsgÃ¥rd",
+      "actor_c": null,
+      "movie_count": 2,
+      "attention": 1161,
+      "id_a": "imdb:nm0089217",
+      "id_b": "p_04b1dec773bea2eafdd7b90f",
+      "id_c": null
+    },
+    {
+      "actor_a": "Keira Knightley",
+      "actor_b": "Bill Nighy",
+      "actor_c": null,
+      "movie_count": 2,
+      "attention": 1161,
+      "id_a": "imdb:nm0461136",
+      "id_b": "imdb:nm0631490",
+      "id_c": null
+    },
+    {
+      "actor_a": "Keira Knightley",
+      "actor_b": "Stellan SkarsgÃ¥rd",
+      "actor_c": null,
+      "movie_count": 2,
+      "attention": 1161,
+      "id_a": "imdb:nm0461136",
+      "id_b": "p_04b1dec773bea2eafdd7b90f",
+      "id_c": null
+    },
+    {
+      "actor_a": "Bill Nighy",
+      "actor_b": "Stellan SkarsgÃ¥rd",
+      "actor_c": null,
+      "movie_count": 2,
+      "attention": 1161,
+      "id_a": "imdb:nm0631490",
+      "id_b": "p_04b1dec773bea2eafdd7b90f",
+      "id_c": null
+    },
+    {
+      "actor_a": "Halle Berry",
+      "actor_b": "Hugh Jackman",
+      "actor_c": null,
+      "movie_count": 3,
+      "attention": 1070,
+      "id_a": "imdb:nm0000932",
+      "id_b": "imdb:nm0413168",
+      "id_c": null
+    },
+    {
+      "actor_a": "Anthony Hopkins",
+      "actor_b": "Angelina Jolie",
+      "actor_c": null,
+      "movie_count": 2,
+      "attention": 1000,
+      "id_a": "imdb:nm0000164",
+      "id_b": "imdb:nm0001401",
+      "id_c": null
+    },
+    {
+      "actor_a": "Jude Law",
+      "actor_b": "Robert Downey Jr.",
+      "actor_c": null,
+      "movie_count": 2,
+      "attention": 991,
+      "id_a": "imdb:nm0000179",
+      "id_b": "imdb:nm0000375",
+      "id_c": null
+    },
+    {
+      "actor_a": "Jude Law",
+      "actor_b": "Rachel McAdams",
+      "actor_c": null,
+      "movie_count": 2,
+      "attention": 991,
+      "id_a": "imdb:nm0000179",
+      "id_b": "imdb:nm1046097",
+      "id_c": null
+    },
+    {
+      "actor_a": "Robert Downey Jr.",
+      "actor_b": "Rachel McAdams",
+      "actor_c": null,
+      "movie_count": 2,
+      "attention": 991,
+      "id_a": "imdb:nm0000375",
+      "id_b": "imdb:nm1046097",
+      "id_c": null
+    }
+  ]
+}

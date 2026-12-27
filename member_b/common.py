@@ -18,7 +18,7 @@ sys.path.insert(0, str(A/'app'))
 import catalog
 from fastapi_adapter import compare, _same
 
-VERSIONS = {'demo':'local-hp14', 'sample':'movies-v1-sample', 'v1':'movies-v1', 'v2':'movies-v2'}
+VERSIONS = {'demo':'local-hp14', 'sample':'movies-v1-sample', 'v1':'movies-v1', 'v2':'movies-v2', 'v3':'movies-v3'}
 TIMER = 'spark.sql submission through collect() return, excluding Row.asDict and catalog.normalize'
 
 

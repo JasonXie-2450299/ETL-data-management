@@ -1,0 +1,50 @@
+[
+  {
+    "query_id": "Q01",
+    "baseline_run_id": "4ba2640612c24e7ea0d51d283b421902",
+    "optimized_run_id": "4ba2640612c24e7ea0d51d283b421902",
+    "baseline_ms": 2.5078,
+    "optimized_ms": 0.342,
+    "results_equal": true,
+    "conditions_comparable": true,
+    "differences": [],
+    "verified": true,
+    "ratio": 7.333
+  },
+  {
+    "query_id": "Q02",
+    "baseline_run_id": "4ba2640612c24e7ea0d51d283b421902",
+    "optimized_run_id": "4ba2640612c24e7ea0d51d283b421902",
+    "baseline_ms": 135.0522,
+    "optimized_ms": 3.3376,
+    "results_equal": true,
+    "conditions_comparable": true,
+    "differences": [],
+    "verified": true,
+    "ratio": 40.464
+  },
+  {
+    "query_id": "Q07",
+    "baseline_run_id": "4ba2640612c24e7ea0d51d283b421902",
+    "optimized_run_id": "4ba2640612c24e7ea0d51d283b421902",
+    "baseline_ms": 100.045,
+    "optimized_ms": 0.8143,
+    "results_equal": true,
+    "conditions_comparable": true,
+    "differences": [],
+    "verified": true,
+    "ratio": 122.86
+  },
+  {
+    "query_id": "Q09",
+    "baseline_run_id": "4ba2640612c24e7ea0d51d283b421902",
+    "optimized_run_id": "4ba2640612c24e7ea0d51d283b421902",
+    "baseline_ms": 124.8269,
+    "optimized_ms": 122.9386,
+    "results_equal": true,
+    "conditions_comparable": true,
+    "differences": [],
+    "verified": true,
+    "ratio": 1.015
+  }
+]

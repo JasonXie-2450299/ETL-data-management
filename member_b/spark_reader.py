@@ -10,6 +10,11 @@ PERIOD = {'month':'month(review_date)', 'quarter':'quarter(review_date)', 'weekd
 
 def query(qid, params, detail=False):
     p = catalog.validate(qid,params)
+    if qid=='Q16':
+        expr = {'month':'month(release_date)', 'quarter':'quarter(release_date)',
+                'weekday':'weekday(release_date)+1'}[p['grain']]
+        return (f'SELECT {expr} AS period_no, count(*) AS movie_count FROM dim_movie '
+                "WHERE precision='day' AND year(release_date)=? GROUP BY 1 ORDER BY 1", [p['year']])
     if qid=='Q01' and not detail:
         return ('SELECT release_year,movie_count,product_count,review_count FROM ads_release_year '
                 'WHERE release_year BETWEEN ? AND ? ORDER BY release_year',[p['start_year'],p['end_year']])
@@ -73,6 +78,8 @@ class Reader:
         check(req['version']==self.version,'数据版本不同')
         qid = req['query_id']
         p = catalog.validate(qid,req['params'])
+        if qid == 'Q16':
+            check(self.version == VERSIONS['v3'], 'Q16 requires a movies-v3 warehouse')
         if qid == 'Q15' and not self.labels_ready():
             return dict(engine='spark',version=self.version,query_id=qid,params=p,
                         status='unavailable',rows=[],row_count=None,elapsed_ms=None,

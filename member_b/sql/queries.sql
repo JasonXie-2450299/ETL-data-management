@@ -96,3 +96,7 @@ SELECT m.work_id,m.title,COUNT(*) AS positive_reviews
  WHERE s.label='positive' AND s.method_version='en-body-count-v1'
  GROUP BY m.work_id,m.title HAVING COUNT(*)>=?
  ORDER BY positive_reviews DESC,m.work_id ASC LIMIT ?;
+
+-- Q16 上映日期分布
+-- args = [2001]
+SELECT month(release_date) AS period_no, count(*) AS movie_count FROM dim_movie WHERE precision='day' AND year(release_date)=? GROUP BY 1 ORDER BY 1;

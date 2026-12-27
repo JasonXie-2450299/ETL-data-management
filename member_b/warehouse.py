@@ -88,6 +88,11 @@ def audit(spark,m):
        sum(if(total_votes=0,1,0)) zero_votes, sum(if(trim(text)='',1,0)) blank_body,
        count(DISTINCT asin) reviewed_asins, count(DISTINCT work_id) reviewed_works
        FROM fact_review""").first().asDict()
+    if m['dataset']=='v3':
+        stats['dated_works'] = spark.sql('SELECT count(release_date) FROM dim_movie').first()[0]
+        stats['starring_links'] = spark.sql("SELECT count(*) FROM work_credit WHERE credit_role='starring'").first()[0]
+        check(stats['dated_works']==m['quality']['films_with_release_date'], 'Day-level dates')
+        check(stats['starring_links']==m['quality']['role_rows']['starring'], 'Starring links')
     stats['unreviewed_works'] = counts['dim_movie']-stats['reviewed_works']
     stats['leading_zero_asin'] = spark.sql("SELECT count(*) FROM dim_edition WHERE asin LIKE '0%'").first()[0]
     labels = dict(spark.sql('SELECT label,count(*) FROM review_sentiment GROUP BY label').collect())

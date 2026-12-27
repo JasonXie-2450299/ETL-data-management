@@ -100,5 +100,5 @@ def build(target):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('target',choices=['formats','demo','sample','v1','v2','cluster/sample','cluster/v1','cluster/v2','team/sample','team/v1','team/v2'])
+    p.add_argument('target',choices=['formats','demo','sample','v1','v2','v3','cluster/sample','cluster/v1','cluster/v2','cluster/v3','team/sample','team/v1','team/v2','team/v3'])
     build(p.parse_args().target)

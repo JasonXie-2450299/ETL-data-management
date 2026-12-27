@@ -19,7 +19,7 @@ def unique(records,key):
         require(k and k not in result,('duplicate/empty key',key,k))
         result[k]=row
     return result
-def coverage(path):
+def coverage(path, *, with_dates=False):
     r=lambda k:rows(path/(k+'.csv'))
     works=unique(r('movies'),'work_id')
     ed=unique(r('product_edition'),'asin')
@@ -35,7 +35,12 @@ def coverage(path):
         require(len(a)==10 and a.isalnum() and page[a]['source_snapshot'],a)
     items=Counter(e['work_id'] for e in ed.values())
     for w,film in works.items():
-        require(film['precision']=='year' and not film['release_date'] and film['release_year'].isdigit(),w)
+        require(film['release_year'].isdigit(),w)
+        if with_dates and film['release_date']:
+            from datetime import date
+            require(film['precision']=='day' and date.fromisoformat(film['release_date']).isoformat()==film['release_date'] and film['release_type'],w)
+        else:
+            require(film['precision']=='year' and not film['release_date'],w)
         require(items[w]==int(film['product_count']),w)
     people=unique(r('person'),'person_id')
     im=unique(r('identity_map'),'person_id')
@@ -81,7 +86,7 @@ def coverage(path):
     return dict(works=len(works),products=len(ed),editions=len(ed),pages=len(page),people=len(people),
         identity_keys=len(identity),work_credits=len(triples),role_rows=roles,genre_links=len(genres),
         films_with_director=len({w for w,p,t in triples if t=='director'}),films_with_actor=len({w for w,p,t in triples if t=='actor'}),
-        films_with_genre=len({w for w,g in genres}),films_with_year=len(works),films_with_release_date=0,
+        films_with_genre=len({w for w,g in genres}),films_with_year=len(works),films_with_release_date=sum(bool(x['release_date']) for x in works.values()),
         snapshot_refs=len(page),verified_snapshots=sum(int(x['snapshot_verified']) for x in page.values()),
         editions_with_field={k:sum(bool(e[k]) for e in ed.values()) for k in ['format','language','subtitles','region_code','cut','publisher','product_release_date']},
         audit=list(r('audit')),potter_candidates=len(hp_source),potter_pages=sum(int(t['page_count']) for t in hp.values()),
@@ -136,8 +141,8 @@ def verify(path, *, edition=None, manifest_sha256=None):
     """Verify the exact file inventory and column order, optionally pinned by the loader."""
     raw=(path/'manifest.json').read_bytes()
     m=json.loads(raw)
-    require(m['version']==('movies-v2' if m['dataset']=='v2' else VERSION),'Incorrect version')
-    require(m['dataset'] in ('sample','v1','v2') and (edition is None or m['dataset']==edition),
+    require(m['version']==({'v2':'movies-v2','v3':'movies-v3'}.get(m['dataset'],VERSION)),'Incorrect version')
+    require(m['dataset'] in ('sample','v1','v2','v3') and (edition is None or m['dataset']==edition),
             'Incorrect release dataset')
     if manifest_sha256 is not None:
         require(hashlib.sha256(raw).hexdigest()==manifest_sha256,'Not the frozen manifest for '+m['dataset'])
@@ -204,7 +209,7 @@ def publish(stage):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description='Export, audit or verify movies-v1.')
     x=p.add_mutually_exclusive_group()
-    x.add_argument('--verify',type=Path,help='Read-only checksum check of v2, v1 or sample')
+    x.add_argument('--verify',type=Path,help='Read-only checksum check of v3, v2, v1 or sample')
     x.add_argument('--seal',action='store_true',help='Use only after running the three generator modules separately.')
     args=p.parse_args()
     if args.verify: verify(args.verify)

@@ -86,3 +86,19 @@ SELECT m.work_id,m.title,COUNT(*) AS positive_reviews
  WHERE s.label='positive' AND s.method_version='en-body-count-v1'
  GROUP BY m.work_id,m.title HAVING COUNT(*)>=:min_positive
  ORDER BY positive_reviews DESC,m.work_id ASC LIMIT :limit;
+
+-- Q16 上映日期分布
+WITH parts AS (
+ SELECT CAST(substr(CAST(release_date AS VARCHAR(32)),1,4) AS INTEGER) AS yy,
+        CAST(substr(CAST(release_date AS VARCHAR(32)),6,2) AS INTEGER) AS mm,
+        CAST(substr(CAST(release_date AS VARCHAR(32)),9,2) AS INTEGER) AS dd
+ FROM dim_movie WHERE release_date IS NOT NULL
+), calendar AS (
+ SELECT mm,dd,yy-CASE WHEN mm<3 THEN 1 ELSE 0 END AS y,
+        mm+CASE WHEN mm<3 THEN 12 ELSE 0 END AS m
+ FROM parts WHERE yy=:year
+)
+SELECT CASE CAST(:grain AS VARCHAR(12)) WHEN 'month' THEN mm
+ WHEN 'quarter' THEN CAST(FLOOR((mm-1)/3.0) AS INTEGER)+1
+ ELSE 1+CAST(dd+FLOOR(13*(m+1)/5.0)+y+FLOOR(y/4.0)-FLOOR(y/100.0)+FLOOR(y/400.0)+5 AS INTEGER)%7 END AS period_no,
+ COUNT(*) AS movie_count FROM calendar GROUP BY 1 ORDER BY 1;

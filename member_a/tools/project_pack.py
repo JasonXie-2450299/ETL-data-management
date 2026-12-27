@@ -23,10 +23,11 @@ def main():
         assert digest(OUT/z['name'])==z['sha256']
     files=set()
     for pattern in [
-        '.gitignore','README.md','start.cmd','start-v2.cmd','app/*.py','tools/*.py','tests/*.py','tests/*.js',
+        '.gitignore','README.md','start.cmd','start-v2.cmd','start-v3.cmd','app/*.py','tools/*.py','tests/*.py','tests/*.js',
         'env/*.sh','env/*.sql','env/*.py','env/README.md','sql/*.sql','exchange/README.md',
+        'deliverables/a_submission/pentaho_supplement/test_supplements.py',
         'web/*.js','web/*.html','web/*.svg','web/*.css','web/README.md',
-        'docs/*.md','docs/*.png','docs/*.svg','docs/q15_labels.json','docs/query_catalog.json','docs/report.html',
+        'docs/*.md','docs/*.png','docs/*.svg','docs/q15_labels.json','docs/v3_sources.json','docs/query_catalog.json','docs/report.html',
         'results/opengauss/*/*.json','results/opengauss/*/*.jsonl','results/opengauss/*/*.txt',
         'results/opengauss/browser/*.png','results/comparison_reference.json','results/qa_releases.json',
         'results/sqlite/v1/*.json','results/sqlite/sample/*.json',

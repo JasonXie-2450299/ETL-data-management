@@ -38,11 +38,12 @@ class Service:
         if len(rows)!=1 or rows[0]['version_id']!=self.version or rows[0]['stage'] not in ('baseline','optimized'):
             db.close();raise RuntimeError('Complete the matching load first.')
         return db
-    def catalog(self):return dict(version=self.version,mode=self.engine,stats=self.stats,queries=public())
+    def catalog(self):return dict(version=self.version,mode=self.engine,stats=self.stats,queries=public(self.version))
     def request(self,data):
         if not isinstance(data,dict) or data.get('version')!=self.version:raise ValueError('数据版本不匹配，请刷新目录')
         qid=data.get('query_id')
         if not isinstance(qid,str):raise ValueError('缺少查询编号')
+        if qid=='Q16' and self.edition!='v3':raise ValueError('日级发行日期仅在 v3 提供')
         params=validate(qid,data.get('params',{}))
         db=self.open()
         try:result=execute_one(db,qid,params)

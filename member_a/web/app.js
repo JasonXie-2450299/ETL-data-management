@@ -312,14 +312,14 @@ function chart(){
   if(items.length===1||!opts.length){
     box.innerHTML=facts((opts.length?opts:columns).slice(0,4).map(c=>[c.label,items[0][c.key]]))+'<p class="note">'+esc(val(items[0][dim.key]))+'</p>';return;
   }
-  const preferred={Q03:"version_count",Q08:"avg_score",Q14:"attention",Q15:"positive_reviews"}[q.id];
+  const preferred={Q03:"version_count",Q08:"avg_score",Q14:"attention",Q15:"positive_reviews",Q16:"movie_count"}[q.id];
   if(!opts.some(c=>c.key===metric))metric=opts.find(c=>c.key===preferred)?.key||opts.find(c=>["movie_count","review_count","product_count"].includes(c.key))?.key||opts[0].key;
   select.innerHTML=opts.map(c=>'<option value="'+esc(c.key)+'">'+esc(c.label)+'</option>').join("");
   select.value=metric;select.hidden=opts.length<=1;
   function label(r){
     if(q.id==="Q09"||q.id==="Q14")return [r.actor_a,r.actor_b,r.actor_c].filter(Boolean).join(" × ");
     if(q.id==="Q13")return [r.director,r.actor].join(" × ");
-    if(q.id==="Q02"&&r.period_no!=null){
+    if(["Q02","Q16"].includes(q.id)&&r.period_no!=null){
       if(params.grain==="weekday")return "周"+"一二三四五六日"[r.period_no-1];
       return params.grain==="quarter"?"Q"+r.period_no:r.period_no+"月";
     }
@@ -328,8 +328,8 @@ function chart(){
   const points=items.filter(r=>asNumber(r[metric])).map(r=>({k:label(r),v:+r[metric]}));
   if(!points.length){box.innerHTML='<p class="empty">该指标没有可用的数值。</p>';return;}
   const max=Math.max(1,...points.map(p=>p.v));
-  if(["Q01","Q02","Q07"].includes(q.id)&&points.length<=50){
-    title.textContent=q.id==="Q01"?"年度趋势":q.id==="Q02"?params.year+" 年评论分布":"评分分布";
+  if(["Q01","Q02","Q07","Q16"].includes(q.id)&&points.length<=50){
+    title.textContent=q.id==="Q01"?"年度趋势":q.id==="Q02"?params.year+" 年评论分布":q.id==="Q16"?params.year+" 年影片发行分布":"评分分布";
     const unit=10**Math.floor(Math.log10(max/4));
     const step=Math.ceil(max/4/unit)*unit, ceil=step*4;
     const axis=n=>n>=10000?Number((n/10000).toFixed(2))+"万":num(Number(n.toPrecision(5)));
@@ -462,7 +462,8 @@ function showHistory(){
 $("version").onclick=()=>{
   if(!cat){config();return;}
   const s=cat.stats||{};
-  dialog("数据版本 · "+cat.version,facts([["电影作品",s.movies],["商品版本",s.products],[cat.version==="movies-v2"?"作品去重评论":"商品内去重评论",s.reviews],["人物身份标识",s.people]])+
+  dialog("数据版本 · "+cat.version,facts([["电影作品",s.movies],["商品版本",s.products],[["movies-v2","movies-v3"].includes(cat.version)?"作品去重评论":"商品内去重评论",s.reviews],["人物身份标识",s.people]])+
+      (cat.version==="movies-v3"?'<p class="note">已补回 295 个商品页。14,959 部电影有具体发行日，13,860 部有主演记录。Q16 仅统计有完整日期的电影，Q11 仍按商品审计。</p>':"")+
       (cat.version==="movies-v2"?'<p class="note">电影评分、关注度与正面评论按作品去重，Q11 保留商品内去重数。42 部作品仍有同名演员待复核。</p>':"")+
       '<p class="note">按作品编号统计电影，按 ASIN 统计商品。上映年份与评论时间分别统计，快照引用不等于已验证快照。</p><p class="note">SQLite 预览耗时独立列出，不计入三库基准结果。</p>');
 };

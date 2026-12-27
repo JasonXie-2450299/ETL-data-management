@@ -1,5 +1,7 @@
 # 电影数据仓库 · 组员 A
 
+**[movies-v3 运行与复核](../docs/movies-v3.md)**　重新导入 v3 后双击 [start-v3.cmd](start-v3.cmd)，在 8767 端口查看 Q05 主演数、Q12 哈利波特新增商品和 Q16 发行日期。原有启动脚本继续用于历史库。另有[独立补充测试包](deliverables/a_submission/pentaho_supplement/supplement-tests.zip)，可在仅下载测试目录时使用。
+
 **[movies-v2 运行说明](../docs/修订版说明.md)**　新版采用作品级评论和经核实的演员身份。已装载 v2 的机器可双击 [start-v2.cmd](start-v2.cmd) 或使用 `bash member_a/env/warehouse.sh serve --edition v2 --port 8766`。下文 `start.cmd`、样本和 v1 试验保留旧版口径。
 
 **补充测试**　[完整上映日期与主演身份的可行性评估](deliverables/a_submission/pentaho_supplement/supplement_feasibility.md)　[全量统计和回归结果](deliverables/a_submission/pentaho_supplement/supplement_feasibility.json)。候选数据未写入 movies-v1。

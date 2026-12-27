@@ -37,7 +37,7 @@ def classify(text):
 
 
 def rebuild(edition, bootstrap=False):
-    check(not bootstrap or edition == 'v2', 'Bootstrap is only available for movies-v2')
+    check(not bootstrap or edition in ('v2','v3'), 'Bootstrap is only available for movies-v2 or movies-v3')
     folder, checksum, manifest = verify(edition)
     reference = B / 'results' / edition
     # Bootstrap generates private candidate files only. Published references
@@ -94,7 +94,7 @@ def rebuild(edition, bootstrap=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('edition', choices=['sample', 'v1', 'v2'])
-    parser.add_argument('--bootstrap', action='store_true', help='Generate the first private v2 reference before publication')
+    parser.add_argument('edition', choices=['sample', 'v1', 'v2', 'v3'])
+    parser.add_argument('--bootstrap', action='store_true', help='Generate the first private reference before publication')
     args = parser.parse_args()
     rebuild(args.edition, args.bootstrap)

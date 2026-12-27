@@ -51,7 +51,7 @@
     "id": "Q02",
     "name": "评论时间分布",
     "group": "评论",
-    "description": "按 UTC 评论时间分组，星期一为 1。上映时间只精确到年。",
+    "description": "按 UTC 评论时间分组，星期一为 1。电影发行日另行统计。",
     "params": [
       {
         "key": "year",
@@ -1069,6 +1069,55 @@
       {
         "key": "positive_reviews",
         "label": "正面评论数",
+        "type": "int"
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "name": "上映日期分布",
+    "group": "电影",
+    "description": "仅统计有日级发行日期的电影。按记录日期的年份筛选，周一为 1，不用评论日代替。",
+    "params": [
+      {
+        "key": "year",
+        "label": "发行年份",
+        "default": 2001,
+        "type": "number",
+        "min": 1880,
+        "max": 2100,
+        "step": 1
+      },
+      {
+        "key": "grain",
+        "label": "分组",
+        "default": "month",
+        "type": "select",
+        "options": [
+          {
+            "value": "month",
+            "label": "月份"
+          },
+          {
+            "value": "quarter",
+            "label": "季度"
+          },
+          {
+            "value": "weekday",
+            "label": "星期"
+          }
+        ]
+      }
+    ],
+    "columns": [
+      {
+        "key": "period_no",
+        "label": "期间",
+        "type": "int"
+      },
+      {
+        "key": "movie_count",
+        "label": "电影数",
         "type": "int"
       }
     ]

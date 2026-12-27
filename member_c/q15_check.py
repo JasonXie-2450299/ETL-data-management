@@ -61,7 +61,7 @@ def replay(edition, graph, spark):
         adapters['neo4j'] = graph.execute
     with TestClient(create_app(service, adapters)) as client:
         cat = client.get('/api/catalog').json()
-        check(client.get('/').status_code == 200 and cat['queries'][-1]['id']=='Q15', 'Web catalog')
+        check(client.get('/').status_code == 200 and any(q['id']=='Q15' for q in cat['queries']), 'Web catalog')
         request = dict(version=service.version, query_id='Q15')
         invalid = [dict(request,params={'min_positive':0}), dict(request,version='unfrozen')]
         check(all(client.post('/api/query',json=q).status_code == 400 for q in invalid), 'Invalid payload')
@@ -81,7 +81,7 @@ def replay(edition, graph, spark):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('edition', choices=['sample','v1','v2'])
+    p.add_argument('edition', choices=['sample','v1','v2','v3'])
     p.add_argument('--neo4j', action='store_true')
     p.add_argument('--spark', action='store_true')
     p.add_argument('--output',type=Path,required=True)

@@ -1,0 +1,24 @@
+{
+  "run_id": "4ba2640612c24e7ea0d51d283b421902",
+  "phase": "optimized",
+  "version": "movies-v3",
+  "engine": "opengauss",
+  "engine_version": "openGauss 6.0.1 (openGauss 6.0.1 build e27495c8) compiled at 2025-03-26 10:53:40 commit 0 last mr  release",
+  "source_hash": "7b05af41e56bebc923089390c6ca3bf2f72edc6d84220725d654aef6a0dd7c5d",
+  "python": "3.14.4",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "cpu_count": 8,
+  "machine": "x86_64",
+  "processor": "",
+  "timer": "perf_counter_ns, statement submission through last result fetched; no HTTP, pool acquisition or EXPLAIN",
+  "warmups": 1,
+  "runs": 5,
+  "cache": "warm, not cleared",
+  "settings": {
+    "work_mem": "32MB",
+    "shared_buffers": "256MB",
+    "max_connections": "40",
+    "timezone": "UTC"
+  },
+  "started_at": "2026-12-27T15:40:30.064989+00:00"
+}

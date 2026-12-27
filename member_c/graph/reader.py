@@ -84,6 +84,8 @@ class Neo4jReader:
         statement, bound = parameters(query_id, params)
         if request.get("version") != self.version:
             raise ValueError("请求与 Neo4j 数据版本不一致。")
+        if query_id == "Q16" and self.version != "movies-v3":
+            raise ValueError("Q16 需要 movies-v3 的日级发行日期。")
         version = self.check_version()
         with self.driver.session(database=self.database) as session:
             if query_id == "Q15":

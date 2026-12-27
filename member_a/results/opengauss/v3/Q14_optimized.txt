@@ -1,0 +1,44 @@
+Limit  (cost=8791.92..8791.92 rows=1 width=103) (actual time=149.582..149.585 rows=20 loops=1)
+  ->  Sort  (cost=8791.92..8791.92 rows=1 width=103) (actual time=149.580..149.581 rows=20 loops=1)
+        Sort Key: (sum(m.review_count)) DESC, (count(*)) DESC, a.identity_key, b.identity_key, c.identity_key
+        Sort Method: top-N heapsort  Memory: 29kB
+        ->  Nested Loop Left Join  (cost=8767.05..8791.91 rows=1 width=103) (actual time=65.075..146.527 rows=19995 loops=1)
+              ->  Nested Loop  (cost=8767.05..8783.63 rows=1 width=89) (actual time=65.072..140.450 rows=19995 loops=1)
+                    ->  Nested Loop  (cost=8767.05..8775.35 rows=1 width=75) (actual time=65.065..107.781 rows=19995 loops=1)
+                          ->  HashAggregate  (cost=8767.05..8767.06 rows=1 width=65) (actual time=65.002..71.630 rows=19995 loops=1)
+                                Group By Key: a.identity_key, b.identity_key, c.identity_key
+                                ->  Nested Loop Left Join  (cost=3953.50..8572.54 rows=15561 width=49) (actual time=28.932..55.162 rows=20327 loops=1)
+                                      Join Filter: false
+                                      ->  Hash Join  (cost=3953.50..8416.93 rows=15561 width=34) (actual time=28.928..51.416 rows=20327 loops=1)
+                                            Hash Cond: ((g.work_id)::text = (b.work_id)::text)
+                                            Join Filter: ((b.identity_key)::text > (a.identity_key)::text)
+                                            Rows Removed by Join Filter: 32060
+                                            ->  Nested Loop  (cost=392.84..3753.03 rows=11237 width=64) (actual time=5.263..20.274 rows=11733 loops=1)
+                                                  Join Filter: ((g.work_id)::text = (a.work_id)::text)
+                                                  ->  Hash Join  (cost=392.84..1061.39 rows=2705 width=34) (actual time=5.058..8.784 rows=2718 loops=1)
+                                                        Hash Cond: ((m.work_id)::text = (g.work_id)::text)
+                                                        ->  Seq Scan on dim_movie m  (cost=0.00..446.78 rows=15578 width=19) (actual time=0.004..1.091 rows=15578 loops=1)
+                                                        ->  Hash  (cost=359.03..359.03 rows=2705 width=15) (actual time=4.909..4.909 rows=2718 loops=1)
+                                                               Buckets: 32768  Batches: 1  Memory Usage: 381kB
+                                                              ->  Bitmap Heap Scan on movie_genre g  (cost=77.21..359.03 rows=2705 width=15) (actual time=0.154..0.988 rows=2718 loops=1)
+                                                                    Recheck Cond: ((genre)::text = 'Action'::text)
+                                                                    Heap Blocks: exact=246
+                                                                    ->  Bitmap Index Scan on idx_genre_work  (cost=0.00..76.54 rows=2705 width=0) (actual time=0.134..0.134 rows=2718 loops=1)
+                                                                          Index Cond: ((genre)::text = 'Action'::text)
+                                                  ->  Index Only Scan using idx_credit_role on work_credit a  (cost=0.00..0.88 rows=9 width=30) (actual time=7.301..9.089 rows=11733 loops=2718)
+                                                        Index Cond: ((credit_role = 'actor'::text) AND (work_id = (m.work_id)::text))
+                                                        Heap Fetches: 11733
+                                            ->  Hash  (cost=2791.91..2791.91 rows=61500 width=30) (actual time=23.079..23.079 rows=61653 loops=1)
+                                                   Buckets: 65536  Batches: 1  Memory Usage: 4306kB
+                                                  ->  Seq Scan on work_credit b  (cost=0.00..2791.91 rows=61500 width=30) (actual time=0.011..10.961 rows=61653 loops=1)
+                                                        Filter: ((credit_role)::text = 'actor'::text)
+                                                        Rows Removed by Filter: 68340
+                                      ->  Result  (cost=0.00..0.01 rows=1 width=0) (actual time=0.629..0.629 rows=0 loops=20327)
+                                            One-Time Filter: false
+                          ->  Index Scan using dim_person_pkey on dim_person p  (cost=0.00..8.27 rows=1 width=30) (actual time=27.117..29.765 rows=19995 loops=19995)
+                                Index Cond: ((identity_key)::text = (a.identity_key)::text)
+                    ->  Index Scan using dim_person_pkey on dim_person q  (cost=0.00..8.27 rows=1 width=30) (actual time=24.941..26.935 rows=19995 loops=19995)
+                          Index Cond: ((identity_key)::text = (b.identity_key)::text)
+              ->  Index Scan using dim_person_pkey on dim_person s  (cost=0.00..8.27 rows=1 width=30) (actual time=1.213..1.213 rows=0 loops=19995)
+                    Index Cond: ((identity_key)::text = (c.identity_key)::text)
+Total runtime: 149.743 ms

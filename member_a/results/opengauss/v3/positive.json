@@ -1,0 +1,102 @@
+[
+  {
+    "work_id": "imdb:tt0371746",
+    "title": "Iron Man",
+    "positive_reviews": 610
+  },
+  {
+    "work_id": "imdb:tt0317219",
+    "title": "Cars",
+    "positive_reviews": 602
+  },
+  {
+    "work_id": "imdb:tt0398286",
+    "title": "Tangled",
+    "positive_reviews": 588
+  },
+  {
+    "work_id": "imdb:tt1129423",
+    "title": "Fireproof",
+    "positive_reviews": 527
+  },
+  {
+    "work_id": "imdb:tt1049413",
+    "title": "Up",
+    "positive_reviews": 517
+  },
+  {
+    "work_id": "imdb:tt0388795",
+    "title": "Brokeback Mountain",
+    "positive_reviews": 502
+  },
+  {
+    "work_id": "imdb:tt0407887",
+    "title": "The Departed",
+    "positive_reviews": 491
+  },
+  {
+    "work_id": "imdb:tt0314331",
+    "title": "Love Actually",
+    "positive_reviews": 471
+  },
+  {
+    "work_id": "imdb:tt1477715",
+    "title": "This Is It",
+    "positive_reviews": 467
+  },
+  {
+    "work_id": "imdb:tt0434409",
+    "title": "V for Vendetta",
+    "positive_reviews": 465
+  },
+  {
+    "work_id": "imdb:tt0401792",
+    "title": "Sin City",
+    "positive_reviews": 456
+  },
+  {
+    "work_id": "imdb:tt0338013",
+    "title": "Eternal Sunshine of the Spotless Mind",
+    "positive_reviews": 452
+  },
+  {
+    "work_id": "imdb:tt1323594",
+    "title": "Despicable Me",
+    "positive_reviews": 448
+  },
+  {
+    "work_id": "imdb:tt0059742",
+    "title": "The Sound of Music",
+    "positive_reviews": 446
+  },
+  {
+    "work_id": "imdb:tt1454029",
+    "title": "The Help",
+    "positive_reviews": 439
+  },
+  {
+    "work_id": "imdb:tt0457430",
+    "title": "Pan's Labyrinth",
+    "positive_reviews": 435
+  },
+  {
+    "work_id": "imdb:tt0878804",
+    "title": "The Blind Side",
+    "positive_reviews": 434
+  },
+  {
+    "work_id": "imdb:tt0445922",
+    "title": "Across the Universe",
+    "positive_reviews": 423
+  },
+  {
+    "work_id": "imdb:tt0348150",
+    "title": "Superman Returns",
+    "positive_reviews": 417
+  },
+  {
+    "work_id": "imdb:tt0363771",
+    "title": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+    "positive_reviews": 417
+  }
+]

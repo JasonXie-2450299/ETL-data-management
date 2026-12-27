@@ -195,7 +195,7 @@ class ContractTests(unittest.TestCase):
             self.assertFalse(group(lambda _:result,req)[1])
 
     def test_query_catalog(self):
-        self.assertEqual(set(catalog.BY_ID),{f'Q{i:02}' for i in range(1,16)})
+        self.assertEqual(set(catalog.BY_ID),{f'Q{i:02}' for i in range(1,17)})
         self.assertEqual((B/'sql/queries.sql').read_text(encoding='utf8'),catalog_sql())
         for q in catalog.BY_ID:
             sql,values = query(q,{})
@@ -205,6 +205,25 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(args[0],"%O'Brien!_!%!!%")
         self.assertEqual(query('Q14',{'size':'3'})[1][0],'3')
         self.assertIn('weekday(review_date)+1',query('Q02',{'grain':'weekday'})[0])
+
+    def test_q16_release_date_groups(self):
+        # Exercise the production Spark query shape against an independent calendar.
+        from datetime import date
+        db = sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
+        db.executescript("""
+            CREATE TABLE dim_movie(release_year INTEGER, release_date TEXT, precision TEXT);
+            INSERT INTO dim_movie VALUES (2000,'2001-01-01','day'),(2001,'2001-04-01','day'),
+              (2001,'2001-04-02','day'),(2001,NULL,'year'),(2001,'2002-01-01','day');
+        """)
+        for key, fn in [('year',lambda d:d.year),('month',lambda d:d.month),
+                        ('quarter',lambda d:(d.month-1)//3+1),('weekday',lambda d:d.weekday())]:
+            db.create_function(key,1,lambda s, fn=fn:fn(date.fromisoformat(s)) if s else None)
+        for grain, rows in [('month',[(1,1),(4,2)]), ('quarter',[(1,1),(2,2)]), ('weekday',[(1,2),(7,1)])]:
+            sql,args = query('Q16',dict(year=2001,grain=grain))
+            self.assertEqual(db.execute(sql,args).fetchall(),rows)
+        with self.assertRaises(ValueError):
+            query('Q16',dict(grain='year'))
 
     def test_invalid_params(self):
         for q,x in [('Q00',{}),('Q01',{'start_year':2011,'end_year':2000}),
@@ -237,6 +256,38 @@ class ContractTests(unittest.TestCase):
             self.assertEqual(sum(x['review_count'] for x in ref['Q02']),887 if edition=='sample' else 114985)
             self.assertEqual(sum(x['review_count'] for x in ref['Q07']),1939 if edition=='sample' else 126722)
             self.assertEqual(sum(x['page_count'] for x in ref['Q12']),20)
+
+    def test_v3_frozen_reference_and_date_totals(self):
+        from common import release_pin
+        pin = release_pin('v3')
+        self.assertEqual(pin['version'],'movies-v3')
+        manifest = A/'results/manifests/v3/manifest.json'
+        self.assertEqual(sha(manifest),pin['manifest_sha256'])
+        quality = read(manifest)['quality']
+        self.assertEqual(pin['reviews'],quality['reviews']['review_rows'])
+        self.assertGreater(quality['films_with_release_date'],0)
+        self.assertGreater(quality['role_rows']['starring'],0)
+        labels = read(B/'results/v3/labels.json')
+        self.assertEqual((labels['version'],labels['manifest_sha256'],labels['unique_ids']),
+                         (pin['version'],pin['manifest_sha256'],pin['reviews']))
+        ref = read(A/'results/opengauss/v3/reference_results.json')
+        self.assertEqual(set(ref),set(catalog.BASE_IDS))
+        self.assertTrue(all(row['starring_count'] is None or 0 < row['starring_count'] <= row['movie_count']
+                            for row in ref['Q05']))
+        movie, = (r for r in ref['Q11'] if r['category']=='电影')
+        self.assertEqual(movie['product_count'],quality['products'])
+        self.assertEqual(movie['dedup_reviews'],quality['reviews']['source_rows'])
+        self.assertEqual(sum(r['review_count'] for r in ref['Q12']),quality['reviews']['potter_reviews'])
+        self.assertEqual(sum(r['page_count'] for r in ref['Q12']),quality['potter_pages'])
+        dates = read(A/'results/opengauss/v3/release_dates.json')
+        totals = set()
+        for grain, bound in [('month',12),('quarter',4),('weekday',7)]:
+            periods = [row['period_no'] for row in dates[grain]]
+            self.assertEqual(periods, sorted(set(periods)))
+            self.assertTrue(all(1 <= x <= bound for x in periods))
+            totals.add(sum(row['movie_count'] for row in dates[grain]))
+        self.assertEqual(len(totals),1)
+        self.assertTrue(0 < totals.pop() <= quality['films_with_release_date'])
 
     def test_v2_reference_grains_and_missing_starring(self):
         from common import release_pin

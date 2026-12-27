@@ -38,7 +38,7 @@ def batched(rows: Iterable[dict], size: int):
 
 
 MEMBER_A = Path(__file__).resolve().parents[2] / "member_a"
-VERSIONS = {"sample": "movies-v1-sample", "v1": "movies-v1", "v2": "movies-v2"}
+VERSIONS = {"sample": "movies-v1-sample", "v1": "movies-v1", "v2": "movies-v2", "v3": "movies-v3"}
 EDITIONS = {version: edition for edition, version in VERSIONS.items()}
 
 
@@ -171,9 +171,9 @@ def load_release(release: Path, reset: bool = False, batch_size: int = 2000, opt
         if reset:
             with driver.session(database=database) as session:
                 if session.run("MATCH (d:DataRelease) WHERE d.version <> $version "
-                               "AND (d.dataset='v2' OR $dataset='v2') RETURN d LIMIT 1",
+                               "AND (d.dataset IN ['v2','v3'] OR $dataset IN ['v2','v3']) RETURN d LIMIT 1",
                                version=expected_version, dataset=dataset).single():
-                    raise ValueError("v2 必须使用独立图数据库，不能通过 --reset 覆盖其他版本。")
+                    raise ValueError("v2 和 v3 必须使用独立图数据库，不能通过 --reset 覆盖其他版本。")
                 session.run("MATCH (r:DataRelease) SET r.stage='resetting'").consume()
                 session.run("MATCH (n) CALL { WITH n DETACH DELETE n } IN TRANSACTIONS OF 5000 ROWS").consume()
         schema = Path(__file__).with_name("schema.cypher").read_text(encoding="utf-8")
@@ -219,6 +219,7 @@ def load_release(release: Path, reset: bool = False, batch_size: int = 2000, opt
         _load_csv(driver, database, release, "movies.csv", """
         UNWIND $rows AS x MERGE (m:Movie {work_id:x.work_id})
         SET m += x, m.release_year=toInteger(x.release_year),
+            m.release_date=CASE WHEN x.precision='day' THEN date(x.release_date) ELSE null END,
             m.review_count=toInteger(x.review_count), m.avg_score=toFloat(x.avg_score),
             m.title_lc=toLower(coalesce(x.title,'')), m.original_title_lc=toLower(coalesce(x.original_title,''))
         """, batch_size)

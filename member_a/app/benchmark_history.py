@@ -48,7 +48,7 @@ def _record(file, row, source, local_engine):
 def read_benchmarks(root, engine, edition, version):
     records = []
     rejected = file_errors = 0
-    exchange = root/'exchange'/'v2' if edition == 'v2' else root/'exchange'
+    exchange = root/'exchange'/edition if edition in ('v2','v3') else root/'exchange'
     paths = [('exchange', exchange/'benchmarks.json'),
              ('local', root/'results'/engine/edition/'benchmarks.json')]
     for source, path in paths:

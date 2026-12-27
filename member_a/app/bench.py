@@ -145,7 +145,7 @@ def run(db,edition,runs=5):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--engine',choices=['sqlite','opengauss'],default='opengauss')
-    p.add_argument('--edition',choices=['sample','v1','v2'],default='v1')
+    p.add_argument('--edition',choices=['sample','v1','v2','v3'],default='v1')
     p.add_argument('--runs',type=int,default=5)
     a=p.parse_args()
     if not 3<=a.runs<=30:p.error('3 to 30 repetitions')

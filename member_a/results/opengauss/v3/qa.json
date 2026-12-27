@@ -1,0 +1,390 @@
+{
+  "engine": "opengauss",
+  "release": {
+    "version_id": "movies-v3",
+    "source_hash": "7b05af41e56bebc923089390c6ca3bf2f72edc6d84220725d654aef6a0dd7c5d",
+    "loaded_at": "2026-12-27T15:38:15.378442+00:00",
+    "stage": "optimized"
+  },
+  "tests": {
+    "invalid_release": 0,
+    "starring_without_actor": 0,
+    "orphaned_edition": 0,
+    "missing_page": 0,
+    "bad_credit": 0,
+    "invalid_fact": 0,
+    "missing_body": 0,
+    "wrong_movie_rating": 0,
+    "wrong_product_count": 0,
+    "wrong_edition_rating": 0,
+    "hp_conflict": 0,
+    "audit_count_error": 0,
+    "invalid_review_utc": 0
+  },
+  "counts": {
+    "dim_movie": 15578,
+    "dim_edition": 22213,
+    "dim_genre": 22,
+    "dim_person": 37779,
+    "work_credit": 129993,
+    "movie_genre": 38168,
+    "fact_review": 645456,
+    "review_text": 645456,
+    "hp_work": 8,
+    "hp_evidence": 106,
+    "product_page": 22213,
+    "scope_audit": 6,
+    "load_progress": 10
+  },
+  "negative": {
+    "duplicate": "ERROR:  duplicate key value violates unique constraint \"dim_genre_pkey\"\nDETAIL:  Key (genre)=(Action) already exists.\n",
+    "fk": "ERROR:  insert or update on table \"movie_genre\" violates foreign key constraint \"movie_genre_work_id_fkey\"\nDETAIL:  Key (work_id)=(absent_work) is not present in table \"dim_movie\".\n",
+    "check": "ERROR:  new row for relation \"fact_review\" violates check constraint \"fact_review_score_check\"\nDETAIL:  N/A\n"
+  },
+  "queries": {
+    "Q01": {
+      "params": {
+        "start_year": 2000,
+        "end_year": 2012
+      },
+      "row_count": 13,
+      "first_two": [
+        {
+          "release_year": 2000,
+          "movie_count": 452,
+          "product_count": 676,
+          "review_count": 19315
+        },
+        {
+          "release_year": 2001,
+          "movie_count": 480,
+          "product_count": 656,
+          "review_count": 19143
+        }
+      ]
+    },
+    "Q02": {
+      "params": {
+        "year": 2010,
+        "grain": "month"
+      },
+      "row_count": 12,
+      "first_two": [
+        {
+          "period_no": 1,
+          "review_count": 6195,
+          "avg_score": 4.02
+        },
+        {
+          "period_no": 2,
+          "review_count": 5856,
+          "avg_score": 4.084
+        }
+      ]
+    },
+    "Q03": {
+      "params": {
+        "title": "Harry Potter",
+        "limit": 20
+      },
+      "row_count": 8,
+      "first_two": [
+        {
+          "title": "Harry Potter and the Sorcerer's Stone",
+          "release_year": 2001,
+          "version_count": 3,
+          "review_count": 2,
+          "work_id": "imdb:tt0241527"
+        },
+        {
+          "title": "Harry Potter and the Chamber of Secrets",
+          "release_year": 2002,
+          "version_count": 4,
+          "review_count": 352,
+          "work_id": "imdb:tt0295297"
+        }
+      ]
+    },
+    "Q04": {
+      "params": {
+        "director": "Steven Spielberg",
+        "limit": 20
+      },
+      "row_count": 1,
+      "first_two": [
+        {
+          "canonical_name": "Steven Spielberg",
+          "movie_count": 25,
+          "first_year": 1974,
+          "last_year": 2011,
+          "identity_key": "imdb:nm0000229"
+        }
+      ]
+    },
+    "Q05": {
+      "params": {
+        "actor": "Tom Hanks",
+        "limit": 20
+      },
+      "row_count": 1,
+      "first_two": [
+        {
+          "canonical_name": "Tom Hanks",
+          "movie_count": 33,
+          "starring_count": 33,
+          "identity_key": "imdb:nm0000158"
+        }
+      ]
+    },
+    "Q06": {
+      "params": {
+        "genre": "",
+        "start_year": 1914,
+        "end_year": 2012
+      },
+      "row_count": 22,
+      "first_two": [
+        {
+          "genre": "Drama",
+          "movie_count": 9123,
+          "review_count": 361492
+        },
+        {
+          "genre": "Comedy",
+          "movie_count": 5202,
+          "review_count": 212779
+        }
+      ]
+    },
+    "Q07": {
+      "params": {
+        "year": 2011
+      },
+      "row_count": 5,
+      "first_two": [
+        {
+          "score": 1.0,
+          "review_count": 7693
+        },
+        {
+          "score": 2.0,
+          "review_count": 4977
+        }
+      ]
+    },
+    "Q08": {
+      "params": {
+        "min_score": 4.0,
+        "min_reviews": 100,
+        "limit": 20
+      },
+      "row_count": 20,
+      "first_two": [
+        {
+          "title": "Waking Ned Devine",
+          "release_year": 1998,
+          "avg_score": 4.903448,
+          "review_count": 145,
+          "work_id": "imdb:tt0166396"
+        },
+        {
+          "title": "The Women",
+          "release_year": 1939,
+          "avg_score": 4.875,
+          "review_count": 144,
+          "work_id": "imdb:tt0032143"
+        }
+      ]
+    },
+    "Q09": {
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "row_count": 20,
+      "first_two": [
+        {
+          "actor_a": "Charles Bronson",
+          "actor_b": "Jill Ireland",
+          "movie_count": 11,
+          "id_a": "imdb:nm0000314",
+          "id_b": "imdb:nm0409866"
+        },
+        {
+          "actor_a": "Groucho Marx",
+          "actor_b": "Chico Marx",
+          "movie_count": 9,
+          "id_a": "imdb:nm0000050",
+          "id_b": "imdb:nm0555597"
+        }
+      ]
+    },
+    "Q10": {
+      "params": {
+        "title": "",
+        "start_year": 1990,
+        "end_year": 2012,
+        "genre": "Drama",
+        "actor": "",
+        "director": "",
+        "limit": 20
+      },
+      "row_count": 20,
+      "first_two": [
+        {
+          "title": "Fireproof",
+          "release_year": 2008,
+          "avg_score": 4.46474,
+          "review_count": 865,
+          "work_id": "imdb:tt1129423"
+        },
+        {
+          "title": "The Departed",
+          "release_year": 2006,
+          "avg_score": 4.079572,
+          "review_count": 842,
+          "work_id": "imdb:tt0407887"
+        }
+      ]
+    },
+    "Q11": {
+      "params": {},
+      "row_count": 6,
+      "first_two": [
+        {
+          "category": "待确认",
+          "product_count": 205900,
+          "raw_reviews": 5930857,
+          "valid_reviews": 5883371,
+          "dedup_reviews": 5879323,
+          "quarantine_reviews": 47486
+        },
+        {
+          "category": "电影",
+          "product_count": 22213,
+          "raw_reviews": 1324057,
+          "valid_reviews": 1312707,
+          "dedup_reviews": 1311922,
+          "quarantine_reviews": 11350
+        }
+      ]
+    },
+    "Q12": {
+      "params": {},
+      "row_count": 8,
+      "first_two": [
+        {
+          "work_id": "imdb:tt0241527",
+          "title": "Harry Potter and the Sorcerer's Stone",
+          "release_year": 2001,
+          "version_count": 3,
+          "page_count": 3,
+          "success_count": 3,
+          "snapshot_refs": 3,
+          "verified_snapshots": 0,
+          "review_count": 2
+        },
+        {
+          "work_id": "imdb:tt0295297",
+          "title": "Harry Potter and the Chamber of Secrets",
+          "release_year": 2002,
+          "version_count": 4,
+          "page_count": 4,
+          "success_count": 4,
+          "snapshot_refs": 4,
+          "verified_snapshots": 0,
+          "review_count": 352
+        }
+      ]
+    },
+    "Q13": {
+      "params": {
+        "min_films": 2,
+        "limit": 20
+      },
+      "row_count": 20,
+      "first_two": [
+        {
+          "director": "Woody Allen",
+          "actor": "Mia Farrow",
+          "movie_count": 9,
+          "director_id": "imdb:nm0000095",
+          "actor_id": "imdb:nm0001201"
+        },
+        {
+          "director": "John Ford",
+          "actor": "John Wayne",
+          "movie_count": 9,
+          "director_id": "imdb:nm0000406",
+          "actor_id": "imdb:nm0000078"
+        }
+      ]
+    },
+    "Q14": {
+      "params": {
+        "genre": "Action",
+        "size": "2",
+        "limit": 20
+      },
+      "row_count": 20,
+      "first_two": [
+        {
+          "actor_a": "Roddy McDowall",
+          "actor_b": "Natalie Trundy",
+          "actor_c": null,
+          "movie_count": 3,
+          "attention": 1402,
+          "id_a": "imdb:nm0001522",
+          "id_b": "imdb:nm0874353",
+          "id_c": null
+        },
+        {
+          "actor_a": "Robert Downey Jr.",
+          "actor_b": "Gwyneth Paltrow",
+          "actor_c": null,
+          "movie_count": 2,
+          "attention": 1369,
+          "id_a": "imdb:nm0000375",
+          "id_b": "imdb:nm0000569",
+          "id_c": null
+        }
+      ]
+    }
+  },
+  "scope_totals": "matched",
+  "combined_filter": [
+    "imdb:tt0362227",
+    "imdb:tt0264464",
+    "imdb:tt0120815"
+  ],
+  "three_actor_combos": 20,
+  "enrichment": {
+    "year": 2001,
+    "year_rows": 454,
+    "verified_grains": [
+      "month",
+      "quarter",
+      "weekday"
+    ],
+    "release_dates": 14959,
+    "starring": 51704,
+    "films_with_starring": 13860
+  },
+  "work_grain": {
+    "hanks_works": 33,
+    "director_actor_films": 3,
+    "default_pairs_and_trios": "passed",
+    "potter_reviews": 3325,
+    "first_film_reviews": 2
+  },
+  "q15": {
+    "row_count": 20,
+    "matched": true,
+    "first": {
+      "work_id": "imdb:tt0371746",
+      "title": "Iron Man",
+      "positive_reviews": 610
+    }
+  },
+  "status": "passed"
+}
