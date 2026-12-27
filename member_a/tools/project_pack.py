@@ -23,12 +23,12 @@ def main():
         assert digest(OUT/z['name'])==z['sha256']
     files=set()
     for pattern in [
-        '.gitignore','README.md','start.cmd','app/*.py','tools/*.py','tests/*.py',
+        '.gitignore','README.md','start.cmd','app/*.py','tools/*.py','tests/*.py','tests/*.js',
         'env/*.sh','env/*.sql','env/*.py','env/README.md','sql/*.sql','exchange/README.md',
         'web/*.js','web/*.html','web/*.svg','web/*.css','web/README.md',
         'docs/*.md','docs/*.png','docs/*.svg','docs/query_catalog.json','docs/report.html',
         'results/opengauss/*/*.json','results/opengauss/*/*.jsonl','results/opengauss/*/*.txt',
-        'results/opengauss/browser/*.png','results/comparison_reference.json',
+        'results/opengauss/browser/*.png','results/comparison_reference.json','results/qa_releases.json',
         'results/sqlite/v1/*.json','results/sqlite/sample/*.json',
         'results/manifests/*/manifest.*','results/manifests/*/SHA256SUMS','deliverables/release_verification.json']:
         files.update(f for f in ROOT.glob(pattern) if f.is_file() and f.name!='error.png')

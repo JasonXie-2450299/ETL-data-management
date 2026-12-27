@@ -30,7 +30,7 @@ python -B tools/release.py --verify release/sample
 python -B tools/release.py --verify release/v1
 ~~~
 
-每份目录均有 manifest.json、manifest.csv 和 SHA256SUMS。正式版包含 29 个数据文件，样本含 20 个。若需从上一次作业重新构建，请在含原始数据的独立工程副本按[治理章节](docs/governance.md)运行 python -B tools/release.py 和 python -B tools/release_pack.py。验证已有数据包不需要原始数据库。
+每份目录均有 manifest.json、manifest.csv 和 SHA256SUMS。正式版包含 29 个数据文件，样本含 20 个。若需从上一次作业重新构建，请在含原始数据的独立工程副本按[治理章节](docs/governance.md)运行 python -B tools/release.py 和 python -B tools/release_pack.py。验证已有数据包不需要原始数据库。装载器会在打开可写连接前再次核对版本、数据集、冻结清单摘要、文件集合、列顺序与 SHA-256。缺少任一文件、错放数据包或新增分片都会中止装载。
 
 ### 2　准备 openGauss
 
@@ -55,12 +55,21 @@ wsl.exe -d Ubuntu -- bash env/start-ui.sh 8765
 ~~~
 
 - 新库首次 load 可附加 --pause-after 1。重新执行不带暂停选项的 load 时按分片摘要跳过已提交内容。相同版本下的来源变动会被拒绝。请勿并发装载。
-- 首次 bench 在基线状态测量四条查询，再建索引及两张汇总表，运行全部 14 条查询。已有优化库再测会复用保留的 baseline.json。若需要在另一台电脑重新获取本机基线，请从新实例和同一发布数据开始。勿用其他电脑的基线拼接。
+- 首次 bench 在基线状态测量四条查询，再建索引及两张汇总表，运行全部 14 条查询。基线和优化结果各有独立的环境快照。已有优化库再次计时会获得新的 run_id，保留原基线供核对结果，跨轮或环境条件不同均不计算加速比。需要成对测量时，用同一发布包在空 schema 一次完成两阶段。
 - qa 运行 12 项异常检查、3 项故意错误并回滚、默认查询及边界测试。pair 额外评估临时演员合作汇总，执行后回滚。结果见 [results/opengauss/v1](results/opengauss/v1/)。
 - [sql/queries.sql](sql/queries.sql) 使用命名参数，参数边界、转义和动态条件在 app/catalog.py。实际优化 SQL 和绑定值记录于 [benchmarks.json](results/opengauss/v1/benchmarks.json)。执行计划文件名带 baseline 或 optimized。
 - 希望在正式库之外演示样本时，可使用 wsl.exe -d Ubuntu -- bash env/warehouse.sh serve --edition sample --port 8767。
 
-### 4　可选的校对及浏览器测试
+### 4　回归测试与本地校对
+
+~~~powershell
+python -B -m unittest discover -s tests -v
+node tests/test_history.js
+~~~
+
+Python 测试使用临时库，真实样本续传用例在缺少组内样本包时跳过。Node 测试直接运行页面计时函数，使用的计时值仅用于验证。两个 SQLite 库均已装载时，可执行 `python -B tests/test_qa_releases.py --output results/qa_releases.json`，在临时表上模拟六类异常并核对回滚结果。参见[修复与复测记录](docs/review_fixes.md)。
+
+### 5　可选的校对及浏览器测试
 
 未安装 WSL 时可先用 SQLite 预览样本，脚本会在 var 下建立本地副本。SQLite 不参与三库排名。
 
@@ -82,6 +91,6 @@ python -B tests/compare.py
 
 ## 交接检查
 
-- **B** 按查询目录、UTC 和评分口径用同一数据核对，提交真实测量到 exchange/benchmarks.json。情感标签如启用需另发统一版本。
+- **B** 按查询目录、UTC 和评分口径用同一数据核对，将同一轮 openGauss、Spark、Neo4j 的真实记录及 run_id、phase 一并写入 exchange/benchmarks.json。情感标签如启用需另发统一版本。
 - **C** 接入 [FastAPI 适配器](app/fastapi_adapter.py) 与 [查询目录](docs/query_catalog.json)，对照 [样本结果](results/opengauss/sample/reference_results.json) 及 [全量结果](results/opengauss/v1/reference_results.json)。页面右上角可以切换接口地址。
 - **A** 已提供同版本导出、关系模型、装载、查询、实测、追溯和页面。B、C 真实服务尚未接入，因此界面保留“未连接”和“三库一致性未验证”。分工中的 30% 为建议比例，最终按实际投入确认。

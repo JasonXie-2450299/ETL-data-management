@@ -76,7 +76,7 @@ add('筛选与排除审计','溯源','覆盖全部 ASIN。待确认包含采集�
  'category|最终分类|text product_count|商品数|int raw_reviews|原始评论|int valid_reviews|有效评论|int dedup_reviews|去重有效|int quarantine_reviews|隔离评论|int',
 """SELECT CASE category WHEN 'movie' THEN '电影' WHEN 'tv' THEN '电视作品' WHEN 'collection' THEN '合集'
  WHEN 'non_movie' THEN '明确非电影' WHEN 'other' THEN '其他' ELSE '待确认' END AS category,
- product_count,raw_reviews,valid_reviews,dedup_reviews,quarantine_reviews FROM scope_audit ORDER BY product_count DESC""")
+ product_count,raw_reviews,valid_reviews,dedup_reviews,quarantine_reviews FROM scope_audit ORDER BY product_count DESC, scope_audit.category ASC""")
 add('哈利波特溯源','溯源','按 8 部正传的作品编号核对。快照引用和本次已核验 HTML 分开统计。',[],
  'work_id|作品编号|text title|电影|text release_year|年份|int version_count|版本|int page_count|商品页|int success_count|采集成功|int snapshot_refs|快照引用|int verified_snapshots|已核验原文|int review_count|评论数|int',
  'SELECT work_id,title,release_year,version_count,page_count,success_count,snapshot_refs,verified_snapshots,review_count FROM hp_work ORDER BY release_year,work_id')

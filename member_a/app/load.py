@@ -2,6 +2,8 @@
 import sys,csv,gzip,hashlib,json,time,datetime as dt,itertools,argparse
 from pathlib import Path
 from db import ROOT,VERSION,database,value,statements
+sys.path.insert(0,str(ROOT/'tools'))
+from release import verify
 MAP={'movies':'dim_movie','product_edition':'dim_edition','identity':'dim_person','movie_genre':'movie_genre',
     'work_credit':'work_credit','product_page':'product_page','audit':'scope_audit','harry_potter':'hp_work',
     'harry_potter_evidence':'hp_evidence'}
@@ -42,11 +44,33 @@ def reviews(db,part):
 def exists(db,name):
     if db.engine=='sqlite':return int(value(db,"select count(*) from sqlite_master where type='table' and name=?",(name,)))>0
     return int(value(db,"select count(*) from information_schema.tables where table_schema=? and table_name=?",(db.schema,name)))>0
-def load(db,edition,stop_after=None):
+def preflight(edition):
+    """Fail before opening a writable database. Pin the manifest outside the input package."""
+    if edition not in ('sample','v1'):
+        raise ValueError('Unknown edition')
     release=ROOT/'release'/edition
-    files=[release/(k+'.csv') for k in MAP]+sorted((release/'reviews').glob('part-*.jsonl.gz'))
-    assert len(files)==len(MAP)+(10 if edition=='v1' else 1),files
-    if any(not p.is_file() for p in files):raise FileNotFoundError([p.name for p in files if not p.is_file()])
+    pins=json.loads((ROOT/'deliverables/release_verification.json').read_bytes())
+    matches=[p for p in pins['packages'] if p['edition']==edition]
+    if pins['version']!=VERSION or len(matches)!=1 or not matches[0].get('manifest_sha256'):
+        raise ValueError('Missing or invalid frozen release record for '+edition)
+    manifest=verify(release,edition=edition,manifest_sha256=matches[0]['manifest_sha256'])
+    if manifest['version']!=VERSION:
+        raise ValueError('Unsupported warehouse version')
+    declared=manifest['files']
+    parts=sorted(name for name in declared if name.startswith('reviews/part-') and name.endswith('.jsonl.gz'))
+    names=[k+'.csv' for k in MAP]+parts
+    if len(parts)!=(10 if edition=='v1' else 1) or not set(names)<=declared.keys():
+        raise ValueError('Incomplete warehouse inputs')
+    # Preserve the original fingerprint format so existing checkpoints are reusable.
+    hashes={Path(name).name:declared[name]['sha256'] for name in names}
+    hashes['schema']=digest(ROOT/'sql/01_schema.sql')
+    return release,[release/name for name in parts],hashes
+
+def load(db,edition,stop_after=None):
+    return _load_verified(db,edition,stop_after,preflight(edition))
+
+def _load_verified(db,edition,stop_after,inputs):
+    release,parts,hashes=inputs
     version=VERSION if edition=='v1' else VERSION+'-sample'
     log=ROOT/'results'/db.engine/edition/'load.jsonl'
     log.parent.mkdir(parents=True,exist_ok=True)
@@ -55,8 +79,6 @@ def load(db,edition,stop_after=None):
         with log.open('a',encoding='utf8') as f:f.write(row+'\n')
         print(row,flush=True)
     t=time.monotonic()
-    hashes={p.name:digest(p) for p in files}
-    hashes['schema']=digest(ROOT/'sql/01_schema.sql')
     source_hash=hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest()
     event(status='start',version=version,source_hash=source_hash)
     checkpoint='dimensions'
@@ -76,7 +98,7 @@ def load(db,edition,stop_after=None):
         if len(info)!=1 or info[0]['version_id']!=version or info[0]['source_hash']!=source_hash:
             raise ValueError('Source or schema changed. Keep the existing release and use a new schema.')
         loaded={r['part_name']:r['source_hash'] for r in db.sql('select * from load_progress')}
-        for i,part in enumerate(files[len(MAP):],1):
+        for i,part in enumerate(parts,1):
             checkpoint=part.name
             if part.name in loaded:
                 if loaded[part.name]!=hashes[part.name]:raise ValueError(part.name)
@@ -106,7 +128,8 @@ if __name__=='__main__':
     p.add_argument('--edition',choices=['sample','v1'],default='v1')
     p.add_argument('--pause-after',type=int)
     args=p.parse_args()
+    inputs=preflight(args.edition)
     db=database(args.engine,args.edition,True)
-    try:load(db,args.edition,args.pause_after)
+    try:_load_verified(db,args.edition,args.pause_after,inputs)
     finally:db.close()
 

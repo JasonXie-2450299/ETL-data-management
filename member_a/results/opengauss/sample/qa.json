@@ -3,7 +3,7 @@
   "release": {
     "version_id": "movies-v1-sample",
     "source_hash": "47bbf0c4f55525684036ff57256c6bbda895aad05c147caec31a94b172ee4c2b",
-    "loaded_at": "2026-12-20T07:00:59.871991+00:00",
+    "loaded_at": "2026-12-26T17:48:33.767475+00:00",
     "stage": "optimized"
   },
   "tests": {
@@ -318,6 +318,7 @@
       ]
     }
   },
+  "scope_totals": "matched",
   "three_actor_combos": 20,
   "status": "passed"
 }

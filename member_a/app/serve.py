@@ -1,10 +1,10 @@
 """Loopback-only web adapter. Services for B and C can use the same catalog and execute_one()."""
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit,parse_qs
-from pathlib import Path
-import sys,os,json,time,argparse,re,math,traceback
+import json,time,argparse,re,traceback
 from db import database,ROOT,value,VERSION
-from catalog import BY_ID,public,bind,normalize,validate
+from catalog import public,bind,normalize,validate
+from benchmark_history import read_benchmarks
 WEB=ROOT/'web'
 def execute_one(db,qid,params):
     sql,args=bind(qid,params)
@@ -59,17 +59,7 @@ class Service:
             return dict(version=self.version,rows=rows)
         finally:db.close()
     def benchmarks(self):
-        records=[]
-        for path in [ROOT/'results'/self.engine/self.edition/'benchmarks.json',ROOT/'exchange'/'benchmarks.json']:
-            if not path.is_file():continue
-            d=json.loads(path.read_text(encoding='utf-8-sig'))
-            if d.get('version')!=self.version:continue
-            for row in d['records']:
-                if row['engine'] not in ('opengauss','spark','neo4j',self.engine) or row['query_id'] not in BY_ID:continue
-                if not all(isinstance(row[k],(float,int)) and math.isfinite(row[k]) and row[k]>=0 for k in ['median_ms','mean_ms','runs']) or row['runs']<1:continue
-                row['params']=validate(row['query_id'],row['params'])
-                records.append(row)
-        return dict(version=self.version,records=records)
+        return read_benchmarks(ROOT, self.engine, self.edition, self.version)
 class Handler(BaseHTTPRequestHandler):
     def payload(self,status,body,mime='application/json; charset=utf-8'):
         raw=body if isinstance(body,bytes) else json.dumps(body,ensure_ascii=False,allow_nan=False).encode()

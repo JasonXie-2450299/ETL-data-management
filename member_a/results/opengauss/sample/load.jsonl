@@ -2,3 +2,10 @@
 {"time": "2026-12-20T07:01:03.585563+00:00", "status": "dimensions_committed"}
 {"time": "2026-12-20T07:01:07.017069+00:00", "status": "committed", "part": "part-000.jsonl.gz", "rows": 8285, "elapsed_s": 12.11}
 {"time": "2026-12-20T07:01:07.477357+00:00", "status": "complete", "reviews": 8285, "elapsed_s": 12.57}
+{"time": "2026-12-26T17:48:33.549148+00:00", "status": "start", "version": "movies-v1-sample", "source_hash": "47bbf0c4f55525684036ff57256c6bbda895aad05c147caec31a94b172ee4c2b"}
+{"time": "2026-12-26T17:48:33.932166+00:00", "status": "dimensions_committed"}
+{"time": "2026-12-26T17:48:34.803938+00:00", "status": "committed", "part": "part-000.jsonl.gz", "rows": 8285, "elapsed_s": 1.25}
+{"time": "2026-12-26T17:48:34.873211+00:00", "status": "complete", "reviews": 8285, "elapsed_s": 1.32}
+{"time": "2026-12-26T17:48:36.005967+00:00", "status": "start", "version": "movies-v1-sample", "source_hash": "47bbf0c4f55525684036ff57256c6bbda895aad05c147caec31a94b172ee4c2b"}
+{"time": "2026-12-26T17:48:36.012554+00:00", "status": "reuse", "part": "part-000.jsonl.gz"}
+{"time": "2026-12-26T17:48:36.020932+00:00", "status": "complete", "reviews": 8285, "elapsed_s": 0.02}
