@@ -1,5 +1,6 @@
 """Run C's existing API factory with one eagerly initialized Spark reader."""
 import argparse
+from contextlib import asynccontextmanager
 import os
 import signal
 import sys
@@ -11,8 +12,9 @@ from spark_reader import initialize, spark_reader
 
 
 def create_app(edition):
-    from member_c.api import create_app as create_team
+    from member_c.api import create_app as create_team, spark_edition
     check(edition in ('sample','v1'), 'Team service requires a frozen release')
+    spark_edition(VERSIONS[edition])
     os.environ['MOVIES_B_EDITION'] = edition
     reader = initialize()
     check(reader.version==VERSIONS[edition], 'Restart the service before changing release')
@@ -21,7 +23,18 @@ def create_app(edition):
     except Exception:
         reader.spark.stop()
         raise
-    app.router.add_event_handler('shutdown',reader.spark.stop)
+    # C now supplies a custom lifespan. Preserve graph cleanup and stop Spark too.
+    original_lifespan = app.router.lifespan_context
+
+    @asynccontextmanager
+    async def lifespan(app):
+        try:
+            async with original_lifespan(app) as state:
+                yield state
+        finally:
+            reader.spark.stop()
+
+    app.router.lifespan_context = lifespan
     return app
 
 

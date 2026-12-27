@@ -4,6 +4,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 import time
+from uuid import uuid4
 from urllib.request import Request, urlopen
 
 from common import A,B,VERSIONS,catalog,check,compare,digest,elapsed,equal,read,save,summarize
@@ -81,6 +82,9 @@ def probe(base, edition, name):
 
 def execute(base, edition, config, cases, custom=False):
     version = VERSIONS[edition]
+    phase = config.get('phase')
+    check(phase in ('baseline','optimized'),'Set phase to baseline or optimized for the actual deployment')
+    run_id = f'team-{edition}-{uuid4().hex}'
     fields = (*ENGINES,'hardware','cache')
     check(all(config.get(k) for k in fields),'Record hardware, cache and all engine configurations')
     config = {k:config[k] for k in fields}
@@ -97,7 +101,8 @@ def execute(base, edition, config, cases, custom=False):
     ref = read(A/'results/opengauss'/edition/'reference_results.json')
     raw, records, failures = [], [], []
     started = datetime.now(timezone.utc).isoformat()
-    save(out/'environment.json',dict(started_utc=started,api_counts=counts,manifest_sha256=pkg['manifest_sha256'],
+    run = dict(run_id=run_id,phase=phase,started_utc=started)
+    save(out/'environment.json',dict(**run,api_counts=counts,manifest_sha256=pkg['manifest_sha256'],
          timer='Per-engine query submission until last result fetched. Exclude setup, normalization and HTTP.',
          configuration=config,warmup=1,repeats=5,version=version))
     for qid,p in cases.items():
@@ -105,7 +110,7 @@ def execute(base, edition, config, cases, custom=False):
         req = dict(version=version,query_id=qid,params=params)
         expected = ref[qid] if params==catalog.validate(qid,{}) else None
         attempts, rows = group(lambda r:request(base+'/api/query',r),req,expected)
-        raw.append(dict(**req,started_utc=started,attempts=attempts))
+        raw.append(dict(**req,**run,attempts=attempts))
         records.extend(rows)
         if not rows:
             failures.append(req)
@@ -114,10 +119,10 @@ def execute(base, edition, config, cases, custom=False):
     full = set(cases)==set(catalog.BY_ID) and all(catalog.validate(q,p)==catalog.validate(q,{})
                                                 for q,p in cases.items())
     complete = full and not failures and len(records)==len(catalog.BY_ID)*len(ENGINES)
-    save(out/'benchmarks.json',dict(version=version,started_utc=started,records=records,failures=failures,
-                                     all_defaults_matched=complete))
-    # A's existing local records are loaded separately by Service.benchmarks().
-    save(out/'exchange.json',dict(version=version,records=[r for r in records if r['engine']!='opengauss']))
+    summary = dict(version=version,**run,records=records,failures=failures,all_defaults_matched=complete)
+    save(out/'benchmarks.json',summary)
+    # The page groups by source, run_id and phase. Never fill a gap from local history.
+    save(out/'exchange.json',dict(summary,records=records if complete else []))
     check(not failures,'Failed groups excluded, see raw.json')
 
 

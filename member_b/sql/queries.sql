@@ -62,7 +62,7 @@ SELECT m.title,m.release_year,m.avg_score,m.review_count,m.work_id FROM dim_movi
 -- args = []
 SELECT CASE category WHEN 'movie' THEN '电影' WHEN 'tv' THEN '电视作品' WHEN 'collection' THEN '合集'
  WHEN 'non_movie' THEN '明确非电影' WHEN 'other' THEN '其他' ELSE '待确认' END AS category,
- product_count,raw_reviews,valid_reviews,dedup_reviews,quarantine_reviews FROM scope_audit ORDER BY product_count DESC,scope_audit.category ASC;
+ product_count,raw_reviews,valid_reviews,dedup_reviews,quarantine_reviews FROM scope_audit ORDER BY product_count DESC, scope_audit.category ASC;
 
 -- Q12 哈利波特溯源
 -- args = []

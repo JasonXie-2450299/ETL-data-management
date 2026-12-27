@@ -25,7 +25,7 @@ def query(qid, params, detail=False):
     # Use A's fixed SQL and escaping for the portable joins and filters.
     sql, args = catalog.bind(qid,p)
     if qid=='Q11' and not re.search(r'\bORDER BY\s+product_count\s+DESC\s*,',sql,re.I):
-        sql += ',scope_audit.category ASC'
+        sql += ', scope_audit.category ASC'
     return sql,args
 
 

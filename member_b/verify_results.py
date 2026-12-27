@@ -88,6 +88,11 @@ def team_results(edition, probes=False):
     check(env['manifest_sha256']==pkg['manifest_sha256'] and
           env['api_counts']==dict(movies=qa['works'],products=qa['products'],reviews=pkg['reviews']),'API counts')
     check(all(g['started_utc']==env['started_utc']==bench['started_utc'] for g in raw),'Mixed benchmark runs')
+    if any('run_id' in row or 'phase' in row for row in [env,bench,*raw]):
+        check(env.get('phase') in ('baseline','optimized') and env.get('run_id') and
+              all(row.get('run_id')==env['run_id'] and row.get('phase')==env['phase']
+                  for row in [bench,*raw]),'Run ID or phase mismatch')
+        check(read(dr/'exchange.json')==bench,'Team exchange is incomplete')
     check(env['version']==bench['version'] and env['warmup']==1 and env['repeats']==5,'team settings')
     check(bench['version']==VERSIONS[edition] and bench['all_defaults_matched'] and not bench['failures'],'team status')
     groups = {(r['query_id'],r['engine']):r for r in bench['records']}

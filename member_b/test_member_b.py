@@ -57,7 +57,7 @@ class ContractTests(unittest.TestCase):
                 probe('http://localhost','sample','outage')
 
     def test_team_run_metadata(self):
-        config = dict(hardware='unit',cache='warm',spark='test',neo4j='test',opengauss='test',extra='private')
+        config = dict(hardware='unit',cache='warm',spark='test',neo4j='test',opengauss='test',extra='private',phase='optimized')
         cat = dict(version='movies-v1-sample',mode='compare',queries=[{'id':'Q01'}],
                    stats=dict(movies=8,products=20,reviews=8285))
         response = read(B/'results/team/sample/Q01.json')
@@ -68,6 +68,10 @@ class ContractTests(unittest.TestCase):
             env = read(out/'environment.json')
             summary = read(out/'benchmarks.json')
             self.assertEqual(env['started_utc'],summary['started_utc'])
+            self.assertEqual(summary['phase'],'optimized')
+            self.assertEqual(env['run_id'],summary['run_id'])
+            self.assertTrue(summary['run_id'].startswith('team-sample-'))
+            self.assertEqual(read(out/'exchange.json')['records'],[])
             self.assertEqual(env['started_utc'],read(out/'raw.json')[0]['started_utc'])
             self.assertNotIn('extra',env['configuration'])
             self.assertFalse(summary['all_defaults_matched'])

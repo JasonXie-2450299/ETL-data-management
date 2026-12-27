@@ -67,11 +67,11 @@ python3 charts.py cluster/v1
 
 ## 三库联合运行
 
-本次隔离联测基于 A 的 `e8c80a1`、C 的 `6bbed54` 及 [team-contract.patch](team-contract.patch)。补丁供合并时审阅，B 分支不直接修改 A、C。补丁统一 Q11 并列排序，调整 A 的预热、C 的会话计时边界，并提供页面只读同轮成绩的开关。三个目录都已在集成分支就位时，在**仓库根目录**执行。若检查不通过或对方已有等效改动，逐项核对，避免重复应用。
+以下命令适用于主分支 `0346f24`。A 和 C 已经统一 Q11，并更新了基准页面和 Spark 接入方式。不要再应用 `team-contract.patch` 或设置 `MOVIES_TEAM_BENCHMARKS`。旧补丁只用于追溯此前 A `e8c80a1`、C `6bbed54` 的隔离联测。原报告和已有计时均来自该历史环境。新版 C 的计时包含 Neo4j 会话上下文进出，正式重测前应由小组确认计时边界。
+
+在仓库根目录安装 C 的依赖。
 
 ```bash
-git apply --check member_b/team-contract.patch
-git apply member_b/team-contract.patch
 python3 -m pip install -r member_c/requirements.txt
 ```
 
@@ -79,13 +79,13 @@ python3 -m pip install -r member_c/requirements.txt
 
 ```bash
 # 终端一。用单进程启动 C 的 FastAPI，注册 Spark reader，挂载 A 的页面
-export MOVIES_TEAM_BENCHMARKS="$PWD/results/team/sample/benchmarks.json"
 bash local.sh team_api.py sample --port 8781
 ```
 
 ```bash
 # 终端二。首次复制配置后填写实际环境
 cp -n team-env.example.json work/team-env.json
+# 编辑 work/team-env.json，按实际部署填写 phase 为 baseline 或 optimized，三库阶段必须相同
 python3 team_bench.py sample --probe Q01
 python3 team_bench.py sample --config work/team-env.json --base http://127.0.0.1:8781
 python3 verify_results.py team/sample
@@ -95,7 +95,8 @@ python3 charts.py team/sample
 切换到正式版时，先停止样本服务，再将数据库、环境配置、路径及命令中的 `sample` 全部换为 `v1`。在隔离测试库中停用一个引擎、保留 API 和另两个引擎后执行 `python3 team_bench.py sample --probe outage`，再执行 `python3 verify_results.py team/sample --probes`。探针只发送请求，不会操作数据库进程。正常使用时保持三个服务在线。
 
 - [team_bench.py](team_bench.py) 固定同版、同参数，单次 HTTP 超时 120 秒。逐次检查三库状态、顺序及 A 的默认参考值。失败组不发布成绩。自定义 `--cases work/cases.json` 可传入 `{"Q02":{"year":2010,"grain":"quarter"}}`，输出到版本目录下的 `custom/`，保留默认验收结果。
-- `results/team/<edition>/raw.json` 保存每轮引擎耗时、HTTP 往返、状态与摘要。`benchmarks.json` 是同轮完整表，配合 `environment.json` 与 `chart.html` 使用。设置上述开关后，页面只展示完整、版本正确的 42 条记录。旧版 A 若仅接收 `exchange.json` 中的 Spark、Neo4j 两库成绩，可能沿用更早的 openGauss 计时，不能作为同轮比较。
+- `results/team/<edition>/raw.json` 保存每轮引擎耗时、HTTP 往返、状态与摘要。新测量在开始时统一生成 `run_id`，并记录配置中的 `phase`。完整的默认测试通过后，`benchmarks.json` 和 `exchange.json` 均包含 42 条记录。旧版的 `exchange.json` 只有两个引擎，不能直接沿用。
+- 用 [A 的新版约定](../member_a/docs/api_contract.md)交接。确认三库同版、同阶段且没有失败项后，先备份已有交换文件，再将该轮完整的 `benchmarks.json` 放在 `member_a/exchange/benchmarks.json`，刷新页面。与 C 协调写入顺序，避免覆盖其他轮次。
 
 ## 历史实验
 
