@@ -78,3 +78,11 @@ SELECT p.canonical_name AS actor_a,q.canonical_name AS actor_b,s.canonical_name 
  WHERE g.genre=:genre AND (:size='2' OR c.identity_key IS NOT NULL) GROUP BY a.identity_key,b.identity_key,c.identity_key) x
  JOIN dim_person p ON p.identity_key=x.id_a JOIN dim_person q ON q.identity_key=x.id_b LEFT JOIN dim_person s ON s.identity_key=x.id_c
  ORDER BY x.attention DESC,x.movie_count DESC,x.id_a,x.id_b,x.id_c LIMIT :limit;
+
+-- Q15 正面评价电影
+SELECT m.work_id,m.title,COUNT(*) AS positive_reviews
+ FROM fact_review r JOIN review_sentiment s ON s.logical_review_id=r.logical_review_id
+ JOIN dim_movie m ON m.work_id=r.work_id
+ WHERE s.label='positive' AND s.method_version='en-body-count-v1'
+ GROUP BY m.work_id,m.title HAVING COUNT(*)>=:min_positive
+ ORDER BY positive_reviews DESC,m.work_id ASC LIMIT :limit;

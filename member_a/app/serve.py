@@ -8,6 +8,12 @@ from benchmark_history import read_benchmarks
 WEB=ROOT/'web'
 def execute_one(db,qid,params):
     sql,args=bind(qid,params)
+    if qid=='Q15':
+        from sentiment import loaded
+        edition='sample' if value(db,'select version_id from dw_release')==VERSION+'-sample' else 'v1'
+        if not loaded(db,edition):
+            return dict(engine=db.engine,status='unavailable',elapsed_ms=None,row_count=None,rows=[],
+                        error='请先加载对应版本的评论情感标签。')
     if value(db,'select stage from dw_release')=='optimized':
         from bench import optimized
         sql,args=bind(qid,params,optimized(qid))

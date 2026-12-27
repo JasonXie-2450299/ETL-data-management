@@ -52,6 +52,8 @@ def _checked(engine, req, result):
         return _bad(engine, '引擎标识不匹配')
     if result.get('status') != 'ok':
         state = 'unavailable' if result.get('status') == 'unavailable' else 'error'
+        if state == 'unavailable' and req['query_id'] == 'Q15':
+            return _bad(engine, '请检查引擎连接和同版本的情感标签。', state)
         return _bad(engine, '尚未接入本服务' if state == 'unavailable' else '引擎未能完成查询', state)
     if result.get('version') != req['version'] or result.get('query_id') != req['query_id']:
         return _bad(engine, '引擎数据版本或查询编号不匹配')

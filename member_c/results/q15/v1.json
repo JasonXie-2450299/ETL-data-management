@@ -1,0 +1,64 @@
+{
+  "version": "movies-v1",
+  "reference": "member_b/results/v1/positive.json",
+  "stats": {
+    "movies": 15578,
+    "products": 21918,
+    "people": 43863,
+    "reviews": 1291792
+  },
+  "queries": [
+    {
+      "params": {
+        "min_positive": 1,
+        "limit": 20
+      },
+      "status": "partial",
+      "row_count": 20,
+      "result_sha256": "41f1ec81ac19071a700d8eea86ddb1cda3465d02a382fdb51a4495a8e1d4ef51",
+      "elapsed_ms": {
+        "spark": 14432.6194,
+        "neo4j": 31.618,
+        "sqlite": 10093.362
+      }
+    },
+    {
+      "params": {
+        "min_positive": 3097,
+        "limit": 3
+      },
+      "status": "partial",
+      "row_count": 3,
+      "result_sha256": "c32bd336c9af78cda60668637add63b31693c6f5543434a7e521f659f0e08aff",
+      "elapsed_ms": {
+        "spark": 13275.7676,
+        "neo4j": 9.832,
+        "sqlite": 10652.653
+      }
+    },
+    {
+      "params": {
+        "min_positive": 2000000,
+        "limit": 20
+      },
+      "status": "partial",
+      "row_count": 0,
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "elapsed_ms": {
+        "spark": 13091.8674,
+        "neo4j": 9.837,
+        "sqlite": 13678.802
+      }
+    }
+  ],
+  "spark": {
+    "version": "3.5.6",
+    "master": "local[3]",
+    "labels": 1291792,
+    "distinct_keys": 1291792,
+    "label_mismatches": 0,
+    "csv_sha256": "90875bf3ea374db01a831d27cb58cad0c8139c6477028f076a46c2521b0d3718",
+    "storage": "local temporary views, cached review_sentiment"
+  },
+  "invalid_requests_rejected": 2
+}

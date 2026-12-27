@@ -3,7 +3,7 @@ import json
 import os
 import re
 import threading
-from common import WORK, VERSIONS, catalog, check, read, start_spark, measure
+from common import B, WORK, VERSIONS, catalog, check, read, start_spark, measure
 
 PERIOD = {'month':'month(review_date)', 'quarter':'quarter(review_date)', 'weekday':'weekday(review_date)+1'}
 
@@ -51,10 +51,26 @@ class Reader:
         self.version = meta[0].version
         self.info.update(database=database,manifest_sha256=meta[0].manifest_sha256)
 
+    def labels_ready(self):
+        if not self.spark.catalog.tableExists('review_sentiment'):
+            return False
+        edition = next(e for e,v in VERSIONS.items() if v == self.version)
+        if edition == 'demo':
+            return False
+        ref = read(B/'results'/edition/'labels.json')
+        counts = self.spark.sql("""SELECT label,method_version,count(*) AS n FROM review_sentiment
+                                    GROUP BY label,method_version""").collect()
+        return {(r.label,r.method_version):r.n for r in counts} == {
+            (k,ref['method_version']):v for k,v in ref['labels'].items()}
+
     def execute(self, req, group='api', detail=False):
         check(req['version']==self.version,'数据版本不同')
         qid = req['query_id']
         p = catalog.validate(qid,req['params'])
+        if qid == 'Q15' and not self.labels_ready():
+            return dict(engine='spark',version=self.version,query_id=qid,params=p,
+                        status='unavailable',rows=[],row_count=None,elapsed_ms=None,
+                        error='Spark 缺少同版完整的评论情感标签。'), None
         sql,args = query(qid,p,detail)
         rows,ms,frame = measure(self.spark,lambda:self.spark.sql(sql,args=args),group,qid)
         return dict(engine='spark',version=self.version,query_id=qid,params=p,

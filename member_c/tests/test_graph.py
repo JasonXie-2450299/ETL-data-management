@@ -24,7 +24,7 @@ from member_c import api
 
 class QueryContractTests(unittest.TestCase):
     def test_all_catalog_queries_have_statements(self):
-        self.assertEqual({f"Q{i:02}" for i in range(1, 14)}, set(Q) - {"Q14_PAIR", "Q14_TRIPLE"})
+        self.assertEqual({f"Q{i:02}" for i in range(1, 14)} | {"Q15"}, set(Q) - {"Q14_PAIR", "Q14_TRIPLE"})
         pair, _ = parameters("Q14", {"genre": "Drama", "size": "2", "limit": 10})
         self.assertTrue(pair)
 

@@ -195,7 +195,7 @@ class ContractTests(unittest.TestCase):
             self.assertFalse(group(lambda _:result,req)[1])
 
     def test_query_catalog(self):
-        self.assertEqual(len(catalog.BY_ID),14)
+        self.assertEqual(set(catalog.BY_ID),{f'Q{i:02}' for i in range(1,16)})
         self.assertEqual((B/'sql/queries.sql').read_text(encoding='utf8'),catalog_sql())
         for q in catalog.BY_ID:
             sql,values = query(q,{})
@@ -233,7 +233,7 @@ class ContractTests(unittest.TestCase):
     def test_published_reference_shape(self):
         for edition in ['sample','v1']:
             ref=read(A/'results/opengauss'/edition/'reference_results.json')
-            self.assertEqual(set(ref),set(catalog.BY_ID))
+            self.assertEqual(set(ref),set(catalog.BASE_IDS))
             self.assertEqual(sum(x['review_count'] for x in ref['Q02']),887 if edition=='sample' else 114985)
             self.assertEqual(sum(x['review_count'] for x in ref['Q07']),1939 if edition=='sample' else 126722)
             self.assertEqual(sum(x['page_count'] for x in ref['Q12']),20)
@@ -265,7 +265,7 @@ class ContractTests(unittest.TestCase):
                 k = int(d.strftime('%Y%m%d'))
                 db.execute('INSERT INTO fact_review VALUES (?,?)',(k,row['score']))
                 db.execute('INSERT OR IGNORE INTO dim_day VALUES (?,?,?,?,?)',(k,d.year,d.month,(d.month-1)//3+1,d.isoweekday()))
-        for q in catalog.BY_ID:
+        for q in catalog.BASE_IDS:
             sql,values = catalog.bind(q,{})
             if q=='Q11':
                 sql,args=query(q,{})

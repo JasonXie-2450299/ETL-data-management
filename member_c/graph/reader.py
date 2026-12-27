@@ -66,6 +66,13 @@ class Neo4jReader:
             raise ValueError("请求与 Neo4j 数据版本不一致。")
         version = self.check_version()
         with self.driver.session(database=self.database) as session:
+            if query_id == "Q15":
+                ready = session.run("""MATCH (d:DataRelease {version:$version, sentiment_stage:'complete',
+                                    sentiment_method:'en-body-count-v1'}) RETURN count(d) AS n""",
+                                    version=version).single()["n"]
+                if ready != 1:
+                    return dict(request,engine="neo4j",status="unavailable",elapsed_ms=None,
+                                row_count=None,rows=[],error="Neo4j 尚未装载同版情感标签。")
             start = time.perf_counter_ns()
             raw_rows = session.run(statement, **bound).data()
             elapsed_ms = round((time.perf_counter_ns() - start) / 1_000_000, 3)

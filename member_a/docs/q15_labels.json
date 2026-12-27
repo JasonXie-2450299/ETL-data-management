@@ -1,0 +1,40 @@
+{
+  "sample": {
+    "version": "movies-v1-sample",
+    "manifest_sha256": "21dd8812fc3e3465ca211354c036539fdf9713442a9f63840e45cdcffee8a9c2",
+    "file": "review_sentiment.csv",
+    "bytes": 767741,
+    "sha256": "7a4b76bf556bafb9144f1218441bf8ef960a502f0b56bd9988259c8351fd4b40",
+    "method_version": "en-body-count-v1",
+    "unique_ids": 8285,
+    "labels": {
+      "unknown": 2376,
+      "positive": 4457,
+      "negative": 1025,
+      "neutral": 427
+    },
+    "coverage": 0.713217,
+    "id_set_match": true,
+    "source": "frozen shards in manifest order",
+    "positive_works": 8
+  },
+  "v1": {
+    "version": "movies-v1",
+    "manifest_sha256": "353cc71984a53be296503f3585fd10b81c15572e584bd858840f8634e4c2646b",
+    "file": "review_sentiment.csv",
+    "bytes": 119705275,
+    "sha256": "90875bf3ea374db01a831d27cb58cad0c8139c6477028f076a46c2521b0d3718",
+    "method_version": "en-body-count-v1",
+    "unique_ids": 1291792,
+    "labels": {
+      "positive": 692400,
+      "negative": 167972,
+      "unknown": 360957,
+      "neutral": 70463
+    },
+    "coverage": 0.720577,
+    "id_set_match": true,
+    "source": "frozen shards in manifest order",
+    "positive_works": 13904
+  }
+}

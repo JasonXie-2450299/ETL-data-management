@@ -1,0 +1,135 @@
+{
+  "run_id": "neo4j-5e7d9447f7234df092d4f9288bdfd8b8",
+  "phase": "baseline",
+  "indexes": {},
+  "explain": {
+    "Q15": {
+      "args": {
+        "Order": "positive_reviews DESC, work_id ASC",
+        "planner-impl": "IDP",
+        "Details": "work_id, title, positive_reviews",
+        "planner-version": "5.26",
+        "runtime-version": "5.26",
+        "runtime": "SLOTTED",
+        "Id": 0,
+        "runtime-impl": "SLOTTED",
+        "EstimatedRows": 75.0,
+        "planner": "COST",
+        "version": "5"
+      },
+      "children": [
+        {
+          "args": {
+            "Order": "positive_reviews DESC, work_id ASC",
+            "Details": "m.title AS title",
+            "Id": 1,
+            "EstimatedRows": 75.0
+          },
+          "children": [
+            {
+              "args": {
+                "Order": "positive_reviews DESC, work_id ASC",
+                "Details": "positive_reviews DESC, work_id ASC LIMIT $limit",
+                "Id": 2,
+                "EstimatedRows": 75.0
+              },
+              "children": [
+                {
+                  "args": {
+                    "Details": "cache[m.positive_reviews] AS positive_reviews, m.work_id AS work_id",
+                    "Id": 3,
+                    "EstimatedRows": 6231.200000000001
+                  },
+                  "children": [
+                    {
+                      "args": {
+                        "Details": "cache[m.positive_reviews] >= $min_positive",
+                        "Id": 4,
+                        "EstimatedRows": 6231.200000000001
+                      },
+                      "children": [
+                        {
+                          "args": {
+                            "Details": "m:Movie",
+                            "Id": 5,
+                            "EstimatedRows": 15578.0
+                          },
+                          "identifiers": [
+                            "m"
+                          ],
+                          "operatorType": "NodeByLabelScan@neo4j"
+                        }
+                      ],
+                      "identifiers": [
+                        "m"
+                      ],
+                      "operatorType": "Filter@neo4j"
+                    }
+                  ],
+                  "identifiers": [
+                    "m",
+                    "positive_reviews",
+                    "work_id"
+                  ],
+                  "operatorType": "Projection@neo4j"
+                }
+              ],
+              "identifiers": [
+                "m",
+                "positive_reviews",
+                "work_id"
+              ],
+              "operatorType": "Top@neo4j"
+            }
+          ],
+          "identifiers": [
+            "m",
+            "positive_reviews",
+            "work_id",
+            "title"
+          ],
+          "operatorType": "Projection@neo4j"
+        }
+      ],
+      "identifiers": [
+        "m",
+        "positive_reviews",
+        "work_id",
+        "title"
+      ],
+      "operatorType": "ProduceResults@neo4j"
+    }
+  },
+  "engine": "neo4j",
+  "version": "movies-v1",
+  "measured_at": "2026-12-27T10:45:27.226232+00:00",
+  "warmup_runs": 1,
+  "runs_per_query": 5,
+  "timer": "driver query through full result materialization",
+  "reference": "member_b/results/v1/positive.json",
+  "records": [
+    {
+      "run_id": "neo4j-5e7d9447f7234df092d4f9288bdfd8b8",
+      "phase": "baseline",
+      "engine": "neo4j",
+      "version": "movies-v1",
+      "query_id": "Q15",
+      "params": {
+        "min_positive": 1,
+        "limit": 20
+      },
+      "median_ms": 27.527,
+      "mean_ms": 47.851,
+      "min_ms": 24.605,
+      "max_ms": 125.86,
+      "runs": 5,
+      "elapsed_ms": [
+        125.86,
+        36.01,
+        25.251,
+        24.605,
+        27.527
+      ]
+    }
+  ]
+}

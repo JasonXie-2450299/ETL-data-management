@@ -1,7 +1,7 @@
 """Read-back assertions, negative constraint tests inside rollback, and all catalog queries."""
 import argparse,hashlib,json
 from db import ROOT,VERSION,database,value,split_sql
-from catalog import bind,normalize,validate,BY_ID
+from catalog import bind,normalize,validate,BASE_IDS
 from bench import optimized,write
 
 def check_scope(db,edition):
@@ -61,7 +61,7 @@ def audit(db,edition):
     def fetch(qid,params):
         return normalize(qid,db.sql(*bind(qid,params,optimized(qid) if run['stage']=='optimized' else None)))
     defaults={}
-    for qid in BY_ID:
+    for qid in BASE_IDS:
         rows=fetch(qid,{})
         assert sample or len(rows)>0,qid
         defaults[qid]=rows

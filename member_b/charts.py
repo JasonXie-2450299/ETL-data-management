@@ -68,10 +68,10 @@ def build(target):
         note = data['version'] + (' · 本地验证集 · 8 部作品 / 14 个商品 / 5,810 条评论' if target=='demo' else '')
         if team:
             check(data.get('all_defaults_matched') and not data['failures'] and
-                  len(data['records'])==3*len(catalog.BY_ID),'Run all default queries successfully first')
+                  len(data['records'])==3*len(catalog.BASE_IDS),'Run all default queries successfully first')
             env = read(root/'environment.json')
             check(all(env[k]==data[k] for k in ('version','run_id','phase','started_utc')),'Wrong environment')
-            note += f" · {len(catalog.BY_ID)} 项查询全部一致 · {env['configuration']['hardware']}"
+            note += f" · {len(catalog.BASE_IDS)} 项查询全部一致 · {env['configuration']['hardware']}"
             note += f" · {data['phase']} · 轮次 {data['run_id']}"
         elif target.startswith('cluster/'):
             note += ' · 单机双执行器 · HDFS 双副本'

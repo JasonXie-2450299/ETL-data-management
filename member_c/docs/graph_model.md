@@ -43,4 +43,8 @@
 
 验收工具校验唯一的发布记录、完成状态、文件内容指纹、11 类业务节点及 9 类关系数量。SourcePage 按商品页和候选证据的 ASIN 并集计数，只有匹配到已入库电影的证据才建立 EVIDENCE_FOR。缺少用户编号的评论不创建 WROTE。总量核对不能发现数量相抵的错连，建议另抽查原始 ASIN 和作品编号。
 
-当前正式数据包不在此目录，且没有本机 Neo4j 实例。因此这里提供的是可复现的模型与导入实现，实测装载和性能结果须在获得同版数据包并连接 Neo4j 后生成。
+## Q15 正面评价电影
+
+按逻辑评论键匹配 Review.review_id，写入 Review.sentiment。标签导入过程中 DataRelease.sentiment_stage 为 loading。校验四类数量后，沿 Review → Product ← Edition ← Movie 先按商品汇总正面评论，再按电影求和。写入 Movie.positive_reviews，检查汇总守恒，并在同一事务标记 complete、方法版本及 CSV 摘要。失败后可用同一包重跑，未完成时 Q15 不对外提供结果。查询只扫描电影并排序，预处理代价单独发生。
+
+正式版 Q15 的[执行计划与五轮记录](../results/q15/neo4j.json)独立于原 Q01–Q14 实验。详见[接入与验收](../../docs/Q15情感标签接入与验收.md)。

@@ -45,7 +45,7 @@
 * **评论与评分**　只纳入有效、同 ASIN 八字段完全相同折叠后的逻辑评论，保留最早原始序号。不同 ASIN 不按相似文本去重。未展开合集。score 在 1 到 5 之间。0/0 的 helpfulness_ratio 为空。均分为总分除以去重评论数，正式电影表存 6 位小数。Q08 采用该精度，比较含等号。没有评论时数量为 0、均分为 null，31 部无评论作品仍保留。
 * **演职与主演**　导演、演员以导演或演员证据入库。演员关系按 actor 统计，角色顺序只代表来源署名位置。本次没有 IMDb 主演次序或真实 starring 标记。Q05 参演按不同作品计，主演结果为 null，不以零或前三名代替。若三人决定使用近似角色，另发带依据和算法版本的映射，不覆盖原始角色。
 * **合作与关注度**　同一作品的演员身份键按字节序递增组成二人或三人组合，每部作品每组至多一票。导演与演员组合有方向，排除相同身份。热度取入选类型内组合各作品的去重评论数之和，不乘以商品、类型或署名数量。
-* **情感**　B 尚未提供统一标签。保留 review_sentiment 接口，键为 logical_review_id，列 label 取 positive、negative、neutral、unknown，method_version 标出规则版本。空文本无可靠信号记 unknown。收到同版标签前禁用情感排行，不用星级代替文本判断。
+* **情感**　Q15 使用 B 的 `en-body-count-v1`。每个 logical_review_id 对应一条 review_sentiment，label 取 positive、negative、neutral、unknown，method_version 标出规则版本。空文本或未命中词典记 unknown。按正文判定，星级不参与。详见[标签同步与验收](../../docs/Q15情感标签接入与验收.md)。
 * **溯源**　固定正传 8 个 IMDb 作品键保存在清单的 potter_work_ids。按 edition_id 计挂牌版本、ASIN 计商品页。历史引用有快照路径或哈希也不能代表本次读过原字节。第一部两个页面见 Q12。分类和映射的来源行、规则、证据见 [治理报告](governance.md)。
 
 ## 4　查询与计时

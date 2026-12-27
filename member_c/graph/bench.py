@@ -1,7 +1,6 @@
 """Run the shared Q01–Q14 catalog and export benchmark records.
 
-Every timed answer is compared with member A's reference result of the same
-data version before a record is written.
+Use A's reference for the original catalog and B's Spark result for optional Q15.
 """
 from __future__ import annotations
 
@@ -19,7 +18,7 @@ APP = ROOT / "member_a" / "app"
 if str(APP) not in sys.path:
     sys.path.insert(0, str(APP))
 
-from catalog import BY_ID
+from catalog import BASE_IDS, BY_ID
 from fastapi_adapter import _checked, _same
 from .reader import Neo4jReader
 
@@ -80,7 +79,12 @@ def benchmark(dataset: str, runs: int, query_ids: list[str] | None = None, reade
     catalog_path = ROOT / "member_a" / "docs" / "query_catalog.json"
     queries = json.loads(catalog_path.read_text(encoding="utf-8"))
     reference = reference_results(dataset, edition)
-    chosen = set(query_ids or [q["id"] for q in queries])
+    chosen = set(query_ids or BASE_IDS)
+    source = f"member_a/results/opengauss/{edition}/reference_results.json"
+    if "Q15" in chosen:
+        q15 = f"member_b/results/{edition}/positive.json"
+        reference["Q15"] = json.loads((ROOT / q15).read_bytes())
+        source = q15 if chosen == {"Q15"} else {"base": source, "Q15": q15}
     known = {q["id"] for q in queries}
     if not chosen or chosen - known:
         raise ValueError(f"未知查询编号：{sorted(chosen - known)}")
@@ -126,7 +130,7 @@ def benchmark(dataset: str, runs: int, query_ids: list[str] | None = None, reade
         "run_id": run_id, "phase": phase or "unspecified", "indexes": indexes, "explain": plans,
         "engine": "neo4j", "version": dataset, "measured_at": datetime.now(timezone.utc).isoformat(),
         "warmup_runs": 1, "runs_per_query": runs, "timer": "driver query through full result materialization",
-        "reference": f"member_a/results/opengauss/{edition}/reference_results.json",
+        "reference": source,
         "records": records,
     }
 

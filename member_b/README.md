@@ -44,7 +44,7 @@ bash local.sh query.py v1 Q14 '{"genre":"Adventure","size":"3"}'
 1. [warehouse.py](warehouse.py) 校验清单 SHA-256，调用 A 的校验器检查发布文件。按字符串读取 CSV，按显式类型读评论分片。每次装载创建独立 Hive 库。[分层定义](sql/model.sql)和[质量检查](sql/checks.sql)通过后，写入 `release_info` 和 `work/<edition>.json`。装载失败保持原指针。
 2. [bench.py](bench.py) 执行 [14 条查询](sql/queries.sql)，Q01、Q02、Q07 另跑明细基线。每组预热 1 次，测量 5 次，逐次核对 A 的同版有序结果。参数和 SQL 随记录保存。查询契约见 [A 的目录](../member_a/docs/query_catalog.json)与 [Spark 适配器](spark_reader.py)。
 3. `results/<edition>/` 保存质量报告、Hive 地址和文件清单、实测环境、各轮耗时、执行计划、默认结果、阶段及测试记录。核对版本、库名、应用 ID 和 `tests.json`，避免把失败重跑前的旧图表作为本轮成绩。
-4. [export_labels.py](export_labels.py) 重新检查评论分片哈希，将全部逻辑评论键与标签逐条对账，生成 `work/exchange/movies-v1[-sample]/review_sentiment.csv` 和 `manifest.json`。可单独运行 `bash local.sh export_labels.py v1`。A、C 私下接收同版文件，按 `logical_review_id` 关联。Git 仅保留[样本回执](results/sample/labels.json)和[正式回执](results/v1/labels.json)。正式包的 `ads_positive` 结果见 [positive.json](results/v1/positive.json)，不计入三库 14 项。
+4. [export_labels.py](export_labels.py) 重新检查评论分片哈希，将全部逻辑评论键与标签逐条对账，生成 `work/exchange/movies-v1[-sample]/review_sentiment.csv` 和 `manifest.json`。可单独运行 `bash local.sh export_labels.py v1`。A、C 私下接收同版文件，按 `logical_review_id` 关联。Git 仅保留[样本回执](results/sample/labels.json)和[正式回执](results/v1/labels.json)。正式包的 `ads_positive` 结果见 [positive.json](results/v1/positive.json)。[Q15](../docs/Q15情感标签接入与验收.md) 与原 14 项分开验收。缺少私发 CSV 时可用 `python rebuild_labels.py v1` 从冻结包重建。
 
 ## 验证 HDFS 与执行器
 

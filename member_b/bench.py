@@ -48,7 +48,7 @@ def bench(edition):
     reference = read(A/'results/opengauss'/edition/'reference_results.json') if edition!='demo' else None
     try:
         save(out/'environment.json',reader.info)
-        for qid in catalog.BY_ID:
+        for qid in catalog.BASE_IDS:
             params = catalog.validate(qid,{})
             req = dict(version=reader.version,query_id=qid,params=params)
             for detail in ([False,True] if qid in ('Q01','Q02','Q07') else [False]):

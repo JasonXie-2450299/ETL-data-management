@@ -2,6 +2,10 @@
 
 组员 A 提供只读的关系库查询和静态页面。组员 C 可把关系库函数接入已有 FastAPI，或在此处提供的 FastAPI 上注册另外两个引擎。两条路径共用 app/serve.py 的 Service 和 app/catalog.py 的参数及列定义。浏览器只发送查询编号、业务参数和版本号，不传 SQL、数据库地址或账号。
 
+## Q15 正面评价电影
+
+向 `POST /api/query` 提交 `{"version":"movies-v1","query_id":"Q15","params":{"min_positive":1,"limit":20}}`。两个参数均为可选整数，范围分别为 1–2,000,000 和 1–200。样本使用 movies-v1-sample。按 positive_reviews 降序、work_id 升序返回 work_id、title、positive_reviews。缺少同版标签的引擎返回 unavailable，成功查无结果返回 ok 和空数组。离线 SQLite 无法替代 openGauss 参与 matched 判定。详见[验收说明](../../docs/Q15情感标签接入与验收.md)。
+
 ## 启动和接入
 
 以下命令均从 member_a 目录执行。使用已装载的数据库。Python 标准库版可单独运行，不依赖 FastAPI。

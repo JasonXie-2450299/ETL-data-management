@@ -46,4 +46,10 @@ assert.match(render(team),/已排除 2 条无效记录/);
 vm.runInContext('tab="now";timings()',context);
 assert.deepEqual(numbers(),[7]);
 assert.doesNotMatch(elements.timings.innerHTML,/已排除|轮次/);
-console.log('Benchmark display checks passed.');
+context.q15 = JSON.parse(fs.readFileSync(path.join(__dirname,"../docs/query_catalog.json"),"utf8"))
+  .find(item=>item.id==="Q15");
+context.movies = JSON.parse(fs.readFileSync(path.join(__dirname,"../../member_b/results/v1/positive.json"),"utf8"));
+vm.runInContext('q=q15;columns=q.columns;engine="neo4j";data={results:[{engine,rows:movies}]};chart()',context);
+assert.equal(elements.metric.value,"positive_reviews");
+assert.match(elements.chart.innerHTML,/The Departed/);
+console.log("Benchmark display and Q15 chart checks passed.");

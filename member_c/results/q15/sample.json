@@ -1,0 +1,61 @@
+{
+  "version": "movies-v1-sample",
+  "reference": "member_b/results/sample/positive.json",
+  "stats": {
+    "movies": 8,
+    "products": 20,
+    "people": 25,
+    "reviews": 8285
+  },
+  "queries": [
+    {
+      "params": {
+        "min_positive": 1,
+        "limit": 20
+      },
+      "status": "partial",
+      "row_count": 8,
+      "result_sha256": "4f6af6fecd29a7e197d6275683379896d5591fb99cdf51680f364d34b0320b6f",
+      "elapsed_ms": {
+        "spark": 2465.9978,
+        "sqlite": 22.677
+      }
+    },
+    {
+      "params": {
+        "min_positive": 802,
+        "limit": 3
+      },
+      "status": "partial",
+      "row_count": 3,
+      "result_sha256": "85e617fc224ae5f8c6b26ad44efee604312538660e4267d51e1dc7081fda7e5a",
+      "elapsed_ms": {
+        "spark": 1159.9702,
+        "sqlite": 24.832
+      }
+    },
+    {
+      "params": {
+        "min_positive": 2000000,
+        "limit": 20
+      },
+      "status": "partial",
+      "row_count": 0,
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "elapsed_ms": {
+        "spark": 939.1941,
+        "sqlite": 31.226
+      }
+    }
+  ],
+  "spark": {
+    "version": "3.5.6",
+    "master": "local[3]",
+    "labels": 8285,
+    "distinct_keys": 8285,
+    "label_mismatches": 0,
+    "csv_sha256": "7a4b76bf556bafb9144f1218441bf8ef960a502f0b56bd9988259c8351fd4b40",
+    "storage": "local temporary views, cached review_sentiment"
+  },
+  "invalid_requests_rejected": 2
+}

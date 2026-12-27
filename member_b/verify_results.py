@@ -43,7 +43,7 @@ def spark_results(scope):
           labels['unique_ids']==sum(qa['labels'].values())==pkg['reviews'] and labels['labels']==qa['labels'],'labels')
     check(tests['status']=='passed' and tests['opengauss_reference']=='matched' and
           len(stages)==tests['stage_count']>0 and all(s['app_id']==env['app_id']==tests['app_id'] for s in stages),'event file')
-    check(not bench['failures'] and len(bench['records'])==len(catalog.BY_ID)
+    check(not bench['failures'] and len(bench['records'])==len(catalog.BASE_IDS)
           and set(expected)==set(answers)=={r['query_id'] for r in bench['records']},'query coverage')
     baseline = read(dr/'baseline.json')
     check(sorted(r['query_id'] for r in baseline)==['Q01','Q02','Q07'],'baseline')
@@ -72,7 +72,7 @@ def spark_results(scope):
 def verify_acceptance(dr, env, pkg, manifest):
     page = read(dr/'page_qa.json')
     check(all(page[k]==env[k] for k in ('version','run_id','phase')) and
-          page['homepage_status']==200 and page['exchange_matches']==len(catalog.BY_ID)*len(ENGINES)
+          page['homepage_status']==200 and page['exchange_matches']==len(catalog.BASE_IDS)*len(ENGINES)
           and page['file_errors']==page['rejected']==0,'Page benchmark history')
     gauss = read(dr/'opengauss_qa.json')
     check(gauss['version']==env['version'] and gauss['phase']==env['phase']
@@ -121,8 +121,8 @@ def team_results(edition, probes=False, full=False):
     check(env['version']==bench['version'] and env['warmup']==1 and env['repeats']==5,'team settings')
     check(bench['version']==VERSIONS[edition] and bench['all_defaults_matched'] and not bench['failures'],'team status')
     groups = {(r['query_id'],r['engine']):r for r in bench['records']}
-    check(len(groups)==len(bench['records'])==len(catalog.BY_ID)*len(ENGINES),'engine coverage')
-    check(len(raw)==len(catalog.BY_ID) and {g['query_id'] for g in raw}==set(catalog.BY_ID),'raw cases')
+    check(len(groups)==len(bench['records'])==len(catalog.BASE_IDS)*len(ENGINES),'engine coverage')
+    check(len(raw)==len(catalog.BASE_IDS) and {g['query_id'] for g in raw}==set(catalog.BASE_IDS),'raw cases')
     for g in raw:
         q = g['query_id']
         attempts = g['attempts']

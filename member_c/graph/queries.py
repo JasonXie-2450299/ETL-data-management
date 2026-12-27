@@ -1,6 +1,12 @@
 """Fixed, parameterized Cypher statements following the shared query catalog."""
 
 Q = {
+    "Q15": """
+    MATCH (m:Movie)
+    WHERE m.positive_reviews >= $min_positive
+    RETURN m.work_id AS work_id, m.title AS title, m.positive_reviews AS positive_reviews
+    ORDER BY positive_reviews DESC, work_id ASC LIMIT $limit
+    """,
     "Q01": """
     MATCH (m:Movie)
     WHERE m.release_year >= $start_year AND m.release_year <= $end_year

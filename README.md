@@ -11,9 +11,10 @@ ETL数据管理
 |---|---|
 | 数据导出与校验 | [脚本](member_a/tools/) · [样本清单](member_a/results/manifests/sample/manifest.csv) · [正式清单](member_a/results/manifests/v1/manifest.csv) |
 | 关系库 | [ER 图与数据字典](member_a/docs/model.md) · [建表与查询](member_a/sql/) · [部署说明](member_a/env/README.md) |
-| 查询与联调 | [页面使用说明](member_a/web/README.md) · [14 个查询定义](member_a/docs/query_catalog.json) · [FastAPI 适配器](member_a/app/fastapi_adapter.py) |
+| 查询与联调 | [页面使用说明](member_a/web/README.md) · [15 个查询定义](member_a/docs/query_catalog.json) · [FastAPI 适配器](member_a/app/fastapi_adapter.py) |
+| Q15 正面评价电影 | [标签同步、查询与验收](docs/Q15情感标签接入与验收.md) · [独立实测记录](member_c/results/q15/) · 原三库基准仍覆盖 Q01–Q14 |
 | 测试与报告 | [性能实验](member_a/docs/relational_report.md) · [治理与溯源](member_a/docs/governance.md) · [执行计划与实测记录](member_a/results/opengauss/v1/) |
-| 组员 C 交付 | [Neo4j 图模型与优化](member_c/docs/graph_model.md) · [Neo4j 导入、Q01–Q14、质量校验和 FastAPI 接入](member_c/README.md) |
+| 组员 C 交付 | [Neo4j 图模型与优化](member_c/docs/graph_model.md) · [Neo4j 导入、Q01–Q15、质量校验和 FastAPI 接入](member_c/README.md) |
 | 审核反馈 | [A1–A6 修复与复测记录](member_a/docs/review_fixes.md) · [同轮计时文件约定](member_a/exchange/README.md) |
 
 ### 使用样本预览
@@ -24,6 +25,8 @@ ETL数据管理
 cd member_a
 python -B tools/release.py --verify release/sample
 python -B app/load.py --engine sqlite --edition sample
+python -B ../member_b/rebuild_labels.py sample
+python -B app/sentiment.py --engine sqlite --edition sample
 python -B app/serve.py --engine sqlite --edition sample --port 8781
 ```
 

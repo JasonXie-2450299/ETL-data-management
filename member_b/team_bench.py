@@ -64,7 +64,7 @@ def check_history(data, web):
     check(web['version']==data['version'] and web['rejected']==web['file_errors']==0,
           'Wrong page version or rejected records')
     check(data.get('all_defaults_matched') and data['run_id'] and not data['failures'],'Incomplete team run')
-    keys = {(q,e) for q in catalog.BY_ID for e in ENGINES}
+    keys = {(q,e) for q in catalog.BASE_IDS for e in ENGINES}
     actual = [r for r in web['records'] if r['source']=='exchange' and r['run_id']==data['run_id']
               and r['phase']==data['phase']]
     fields = ('version','params','median_ms','mean_ms','runs')
@@ -128,6 +128,8 @@ def execute(base, edition, config, cases, custom=False):
     if custom:
         out = out/'custom'
     ref = read(A/'results/opengauss'/edition/'reference_results.json')
+    if 'Q15' in cases:
+        ref['Q15'] = read(B/'results'/edition/'positive.json')
     raw, records, failures = [], [], []
     started = datetime.now(timezone.utc).isoformat()
     run = dict(run_id=run_id,phase=phase,started_utc=started)
@@ -145,9 +147,9 @@ def execute(base, edition, config, cases, custom=False):
             failures.append(req)
         save(out/'raw.json',raw)
         print(qid, 'matched' if rows else 'failed',flush=True)
-    full = set(cases)==set(catalog.BY_ID) and all(catalog.validate(q,p)==catalog.validate(q,{})
+    full = set(cases)==set(catalog.BASE_IDS) and all(catalog.validate(q,p)==catalog.validate(q,{})
                                                 for q,p in cases.items())
-    complete = full and not failures and len(records)==len(catalog.BY_ID)*len(ENGINES)
+    complete = full and not failures and len(records)==len(catalog.BASE_IDS)*len(ENGINES)
     summary = dict(version=version,**run,records=records,failures=failures,all_defaults_matched=complete)
     save(out/'benchmarks.json',summary)
     # The page groups by source, run_id and phase. Never fill a gap from local history.
@@ -169,6 +171,6 @@ if __name__=='__main__':
             p.error('--probe does not use --cases')
         probe(args.base.rstrip('/'),args.edition,args.probe)
         raise SystemExit(0)
-    cases = read(args.cases) if args.cases else {q:{} for q in catalog.BY_ID}
+    cases = read(args.cases) if args.cases else {q:{} for q in catalog.BASE_IDS}
     check(isinstance(cases,dict) and cases,'Empty cases')
     execute(args.base.rstrip('/'),args.edition,read(args.config),cases,custom=args.cases is not None)

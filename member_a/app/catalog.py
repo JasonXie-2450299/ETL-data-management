@@ -98,6 +98,17 @@ add('类型内演员组合','人物','以合作电影的去重评论总数衡量
  WHERE g.genre=:genre AND (:size='2' OR c.identity_key IS NOT NULL) GROUP BY a.identity_key,b.identity_key,c.identity_key) x
  JOIN dim_person p ON p.identity_key=x.id_a JOIN dim_person q ON q.identity_key=x.id_b LEFT JOIN dim_person s ON s.identity_key=x.id_c
  ORDER BY x.attention DESC,x.movie_count DESC,x.id_a,x.id_b,x.id_c LIMIT :limit""")
+# Existing versioned QA and comparison runs cover exactly these fourteen queries.
+BASE_IDS=tuple(q['id'] for q in queries)
+add('正面评价电影','评论','按正面评论数降序，同数按作品编号升序。英文正文中正面词出现次数超过负面词即为正面。未命中词典的评论不计入，星级不参与判断。',
+ [num('min_positive','最少正面评论数',1,1,2000000),lim],
+ 'work_id|作品编号|text title|电影|text positive_reviews|正面评论数|int',
+"""SELECT m.work_id,m.title,COUNT(*) AS positive_reviews
+ FROM fact_review r JOIN review_sentiment s ON s.logical_review_id=r.logical_review_id
+ JOIN dim_movie m ON m.work_id=r.work_id
+ WHERE s.label='positive' AND s.method_version='en-body-count-v1'
+ GROUP BY m.work_id,m.title HAVING COUNT(*)>=:min_positive
+ ORDER BY positive_reviews DESC,m.work_id ASC LIMIT :limit""")
 BY_ID={q['id']:q for q in queries}
 def public():
     return [{k:v for k,v in q.items() if k!='sql'} for q in queries]

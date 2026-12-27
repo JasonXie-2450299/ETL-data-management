@@ -1,7 +1,7 @@
 """Reproducible timings and plans on the same frozen schema. Guards against re-labelling an optimized run as a baseline."""
 import argparse,time,datetime as dt,statistics,hashlib,platform,os,json,sys,uuid
 from db import ROOT,database,value,statements
-from catalog import BY_ID,bind,validate,normalize
+from catalog import BASE_IDS,BY_ID,bind,validate,normalize
 FAST={
 'Q01':"""SELECT release_year,movie_count,product_count,review_count FROM agg_release_year
  WHERE release_year BETWEEN :start_year AND :end_year ORDER BY release_year""",
@@ -126,7 +126,7 @@ def run(db,edition,runs=5):
     if current['stage']!='optimized' or current['version_id']!=version or current['source_hash']!=info['source_hash']:
         raise ValueError('Release changed during optimization')
     optimized_env=environment(db,current,run_id,'optimized',runs)
-    after=measure('optimized',list(BY_ID))
+    after=measure('optimized',list(BASE_IDS))
     pairs=[]
     for old in before:
         new=next(x for x in after if x['query_id']==old['query_id'])

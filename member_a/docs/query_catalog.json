@@ -1029,5 +1029,48 @@
         "type": "text"
       }
     ]
+  },
+  {
+    "id": "Q15",
+    "name": "正面评价电影",
+    "group": "评论",
+    "description": "按正面评论数降序，同数按作品编号升序。英文正文中正面词出现次数超过负面词即为正面。未命中词典的评论不计入，星级不参与判断。",
+    "params": [
+      {
+        "key": "min_positive",
+        "label": "最少正面评论数",
+        "default": 1,
+        "type": "number",
+        "min": 1,
+        "max": 2000000,
+        "step": 1
+      },
+      {
+        "key": "limit",
+        "label": "最多返回",
+        "default": 20,
+        "type": "number",
+        "min": 1,
+        "max": 200,
+        "step": 1
+      }
+    ],
+    "columns": [
+      {
+        "key": "work_id",
+        "label": "作品编号",
+        "type": "text"
+      },
+      {
+        "key": "title",
+        "label": "电影",
+        "type": "text"
+      },
+      {
+        "key": "positive_reviews",
+        "label": "正面评论数",
+        "type": "int"
+      }
+    ]
   }
 ]

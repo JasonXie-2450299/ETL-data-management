@@ -31,7 +31,7 @@ const timeText = v=>asNumber(v)?Number(v).toLocaleString("en-US",{minimumFractio
 const val = v=>v==null||v===""?"—":typeof v==="number"?num(v):String(v);
 const stable = obj=>JSON.stringify(Object.keys(obj||{}).sort().map(k=>[k,String(obj[k])]));
 const isNumeric=c=>["int","integer","number","float","decimal","real"].includes(c.type);
-const queryIcons=["calendar","clock","movie","camera","person","tag","chart","star","people","filter","audit","wand","link","people"];
+const queryIcons=["calendar","clock","movie","camera","person","tag","chart","star","people","filter","audit","wand","link","people","check"];
 const E={sqlite:"SQLite",opengauss:"openGauss",spark:"Spark SQL",neo4j:"Neo4j"};
 const targets=["opengauss","spark","neo4j"];
 const colors={opengauss:"#3f75c6",spark:"#e27832",neo4j:"#1b9687",sqlite:"#667891"};
@@ -208,7 +208,8 @@ async function execute(){
     $("engine").innerHTML=usable.map(r=>'<option value="'+esc(r.engine)+'">'+esc(E[r.engine])+(r.engine==="sqlite"?" · 本地":"")+"</option>").join("");
     $("result").hidden=!usable.length;
     if(!usable.length){
-      const msg=data.results.find(r=>r.error&&r.status==="error")?.error||"没有可用的查询引擎。";
+      const msg=q.id==="Q15"?"正面评价查询不可用，请确认已加载同版本的情感标签并检查引擎连接。":
+        data.results.find(r=>r.error&&r.status==="error")?.error||"没有可用的查询引擎。";
       notice(String(msg),true);
     } else {
       recent.unshift({id:q.id,name:q.name,params,time:new Date().toLocaleTimeString("zh-CN"),total:usable[0].row_count??usable[0].rows.length});
@@ -311,7 +312,7 @@ function chart(){
   if(items.length===1||!opts.length){
     box.innerHTML=facts((opts.length?opts:columns).slice(0,4).map(c=>[c.label,items[0][c.key]]))+'<p class="note">'+esc(val(items[0][dim.key]))+'</p>';return;
   }
-  const preferred={Q03:"version_count",Q08:"avg_score",Q14:"attention"}[q.id];
+  const preferred={Q03:"version_count",Q08:"avg_score",Q14:"attention",Q15:"positive_reviews"}[q.id];
   if(!opts.some(c=>c.key===metric))metric=opts.find(c=>c.key===preferred)?.key||opts.find(c=>["movie_count","review_count","product_count"].includes(c.key))?.key||opts[0].key;
   select.innerHTML=opts.map(c=>'<option value="'+esc(c.key)+'">'+esc(c.label)+'</option>').join("");
   select.value=metric;select.hidden=opts.length<=1;
