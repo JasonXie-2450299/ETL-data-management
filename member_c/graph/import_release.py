@@ -35,6 +35,16 @@ def batched(rows: Iterable[dict], size: int):
         yield batch
 
 
+# Files that accompany a release directory without being listed under "files".
+RELEASE_SIDE_FILES = ("manifest.csv", "manifest.json", "SHA256SUMS")
+
+
+def review_parts(manifest: dict) -> list[str]:
+    """Review shards declared by the manifest, in a fixed order. Nothing else is imported."""
+    return sorted(name for name in manifest["files"]
+                  if name.startswith("reviews/") and name.endswith(".jsonl.gz"))
+
+
 def check_release(release: Path) -> dict:
     manifest_path = release / "manifest.json"
     if not manifest_path.is_file():
@@ -43,6 +53,10 @@ def check_release(release: Path) -> dict:
     expected_files = manifest.get("files")
     if not isinstance(expected_files, dict):
         raise ValueError("manifest.json 缺少 files 文件清单")
+    declared = set(expected_files) | set(RELEASE_SIDE_FILES)
+    present = {p.relative_to(release).as_posix() for p in release.rglob("*") if p.is_file()}
+    if present - declared:
+        raise ValueError("发布目录含清单外文件，请清理后重试：" + "、".join(sorted(present - declared)))
     for rel, entry in expected_files.items():
         p = release / rel
         if not p.is_file():
@@ -79,10 +93,9 @@ def _load_csv(driver, database: str, release: Path, filename: str, cypher: str, 
     return total
 
 
-def _load_reviews(driver, database: str, release: Path, batch_size: int) -> int:
-    parts = sorted((release / "reviews").glob("part-*.jsonl.gz"))
+def _load_reviews(driver, database: str, release: Path, parts: list[str], batch_size: int) -> int:
     if not parts:
-        raise FileNotFoundError("reviews/ 下没有 part-*.jsonl.gz")
+        raise FileNotFoundError("发布清单的 files 中没有 reviews/part-*.jsonl.gz 分片")
     total = 0
     query = """
     UNWIND $rows AS r
@@ -103,7 +116,8 @@ def _load_reviews(driver, database: str, release: Path, batch_size: int) -> int:
     MERGE (v)-[:REVIEWS_PRODUCT]->(p)
     """
     with driver.session(database=database) as session:
-        for path in parts:
+        for name in parts:
+            path = release / name
             n = 0
             def normalized():
                 for row in read_jsonl_gz(path):
@@ -247,7 +261,7 @@ def load_release(release: Path, reset: bool = False, batch_size: int = 2000, opt
         OPTIONAL MATCH (m:Movie {work_id:x.work_id})
         FOREACH (_ IN CASE WHEN m IS NULL THEN [] ELSE [1] END | MERGE (s)-[:EVIDENCE_FOR]->(m))
         """, batch_size)
-        review_count = _load_reviews(driver, database, release, batch_size)
+        review_count = _load_reviews(driver, database, release, review_parts(manifest), batch_size)
         with driver.session(database=database) as session:
             observed = session.run("MATCH (r:Review) RETURN count(r) AS n").single()["n"]
         if observed != review_count:

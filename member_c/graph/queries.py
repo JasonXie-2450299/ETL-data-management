@@ -98,13 +98,15 @@ Q = {
     """,
     "Q11": """
     MATCH (a:AuditCategory)
-    RETURN CASE a.name WHEN 'movie' THEN '电影' WHEN 'tv' THEN '电视作品'
-                       WHEN 'collection' THEN '合集' WHEN 'non_movie' THEN '明确非电影'
-                       WHEN 'other' THEN '其他' ELSE '待确认' END AS category,
-           a.product_count AS product_count, a.raw_reviews AS raw_reviews,
-           a.valid_reviews AS valid_reviews, a.dedup_reviews AS dedup_reviews,
-           a.quarantine_reviews AS quarantine_reviews
-    ORDER BY product_count DESC
+    WITH a.name AS category_code,
+         CASE a.name WHEN 'movie' THEN '电影' WHEN 'tv' THEN '电视作品'
+                     WHEN 'collection' THEN '合集' WHEN 'non_movie' THEN '明确非电影'
+                     WHEN 'other' THEN '其他' ELSE '待确认' END AS category,
+         a.product_count AS product_count, a.raw_reviews AS raw_reviews,
+         a.valid_reviews AS valid_reviews, a.dedup_reviews AS dedup_reviews,
+         a.quarantine_reviews AS quarantine_reviews
+    RETURN category, product_count, raw_reviews, valid_reviews, dedup_reviews, quarantine_reviews
+    ORDER BY product_count DESC, category_code ASC
     """,
     "Q12": """
     MATCH (p:PotterWork)
